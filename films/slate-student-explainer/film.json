@@ -1,0 +1,60 @@
+{
+  "id": "slate-student-explainer",
+  "title": "Slate: how your exam works",
+  "format": {
+    "width": 1280,
+    "height": 800
+  },
+  "fps": 30,
+  "theme": {
+    "extends": "paper",
+    "accent": "#2c2e87",
+    "accentBright": "#424b96",
+    "accentDim": "#1b1d5c",
+    "accent2": "#1d3fbf",
+    "accent2Bright": "#3b5bd6",
+    "accent2Dim": "#dfe5ff"
+  },
+  "look": "clean",
+  "audio": {
+    "bpm": 80,
+    "mix": "audio/mix/mix.wav",
+    "analysis": "data/audio.json"
+  },
+  "vo": "data/vo.json",
+  "pipeline": {
+    "voice": {
+      "name": "Riya K. Rao (Indian English)",
+      "voice_id": "vYENaCJHl4vFKNDYPr8y",
+      "model": "eleven_multilingual_v2",
+      "speed": 0.95,
+      "settings": {
+        "stability": 0.6,
+        "similarity_boost": 0.75,
+        "style": 0.0,
+        "use_speaker_boost": true
+      },
+      "pace": {
+        "factor": 1.0
+      }
+    },
+    "mix": {
+      "lufs": -16.0,
+      "music_gain_db": -18.0
+    },
+    "sync": {
+      "duration": [
+        80,
+        95
+      ]
+    },
+    "music": {
+      "temp": {
+        "style": "cinematic",
+        "seed": 3,
+        "phrase": 8
+      },
+      "fade_out": 2.5
+    }
+  }
+}

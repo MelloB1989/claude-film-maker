@@ -1,0 +1,76 @@
+{
+ "lines": [
+  {
+   "id": "L01",
+   "scene": "intro",
+   "text": "This is Slate, your exam on a tablet. Here is how it works, in one minute.",
+   "takes": 1
+  },
+  {
+   "id": "L02",
+   "scene": "signin",
+   "text": "First, sign in with your roll number, and the exam code your invigilator reads out.",
+   "takes": 1
+  },
+  {
+   "id": "L03",
+   "scene": "photo",
+   "text": "Look at the camera for your photo. Keep your face inside the frame.",
+   "takes": 1
+  },
+  {
+   "id": "L04",
+   "scene": "lobby",
+   "text": "In the lobby, check that your pen writes, then wait. The paper opens for everyone at the same time.",
+   "takes": 1
+  },
+  {
+   "id": "L05",
+   "scene": "write",
+   "text": "Write with the pen, just like on paper. Your palm can rest on the screen.",
+   "takes": 1
+  },
+  {
+   "id": "L06",
+   "scene": "tools",
+   "text": "The tool bar has undo and redo, the eraser, colours, shapes, and select: to copy, cut, delete or resize.",
+   "takes": 1
+  },
+  {
+   "id": "L07",
+   "scene": "tools2",
+   "text": "You can also type text, use the ruler and protractor, and the calculator.",
+   "takes": 1
+  },
+  {
+   "id": "L08",
+   "scene": "pages",
+   "text": "On the page bar, open the question paper. Tag each page with its question, and add a page when you need one.",
+   "takes": 1
+  },
+  {
+   "id": "L09",
+   "scene": "strike",
+   "text": "Don't want a page? Strike it off. Pages are never deleted. Flag a page to come back to it.",
+   "takes": 1
+  },
+  {
+   "id": "L10",
+   "scene": "zoom",
+   "text": "To zoom, use the plus and minus buttons.",
+   "takes": 1
+  },
+  {
+   "id": "L11",
+   "scene": "review",
+   "text": "When you are done, Review shows every answer. Then tap Submit.",
+   "takes": 1
+  },
+  {
+   "id": "L12",
+   "scene": "finish",
+   "text": "You will see your receipt, and a quick feedback. Tap Finish, and leave the tablet on the desk. All the best!",
+   "takes": 1
+  }
+ ]
+}

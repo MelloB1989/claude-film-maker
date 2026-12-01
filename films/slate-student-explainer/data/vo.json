@@ -1,0 +1,1186 @@
+{
+ "duration": 83.155,
+ "lines": [
+  {
+   "id": "L01",
+   "scene": "intro",
+   "act": "1",
+   "text": "This is Slate, your exam on a tablet. Here is how it works, in one minute.",
+   "start": 0.6,
+   "end": 5.56,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "This",
+     "start": 0.64,
+     "end": 0.86
+    },
+    {
+     "w": "is",
+     "start": 0.92,
+     "end": 1.02
+    },
+    {
+     "w": "Slate,",
+     "start": 1.08,
+     "end": 1.44
+    },
+    {
+     "w": "your",
+     "start": 1.805,
+     "end": 1.98
+    },
+    {
+     "w": "exam",
+     "start": 2.04,
+     "end": 2.42
+    },
+    {
+     "w": "on",
+     "start": 2.46,
+     "end": 2.54
+    },
+    {
+     "w": "a",
+     "start": 2.58,
+     "end": 2.62
+    },
+    {
+     "w": "tablet.",
+     "start": 2.655,
+     "end": 3.1
+    },
+    {
+     "w": "Here",
+     "start": 3.545,
+     "end": 3.7
+    },
+    {
+     "w": "is",
+     "start": 3.74,
+     "end": 3.84
+    },
+    {
+     "w": "how",
+     "start": 3.88,
+     "end": 4.0
+    },
+    {
+     "w": "it",
+     "start": 4.06,
+     "end": 4.16
+    },
+    {
+     "w": "works,",
+     "start": 4.24,
+     "end": 4.54
+    },
+    {
+     "w": "in",
+     "start": 4.72,
+     "end": 4.88
+    },
+    {
+     "w": "one",
+     "start": 4.98,
+     "end": 5.12
+    },
+    {
+     "w": "minute.",
+     "start": 5.16,
+     "end": 5.48
+    }
+   ]
+  },
+  {
+   "id": "L02",
+   "scene": "signin",
+   "act": "1",
+   "text": "First, sign in with your roll number, and the exam code your invigilator reads out.",
+   "start": 6.31,
+   "end": 11.85,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "First,",
+     "start": 6.36,
+     "end": 6.77
+    },
+    {
+     "w": "sign",
+     "start": 7.055,
+     "end": 7.45
+    },
+    {
+     "w": "in",
+     "start": 7.49,
+     "end": 7.59
+    },
+    {
+     "w": "with",
+     "start": 7.63,
+     "end": 7.75
+    },
+    {
+     "w": "your",
+     "start": 7.79,
+     "end": 7.89
+    },
+    {
+     "w": "roll",
+     "start": 7.95,
+     "end": 8.13
+    },
+    {
+     "w": "number,",
+     "start": 8.19,
+     "end": 8.51
+    },
+    {
+     "w": "and",
+     "start": 9.04,
+     "end": 9.21
+    },
+    {
+     "w": "the",
+     "start": 9.23,
+     "end": 9.31
+    },
+    {
+     "w": "exam",
+     "start": 9.35,
+     "end": 9.77
+    },
+    {
+     "w": "code",
+     "start": 9.81,
+     "end": 10.21
+    },
+    {
+     "w": "your",
+     "start": 10.235,
+     "end": 10.39
+    },
+    {
+     "w": "invigilator",
+     "start": 10.45,
+     "end": 11.09
+    },
+    {
+     "w": "reads",
+     "start": 11.17,
+     "end": 11.41
+    },
+    {
+     "w": "out.",
+     "start": 11.51,
+     "end": 11.77
+    }
+   ]
+  },
+  {
+   "id": "L03",
+   "scene": "photo",
+   "act": "1",
+   "text": "Look at the camera for your photo. Keep your face inside the frame.",
+   "start": 12.6,
+   "end": 16.895,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "Look",
+     "start": 12.645,
+     "end": 12.795
+    },
+    {
+     "w": "at",
+     "start": 12.835,
+     "end": 12.895
+    },
+    {
+     "w": "the",
+     "start": 12.935,
+     "end": 13.015
+    },
+    {
+     "w": "camera",
+     "start": 13.04,
+     "end": 13.435
+    },
+    {
+     "w": "for",
+     "start": 13.51,
+     "end": 13.595
+    },
+    {
+     "w": "your",
+     "start": 13.635,
+     "end": 13.755
+    },
+    {
+     "w": "photo.",
+     "start": 13.795,
+     "end": 14.235
+    },
+    {
+     "w": "Keep",
+     "start": 15.08,
+     "end": 15.295
+    },
+    {
+     "w": "your",
+     "start": 15.335,
+     "end": 15.475
+    },
+    {
+     "w": "face",
+     "start": 15.555,
+     "end": 15.795
+    },
+    {
+     "w": "inside",
+     "start": 15.875,
+     "end": 16.255
+    },
+    {
+     "w": "the",
+     "start": 16.275,
+     "end": 16.375
+    },
+    {
+     "w": "frame.",
+     "start": 16.435,
+     "end": 16.795
+    }
+   ]
+  },
+  {
+   "id": "L04",
+   "scene": "lobby",
+   "act": "1",
+   "text": "In the lobby, check that your pen writes, then wait. The paper opens for everyone at the same time.",
+   "start": 17.645,
+   "end": 24.305,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "In",
+     "start": 17.7,
+     "end": 17.795
+    },
+    {
+     "w": "the",
+     "start": 17.835,
+     "end": 17.895
+    },
+    {
+     "w": "lobby,",
+     "start": 17.935,
+     "end": 18.275
+    },
+    {
+     "w": "check",
+     "start": 18.74,
+     "end": 18.975
+    },
+    {
+     "w": "that",
+     "start": 19.035,
+     "end": 19.155
+    },
+    {
+     "w": "your",
+     "start": 19.195,
+     "end": 19.295
+    },
+    {
+     "w": "pen",
+     "start": 19.335,
+     "end": 19.555
+    },
+    {
+     "w": "writes,",
+     "start": 19.595,
+     "end": 19.975
+    },
+    {
+     "w": "then",
+     "start": 20.185,
+     "end": 20.455
+    },
+    {
+     "w": "wait.",
+     "start": 20.515,
+     "end": 20.835
+    },
+    {
+     "w": "The",
+     "start": 21.55,
+     "end": 21.654
+    },
+    {
+     "w": "paper",
+     "start": 21.695,
+     "end": 21.975
+    },
+    {
+     "w": "opens",
+     "start": 22.095,
+     "end": 22.415
+    },
+    {
+     "w": "for",
+     "start": 22.455,
+     "end": 22.555
+    },
+    {
+     "w": "everyone",
+     "start": 22.56,
+     "end": 23.195
+    },
+    {
+     "w": "at",
+     "start": 23.195,
+     "end": 23.335
+    },
+    {
+     "w": "the",
+     "start": 23.395,
+     "end": 23.475
+    },
+    {
+     "w": "same",
+     "start": 23.575,
+     "end": 23.835
+    },
+    {
+     "w": "time.",
+     "start": 23.895,
+     "end": 24.195
+    }
+   ]
+  },
+  {
+   "id": "L05",
+   "scene": "write",
+   "act": "1",
+   "text": "Write with the pen, just like on paper. Your palm can rest on the screen.",
+   "start": 25.055,
+   "end": 30.485,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "Write",
+     "start": 25.095,
+     "end": 25.48
+    },
+    {
+     "w": "with",
+     "start": 25.52,
+     "end": 25.64
+    },
+    {
+     "w": "the",
+     "start": 25.68,
+     "end": 25.76
+    },
+    {
+     "w": "pen,",
+     "start": 25.81,
+     "end": 26.16
+    },
+    {
+     "w": "just",
+     "start": 26.635,
+     "end": 26.98
+    },
+    {
+     "w": "like",
+     "start": 27.02,
+     "end": 27.22
+    },
+    {
+     "w": "on",
+     "start": 27.26,
+     "end": 27.38
+    },
+    {
+     "w": "paper.",
+     "start": 27.42,
+     "end": 27.76
+    },
+    {
+     "w": "Your",
+     "start": 28.585,
+     "end": 28.76
+    },
+    {
+     "w": "palm",
+     "start": 28.81,
+     "end": 29.14
+    },
+    {
+     "w": "can",
+     "start": 29.2,
+     "end": 29.34
+    },
+    {
+     "w": "rest",
+     "start": 29.4,
+     "end": 29.64
+    },
+    {
+     "w": "on",
+     "start": 29.68,
+     "end": 29.74
+    },
+    {
+     "w": "the",
+     "start": 29.78,
+     "end": 29.86
+    },
+    {
+     "w": "screen.",
+     "start": 29.97,
+     "end": 30.36
+    }
+   ]
+  },
+  {
+   "id": "L06",
+   "scene": "tools",
+   "act": "1",
+   "text": "The tool bar has undo and redo, the eraser, colours, shapes, and select: to copy, cut, delete or resize.",
+   "start": 31.235,
+   "end": 40.695,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "The",
+     "start": 31.28,
+     "end": 31.365
+    },
+    {
+     "w": "tool",
+     "start": 31.43,
+     "end": 31.665
+    },
+    {
+     "w": "bar",
+     "start": 31.745,
+     "end": 31.965
+    },
+    {
+     "w": "has",
+     "start": 32.065,
+     "end": 32.225
+    },
+    {
+     "w": "undo",
+     "start": 32.305,
+     "end": 32.625
+    },
+    {
+     "w": "and",
+     "start": 32.82,
+     "end": 33.105
+    },
+    {
+     "w": "redo,",
+     "start": 33.225,
+     "end": 33.585
+    },
+    {
+     "w": "the",
+     "start": 34.085,
+     "end": 34.205
+    },
+    {
+     "w": "eraser,",
+     "start": 34.245,
+     "end": 34.685
+    },
+    {
+     "w": "colours,",
+     "start": 35.12,
+     "end": 35.605
+    },
+    {
+     "w": "shapes,",
+     "start": 35.855,
+     "end": 36.325
+    },
+    {
+     "w": "and",
+     "start": 36.655,
+     "end": 36.845
+    },
+    {
+     "w": "select:",
+     "start": 36.945,
+     "end": 37.325
+    },
+    {
+     "w": "to",
+     "start": 37.675,
+     "end": 37.785
+    },
+    {
+     "w": "copy,",
+     "start": 37.82,
+     "end": 38.185
+    },
+    {
+     "w": "cut,",
+     "start": 38.59,
+     "end": 38.905
+    },
+    {
+     "w": "delete",
+     "start": 39.16,
+     "end": 39.605
+    },
+    {
+     "w": "or",
+     "start": 39.795,
+     "end": 39.945
+    },
+    {
+     "w": "resize.",
+     "start": 40.025,
+     "end": 40.605
+    }
+   ]
+  },
+  {
+   "id": "L07",
+   "scene": "tools2",
+   "act": "1",
+   "text": "You can also type text, use the ruler and protractor, and the calculator.",
+   "start": 41.445,
+   "end": 46.58,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "You",
+     "start": 41.49,
+     "end": 41.56
+    },
+    {
+     "w": "can",
+     "start": 41.6,
+     "end": 41.72
+    },
+    {
+     "w": "also",
+     "start": 41.8,
+     "end": 42.08
+    },
+    {
+     "w": "type",
+     "start": 42.12,
+     "end": 42.34
+    },
+    {
+     "w": "text,",
+     "start": 42.405,
+     "end": 42.86
+    },
+    {
+     "w": "use",
+     "start": 43.235,
+     "end": 43.5
+    },
+    {
+     "w": "the",
+     "start": 43.54,
+     "end": 43.62
+    },
+    {
+     "w": "ruler",
+     "start": 43.7,
+     "end": 44.02
+    },
+    {
+     "w": "and",
+     "start": 44.105,
+     "end": 44.28
+    },
+    {
+     "w": "protractor,",
+     "start": 44.33,
+     "end": 44.92
+    },
+    {
+     "w": "and",
+     "start": 45.455,
+     "end": 45.66
+    },
+    {
+     "w": "the",
+     "start": 45.7,
+     "end": 45.78
+    },
+    {
+     "w": "calculator.",
+     "start": 45.84,
+     "end": 46.48
+    }
+   ]
+  },
+  {
+   "id": "L08",
+   "scene": "pages",
+   "act": "1",
+   "text": "On the page bar, open the question paper. Tag each page with its question, and add a page when you need one.",
+   "start": 47.33,
+   "end": 55.775,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "On",
+     "start": 47.375,
+     "end": 47.52
+    },
+    {
+     "w": "the",
+     "start": 47.56,
+     "end": 47.64
+    },
+    {
+     "w": "page",
+     "start": 47.685,
+     "end": 47.96
+    },
+    {
+     "w": "bar,",
+     "start": 48.02,
+     "end": 48.24
+    },
+    {
+     "w": "open",
+     "start": 48.765,
+     "end": 49.04
+    },
+    {
+     "w": "the",
+     "start": 49.08,
+     "end": 49.16
+    },
+    {
+     "w": "question",
+     "start": 49.2,
+     "end": 49.58
+    },
+    {
+     "w": "paper.",
+     "start": 49.63,
+     "end": 50.0
+    },
+    {
+     "w": "Tag",
+     "start": 50.995,
+     "end": 51.3
+    },
+    {
+     "w": "each",
+     "start": 51.34,
+     "end": 51.54
+    },
+    {
+     "w": "page",
+     "start": 51.59,
+     "end": 51.98
+    },
+    {
+     "w": "with",
+     "start": 52.04,
+     "end": 52.14
+    },
+    {
+     "w": "its",
+     "start": 52.18,
+     "end": 52.36
+    },
+    {
+     "w": "question,",
+     "start": 52.4,
+     "end": 52.86
+    },
+    {
+     "w": "and",
+     "start": 53.585,
+     "end": 53.88
+    },
+    {
+     "w": "add",
+     "start": 53.895,
+     "end": 54.1
+    },
+    {
+     "w": "a",
+     "start": 54.14,
+     "end": 54.2
+    },
+    {
+     "w": "page",
+     "start": 54.26,
+     "end": 54.82
+    },
+    {
+     "w": "when",
+     "start": 54.88,
+     "end": 55.0
+    },
+    {
+     "w": "you",
+     "start": 55.04,
+     "end": 55.12
+    },
+    {
+     "w": "need",
+     "start": 55.16,
+     "end": 55.36
+    },
+    {
+     "w": "one.",
+     "start": 55.46,
+     "end": 55.66
+    }
+   ]
+  },
+  {
+   "id": "L09",
+   "scene": "strike",
+   "act": "1",
+   "text": "Don't want a page? Strike it off. Pages are never deleted. Flag a page to come back to it.",
+   "start": 56.525,
+   "end": 63.665,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "Don't",
+     "start": 56.525,
+     "end": 56.805
+    },
+    {
+     "w": "want",
+     "start": 56.845,
+     "end": 56.965
+    },
+    {
+     "w": "a",
+     "start": 57.005,
+     "end": 57.065
+    },
+    {
+     "w": "page?",
+     "start": 57.125,
+     "end": 57.505
+    },
+    {
+     "w": "Strike",
+     "start": 58.165,
+     "end": 58.385
+    },
+    {
+     "w": "it",
+     "start": 58.425,
+     "end": 58.485
+    },
+    {
+     "w": "off.",
+     "start": 58.565,
+     "end": 58.765
+    },
+    {
+     "w": "Pages",
+     "start": 59.5,
+     "end": 60.025
+    },
+    {
+     "w": "are",
+     "start": 60.045,
+     "end": 60.305
+    },
+    {
+     "w": "never",
+     "start": 60.405,
+     "end": 60.665
+    },
+    {
+     "w": "deleted.",
+     "start": 60.705,
+     "end": 61.165
+    },
+    {
+     "w": "Flag",
+     "start": 61.81,
+     "end": 62.145
+    },
+    {
+     "w": "a",
+     "start": 62.185,
+     "end": 62.245
+    },
+    {
+     "w": "page",
+     "start": 62.295,
+     "end": 62.625
+    },
+    {
+     "w": "to",
+     "start": 62.675,
+     "end": 62.785
+    },
+    {
+     "w": "come",
+     "start": 62.81,
+     "end": 63.005
+    },
+    {
+     "w": "back",
+     "start": 63.045,
+     "end": 63.245
+    },
+    {
+     "w": "to",
+     "start": 63.285,
+     "end": 63.365
+    },
+    {
+     "w": "it.",
+     "start": 63.425,
+     "end": 63.585
+    }
+   ]
+  },
+  {
+   "id": "L10",
+   "scene": "zoom",
+   "act": "1",
+   "text": "To zoom, use the plus and minus buttons.",
+   "start": 64.415,
+   "end": 67.135,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "To",
+     "start": 64.455,
+     "end": 64.58
+    },
+    {
+     "w": "zoom,",
+     "start": 64.66,
+     "end": 64.94
+    },
+    {
+     "w": "use",
+     "start": 65.1,
+     "end": 65.32
+    },
+    {
+     "w": "the",
+     "start": 65.36,
+     "end": 65.46
+    },
+    {
+     "w": "plus",
+     "start": 65.5,
+     "end": 65.86
+    },
+    {
+     "w": "and",
+     "start": 65.92,
+     "end": 66.06
+    },
+    {
+     "w": "minus",
+     "start": 66.12,
+     "end": 66.5
+    },
+    {
+     "w": "buttons.",
+     "start": 66.56,
+     "end": 67.04
+    }
+   ]
+  },
+  {
+   "id": "L11",
+   "scene": "review",
+   "act": "1",
+   "text": "When you are done, Review shows every answer. Then tap Submit.",
+   "start": 67.885,
+   "end": 73.63,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "When",
+     "start": 67.925,
+     "end": 68.05
+    },
+    {
+     "w": "you",
+     "start": 68.09,
+     "end": 68.13
+    },
+    {
+     "w": "are",
+     "start": 68.17,
+     "end": 68.25
+    },
+    {
+     "w": "done,",
+     "start": 68.31,
+     "end": 68.59
+    },
+    {
+     "w": "Review",
+     "start": 69.04,
+     "end": 69.43
+    },
+    {
+     "w": "shows",
+     "start": 69.49,
+     "end": 69.79
+    },
+    {
+     "w": "every",
+     "start": 69.805,
+     "end": 70.15
+    },
+    {
+     "w": "answer.",
+     "start": 70.23,
+     "end": 70.61
+    },
+    {
+     "w": "Then",
+     "start": 71.33,
+     "end": 71.61
+    },
+    {
+     "w": "tap",
+     "start": 71.65,
+     "end": 72.01
+    },
+    {
+     "w": "Submit.",
+     "start": 72.975,
+     "end": 73.53
+    }
+   ]
+  },
+  {
+   "id": "L12",
+   "scene": "finish",
+   "act": "1",
+   "text": "You will see your receipt, and a quick feedback. Tap Finish, and leave the tablet on the desk. All the best!",
+   "start": 74.38,
+   "end": 81.755,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "You",
+     "start": 74.43,
+     "end": 74.515
+    },
+    {
+     "w": "will",
+     "start": 74.535,
+     "end": 74.675
+    },
+    {
+     "w": "see",
+     "start": 74.735,
+     "end": 74.875
+    },
+    {
+     "w": "your",
+     "start": 74.895,
+     "end": 74.995
+    },
+    {
+     "w": "receipt,",
+     "start": 75.035,
+     "end": 75.475
+    },
+    {
+     "w": "and",
+     "start": 75.905,
+     "end": 76.115
+    },
+    {
+     "w": "a",
+     "start": 76.155,
+     "end": 76.215
+    },
+    {
+     "w": "quick",
+     "start": 76.255,
+     "end": 76.455
+    },
+    {
+     "w": "feedback.",
+     "start": 76.515,
+     "end": 77.015
+    },
+    {
+     "w": "Tap",
+     "start": 77.635,
+     "end": 77.895
+    },
+    {
+     "w": "Finish,",
+     "start": 77.98,
+     "end": 78.335
+    },
+    {
+     "w": "and",
+     "start": 78.74,
+     "end": 78.915
+    },
+    {
+     "w": "leave",
+     "start": 78.995,
+     "end": 79.195
+    },
+    {
+     "w": "the",
+     "start": 79.235,
+     "end": 79.315
+    },
+    {
+     "w": "tablet",
+     "start": 79.34,
+     "end": 79.715
+    },
+    {
+     "w": "on",
+     "start": 79.775,
+     "end": 79.855
+    },
+    {
+     "w": "the",
+     "start": 79.875,
+     "end": 79.955
+    },
+    {
+     "w": "desk.",
+     "start": 79.995,
+     "end": 80.335
+    },
+    {
+     "w": "All",
+     "start": 80.825,
+     "end": 81.115
+    },
+    {
+     "w": "the",
+     "start": 81.155,
+     "end": 81.235
+    },
+    {
+     "w": "best!",
+     "start": 81.315,
+     "end": 81.675
+    }
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "intro",
+   "act": "1",
+   "start": 0.0,
+   "end": 6.06
+  },
+  {
+   "id": "signin",
+   "act": "1",
+   "start": 6.06,
+   "end": 12.345
+  },
+  {
+   "id": "photo",
+   "act": "1",
+   "start": 12.345,
+   "end": 17.4
+  },
+  {
+   "id": "lobby",
+   "act": "1",
+   "start": 17.4,
+   "end": 24.795
+  },
+  {
+   "id": "write",
+   "act": "1",
+   "start": 24.795,
+   "end": 30.98
+  },
+  {
+   "id": "tools",
+   "act": "1",
+   "start": 30.98,
+   "end": 41.19
+  },
+  {
+   "id": "tools2",
+   "act": "1",
+   "start": 41.19,
+   "end": 47.075
+  },
+  {
+   "id": "pages",
+   "act": "1",
+   "start": 47.075,
+   "end": 56.225
+  },
+  {
+   "id": "strike",
+   "act": "1",
+   "start": 56.225,
+   "end": 64.155
+  },
+  {
+   "id": "zoom",
+   "act": "1",
+   "start": 64.155,
+   "end": 67.625
+  },
+  {
+   "id": "review",
+   "act": "1",
+   "start": 67.625,
+   "end": 74.13
+  },
+  {
+   "id": "finish",
+   "act": "1",
+   "start": 74.13,
+   "end": 83.155
+  }
+ ],
+ "acts": [
+  {
+   "id": "1",
+   "name": "",
+   "start": 0.0,
+   "end": 83.155
+  }
+ ]
+}

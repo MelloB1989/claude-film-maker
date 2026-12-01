@@ -1,0 +1,4 @@
+# Private inputs, never in this public repo: the app's screenshots (prepare_shots.py writes them from the raw ones) and
+# the narration's spoken clips. They are kept with the app's source; see README.md.
+assets/shots/
+audio/vo/cached/
