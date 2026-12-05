@@ -1,5 +1,5 @@
 {
- "duration": 264.15,
+ "duration": 277.675,
  "lines": [
   {
    "id": "intro",
@@ -2788,121 +2788,156 @@
    "id": "q23",
    "scene": "q23",
    "act": "1",
-   "text": "No. Keep them away from your desk. Bluetooth detection can alert your invigilator when earbuds or a phone stay near your seat.",
+   "text": "Leave them all outside: phones, earbuds and smartwatches are not allowed in the hall. The tablets also listen for earbuds and phones near your seat, and tell the invigilator.",
    "start": 230.48,
-   "end": 238.625,
+   "end": 243.74,
    "take": 1,
    "factor": 1.0,
    "words": [
     {
-     "w": "No.",
-     "start": 230.48,
-     "end": 230.78
-    },
-    {
-     "w": "Keep",
-     "start": 231.29,
-     "end": 231.48
+     "w": "Leave",
+     "start": 230.52,
+     "end": 230.76
     },
     {
      "w": "them",
-     "start": 231.52,
-     "end": 231.64
+     "start": 230.8,
+     "end": 231.04
     },
     {
-     "w": "away",
-     "start": 231.7,
-     "end": 231.92
+     "w": "all",
+     "start": 231.065,
+     "end": 231.26
     },
     {
-     "w": "from",
-     "start": 231.96,
-     "end": 232.12
+     "w": "outside:",
+     "start": 231.32,
+     "end": 231.88
     },
     {
-     "w": "your",
-     "start": 232.16,
-     "end": 232.28
-    },
-    {
-     "w": "desk.",
-     "start": 232.32,
-     "end": 232.74
-    },
-    {
-     "w": "Bluetooth",
-     "start": 233.245,
-     "end": 233.68
-    },
-    {
-     "w": "detection",
-     "start": 233.74,
-     "end": 234.2
-    },
-    {
-     "w": "can",
-     "start": 234.255,
-     "end": 234.4
-    },
-    {
-     "w": "alert",
-     "start": 234.46,
-     "end": 234.76
-    },
-    {
-     "w": "your",
-     "start": 234.8,
-     "end": 234.9
-    },
-    {
-     "w": "invigilator",
-     "start": 234.96,
-     "end": 235.64
-    },
-    {
-     "w": "when",
-     "start": 236.04,
-     "end": 236.26
+     "w": "phones,",
+     "start": 232.445,
+     "end": 233.04
     },
     {
      "w": "earbuds",
-     "start": 236.32,
+     "start": 233.415,
+     "end": 234.0
+    },
+    {
+     "w": "and",
+     "start": 234.19,
+     "end": 234.34
+    },
+    {
+     "w": "smartwatches",
+     "start": 234.48,
+     "end": 235.24
+    },
+    {
+     "w": "are",
+     "start": 235.615,
+     "end": 235.76
+    },
+    {
+     "w": "not",
+     "start": 235.82,
+     "end": 236.0
+    },
+    {
+     "w": "allowed",
+     "start": 236.06,
+     "end": 236.36
+    },
+    {
+     "w": "in",
+     "start": 236.4,
+     "end": 236.46
+    },
+    {
+     "w": "the",
+     "start": 236.52,
+     "end": 236.58
+    },
+    {
+     "w": "hall.",
+     "start": 236.62,
      "end": 236.9
     },
     {
-     "w": "or",
-     "start": 236.91,
-     "end": 237.04
-    },
-    {
-     "w": "a",
-     "start": 237.08,
-     "end": 237.18
-    },
-    {
-     "w": "phone",
-     "start": 237.22,
-     "end": 237.48
-    },
-    {
-     "w": "stay",
-     "start": 237.49,
+     "w": "The",
+     "start": 237.65,
      "end": 237.78
     },
     {
+     "w": "tablets",
+     "start": 237.81,
+     "end": 238.26
+    },
+    {
+     "w": "also",
+     "start": 238.34,
+     "end": 238.58
+    },
+    {
+     "w": "listen",
+     "start": 238.62,
+     "end": 238.9
+    },
+    {
+     "w": "for",
+     "start": 238.94,
+     "end": 239.04
+    },
+    {
+     "w": "earbuds",
+     "start": 239.08,
+     "end": 239.62
+    },
+    {
+     "w": "and",
+     "start": 240.05,
+     "end": 240.2
+    },
+    {
+     "w": "phones",
+     "start": 240.205,
+     "end": 240.7
+    },
+    {
      "w": "near",
-     "start": 237.84,
-     "end": 237.98
+     "start": 240.99,
+     "end": 241.2
     },
     {
      "w": "your",
-     "start": 238.04,
-     "end": 238.16
+     "start": 241.24,
+     "end": 241.4
     },
     {
-     "w": "seat.",
-     "start": 238.22,
-     "end": 238.519
+     "w": "seat,",
+     "start": 241.46,
+     "end": 241.74
+    },
+    {
+     "w": "and",
+     "start": 242.3,
+     "end": 242.5
+    },
+    {
+     "w": "tell",
+     "start": 242.58,
+     "end": 242.78
+    },
+    {
+     "w": "the",
+     "start": 242.82,
+     "end": 242.88
+    },
+    {
+     "w": "invigilator.",
+     "start": 242.92,
+     "end": 243.62
     }
    ]
   },
@@ -2911,135 +2946,135 @@
    "scene": "q24",
    "act": "1",
    "text": "It checks in short bursts that your face is in view and you are alone. It records no sound, and your invigilator reviews any alert.",
-   "start": 240.325,
-   "end": 249.82,
+   "start": 245.44,
+   "end": 254.935,
    "take": 1,
    "factor": 1.0,
    "words": [
     {
      "w": "It",
-     "start": 240.375,
-     "end": 240.505
+     "start": 245.49,
+     "end": 245.62
     },
     {
      "w": "checks",
-     "start": 240.53,
-     "end": 240.865
+     "start": 245.645,
+     "end": 245.98
     },
     {
      "w": "in",
-     "start": 240.905,
-     "end": 241.005
+     "start": 246.02,
+     "end": 246.12
     },
     {
      "w": "short",
-     "start": 241.065,
-     "end": 241.325
+     "start": 246.18,
+     "end": 246.44
     },
     {
      "w": "bursts",
-     "start": 241.415,
-     "end": 241.845
+     "start": 246.53,
+     "end": 246.96
     },
     {
      "w": "that",
-     "start": 242.22,
-     "end": 242.365
+     "start": 247.335,
+     "end": 247.48
     },
     {
      "w": "your",
-     "start": 242.405,
-     "end": 242.565
+     "start": 247.52,
+     "end": 247.68
     },
     {
      "w": "face",
-     "start": 242.625,
-     "end": 242.885
+     "start": 247.74,
+     "end": 248.0
     },
     {
      "w": "is",
-     "start": 242.925,
-     "end": 243.005
+     "start": 248.04,
+     "end": 248.12
     },
     {
      "w": "in",
-     "start": 243.045,
-     "end": 243.165
+     "start": 248.16,
+     "end": 248.28
     },
     {
      "w": "view",
-     "start": 243.225,
-     "end": 243.445
+     "start": 248.34,
+     "end": 248.56
     },
     {
      "w": "and",
-     "start": 243.835,
-     "end": 243.985
+     "start": 248.95,
+     "end": 249.1
     },
     {
      "w": "you",
-     "start": 244.045,
-     "end": 244.105
+     "start": 249.16,
+     "end": 249.22
     },
     {
      "w": "are",
-     "start": 244.165,
-     "end": 244.265
+     "start": 249.28,
+     "end": 249.38
     },
     {
      "w": "alone.",
-     "start": 244.325,
-     "end": 244.745
+     "start": 249.44,
+     "end": 249.86
     },
     {
      "w": "It",
-     "start": 245.3,
-     "end": 245.425
+     "start": 250.415,
+     "end": 250.54
     },
     {
      "w": "records",
-     "start": 245.465,
-     "end": 245.845
+     "start": 250.58,
+     "end": 250.96
     },
     {
      "w": "no",
-     "start": 245.905,
-     "end": 246.065
+     "start": 251.02,
+     "end": 251.18
     },
     {
      "w": "sound,",
-     "start": 246.205,
-     "end": 246.545
+     "start": 251.32,
+     "end": 251.66
     },
     {
      "w": "and",
-     "start": 247.05,
-     "end": 247.205
+     "start": 252.165,
+     "end": 252.32
     },
     {
      "w": "your",
-     "start": 247.245,
-     "end": 247.385
+     "start": 252.36,
+     "end": 252.5
     },
     {
      "w": "invigilator",
-     "start": 247.395,
-     "end": 248.125
+     "start": 252.51,
+     "end": 253.24
     },
     {
      "w": "reviews",
-     "start": 248.46,
-     "end": 249.005
+     "start": 253.575,
+     "end": 254.12
     },
     {
      "w": "any",
-     "start": 249.02,
-     "end": 249.285
+     "start": 254.135,
+     "end": 254.4
     },
     {
      "w": "alert.",
-     "start": 249.345,
-     "end": 249.725
+     "start": 254.46,
+     "end": 254.84
     }
    ]
   },
@@ -3048,115 +3083,222 @@
    "scene": "q25",
    "act": "1",
    "text": "No. The tablet is locked to the exam app, screenshots are blocked, and leaving the app is recorded for your invigilator.",
-   "start": 251.52,
-   "end": 259.0,
+   "start": 256.635,
+   "end": 264.115,
    "take": 1,
    "factor": 1.0,
    "words": [
     {
      "w": "No.",
-     "start": 251.55,
-     "end": 251.8
+     "start": 256.665,
+     "end": 256.915
     },
     {
      "w": "The",
-     "start": 252.325,
-     "end": 252.42
+     "start": 257.44,
+     "end": 257.535
     },
     {
      "w": "tablet",
-     "start": 252.48,
-     "end": 252.84
+     "start": 257.595,
+     "end": 257.955
     },
     {
      "w": "is",
-     "start": 252.9,
-     "end": 253.0
+     "start": 258.015,
+     "end": 258.115
     },
     {
      "w": "locked",
-     "start": 253.08,
-     "end": 253.3
+     "start": 258.195,
+     "end": 258.415
     },
     {
      "w": "to",
-     "start": 253.34,
-     "end": 253.42
+     "start": 258.455,
+     "end": 258.535
     },
     {
      "w": "the",
-     "start": 253.46,
-     "end": 253.5
+     "start": 258.575,
+     "end": 258.615
     },
     {
      "w": "exam",
-     "start": 253.54,
-     "end": 253.98
+     "start": 258.655,
+     "end": 259.095
     },
     {
      "w": "app,",
-     "start": 254.06,
-     "end": 254.24
+     "start": 259.175,
+     "end": 259.355
     },
     {
      "w": "screenshots",
-     "start": 254.62,
-     "end": 255.16
+     "start": 259.735,
+     "end": 260.275
     },
     {
      "w": "are",
-     "start": 255.2,
-     "end": 255.3
+     "start": 260.315,
+     "end": 260.415
     },
     {
      "w": "blocked,",
-     "start": 255.34,
-     "end": 255.66
+     "start": 260.455,
+     "end": 260.775
     },
     {
      "w": "and",
-     "start": 256.11,
-     "end": 256.26
+     "start": 261.225,
+     "end": 261.375
     },
     {
      "w": "leaving",
-     "start": 256.34,
-     "end": 256.62
+     "start": 261.455,
+     "end": 261.735
     },
     {
      "w": "the",
-     "start": 256.66,
-     "end": 256.76
+     "start": 261.775,
+     "end": 261.875
     },
     {
      "w": "app",
-     "start": 256.84,
-     "end": 256.98
+     "start": 261.955,
+     "end": 262.095
     },
     {
      "w": "is",
-     "start": 257.04,
-     "end": 257.12
+     "start": 262.155,
+     "end": 262.235
     },
     {
      "w": "recorded",
-     "start": 257.16,
-     "end": 257.64
+     "start": 262.275,
+     "end": 262.755
     },
     {
      "w": "for",
-     "start": 257.7,
-     "end": 257.8
+     "start": 262.815,
+     "end": 262.915
     },
     {
      "w": "your",
-     "start": 257.86,
-     "end": 258.02
+     "start": 262.975,
+     "end": 263.135
     },
     {
      "w": "invigilator.",
-     "start": 258.045,
-     "end": 258.88
+     "start": 263.16,
+     "end": 263.995
+    }
+   ]
+  },
+  {
+   "id": "q26",
+   "scene": "q26",
+   "act": "1",
+   "text": "Your script is marked by a person who sees a booklet number, not your name. No favourites, no grudges.",
+   "start": 265.815,
+   "end": 272.525,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "Your",
+     "start": 265.865,
+     "end": 265.965
+    },
+    {
+     "w": "script",
+     "start": 266.095,
+     "end": 266.305
+    },
+    {
+     "w": "is",
+     "start": 266.305,
+     "end": 266.465
+    },
+    {
+     "w": "marked",
+     "start": 266.525,
+     "end": 266.765
+    },
+    {
+     "w": "by",
+     "start": 266.805,
+     "end": 266.905
+    },
+    {
+     "w": "a",
+     "start": 266.945,
+     "end": 267.005
+    },
+    {
+     "w": "person",
+     "start": 267.045,
+     "end": 267.405
+    },
+    {
+     "w": "who",
+     "start": 267.465,
+     "end": 267.585
+    },
+    {
+     "w": "sees",
+     "start": 267.645,
+     "end": 267.865
+    },
+    {
+     "w": "a",
+     "start": 267.905,
+     "end": 267.945
+    },
+    {
+     "w": "booklet",
+     "start": 268.005,
+     "end": 268.325
+    },
+    {
+     "w": "number,",
+     "start": 268.355,
+     "end": 268.705
+    },
+    {
+     "w": "not",
+     "start": 269.23,
+     "end": 269.505
+    },
+    {
+     "w": "your",
+     "start": 269.565,
+     "end": 269.645
+    },
+    {
+     "w": "name.",
+     "start": 269.725,
+     "end": 270.005
+    },
+    {
+     "w": "No",
+     "start": 270.555,
+     "end": 270.705
+    },
+    {
+     "w": "favourites,",
+     "start": 270.825,
+     "end": 271.345
+    },
+    {
+     "w": "no",
+     "start": 271.625,
+     "end": 271.805
+    },
+    {
+     "w": "grudges.",
+     "start": 271.865,
+     "end": 272.405
     }
    ]
   },
@@ -3165,40 +3307,40 @@
    "scene": "outro",
    "act": "1",
    "text": "That is Slate. All the best.",
-   "start": 260.7,
-   "end": 262.55,
+   "start": 274.225,
+   "end": 276.075,
    "take": 1,
    "factor": 1.0,
    "words": [
     {
      "w": "That",
-     "start": 260.74,
-     "end": 260.91
+     "start": 274.265,
+     "end": 274.435
     },
     {
      "w": "is",
-     "start": 260.93,
-     "end": 261.05
+     "start": 274.455,
+     "end": 274.575
     },
     {
      "w": "Slate.",
-     "start": 261.09,
-     "end": 261.43
+     "start": 274.615,
+     "end": 274.955
     },
     {
      "w": "All",
-     "start": 261.775,
-     "end": 261.97
+     "start": 275.3,
+     "end": 275.495
     },
     {
      "w": "the",
-     "start": 262.01,
-     "end": 262.09
+     "start": 275.535,
+     "end": 275.615
     },
     {
      "w": "best.",
-     "start": 262.13,
-     "end": 262.47
+     "start": 275.655,
+     "end": 275.995
     }
    ]
   }
@@ -3376,31 +3518,37 @@
    "id": "c6",
    "act": "1",
    "start": 226.475,
-   "end": 229.28
+   "end": 229.32
   },
   {
    "id": "q23",
    "act": "1",
-   "start": 229.28,
-   "end": 239.175
+   "start": 229.32,
+   "end": 244.29
   },
   {
    "id": "q24",
    "act": "1",
-   "start": 239.175,
-   "end": 250.35
+   "start": 244.29,
+   "end": 255.465
   },
   {
    "id": "q25",
    "act": "1",
-   "start": 250.35,
-   "end": 259.54
+   "start": 255.465,
+   "end": 264.665
+  },
+  {
+   "id": "q26",
+   "act": "1",
+   "start": 264.665,
+   "end": 273.065
   },
   {
    "id": "outro",
    "act": "1",
-   "start": 259.54,
-   "end": 264.15
+   "start": 273.065,
+   "end": 277.675
   }
  ],
  "acts": [
@@ -3408,7 +3556,7 @@
    "id": "1",
    "name": "",
    "start": 0.0,
-   "end": 264.15
+   "end": 277.675
   }
  ]
 }

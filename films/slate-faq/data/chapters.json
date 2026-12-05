@@ -1,5 +1,5 @@
 {
- "duration": 264.15,
+ "duration": 277.675,
  "chapters": [
   {
    "title": "Introduction",
@@ -181,29 +181,35 @@
     {
      "id": "q23",
      "question": "Can I bring earbuds, a smartwatch or a phone?",
-     "start": 229.28,
-     "end": 239.175
+     "start": 229.32,
+     "end": 244.29
     },
     {
      "id": "q24",
      "question": "Is the camera recording me?",
-     "start": 239.175,
-     "end": 250.35
+     "start": 244.29,
+     "end": 255.465
     },
     {
      "id": "q25",
      "question": "Can I leave the exam app or take a screenshot?",
-     "start": 250.35,
-     "end": 259.54
+     "start": 255.465,
+     "end": 264.665
+    },
+    {
+     "id": "q26",
+     "question": "Who marks my paper? Will they know it is me?",
+     "start": 264.665,
+     "end": 273.065
     }
    ],
-   "end": 259.54
+   "end": 273.065
   },
   {
    "title": "All the best",
-   "start": 259.54,
+   "start": 273.065,
    "questions": [],
-   "end": 264.15
+   "end": 277.675
   }
  ]
 }

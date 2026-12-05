@@ -69,3 +69,7 @@
 {"ts": "2026-12-05T18:57:31", "path": "/v1/sound-generation", "cost": 8, "request_id": ""}
 {"ts": "2026-12-05T18:57:33", "path": "/v1/sound-generation", "cost": 5, "request_id": ""}
 {"ts": "2026-12-05T18:57:35", "path": "/v1/sound-generation", "cost": 16, "request_id": ""}
+{"ts": "2026-12-05T19:01:15", "path": "/v1/text-to-speech/vYENaCJHl4vFKNDYPr8y/with-timestamps", "cost": 70, "request_id": "m2usZeK6hDAXon0LOPMP"}
+{"ts": "2026-12-05T19:01:16", "path": "/v1/text-to-speech/vYENaCJHl4vFKNDYPr8y/with-timestamps", "cost": 41, "request_id": "yzJbD98BYJSK6MXutBgN"}
+{"ts": "2026-12-05T19:01:18", "path": "/v1/forced-alignment", "cost": 4, "request_id": ""}
+{"ts": "2026-12-05T19:01:20", "path": "/v1/forced-alignment", "cost": 2, "request_id": ""}

@@ -177,7 +177,7 @@
   {
    "id": "q23",
    "scene": "q23",
-   "text": "No. Keep them away from your desk. Bluetooth detection can alert your invigilator when earbuds or a phone stay near your seat.",
+   "text": "Leave them all outside: phones, earbuds and smartwatches are not allowed in the hall. The tablets also listen for earbuds and phones near your seat, and tell the invigilator.",
    "takes": 1
   },
   {
@@ -190,6 +190,12 @@
    "id": "q25",
    "scene": "q25",
    "text": "No. The tablet is locked to the exam app, screenshots are blocked, and leaving the app is recorded for your invigilator.",
+   "takes": 1
+  },
+  {
+   "id": "q26",
+   "scene": "q26",
+   "text": "Your script is marked by a person who sees a booklet number, not your name. No favourites, no grudges.",
    "takes": 1
   },
   {

@@ -1,4 +1,4 @@
-// Slate, the exam-day FAQ for students: twenty-five questions, each answered in a sentence or two, in six chapters.
+// Slate, the exam-day FAQ for students: twenty-six questions, each answered in a sentence or two, in six chapters.
 // One scene of the narration per question (data/script.json, one line each); the voice says the answer, the question
 // stands on the screen, and what the student will see (the app's real screen, or a notice quoted from the app) is on
 // the right. Every time below is anchored to a word of the answer ('@eraser': when the voice says "eraser"), so a
@@ -117,14 +117,17 @@ const QS: Q[] = [
     { at: '@If', kind: 'notice', title: 'Raise your hand', body: 'The invigilator will help.' },
   ] },
   { id: 'q23', chapter: 6, q: 'Can I bring earbuds, a smartwatch or a phone?', visuals: [
-    { at: 0, kind: 'chips', items: ['Earbuds', 'Smartwatch', 'Phone'], cross: true, note: 'Keep them away from your desk.' },
-    { at: '@Bluetooth', kind: 'notice', title: 'Bluetooth detection', body: 'Can alert your invigilator when earbuds or a phone stay near your seat. It is a pointer, not proof.' },
+    { at: 0, kind: 'chips', items: ['Phone', 'Earbuds', 'Smartwatch'], cross: true, note: 'Not allowed in the hall: leave them all outside.' },
+    { at: '@The tablets', kind: 'notice', title: 'Earbuds or a phone near your seat', body: 'The tablets listen for them, and can tell your invigilator. It is a pointer, not proof.' },
   ] },
   { id: 'q24', chapter: 6, q: 'Is the camera recording me?', visuals: [
     { at: 0, kind: 'facts', heading: 'The camera checks, in short bursts', items: ['Your face is in view', 'No one else is in the picture', 'It records no sound'], note: 'Your invigilator reviews any alert.' },
   ] },
   { id: 'q25', chapter: 6, q: 'Can I leave the exam app or take a screenshot?', visuals: [
     { at: 0, kind: 'facts', heading: 'Exam lock', items: ['Locked to the exam app until you submit', 'Screenshots and recording are blocked', 'Leaving the app is recorded and reported'] },
+  ] },
+  { id: 'q26', chapter: 6, q: 'Who marks my paper? Will they know it is me?', visuals: [
+    { at: 0, kind: 'facts', heading: 'Your script', items: ['Marked by a person', 'They see a booklet number', 'They do not see your name'] },
   ] },
 ];
 
@@ -170,7 +173,7 @@ const scene = (id: string, params: Obj, first: boolean, last: boolean): ShotSpec
 
 function shots(): ShotSpec[] {
   const out: ShotSpec[] = [];
-  out.push(scene('intro', { kind: 'intro', kicker: 'SLATE · STUDENT FAQ', q: 'Exam day,\nanswered.', sub: 'Twenty-five questions, a sentence or two each.' }, true, false));
+  out.push(scene('intro', { kind: 'intro', kicker: 'SLATE · STUDENT FAQ', q: 'Exam day,\nanswered.', sub: 'Twenty-six questions, a sentence or two each.' }, true, false));
   let ch = 0;
   for (const q of QS) {
     if (q.chapter && q.chapter !== ch) {
