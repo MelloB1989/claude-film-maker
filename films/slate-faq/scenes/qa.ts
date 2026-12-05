@@ -134,19 +134,19 @@ export default class QA extends Scene2D {
   }
 
   private drawText(c: CanvasRenderingContext2D, t: number) {
-    const L = 100, colW = 545;
+    const L = 90, colW = 650;
     c.textBaseline = 'alphabetic';
     c.textAlign = 'left';
     const ka = ease.outCubic(clamp(t / 0.5));
     c.save();
     c.globalAlpha *= ka;
     c.fillStyle = C.periLight;
-    c.font = fw(700, 22);
+    c.font = fw(700, 25);
     c.fillText(this.p<string>('kicker', '').toUpperCase(), L, 150 - (1 - ka) * 12);
     c.restore();
-    c.font = fw(800, 54);
+    c.font = fw(800, 64);
     const q = wrap(c, this.p<string>('q', ''), colW);
-    let y = 225;
+    let y = 232;
     for (const ln of q) {
       for (const wd of ln.words) {
         const a = ease.outCubic(clamp((t - 0.12 - wd.i * 0.05) / 0.45));
@@ -156,15 +156,15 @@ export default class QA extends Scene2D {
         c.fillText(wd.w, L + wd.x, y + (1 - a) * 22);
         c.restore();
       }
-      y += 64;
+      y += 74;
     }
     const rw = 96 * sm((t - 0.5) / 0.6);
     c.fillStyle = C.periLight;
     roundRect(c, L, y - 20, rw, 5, 2.5);
     c.fill();
-    y += 38;
+    y += 40;
     const words = this.p<Word[]>('words', []);
-    c.font = fw(500, 31);
+    c.font = fw(500, 36);
     const al = wrap(c, words.map((w) => w.w).join(' '), colW);
     for (const ln of al) {
       for (const wd of ln.words) {
@@ -178,11 +178,11 @@ export default class QA extends Scene2D {
           c.shadowBlur = 22;
         }
         c.fillStyle = now ? C.periLight : `rgba(247,248,250,${lerp(0.26, 0.96, on)})`;
-        c.font = fw(now ? 700 : 500, 31);
+        c.font = fw(now ? 700 : 500, 36);
         c.fillText(wd.w, L + wd.x, y);
         c.restore();
       }
-      y += 46;
+      y += 52;
     }
   }
 
@@ -198,7 +198,7 @@ export default class QA extends Scene2D {
       this.renderVisual(pc, v, t - (i === 0 ? 0 : from), t, from);
       const push = 1 + 0.05 * clamp(t / dur);
       drawPanel3D(c, W, H, pc, {
-        cx: 1295 + (1 - enter) * 70, cy: 500 + (1 - enter) * 34, w: 1215 * push, reflect: 0.22,
+        cx: 1385 + (1 - enter) * 70, cy: 500 + (1 - enter) * 34, w: 1090 * push, reflect: 0.22,
         yaw: yaw + (i === 0 ? 0.4 : 0.2) * (1 - enter), alpha: a * enter,
       });
     });
@@ -588,8 +588,11 @@ export default class QA extends Scene2D {
       c.lineTo(108, cy - 9);
       c.stroke();
       c.fillStyle = C.on;
-      c.font = fw(600, 38);
-      c.fillText(s, 146, cy + 1);
+      c.font = fw(600, 36);
+      c.textBaseline = 'alphabetic';
+      const ls = wrap(c, s, SW - 146 - 50);
+      ls.forEach((ln, k) => c.fillText(ln.text, 146, cy - ((ls.length - 1) * 44) / 2 + 12 + k * 44));
+      c.textBaseline = 'middle';
       c.restore();
       y += rowH;
     });

@@ -179,7 +179,7 @@ function title(id: string, text: string, o: { kicker?: string; sub?: string; emp
   return scene(id, {
     layers: [
       { scene: () => import('./scenes/qa'), params: { kind: 'night', kicker: o.kicker, sub: o.sub, num: o.num, count: o.count } },
-      { scene: Hero3D, params: { text, size: o.size, emphasis: o.emphasis, sync: 'vo', reveal: 'rise', camera: 'push', exit: 'none', background: 'none', glow: 3 } },
+      { scene: Hero3D, params: { text, size: o.size, emphasis: o.emphasis, sync: 'vo', reveal: 'rise', camera: 'static', az: 0, el: 0, exit: 'none', background: 'none', glow: 3, maxWidth: 0.8 } },
     ],
   }, first, last, { scene: Stack });
 }
@@ -191,7 +191,7 @@ function shots(): ShotSpec[] {
   for (const q of QS) {
     if (q.chapter && q.chapter !== ch) {
       ch = q.chapter;
-      out.push(title(`c${ch}`, CHAPTERS[ch - 1]!, { kicker: `CHAPTER ${ch}`, num: ch, count: CHAPTERS.length, emphasis: [], size: 130 }, false, false));
+      out.push(title(`c${ch}`, CHAPTERS[ch - 1]!, { kicker: `CHAPTER ${ch}`, num: ch, count: CHAPTERS.length, emphasis: [], size: 150 }, false, false));
     }
     const ws = wordsOf(q.id);
     const span = vo.scenes.find((s) => s.id === q.id)!;
