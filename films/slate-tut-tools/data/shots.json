@@ -1,0 +1,9 @@
+{
+ "t-rail-limited": false,
+ "t-shape-drag": false,
+ "t-table-picker": false,
+ "t-instruments": false,
+ "t-ruler-line": false,
+ "t-protractor": false,
+ "t-calc-mode": false
+}

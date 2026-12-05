@@ -1,0 +1,58 @@
+{
+ "lines": [
+  {
+   "id": "L01",
+   "scene": "intro",
+   "text": "Your exam decides which tools you get. If one is missing from the bar, your exam does not allow it.",
+   "takes": 1
+  },
+  {
+   "id": "L02",
+   "scene": "shapes",
+   "text": "Shapes has Line, Arrow, Rectangle, Ellipse, Triangle and Table. Drag corner to corner, and a badge shows the size. Pin shape keeps the tool on.",
+   "takes": 1
+  },
+  {
+   "id": "L03",
+   "scene": "select",
+   "text": "Select: tap your writing or a shape, or draw a loop right round it. Drag to move it, or a corner square to resize.",
+   "takes": 1
+  },
+  {
+   "id": "L04",
+   "scene": "bar",
+   "text": "Copy, Cut, Paste and Delete are in the bar below. Undo brings back anything you delete.",
+   "takes": 1
+  },
+  {
+   "id": "L05",
+   "scene": "text",
+   "text": "Text, if your exam allows it: tap the page and type. The bar sets size, bold and italic. Tap Done to close the box.",
+   "takes": 1
+  },
+  {
+   "id": "L06",
+   "scene": "ruler",
+   "text": "The ruler: drag it with one finger, turn it with two. Start a pen line along its edge, and it rules straight.",
+   "takes": 1
+  },
+  {
+   "id": "L07",
+   "scene": "inst",
+   "text": "Some exams add a protractor, set square or compass. The protractor shows the angle as you write near it.",
+   "takes": 1
+  },
+  {
+   "id": "L08",
+   "scene": "calc",
+   "text": "The calculator, if your exam allows it: tap to open it, drag its top bar to move it, and tap Close when done.",
+   "takes": 1
+  },
+  {
+   "id": "L09",
+   "scene": "calc2",
+   "text": "The scientific one has SHIFT, DEG and RAD, a history, and MODE for matrices, equations and statistics. It never writes onto your page.",
+   "takes": 1
+  }
+ ]
+}
