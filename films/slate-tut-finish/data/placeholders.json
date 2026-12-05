@@ -1,0 +1,10 @@
+{
+  "orientation": "landscape 2560x1600 (the tablet held landscape, as in the exam)",
+  "shots": {
+    "f-review": { "title": "Review screen", "state": "Tap Review in an exam with several answered questions, one flagged and at least one page. Shows the header (Undo / Redo page move, timer, Back to writing, Submit exam), a question row with its page thumbnails and the Move earlier / Move later / Move buttons.", "boxes": { "undoredo": [1700, 40, 260, 100], "row": [180, 330, 2200, 480], "move": [320, 780, 360, 90], "submit": [2300, 40, 220, 100] } },
+    "f-held": { "title": "Submit held until the last minutes", "state": "An exam whose rules set 'submit in the last N minutes': Review with Submit exam greyed and the line 'Submit opens at h:mm (the last N minutes).' under the title.", "boxes": { "line": [60, 130, 1200, 70], "submit": [2300, 40, 220, 100] } },
+    "f-banner": { "title": "Five-minute warning", "state": "Writing screen at 5 minutes left: the 'Time check' banner ('5 minutes left. Finish your answer and check each answer's pages.') and the clock pill amber.", "boxes": { "banner": [700, 1250, 1200, 150], "clock": [1900, 40, 300, 90] } },
+    "f-timeup": { "title": "Time is up cover", "state": "Let the timer run out on the writing screen: the cover 'Time is up: your paper is being submitted / Your answers are saved. Please keep the tablet on the desk.'", "boxes": { "card": [700, 500, 1160, 400] } },
+    "f-fail": { "title": "Hand-in did not go through", "state": "Review after a failed hand-in (the van refuses, or the link is down): the danger banner 'Couldn't hand in yet - your answers are safe on this tablet.' with the Try again button.", "boxes": { "banner": [500, 400, 1560, 220], "retry": [1900, 540, 200, 80] } }
+  }
+}

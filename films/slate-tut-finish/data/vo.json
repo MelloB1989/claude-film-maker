@@ -1,0 +1,1047 @@
+{
+ "duration": 79.109,
+ "lines": [
+  {
+   "id": "L01",
+   "scene": "intro",
+   "act": "1",
+   "text": "Here is how your exam ends, from Review to handing back the tablet.",
+   "start": 3.2,
+   "end": 7.483,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "Here",
+     "start": 3.2,
+     "end": 3.467
+    },
+    {
+     "w": "is",
+     "start": 3.513,
+     "end": 3.595
+    },
+    {
+     "w": "how",
+     "start": 3.653,
+     "end": 3.792
+    },
+    {
+     "w": "your",
+     "start": 3.862,
+     "end": 4.001
+    },
+    {
+     "w": "exam",
+     "start": 4.036,
+     "end": 4.477
+    },
+    {
+     "w": "ends,",
+     "start": 4.558,
+     "end": 4.837
+    },
+    {
+     "w": "from",
+     "start": 5.32,
+     "end": 5.51
+    },
+    {
+     "w": "Review",
+     "start": 5.592,
+     "end": 5.963
+    },
+    {
+     "w": "to",
+     "start": 6.025,
+     "end": 6.102
+    },
+    {
+     "w": "handing",
+     "start": 6.195,
+     "end": 6.497
+    },
+    {
+     "w": "back",
+     "start": 6.555,
+     "end": 6.729
+    },
+    {
+     "w": "the",
+     "start": 6.787,
+     "end": 6.857
+    },
+    {
+     "w": "tablet.",
+     "start": 6.904,
+     "end": 7.403
+    }
+   ]
+  },
+  {
+   "id": "L02",
+   "scene": "review",
+   "act": "1",
+   "text": "Tap Review to see every question with its pages. Tap one to open it. Move sends a page to another answer, and Undo takes the move back.",
+   "start": 8.083,
+   "end": 18.438,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "Tap",
+     "start": 8.083,
+     "end": 8.385
+    },
+    {
+     "w": "Review",
+     "start": 8.413,
+     "end": 8.756
+    },
+    {
+     "w": "to",
+     "start": 8.838,
+     "end": 8.896
+    },
+    {
+     "w": "see",
+     "start": 8.954,
+     "end": 9.105
+    },
+    {
+     "w": "every",
+     "start": 9.178,
+     "end": 9.476
+    },
+    {
+     "w": "question",
+     "start": 9.534,
+     "end": 9.929
+    },
+    {
+     "w": "with",
+     "start": 9.975,
+     "end": 10.115
+    },
+    {
+     "w": "its",
+     "start": 10.161,
+     "end": 10.289
+    },
+    {
+     "w": "pages.",
+     "start": 10.335,
+     "end": 10.846
+    },
+    {
+     "w": "Tap",
+     "start": 11.763,
+     "end": 12.088
+    },
+    {
+     "w": "one",
+     "start": 12.138,
+     "end": 12.402
+    },
+    {
+     "w": "to",
+     "start": 12.437,
+     "end": 12.506
+    },
+    {
+     "w": "open",
+     "start": 12.634,
+     "end": 12.878
+    },
+    {
+     "w": "it.",
+     "start": 12.936,
+     "end": 13.11
+    },
+    {
+     "w": "Move",
+     "start": 13.728,
+     "end": 14.236
+    },
+    {
+     "w": "sends",
+     "start": 14.399,
+     "end": 14.759
+    },
+    {
+     "w": "a",
+     "start": 14.794,
+     "end": 14.828
+    },
+    {
+     "w": "page",
+     "start": 14.886,
+     "end": 15.177
+    },
+    {
+     "w": "to",
+     "start": 15.223,
+     "end": 15.293
+    },
+    {
+     "w": "another",
+     "start": 15.374,
+     "end": 15.688
+    },
+    {
+     "w": "answer,",
+     "start": 15.698,
+     "end": 16.187
+    },
+    {
+     "w": "and",
+     "start": 16.653,
+     "end": 16.802
+    },
+    {
+     "w": "Undo",
+     "start": 16.933,
+     "end": 17.348
+    },
+    {
+     "w": "takes",
+     "start": 17.433,
+     "end": 17.684
+    },
+    {
+     "w": "the",
+     "start": 17.719,
+     "end": 17.789
+    },
+    {
+     "w": "move",
+     "start": 17.847,
+     "end": 18.068
+    },
+    {
+     "w": "back.",
+     "start": 18.114,
+     "end": 18.358
+    }
+   ]
+  },
+  {
+   "id": "L03",
+   "scene": "confirm",
+   "act": "1",
+   "text": "Submit exam asks you to confirm. It counts questions with no writing and pages marked for review. After you submit, you cannot change anything.",
+   "start": 19.038,
+   "end": 29.003,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "Submit",
+     "start": 19.038,
+     "end": 19.433
+    },
+    {
+     "w": "exam",
+     "start": 19.479,
+     "end": 19.839
+    },
+    {
+     "w": "asks",
+     "start": 19.92,
+     "end": 20.141
+    },
+    {
+     "w": "you",
+     "start": 20.211,
+     "end": 20.327
+    },
+    {
+     "w": "to",
+     "start": 20.393,
+     "end": 20.454
+    },
+    {
+     "w": "confirm.",
+     "start": 20.512,
+     "end": 21.0
+    },
+    {
+     "w": "It",
+     "start": 21.583,
+     "end": 21.685
+    },
+    {
+     "w": "counts",
+     "start": 21.732,
+     "end": 22.022
+    },
+    {
+     "w": "questions",
+     "start": 22.08,
+     "end": 22.649
+    },
+    {
+     "w": "with",
+     "start": 22.923,
+     "end": 23.067
+    },
+    {
+     "w": "no",
+     "start": 23.125,
+     "end": 23.276
+    },
+    {
+     "w": "writing",
+     "start": 23.334,
+     "end": 23.81
+    },
+    {
+     "w": "and",
+     "start": 23.995,
+     "end": 24.251
+    },
+    {
+     "w": "pages",
+     "start": 24.348,
+     "end": 24.704
+    },
+    {
+     "w": "marked",
+     "start": 24.773,
+     "end": 25.04
+    },
+    {
+     "w": "for",
+     "start": 25.075,
+     "end": 25.191
+    },
+    {
+     "w": "review.",
+     "start": 25.249,
+     "end": 25.598
+    },
+    {
+     "w": "After",
+     "start": 26.313,
+     "end": 26.596
+    },
+    {
+     "w": "you",
+     "start": 26.643,
+     "end": 26.735
+    },
+    {
+     "w": "submit,",
+     "start": 26.805,
+     "end": 27.235
+    },
+    {
+     "w": "you",
+     "start": 27.648,
+     "end": 27.745
+    },
+    {
+     "w": "cannot",
+     "start": 27.792,
+     "end": 28.094
+    },
+    {
+     "w": "change",
+     "start": 28.152,
+     "end": 28.465
+    },
+    {
+     "w": "anything.",
+     "start": 28.5,
+     "end": 28.895
+    }
+   ]
+  },
+  {
+   "id": "L04",
+   "scene": "held",
+   "act": "1",
+   "text": "In some exams Submit stays grey until the last minutes. It then turns on by itself.",
+   "start": 29.603,
+   "end": 35.128,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "In",
+     "start": 29.633,
+     "end": 29.754
+    },
+    {
+     "w": "some",
+     "start": 29.812,
+     "end": 30.009
+    },
+    {
+     "w": "exams",
+     "start": 30.044,
+     "end": 30.474
+    },
+    {
+     "w": "Submit",
+     "start": 30.497,
+     "end": 30.857
+    },
+    {
+     "w": "stays",
+     "start": 30.915,
+     "end": 31.205
+    },
+    {
+     "w": "grey",
+     "start": 31.283,
+     "end": 31.542
+    },
+    {
+     "w": "until",
+     "start": 31.598,
+     "end": 31.844
+    },
+    {
+     "w": "the",
+     "start": 31.89,
+     "end": 31.96
+    },
+    {
+     "w": "last",
+     "start": 32.029,
+     "end": 32.285
+    },
+    {
+     "w": "minutes.",
+     "start": 32.333,
+     "end": 32.714
+    },
+    {
+     "w": "It",
+     "start": 33.403,
+     "end": 33.527
+    },
+    {
+     "w": "then",
+     "start": 33.585,
+     "end": 33.829
+    },
+    {
+     "w": "turns",
+     "start": 33.933,
+     "end": 34.212
+    },
+    {
+     "w": "on",
+     "start": 34.27,
+     "end": 34.41
+    },
+    {
+     "w": "by",
+     "start": 34.468,
+     "end": 34.584
+    },
+    {
+     "w": "itself.",
+     "start": 34.642,
+     "end": 35.048
+    }
+   ]
+  },
+  {
+   "id": "L05",
+   "scene": "time",
+   "act": "1",
+   "text": "If time runs out, your paper locks and Slate hands it in about a minute later. You get warnings at five minutes and one minute.",
+   "start": 35.728,
+   "end": 44.376,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "If",
+     "start": 35.778,
+     "end": 35.891
+    },
+    {
+     "w": "time",
+     "start": 35.973,
+     "end": 36.262
+    },
+    {
+     "w": "runs",
+     "start": 36.297,
+     "end": 36.541
+    },
+    {
+     "w": "out,",
+     "start": 36.599,
+     "end": 36.854
+    },
+    {
+     "w": "your",
+     "start": 37.203,
+     "end": 37.342
+    },
+    {
+     "w": "paper",
+     "start": 37.4,
+     "end": 37.702
+    },
+    {
+     "w": "locks",
+     "start": 37.76,
+     "end": 38.038
+    },
+    {
+     "w": "and",
+     "start": 38.085,
+     "end": 38.178
+    },
+    {
+     "w": "Slate",
+     "start": 38.247,
+     "end": 38.561
+    },
+    {
+     "w": "hands",
+     "start": 38.596,
+     "end": 38.851
+    },
+    {
+     "w": "it",
+     "start": 38.898,
+     "end": 38.967
+    },
+    {
+     "w": "in",
+     "start": 39.025,
+     "end": 39.118
+    },
+    {
+     "w": "about",
+     "start": 39.268,
+     "end": 39.594
+    },
+    {
+     "w": "a",
+     "start": 39.641,
+     "end": 39.664
+    },
+    {
+     "w": "minute",
+     "start": 39.745,
+     "end": 40.0
+    },
+    {
+     "w": "later.",
+     "start": 40.047,
+     "end": 40.384
+    },
+    {
+     "w": "You",
+     "start": 41.163,
+     "end": 41.278
+    },
+    {
+     "w": "get",
+     "start": 41.359,
+     "end": 41.498
+    },
+    {
+     "w": "warnings",
+     "start": 41.568,
+     "end": 41.997
+    },
+    {
+     "w": "at",
+     "start": 42.055,
+     "end": 42.172
+    },
+    {
+     "w": "five",
+     "start": 42.264,
+     "end": 42.601
+    },
+    {
+     "w": "minutes",
+     "start": 42.648,
+     "end": 42.996
+    },
+    {
+     "w": "and",
+     "start": 43.408,
+     "end": 43.565
+    },
+    {
+     "w": "one",
+     "start": 43.692,
+     "end": 43.878
+    },
+    {
+     "w": "minute.",
+     "start": 43.913,
+     "end": 44.296
+    }
+   ]
+  },
+  {
+   "id": "L06",
+   "scene": "fail",
+   "act": "1",
+   "text": "If it cannot hand in yet, your answers stay safe on the tablet. Tap Try again, or call your invigilator.",
+   "start": 44.976,
+   "end": 52.266,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "If",
+     "start": 45.026,
+     "end": 45.127
+    },
+    {
+     "w": "it",
+     "start": 45.185,
+     "end": 45.243
+    },
+    {
+     "w": "cannot",
+     "start": 45.289,
+     "end": 45.58
+    },
+    {
+     "w": "hand",
+     "start": 45.638,
+     "end": 45.835
+    },
+    {
+     "w": "in",
+     "start": 45.905,
+     "end": 45.963
+    },
+    {
+     "w": "yet,",
+     "start": 46.033,
+     "end": 46.323
+    },
+    {
+     "w": "your",
+     "start": 46.706,
+     "end": 46.845
+    },
+    {
+     "w": "answers",
+     "start": 46.903,
+     "end": 47.298
+    },
+    {
+     "w": "stay",
+     "start": 47.333,
+     "end": 47.553
+    },
+    {
+     "w": "safe",
+     "start": 47.646,
+     "end": 47.937
+    },
+    {
+     "w": "on",
+     "start": 47.971,
+     "end": 48.053
+    },
+    {
+     "w": "the",
+     "start": 48.087,
+     "end": 48.157
+    },
+    {
+     "w": "tablet.",
+     "start": 48.204,
+     "end": 48.656
+    },
+    {
+     "w": "Tap",
+     "start": 49.388,
+     "end": 49.701
+    },
+    {
+     "w": "Try",
+     "start": 49.771,
+     "end": 50.003
+    },
+    {
+     "w": "again,",
+     "start": 50.073,
+     "end": 50.433
+    },
+    {
+     "w": "or",
+     "start": 50.751,
+     "end": 50.944
+    },
+    {
+     "w": "call",
+     "start": 50.99,
+     "end": 51.187
+    },
+    {
+     "w": "your",
+     "start": 51.216,
+     "end": 51.373
+    },
+    {
+     "w": "invigilator.",
+     "start": 51.396,
+     "end": 52.186
+    }
+   ]
+  },
+  {
+   "id": "L07",
+   "scene": "receipt",
+   "act": "1",
+   "text": "Your receipt shows your exam, name, time, pages and receipt code. Note the code down: it proves you handed in.",
+   "start": 52.866,
+   "end": 61.116,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "Your",
+     "start": 52.946,
+     "end": 53.075
+    },
+    {
+     "w": "receipt",
+     "start": 53.11,
+     "end": 53.505
+    },
+    {
+     "w": "shows",
+     "start": 53.563,
+     "end": 53.818
+    },
+    {
+     "w": "your",
+     "start": 53.864,
+     "end": 53.992
+    },
+    {
+     "w": "exam,",
+     "start": 54.006,
+     "end": 54.607
+    },
+    {
+     "w": "name,",
+     "start": 54.986,
+     "end": 55.513
+    },
+    {
+     "w": "time,",
+     "start": 55.831,
+     "end": 56.314
+    },
+    {
+     "w": "pages",
+     "start": 56.651,
+     "end": 57.092
+    },
+    {
+     "w": "and",
+     "start": 57.221,
+     "end": 57.359
+    },
+    {
+     "w": "receipt",
+     "start": 57.429,
+     "end": 57.8
+    },
+    {
+     "w": "code.",
+     "start": 57.858,
+     "end": 58.218
+    },
+    {
+     "w": "Note",
+     "start": 58.476,
+     "end": 58.787
+    },
+    {
+     "w": "the",
+     "start": 58.822,
+     "end": 58.892
+    },
+    {
+     "w": "code",
+     "start": 58.95,
+     "end": 59.205
+    },
+    {
+     "w": "down:",
+     "start": 59.24,
+     "end": 59.611
+    },
+    {
+     "w": "it",
+     "start": 59.776,
+     "end": 59.902
+    },
+    {
+     "w": "proves",
+     "start": 59.986,
+     "end": 60.273
+    },
+    {
+     "w": "you",
+     "start": 60.32,
+     "end": 60.401
+    },
+    {
+     "w": "handed",
+     "start": 60.482,
+     "end": 60.784
+    },
+    {
+     "w": "in.",
+     "start": 60.842,
+     "end": 61.005
+    }
+   ]
+  },
+  {
+   "id": "L08",
+   "scene": "feedback",
+   "act": "1",
+   "text": "Quick feedback is optional and never affects your exam. Tap Submit, or Skip.",
+   "start": 61.716,
+   "end": 67.52,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "Quick",
+     "start": 61.716,
+     "end": 61.995
+    },
+    {
+     "w": "feedback",
+     "start": 62.001,
+     "end": 62.494
+    },
+    {
+     "w": "is",
+     "start": 62.552,
+     "end": 62.622
+    },
+    {
+     "w": "optional",
+     "start": 62.691,
+     "end": 63.132
+    },
+    {
+     "w": "and",
+     "start": 63.421,
+     "end": 63.643
+    },
+    {
+     "w": "never",
+     "start": 63.736,
+     "end": 64.05
+    },
+    {
+     "w": "affects",
+     "start": 64.108,
+     "end": 64.468
+    },
+    {
+     "w": "your",
+     "start": 64.502,
+     "end": 64.642
+    },
+    {
+     "w": "exam.",
+     "start": 64.688,
+     "end": 65.141
+    },
+    {
+     "w": "Tap",
+     "start": 65.796,
+     "end": 66.047
+    },
+    {
+     "w": "Submit,",
+     "start": 66.116,
+     "end": 66.546
+    },
+    {
+     "w": "or",
+     "start": 66.881,
+     "end": 67.022
+    },
+    {
+     "w": "Skip.",
+     "start": 67.103,
+     "end": 67.44
+    }
+   ]
+  },
+  {
+   "id": "L09",
+   "scene": "handback",
+   "act": "1",
+   "text": "Last, tap Finish and hand the tablet back, then confirm. Give the tablet to your invigilator.",
+   "start": 68.12,
+   "end": 74.109,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "Last,",
+     "start": 68.155,
+     "end": 68.584
+    },
+    {
+     "w": "tap",
+     "start": 68.995,
+     "end": 69.2
+    },
+    {
+     "w": "Finish",
+     "start": 69.235,
+     "end": 69.606
+    },
+    {
+     "w": "and",
+     "start": 69.664,
+     "end": 69.757
+    },
+    {
+     "w": "hand",
+     "start": 69.827,
+     "end": 70.012
+    },
+    {
+     "w": "the",
+     "start": 70.047,
+     "end": 70.117
+    },
+    {
+     "w": "tablet",
+     "start": 70.163,
+     "end": 70.546
+    },
+    {
+     "w": "back,",
+     "start": 70.605,
+     "end": 70.86
+    },
+    {
+     "w": "then",
+     "start": 71.115,
+     "end": 71.324
+    },
+    {
+     "w": "confirm.",
+     "start": 71.385,
+     "end": 71.87
+    },
+    {
+     "w": "Give",
+     "start": 72.27,
+     "end": 72.485
+    },
+    {
+     "w": "the",
+     "start": 72.509,
+     "end": 72.578
+    },
+    {
+     "w": "tablet",
+     "start": 72.625,
+     "end": 73.008
+    },
+    {
+     "w": "to",
+     "start": 73.031,
+     "end": 73.089
+    },
+    {
+     "w": "your",
+     "start": 73.147,
+     "end": 73.263
+    },
+    {
+     "w": "invigilator.",
+     "start": 73.321,
+     "end": 74.029
+    }
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "intro",
+   "act": "1",
+   "start": 0.0,
+   "end": 7.783
+  },
+  {
+   "id": "review",
+   "act": "1",
+   "start": 7.783,
+   "end": 18.738
+  },
+  {
+   "id": "confirm",
+   "act": "1",
+   "start": 18.738,
+   "end": 29.333
+  },
+  {
+   "id": "held",
+   "act": "1",
+   "start": 29.333,
+   "end": 35.478
+  },
+  {
+   "id": "time",
+   "act": "1",
+   "start": 35.478,
+   "end": 44.726
+  },
+  {
+   "id": "fail",
+   "act": "1",
+   "start": 44.726,
+   "end": 52.646
+  },
+  {
+   "id": "receipt",
+   "act": "1",
+   "start": 52.646,
+   "end": 61.416
+  },
+  {
+   "id": "feedback",
+   "act": "1",
+   "start": 61.416,
+   "end": 67.855
+  },
+  {
+   "id": "handback",
+   "act": "1",
+   "start": 67.855,
+   "end": 79.109
+  }
+ ],
+ "acts": [
+  {
+   "id": "1",
+   "name": "",
+   "start": 0.0,
+   "end": 79.109
+  }
+ ]
+}

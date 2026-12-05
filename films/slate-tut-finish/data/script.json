@@ -1,0 +1,58 @@
+{
+ "lines": [
+  {
+   "id": "L01",
+   "scene": "intro",
+   "text": "Here is how your exam ends, from Review to handing back the tablet.",
+   "takes": 1
+  },
+  {
+   "id": "L02",
+   "scene": "review",
+   "text": "Tap Review to see every question with its pages. Tap one to open it. Move sends a page to another answer, and Undo takes the move back.",
+   "takes": 1
+  },
+  {
+   "id": "L03",
+   "scene": "confirm",
+   "text": "Submit exam asks you to confirm. It counts questions with no writing and pages marked for review. After you submit, you cannot change anything.",
+   "takes": 1
+  },
+  {
+   "id": "L04",
+   "scene": "held",
+   "text": "In some exams Submit stays grey until the last minutes. It then turns on by itself.",
+   "takes": 1
+  },
+  {
+   "id": "L05",
+   "scene": "time",
+   "text": "If time runs out, your paper locks and Slate hands it in about a minute later. You get warnings at five minutes and one minute.",
+   "takes": 1
+  },
+  {
+   "id": "L06",
+   "scene": "fail",
+   "text": "If it cannot hand in yet, your answers stay safe on the tablet. Tap Try again, or call your invigilator.",
+   "takes": 1
+  },
+  {
+   "id": "L07",
+   "scene": "receipt",
+   "text": "Your receipt shows your exam, name, time, pages and receipt code. Note the code down: it proves you handed in.",
+   "takes": 1
+  },
+  {
+   "id": "L08",
+   "scene": "feedback",
+   "text": "Quick feedback is optional and never affects your exam. Tap Submit, or Skip.",
+   "takes": 1
+  },
+  {
+   "id": "L09",
+   "scene": "handback",
+   "text": "Last, tap Finish and hand the tablet back, then confirm. Give the tablet to your invigilator.",
+   "takes": 1
+  }
+ ]
+}
