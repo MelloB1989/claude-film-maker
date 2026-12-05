@@ -28,7 +28,7 @@
       "settings": { "stability": 0.6, "similarity_boost": 0.75, "style": 0.0, "use_speaker_boost": true },
       "pace": { "factor": 1.0 }
     },
-    "mix": { "lufs": -16.0, "music_gain_db": -18.0 },
+    "mix": { "lufs": -16.0, "music_gain_db": -18.0, "sfx_gain_db": -5.0 },
     "music": { "temp": { "style": "cinematic", "seed": 3, "phrase": 8 }, "fade_out": 2.5 }
   }
 }

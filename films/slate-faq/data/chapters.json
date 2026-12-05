@@ -1,0 +1,209 @@
+{
+ "duration": 264.15,
+ "chapters": [
+  {
+   "title": "Introduction",
+   "start": 0.0,
+   "questions": [],
+   "end": 6.28
+  },
+  {
+   "title": "If something goes wrong",
+   "start": 6.28,
+   "questions": [
+    {
+     "id": "q01",
+     "question": "My tablet froze or restarted. Are my answers lost?",
+     "start": 9.265,
+     "end": 18.88
+    },
+    {
+     "id": "q02",
+     "question": "Do I lose time when my tablet has a problem?",
+     "start": 18.88,
+     "end": 30.6
+    },
+    {
+     "id": "q03",
+     "question": "The app closed or crashed.",
+     "start": 30.6,
+     "end": 39.89
+    },
+    {
+     "id": "q04",
+     "question": "The Wi-Fi dropped. Are my answers lost? Can I keep writing?",
+     "start": 39.89,
+     "end": 50.295
+    },
+    {
+     "id": "q05",
+     "question": "My pen stopped writing, its battery died, or I lost it.",
+     "start": 50.295,
+     "end": 61.305
+    },
+    {
+     "id": "q06",
+     "question": "The face check does not recognise me.",
+     "start": 61.305,
+     "end": 70.435
+    },
+    {
+     "id": "q07",
+     "question": "My tablet's battery is low.",
+     "start": 70.435,
+     "end": 78.2
+    },
+    {
+     "id": "q08",
+     "question": "I need the washroom, or I feel unwell.",
+     "start": 78.2,
+     "end": 82.455
+    },
+    {
+     "id": "q09",
+     "question": "My tablet is broken. Can I carry on?",
+     "start": 82.455,
+     "end": 91.385
+    }
+   ],
+   "end": 91.385
+  },
+  {
+   "title": "Writing and pages",
+   "start": 91.385,
+   "questions": [
+    {
+     "id": "q10",
+     "question": "How do I move between questions and pages?",
+     "start": 94.365,
+     "end": 104.23
+    },
+    {
+     "id": "q11",
+     "question": "Can I strike out a page?",
+     "start": 104.23,
+     "end": 113.825
+    },
+    {
+     "id": "q12",
+     "question": "Can I write with my finger? Can my palm rest on the screen?",
+     "start": 113.825,
+     "end": 121.115
+    },
+    {
+     "id": "q13",
+     "question": "My handwriting looks bad on the screen.",
+     "start": 121.115,
+     "end": 128.22
+    }
+   ],
+   "end": 128.22
+  },
+  {
+   "title": "Reading the question",
+   "start": 128.22,
+   "questions": [
+    {
+     "id": "q14",
+     "question": "The question is long, or has a figure. How do I read all of it?",
+     "start": 131.02,
+     "end": 139.81
+    },
+    {
+     "id": "q15",
+     "question": "Can I copy the question's figure into my answer?",
+     "start": 139.81,
+     "end": 146.735
+    }
+   ],
+   "end": 146.735
+  },
+  {
+   "title": "Drawing and tools",
+   "start": 146.735,
+   "questions": [
+    {
+     "id": "q16",
+     "question": "Which paper can I write on?",
+     "start": 149.745,
+     "end": 162.84
+    },
+    {
+     "id": "q17",
+     "question": "How do I draw a diagram or a graph?",
+     "start": 162.84,
+     "end": 173.17
+    },
+    {
+     "id": "q18",
+     "question": "Do I get a calculator, a ruler, an eraser, undo?",
+     "start": 173.17,
+     "end": 183.055
+    }
+   ],
+   "end": 183.055
+  },
+  {
+   "title": "Time and handing in",
+   "start": 183.055,
+   "questions": [
+    {
+     "id": "q19",
+     "question": "How much time is left? What happens at zero?",
+     "start": 185.95,
+     "end": 196.45
+    },
+    {
+     "id": "q20",
+     "question": "Can I submit early?",
+     "start": 196.45,
+     "end": 206.96
+    },
+    {
+     "id": "q21",
+     "question": "What happens after I submit?",
+     "start": 206.96,
+     "end": 214.42
+    },
+    {
+     "id": "q22",
+     "question": "I submitted by mistake.",
+     "start": 214.42,
+     "end": 226.475
+    }
+   ],
+   "end": 226.475
+  },
+  {
+   "title": "Rules and your camera",
+   "start": 226.475,
+   "questions": [
+    {
+     "id": "q23",
+     "question": "Can I bring earbuds, a smartwatch or a phone?",
+     "start": 229.28,
+     "end": 239.175
+    },
+    {
+     "id": "q24",
+     "question": "Is the camera recording me?",
+     "start": 239.175,
+     "end": 250.35
+    },
+    {
+     "id": "q25",
+     "question": "Can I leave the exam app or take a screenshot?",
+     "start": 250.35,
+     "end": 259.54
+    }
+   ],
+   "end": 259.54
+  },
+  {
+   "title": "All the best",
+   "start": 259.54,
+   "questions": [],
+   "end": 264.15
+  }
+ ]
+}
