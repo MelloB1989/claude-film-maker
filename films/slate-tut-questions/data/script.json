@@ -1,0 +1,64 @@
+{
+ "lines": [
+  {
+   "id": "L01",
+   "scene": "intro",
+   "text": "Here is everything you can do with the question paper.",
+   "takes": 1
+  },
+  {
+   "id": "L02",
+   "scene": "layout",
+   "text": "Choose a layout in the Menu. Side shows the paper beside your page. One Q shows one question above it. Focus hides the paper until you tap Question paper.",
+   "takes": 1
+  },
+  {
+   "id": "L03",
+   "scene": "cards",
+   "text": "Each question shows its marks. Compulsory ones say so. Questions you have written on say Answered.",
+   "takes": 1
+  },
+  {
+   "id": "L04",
+   "scene": "tap",
+   "text": "Tap a question on the paper to go to its answer page. Slate starts one if there is none.",
+   "takes": 1
+  },
+  {
+   "id": "L05",
+   "scene": "long",
+   "text": "Long questions are never cut off. Scroll the paper to read all of one.",
+   "takes": 1
+  },
+  {
+   "id": "L06",
+   "scene": "pane",
+   "text": "Paper beside makes a small reading pane. Its arrows change question, and plus and minus change the size.",
+   "takes": 1
+  },
+  {
+   "id": "L07",
+   "scene": "fig",
+   "text": "Pictures: tap Enlarge to see one full screen and zoom in. Tap Close when you are done.",
+   "takes": 1
+  },
+  {
+   "id": "L08",
+   "scene": "copy",
+   "text": "Tap Copy to my answer and the picture lands on your page. Drag it to move it, pull its corner to resize it, or tap the bin to remove it.",
+   "takes": 1
+  },
+  {
+   "id": "L09",
+   "scene": "tag",
+   "text": "The question tag shows which question you are writing. Tap it to choose another. Rough work is not marked.",
+   "takes": 1
+  },
+  {
+   "id": "L10",
+   "scene": "flag",
+   "text": "The flag marks a page to come back to. Review lists it as Marked for review.",
+   "takes": 1
+  }
+ ]
+}

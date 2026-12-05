@@ -1,0 +1,1135 @@
+{
+ "duration": 78.165,
+ "lines": [
+  {
+   "id": "L01",
+   "scene": "intro",
+   "act": "1",
+   "text": "Here is everything you can do with the question paper.",
+   "start": 3.2,
+   "end": 5.76,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "Here",
+     "start": 3.255,
+     "end": 3.38
+    },
+    {
+     "w": "is",
+     "start": 3.42,
+     "end": 3.54
+    },
+    {
+     "w": "everything",
+     "start": 3.62,
+     "end": 4.0
+    },
+    {
+     "w": "you",
+     "start": 4.04,
+     "end": 4.12
+    },
+    {
+     "w": "can",
+     "start": 4.16,
+     "end": 4.32
+    },
+    {
+     "w": "do",
+     "start": 4.38,
+     "end": 4.52
+    },
+    {
+     "w": "with",
+     "start": 4.56,
+     "end": 4.68
+    },
+    {
+     "w": "the",
+     "start": 4.7,
+     "end": 4.78
+    },
+    {
+     "w": "question",
+     "start": 4.84,
+     "end": 5.22
+    },
+    {
+     "w": "paper.",
+     "start": 5.26,
+     "end": 5.66
+    }
+   ]
+  },
+  {
+   "id": "L02",
+   "scene": "layout",
+   "act": "1",
+   "text": "Choose a layout in the Menu. Side shows the paper beside your page. One Q shows one question above it. Focus hides the paper until you tap Question paper.",
+   "start": 6.36,
+   "end": 17.265,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "Choose",
+     "start": 6.4,
+     "end": 6.66
+    },
+    {
+     "w": "a",
+     "start": 6.72,
+     "end": 6.74
+    },
+    {
+     "w": "layout",
+     "start": 6.8,
+     "end": 7.18
+    },
+    {
+     "w": "in",
+     "start": 7.22,
+     "end": 7.28
+    },
+    {
+     "w": "the",
+     "start": 7.32,
+     "end": 7.38
+    },
+    {
+     "w": "Menu.",
+     "start": 7.42,
+     "end": 7.8
+    },
+    {
+     "w": "Side",
+     "start": 8.295,
+     "end": 8.68
+    },
+    {
+     "w": "shows",
+     "start": 8.74,
+     "end": 9.0
+    },
+    {
+     "w": "the",
+     "start": 9.04,
+     "end": 9.1
+    },
+    {
+     "w": "paper",
+     "start": 9.16,
+     "end": 9.42
+    },
+    {
+     "w": "beside",
+     "start": 9.48,
+     "end": 9.82
+    },
+    {
+     "w": "your",
+     "start": 9.86,
+     "end": 9.98
+    },
+    {
+     "w": "page.",
+     "start": 10.02,
+     "end": 10.359
+    },
+    {
+     "w": "One",
+     "start": 10.93,
+     "end": 11.26
+    },
+    {
+     "w": "Q",
+     "start": 11.34,
+     "end": 11.6
+    },
+    {
+     "w": "shows",
+     "start": 11.68,
+     "end": 11.96
+    },
+    {
+     "w": "one",
+     "start": 12.02,
+     "end": 12.16
+    },
+    {
+     "w": "question",
+     "start": 12.235,
+     "end": 12.62
+    },
+    {
+     "w": "above",
+     "start": 12.68,
+     "end": 12.88
+    },
+    {
+     "w": "it.",
+     "start": 12.94,
+     "end": 13.1
+    },
+    {
+     "w": "Focus",
+     "start": 13.88,
+     "end": 14.32
+    },
+    {
+     "w": "hides",
+     "start": 14.379,
+     "end": 14.68
+    },
+    {
+     "w": "the",
+     "start": 14.715,
+     "end": 14.82
+    },
+    {
+     "w": "paper",
+     "start": 14.86,
+     "end": 15.16
+    },
+    {
+     "w": "until",
+     "start": 15.605,
+     "end": 15.88
+    },
+    {
+     "w": "you",
+     "start": 15.94,
+     "end": 16.06
+    },
+    {
+     "w": "tap",
+     "start": 16.085,
+     "end": 16.32
+    },
+    {
+     "w": "Question",
+     "start": 16.39,
+     "end": 16.76
+    },
+    {
+     "w": "paper.",
+     "start": 16.82,
+     "end": 17.16
+    }
+   ]
+  },
+  {
+   "id": "L03",
+   "scene": "cards",
+   "act": "1",
+   "text": "Each question shows its marks. Compulsory ones say so. Questions you have written on say Answered.",
+   "start": 17.865,
+   "end": 25.225,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "Each",
+     "start": 17.91,
+     "end": 18.13
+    },
+    {
+     "w": "question",
+     "start": 18.175,
+     "end": 18.63
+    },
+    {
+     "w": "shows",
+     "start": 18.69,
+     "end": 18.93
+    },
+    {
+     "w": "its",
+     "start": 18.97,
+     "end": 19.15
+    },
+    {
+     "w": "marks.",
+     "start": 19.21,
+     "end": 19.59
+    },
+    {
+     "w": "Compulsory",
+     "start": 20.42,
+     "end": 21.03
+    },
+    {
+     "w": "ones",
+     "start": 21.11,
+     "end": 21.31
+    },
+    {
+     "w": "say",
+     "start": 21.37,
+     "end": 21.53
+    },
+    {
+     "w": "so.",
+     "start": 21.61,
+     "end": 21.81
+    },
+    {
+     "w": "Questions",
+     "start": 22.52,
+     "end": 23.01
+    },
+    {
+     "w": "you",
+     "start": 23.07,
+     "end": 23.13
+    },
+    {
+     "w": "have",
+     "start": 23.17,
+     "end": 23.31
+    },
+    {
+     "w": "written",
+     "start": 23.33,
+     "end": 23.61
+    },
+    {
+     "w": "on",
+     "start": 23.69,
+     "end": 23.87
+    },
+    {
+     "w": "say",
+     "start": 24.26,
+     "end": 24.55
+    },
+    {
+     "w": "Answered.",
+     "start": 24.57,
+     "end": 25.13
+    }
+   ]
+  },
+  {
+   "id": "L04",
+   "scene": "tap",
+   "act": "1",
+   "text": "Tap a question on the paper to go to its answer page. Slate starts one if there is none.",
+   "start": 25.825,
+   "end": 31.06,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "Tap",
+     "start": 25.87,
+     "end": 26.075
+    },
+    {
+     "w": "a",
+     "start": 26.115,
+     "end": 26.175
+    },
+    {
+     "w": "question",
+     "start": 26.215,
+     "end": 26.575
+    },
+    {
+     "w": "on",
+     "start": 26.615,
+     "end": 26.695
+    },
+    {
+     "w": "the",
+     "start": 26.715,
+     "end": 26.795
+    },
+    {
+     "w": "paper",
+     "start": 26.835,
+     "end": 27.195
+    },
+    {
+     "w": "to",
+     "start": 27.25,
+     "end": 27.355
+    },
+    {
+     "w": "go",
+     "start": 27.395,
+     "end": 27.535
+    },
+    {
+     "w": "to",
+     "start": 27.575,
+     "end": 27.655
+    },
+    {
+     "w": "its",
+     "start": 27.695,
+     "end": 27.815
+    },
+    {
+     "w": "answer",
+     "start": 27.875,
+     "end": 28.155
+    },
+    {
+     "w": "page.",
+     "start": 28.19,
+     "end": 28.515
+    },
+    {
+     "w": "Slate",
+     "start": 29.01,
+     "end": 29.415
+    },
+    {
+     "w": "starts",
+     "start": 29.525,
+     "end": 29.795
+    },
+    {
+     "w": "one",
+     "start": 29.854,
+     "end": 30.115
+    },
+    {
+     "w": "if",
+     "start": 30.175,
+     "end": 30.275
+    },
+    {
+     "w": "there",
+     "start": 30.315,
+     "end": 30.455
+    },
+    {
+     "w": "is",
+     "start": 30.495,
+     "end": 30.615
+    },
+    {
+     "w": "none.",
+     "start": 30.675,
+     "end": 30.935
+    }
+   ]
+  },
+  {
+   "id": "L05",
+   "scene": "long",
+   "act": "1",
+   "text": "Long questions are never cut off. Scroll the paper to read all of one.",
+   "start": 31.66,
+   "end": 36.03,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "Long",
+     "start": 31.7,
+     "end": 31.955
+    },
+    {
+     "w": "questions",
+     "start": 32.015,
+     "end": 32.515
+    },
+    {
+     "w": "are",
+     "start": 32.555,
+     "end": 32.675
+    },
+    {
+     "w": "never",
+     "start": 32.735,
+     "end": 32.955
+    },
+    {
+     "w": "cut",
+     "start": 33.005,
+     "end": 33.195
+    },
+    {
+     "w": "off.",
+     "start": 33.275,
+     "end": 33.475
+    },
+    {
+     "w": "Scroll",
+     "start": 34.18,
+     "end": 34.395
+    },
+    {
+     "w": "the",
+     "start": 34.435,
+     "end": 34.515
+    },
+    {
+     "w": "paper",
+     "start": 34.555,
+     "end": 34.855
+    },
+    {
+     "w": "to",
+     "start": 34.895,
+     "end": 34.975
+    },
+    {
+     "w": "read",
+     "start": 35.035,
+     "end": 35.215
+    },
+    {
+     "w": "all",
+     "start": 35.275,
+     "end": 35.415
+    },
+    {
+     "w": "of",
+     "start": 35.455,
+     "end": 35.595
+    },
+    {
+     "w": "one.",
+     "start": 35.595,
+     "end": 35.915
+    }
+   ]
+  },
+  {
+   "id": "L06",
+   "scene": "pane",
+   "act": "1",
+   "text": "Paper beside makes a small reading pane. Its arrows change question, and plus and minus change the size.",
+   "start": 36.63,
+   "end": 43.885,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "Paper",
+     "start": 36.67,
+     "end": 36.955
+    },
+    {
+     "w": "beside",
+     "start": 36.995,
+     "end": 37.415
+    },
+    {
+     "w": "makes",
+     "start": 37.475,
+     "end": 37.675
+    },
+    {
+     "w": "a",
+     "start": 37.735,
+     "end": 37.795
+    },
+    {
+     "w": "small",
+     "start": 37.925,
+     "end": 38.195
+    },
+    {
+     "w": "reading",
+     "start": 38.255,
+     "end": 38.555
+    },
+    {
+     "w": "pane.",
+     "start": 38.605,
+     "end": 38.915
+    },
+    {
+     "w": "Its",
+     "start": 39.565,
+     "end": 39.735
+    },
+    {
+     "w": "arrows",
+     "start": 39.855,
+     "end": 40.195
+    },
+    {
+     "w": "change",
+     "start": 40.23,
+     "end": 40.575
+    },
+    {
+     "w": "question,",
+     "start": 40.634,
+     "end": 41.115
+    },
+    {
+     "w": "and",
+     "start": 41.72,
+     "end": 41.975
+    },
+    {
+     "w": "plus",
+     "start": 42.015,
+     "end": 42.235
+    },
+    {
+     "w": "and",
+     "start": 42.275,
+     "end": 42.395
+    },
+    {
+     "w": "minus",
+     "start": 42.455,
+     "end": 42.875
+    },
+    {
+     "w": "change",
+     "start": 42.935,
+     "end": 43.215
+    },
+    {
+     "w": "the",
+     "start": 43.255,
+     "end": 43.355
+    },
+    {
+     "w": "size.",
+     "start": 43.415,
+     "end": 43.795
+    }
+   ]
+  },
+  {
+   "id": "L07",
+   "scene": "fig",
+   "act": "1",
+   "text": "Pictures: tap Enlarge to see one full screen and zoom in. Tap Close when you are done.",
+   "start": 44.485,
+   "end": 50.585,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "Pictures:",
+     "start": 44.525,
+     "end": 45.05
+    },
+    {
+     "w": "tap",
+     "start": 45.49,
+     "end": 45.71
+    },
+    {
+     "w": "Enlarge",
+     "start": 45.75,
+     "end": 46.21
+    },
+    {
+     "w": "to",
+     "start": 46.27,
+     "end": 46.37
+    },
+    {
+     "w": "see",
+     "start": 46.43,
+     "end": 46.59
+    },
+    {
+     "w": "one",
+     "start": 46.69,
+     "end": 46.87
+    },
+    {
+     "w": "full",
+     "start": 46.89,
+     "end": 47.15
+    },
+    {
+     "w": "screen",
+     "start": 47.28,
+     "end": 47.57
+    },
+    {
+     "w": "and",
+     "start": 47.705,
+     "end": 47.93
+    },
+    {
+     "w": "zoom",
+     "start": 48.03,
+     "end": 48.23
+    },
+    {
+     "w": "in.",
+     "start": 48.29,
+     "end": 48.449
+    },
+    {
+     "w": "Tap",
+     "start": 49.04,
+     "end": 49.27
+    },
+    {
+     "w": "Close",
+     "start": 49.335,
+     "end": 49.69
+    },
+    {
+     "w": "when",
+     "start": 49.75,
+     "end": 49.89
+    },
+    {
+     "w": "you",
+     "start": 49.91,
+     "end": 49.97
+    },
+    {
+     "w": "are",
+     "start": 50.01,
+     "end": 50.09
+    },
+    {
+     "w": "done.",
+     "start": 50.15,
+     "end": 50.45
+    }
+   ]
+  },
+  {
+   "id": "L08",
+   "scene": "copy",
+   "act": "1",
+   "text": "Tap Copy to my answer and the picture lands on your page. Drag it to move it, pull its corner to resize it, or tap the bin to remove it.",
+   "start": 51.185,
+   "end": 60.205,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "Tap",
+     "start": 51.23,
+     "end": 51.485
+    },
+    {
+     "w": "Copy",
+     "start": 51.57,
+     "end": 51.845
+    },
+    {
+     "w": "to",
+     "start": 51.905,
+     "end": 51.965
+    },
+    {
+     "w": "my",
+     "start": 52.005,
+     "end": 52.145
+    },
+    {
+     "w": "answer",
+     "start": 52.205,
+     "end": 52.565
+    },
+    {
+     "w": "and",
+     "start": 52.98,
+     "end": 53.105
+    },
+    {
+     "w": "the",
+     "start": 53.145,
+     "end": 53.245
+    },
+    {
+     "w": "picture",
+     "start": 53.285,
+     "end": 53.585
+    },
+    {
+     "w": "lands",
+     "start": 53.645,
+     "end": 53.945
+    },
+    {
+     "w": "on",
+     "start": 53.985,
+     "end": 54.065
+    },
+    {
+     "w": "your",
+     "start": 54.105,
+     "end": 54.225
+    },
+    {
+     "w": "page.",
+     "start": 54.265,
+     "end": 54.625
+    },
+    {
+     "w": "Drag",
+     "start": 55.215,
+     "end": 55.545
+    },
+    {
+     "w": "it",
+     "start": 55.585,
+     "end": 55.665
+    },
+    {
+     "w": "to",
+     "start": 55.705,
+     "end": 55.805
+    },
+    {
+     "w": "move",
+     "start": 55.865,
+     "end": 56.045
+    },
+    {
+     "w": "it,",
+     "start": 56.085,
+     "end": 56.205
+    },
+    {
+     "w": "pull",
+     "start": 56.66,
+     "end": 56.765
+    },
+    {
+     "w": "its",
+     "start": 56.805,
+     "end": 56.965
+    },
+    {
+     "w": "corner",
+     "start": 57.025,
+     "end": 57.345
+    },
+    {
+     "w": "to",
+     "start": 57.405,
+     "end": 57.485
+    },
+    {
+     "w": "resize",
+     "start": 57.545,
+     "end": 58.025
+    },
+    {
+     "w": "it,",
+     "start": 58.085,
+     "end": 58.185
+    },
+    {
+     "w": "or",
+     "start": 58.56,
+     "end": 58.665
+    },
+    {
+     "w": "tap",
+     "start": 58.74,
+     "end": 59.005
+    },
+    {
+     "w": "the",
+     "start": 59.045,
+     "end": 59.125
+    },
+    {
+     "w": "bin",
+     "start": 59.184,
+     "end": 59.405
+    },
+    {
+     "w": "to",
+     "start": 59.46,
+     "end": 59.545
+    },
+    {
+     "w": "remove",
+     "start": 59.605,
+     "end": 59.905
+    },
+    {
+     "w": "it.",
+     "start": 59.945,
+     "end": 60.125
+    }
+   ]
+  },
+  {
+   "id": "L09",
+   "scene": "tag",
+   "act": "1",
+   "text": "The question tag shows which question you are writing. Tap it to choose another. Rough work is not marked.",
+   "start": 60.805,
+   "end": 67.515,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "The",
+     "start": 60.85,
+     "end": 60.955
+    },
+    {
+     "w": "question",
+     "start": 60.995,
+     "end": 61.335
+    },
+    {
+     "w": "tag",
+     "start": 61.395,
+     "end": 61.715
+    },
+    {
+     "w": "shows",
+     "start": 61.775,
+     "end": 62.055
+    },
+    {
+     "w": "which",
+     "start": 62.115,
+     "end": 62.315
+    },
+    {
+     "w": "question",
+     "start": 62.365,
+     "end": 62.775
+    },
+    {
+     "w": "you",
+     "start": 62.835,
+     "end": 62.915
+    },
+    {
+     "w": "are",
+     "start": 62.955,
+     "end": 63.035
+    },
+    {
+     "w": "writing.",
+     "start": 63.075,
+     "end": 63.495
+    },
+    {
+     "w": "Tap",
+     "start": 64.145,
+     "end": 64.355
+    },
+    {
+     "w": "it",
+     "start": 64.395,
+     "end": 64.475
+    },
+    {
+     "w": "to",
+     "start": 64.515,
+     "end": 64.615
+    },
+    {
+     "w": "choose",
+     "start": 64.655,
+     "end": 64.895
+    },
+    {
+     "w": "another.",
+     "start": 64.935,
+     "end": 65.315
+    },
+    {
+     "w": "Rough",
+     "start": 65.96,
+     "end": 66.235
+    },
+    {
+     "w": "work",
+     "start": 66.245,
+     "end": 66.535
+    },
+    {
+     "w": "is",
+     "start": 66.595,
+     "end": 66.715
+    },
+    {
+     "w": "not",
+     "start": 66.775,
+     "end": 66.995
+    },
+    {
+     "w": "marked.",
+     "start": 67.055,
+     "end": 67.415
+    }
+   ]
+  },
+  {
+   "id": "L10",
+   "scene": "flag",
+   "act": "1",
+   "text": "The flag marks a page to come back to. Review lists it as Marked for review.",
+   "start": 68.115,
+   "end": 73.165,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "The",
+     "start": 68.155,
+     "end": 68.265
+    },
+    {
+     "w": "flag",
+     "start": 68.305,
+     "end": 68.565
+    },
+    {
+     "w": "marks",
+     "start": 68.625,
+     "end": 68.845
+    },
+    {
+     "w": "a",
+     "start": 68.905,
+     "end": 68.965
+    },
+    {
+     "w": "page",
+     "start": 69.01,
+     "end": 69.305
+    },
+    {
+     "w": "to",
+     "start": 69.345,
+     "end": 69.425
+    },
+    {
+     "w": "come",
+     "start": 69.465,
+     "end": 69.645
+    },
+    {
+     "w": "back",
+     "start": 69.685,
+     "end": 69.905
+    },
+    {
+     "w": "to.",
+     "start": 69.945,
+     "end": 70.145
+    },
+    {
+     "w": "Review",
+     "start": 70.98,
+     "end": 71.345
+    },
+    {
+     "w": "lists",
+     "start": 71.405,
+     "end": 71.685
+    },
+    {
+     "w": "it",
+     "start": 71.765,
+     "end": 71.865
+    },
+    {
+     "w": "as",
+     "start": 71.965,
+     "end": 72.205
+    },
+    {
+     "w": "Marked",
+     "start": 72.285,
+     "end": 72.545
+    },
+    {
+     "w": "for",
+     "start": 72.565,
+     "end": 72.705
+    },
+    {
+     "w": "review.",
+     "start": 72.745,
+     "end": 73.085
+    }
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "intro",
+   "act": "1",
+   "start": 0.0,
+   "end": 6.1
+  },
+  {
+   "id": "layout",
+   "act": "1",
+   "start": 6.1,
+   "end": 17.61
+  },
+  {
+   "id": "cards",
+   "act": "1",
+   "start": 17.61,
+   "end": 25.57
+  },
+  {
+   "id": "tap",
+   "act": "1",
+   "start": 25.57,
+   "end": 31.4
+  },
+  {
+   "id": "long",
+   "act": "1",
+   "start": 31.4,
+   "end": 36.37
+  },
+  {
+   "id": "pane",
+   "act": "1",
+   "start": 36.37,
+   "end": 44.225
+  },
+  {
+   "id": "fig",
+   "act": "1",
+   "start": 44.225,
+   "end": 50.93
+  },
+  {
+   "id": "copy",
+   "act": "1",
+   "start": 50.93,
+   "end": 60.55
+  },
+  {
+   "id": "tag",
+   "act": "1",
+   "start": 60.55,
+   "end": 67.855
+  },
+  {
+   "id": "flag",
+   "act": "1",
+   "start": 67.855,
+   "end": 78.165
+  }
+ ],
+ "acts": [
+  {
+   "id": "1",
+   "name": "",
+   "start": 0.0,
+   "end": 78.165
+  }
+ ]
+}
