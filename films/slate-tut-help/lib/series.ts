@@ -33,10 +33,16 @@ export function drawMark(c: CanvasRenderingContext2D, x: number, y: number, s: n
   c.save();
   c.globalAlpha = alpha;
   c.translate(x, y);
-  c.fillStyle = rgba('accent', 1);
+  const g = c.createLinearGradient(-s / 2, -s / 2, s / 2, s / 2);
+  g.addColorStop(0, '#3A1FB0');
+  g.addColorStop(1, '#5A65BC');
+  c.shadowColor = 'rgba(141,156,240,0.55)';
+  c.shadowBlur = s * 0.35;
+  c.fillStyle = g;
   c.beginPath();
   c.roundRect(-s / 2, -s / 2, s, s, s * 0.24);
   c.fill();
+  c.shadowBlur = 0;
   // the pen stroke: a long curve with a dot at its end
   c.strokeStyle = '#ffffff';
   c.lineWidth = s * 0.085;

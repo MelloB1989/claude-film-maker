@@ -6,6 +6,7 @@ import { rgba } from '@engine/palette';
 import { SERIES, display, drawDots, dotsWidth, drawMark, rise, ui } from '../lib/series';
 
 export default class EndCard extends Scene2D {
+  protected override defaultBackground = 'none' as const;
   draw(c: CanvasRenderingContext2D, f: Frame) {
     const u = this.u, t = f.lt;
     const n = this.need<number>('n');
