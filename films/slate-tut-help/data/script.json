@@ -1,0 +1,52 @@
+{
+ "lines": [
+  {
+   "id": "L01",
+   "scene": "intro",
+   "text": "If something goes wrong, stay calm. Everything you write is saved on the tablet as you go.",
+   "takes": 1
+  },
+  {
+   "id": "L02",
+   "scene": "pen",
+   "text": "If your pen stops working, open the Menu and tap My pen isn't working. Your exam and your time pause.",
+   "takes": 1
+  },
+  {
+   "id": "L03",
+   "scene": "back",
+   "text": "Touch the screen with your pen and your exam carries on. Or tap My pen works again.",
+   "takes": 1
+  },
+  {
+   "id": "L04",
+   "scene": "credit",
+   "text": "Time lost to a technical problem is added back, and a message tells you how much and your new end time.",
+   "takes": 1
+  },
+  {
+   "id": "L05",
+   "scene": "link",
+   "text": "If the connection to the exam server drops, a Reconnecting cover appears. Your answers are saved, and your remaining time is paused.",
+   "takes": 1
+  },
+  {
+   "id": "L06",
+   "scene": "pause",
+   "text": "If your invigilator pauses the exam, you lose nothing. The paused time is added back.",
+   "takes": 1
+  },
+  {
+   "id": "L07",
+   "scene": "left",
+   "text": "If you leave the app, you will see You left the exam. It is recorded for your invigilator.",
+   "takes": 1
+  },
+  {
+   "id": "L08",
+   "scene": "hand",
+   "text": "Slate has no call button. To get help, raise your hand. If you see Please raise your hand, call your invigilator at once. Your earlier writing is safe.",
+   "takes": 1
+  }
+ ]
+}

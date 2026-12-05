@@ -1,0 +1,8 @@
+# private inputs: kept in slate-native tools/tutorial-videos/slate-tut-questions/
+assets/shots/
+audio/vo/cached/
+audio/vo/takes/
+audio/vo/paced/
+audio/sfx/lib/
+audio/mix/
+audio/music/

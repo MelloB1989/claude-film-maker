@@ -1,0 +1,238 @@
+{
+ "fps": 30,
+ "generated_by": "app/scripts/cues.ts (app/src/sfx/sheet.ts buildSheet)",
+ "cues": [
+  {
+   "id": "sting.0001",
+   "sound": "sting",
+   "t": 0.15,
+   "anchor": "sting:hit",
+   "gain": -13,
+   "pan": 0,
+   "scene": "sting",
+   "prompt": "a warm gentle brand sting: one soft piano-like chime with a low airy pad swell, premium, calm, no voice",
+   "duration": 2.6
+  },
+  {
+   "id": "intro.0001",
+   "sound": "pop",
+   "t": 6.973,
+   "anchor": "intro:label:0",
+   "gain": -19,
+   "pan": 0,
+   "scene": "intro",
+   "prompt": "one tiny soft clean UI pop, gentle, airy, short, no music, no voice",
+   "duration": 0.5
+  },
+  {
+   "id": "pen.0001",
+   "sound": "swish",
+   "t": 8.975,
+   "anchor": "pen:in",
+   "gain": -20,
+   "pan": 0,
+   "scene": "pen",
+   "prompt": "one short soft airy swish, gentle transition whoosh, clean, no music, no voice",
+   "duration": 0.9
+  },
+  {
+   "id": "pen.0002",
+   "sound": "tap",
+   "t": 11.465,
+   "anchor": "pen:tap:2",
+   "gain": -14,
+   "pan": 0,
+   "scene": "pen",
+   "prompt": "one soft stylus tap on a glass tablet screen, single, dry, close-mic, no music, no voice",
+   "duration": 0.5
+  },
+  {
+   "id": "pen.0003",
+   "sound": "pop",
+   "t": 11.465,
+   "anchor": "pen:label:0",
+   "gain": -19,
+   "pan": 0,
+   "scene": "pen",
+   "prompt": "one tiny soft clean UI pop, gentle, airy, short, no music, no voice",
+   "duration": 0.5
+  },
+  {
+   "id": "pen.0004",
+   "sound": "pop",
+   "t": 12.103,
+   "anchor": "pen:label:1",
+   "gain": -19,
+   "pan": 0,
+   "scene": "pen",
+   "prompt": "one tiny soft clean UI pop, gentle, airy, short, no music, no voice",
+   "duration": 0.5
+  },
+  {
+   "id": "back.0001",
+   "sound": "swish",
+   "t": 17.224999999999998,
+   "anchor": "back:in",
+   "gain": -20,
+   "pan": 0,
+   "scene": "back",
+   "prompt": "one short soft airy swish, gentle transition whoosh, clean, no music, no voice",
+   "duration": 0.9
+  },
+  {
+   "id": "back.0002",
+   "sound": "pop",
+   "t": 17.625,
+   "anchor": "back:label:0",
+   "gain": -19,
+   "pan": 0,
+   "scene": "back",
+   "prompt": "one tiny soft clean UI pop, gentle, airy, short, no music, no voice",
+   "duration": 0.5
+  },
+  {
+   "id": "back.0003",
+   "sound": "tap",
+   "t": 17.925,
+   "anchor": "back:tap:2",
+   "gain": -14,
+   "pan": 0,
+   "scene": "back",
+   "prompt": "one soft stylus tap on a glass tablet screen, single, dry, close-mic, no music, no voice",
+   "duration": 0.5
+  },
+  {
+   "id": "back.0004",
+   "sound": "pop",
+   "t": 21.56,
+   "anchor": "back:label:1",
+   "gain": -19,
+   "pan": 0,
+   "scene": "back",
+   "prompt": "one tiny soft clean UI pop, gentle, airy, short, no music, no voice",
+   "duration": 0.5
+  },
+  {
+   "id": "credit.0001",
+   "sound": "swish",
+   "t": 23.275,
+   "anchor": "credit:in",
+   "gain": -20,
+   "pan": 0,
+   "scene": "credit",
+   "prompt": "one short soft airy swish, gentle transition whoosh, clean, no music, no voice",
+   "duration": 0.9
+  },
+  {
+   "id": "credit.0002",
+   "sound": "pop",
+   "t": 25.695,
+   "anchor": "credit:label:0",
+   "gain": -19,
+   "pan": 0,
+   "scene": "credit",
+   "prompt": "one tiny soft clean UI pop, gentle, airy, short, no music, no voice",
+   "duration": 0.5
+  },
+  {
+   "id": "link.0001",
+   "sound": "swish",
+   "t": 30.453999999999997,
+   "anchor": "link:in",
+   "gain": -20,
+   "pan": 0,
+   "scene": "link",
+   "prompt": "one short soft airy swish, gentle transition whoosh, clean, no music, no voice",
+   "duration": 0.9
+  },
+  {
+   "id": "link.0002",
+   "sound": "pop",
+   "t": 38.569,
+   "anchor": "link:label:0",
+   "gain": -19,
+   "pan": 0,
+   "scene": "link",
+   "prompt": "one tiny soft clean UI pop, gentle, airy, short, no music, no voice",
+   "duration": 0.5
+  },
+  {
+   "id": "pause.0001",
+   "sound": "swish",
+   "t": 39.309,
+   "anchor": "pause:in",
+   "gain": -20,
+   "pan": 0,
+   "scene": "pause",
+   "prompt": "one short soft airy swish, gentle transition whoosh, clean, no music, no voice",
+   "duration": 0.9
+  },
+  {
+   "id": "pause.0002",
+   "sound": "pop",
+   "t": 41.847,
+   "anchor": "pause:label:0",
+   "gain": -19,
+   "pan": 0,
+   "scene": "pause",
+   "prompt": "one tiny soft clean UI pop, gentle, airy, short, no music, no voice",
+   "duration": 0.5
+  },
+  {
+   "id": "left.0001",
+   "sound": "swish",
+   "t": 44.839,
+   "anchor": "left:in",
+   "gain": -20,
+   "pan": 0,
+   "scene": "left",
+   "prompt": "one short soft airy swish, gentle transition whoosh, clean, no music, no voice",
+   "duration": 0.9
+  },
+  {
+   "id": "left.0002",
+   "sound": "pop",
+   "t": 48.82,
+   "anchor": "left:label:0",
+   "gain": -19,
+   "pan": 0,
+   "scene": "left",
+   "prompt": "one tiny soft clean UI pop, gentle, airy, short, no music, no voice",
+   "duration": 0.5
+  },
+  {
+   "id": "hand.0001",
+   "sound": "swish",
+   "t": 50.574,
+   "anchor": "hand:in",
+   "gain": -20,
+   "pan": 0,
+   "scene": "hand",
+   "prompt": "one short soft airy swish, gentle transition whoosh, clean, no music, no voice",
+   "duration": 0.9
+  },
+  {
+   "id": "hand.0002",
+   "sound": "pop",
+   "t": 54.289,
+   "anchor": "hand:label:0",
+   "gain": -19,
+   "pan": 0,
+   "scene": "hand",
+   "prompt": "one tiny soft clean UI pop, gentle, airy, short, no music, no voice",
+   "duration": 0.5
+  },
+  {
+   "id": "end.0001",
+   "sound": "chime",
+   "t": 64.059,
+   "anchor": "end:chime",
+   "gain": -17,
+   "pan": 0,
+   "scene": "end",
+   "prompt": "a soft two-note success chime, gentle, clean, bell-like, no voice, no music",
+   "duration": 1.4
+  }
+ ],
+ "ducks": []
+}

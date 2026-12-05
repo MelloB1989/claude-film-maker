@@ -1,0 +1,949 @@
+{
+ "duration": 67.339,
+ "lines": [
+  {
+   "id": "L01",
+   "scene": "intro",
+   "act": "1",
+   "text": "If something goes wrong, stay calm. Everything you write is saved on the tablet as you go.",
+   "start": 3.2,
+   "end": 8.74,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "If",
+     "start": 3.26,
+     "end": 3.351
+    },
+    {
+     "w": "something",
+     "start": 3.409,
+     "end": 3.711
+    },
+    {
+     "w": "goes",
+     "start": 3.757,
+     "end": 3.943
+    },
+    {
+     "w": "wrong,",
+     "start": 3.978,
+     "end": 4.268
+    },
+    {
+     "w": "stay",
+     "start": 4.651,
+     "end": 4.918
+    },
+    {
+     "w": "calm.",
+     "start": 4.976,
+     "end": 5.278
+    },
+    {
+     "w": "Everything",
+     "start": 5.885,
+     "end": 6.3
+    },
+    {
+     "w": "you",
+     "start": 6.346,
+     "end": 6.428
+    },
+    {
+     "w": "write",
+     "start": 6.486,
+     "end": 6.822
+    },
+    {
+     "w": "is",
+     "start": 6.857,
+     "end": 6.927
+    },
+    {
+     "w": "saved",
+     "start": 6.973,
+     "end": 7.275
+    },
+    {
+     "w": "on",
+     "start": 7.31,
+     "end": 7.38
+    },
+    {
+     "w": "the",
+     "start": 7.414,
+     "end": 7.484
+    },
+    {
+     "w": "tablet",
+     "start": 7.531,
+     "end": 7.96
+    },
+    {
+     "w": "as",
+     "start": 8.055,
+     "end": 8.216
+    },
+    {
+     "w": "you",
+     "start": 8.274,
+     "end": 8.366
+    },
+    {
+     "w": "go.",
+     "start": 8.425,
+     "end": 8.645
+    }
+   ]
+  },
+  {
+   "id": "L02",
+   "scene": "pen",
+   "act": "1",
+   "text": "If your pen stops working, open the Menu and tap My pen isn't working. Your exam and your time pause.",
+   "start": 9.34,
+   "end": 17.025,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "If",
+     "start": 9.375,
+     "end": 9.491
+    },
+    {
+     "w": "your",
+     "start": 9.537,
+     "end": 9.653
+    },
+    {
+     "w": "pen",
+     "start": 9.688,
+     "end": 9.862
+    },
+    {
+     "w": "stops",
+     "start": 9.89,
+     "end": 10.234
+    },
+    {
+     "w": "working,",
+     "start": 10.28,
+     "end": 10.664
+    },
+    {
+     "w": "open",
+     "start": 11.035,
+     "end": 11.29
+    },
+    {
+     "w": "the",
+     "start": 11.337,
+     "end": 11.407
+    },
+    {
+     "w": "Menu",
+     "start": 11.465,
+     "end": 11.801
+    },
+    {
+     "w": "and",
+     "start": 11.93,
+     "end": 12.045
+    },
+    {
+     "w": "tap",
+     "start": 12.103,
+     "end": 12.417
+    },
+    {
+     "w": "My",
+     "start": 13.175,
+     "end": 13.287
+    },
+    {
+     "w": "pen",
+     "start": 13.375,
+     "end": 13.543
+    },
+    {
+     "w": "isn't",
+     "start": 13.612,
+     "end": 13.833
+    },
+    {
+     "w": "working.",
+     "start": 13.868,
+     "end": 14.263
+    },
+    {
+     "w": "Your",
+     "start": 14.905,
+     "end": 15.064
+    },
+    {
+     "w": "exam",
+     "start": 15.122,
+     "end": 15.586
+    },
+    {
+     "w": "and",
+     "start": 15.785,
+     "end": 15.934
+    },
+    {
+     "w": "your",
+     "start": 16.004,
+     "end": 16.132
+    },
+    {
+     "w": "time",
+     "start": 16.178,
+     "end": 16.445
+    },
+    {
+     "w": "pause.",
+     "start": 16.492,
+     "end": 16.945
+    }
+   ]
+  },
+  {
+   "id": "L03",
+   "scene": "back",
+   "act": "1",
+   "text": "Touch the screen with your pen and your exam carries on. Or tap My pen works again.",
+   "start": 17.625,
+   "end": 23.075,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "Touch",
+     "start": 17.625,
+     "end": 17.915
+    },
+    {
+     "w": "the",
+     "start": 17.973,
+     "end": 18.043
+    },
+    {
+     "w": "screen",
+     "start": 18.089,
+     "end": 18.356
+    },
+    {
+     "w": "with",
+     "start": 18.391,
+     "end": 18.519
+    },
+    {
+     "w": "your",
+     "start": 18.554,
+     "end": 18.658
+    },
+    {
+     "w": "pen",
+     "start": 18.705,
+     "end": 18.972
+    },
+    {
+     "w": "and",
+     "start": 19.192,
+     "end": 19.401
+    },
+    {
+     "w": "your",
+     "start": 19.448,
+     "end": 19.564
+    },
+    {
+     "w": "exam",
+     "start": 19.622,
+     "end": 20.005
+    },
+    {
+     "w": "carries",
+     "start": 20.07,
+     "end": 20.377
+    },
+    {
+     "w": "on.",
+     "start": 20.446,
+     "end": 20.644
+    },
+    {
+     "w": "Or",
+     "start": 21.56,
+     "end": 21.688
+    },
+    {
+     "w": "tap",
+     "start": 21.723,
+     "end": 21.921
+    },
+    {
+     "w": "My",
+     "start": 21.96,
+     "end": 22.072
+    },
+    {
+     "w": "pen",
+     "start": 22.15,
+     "end": 22.315
+    },
+    {
+     "w": "works",
+     "start": 22.385,
+     "end": 22.652
+    },
+    {
+     "w": "again.",
+     "start": 22.687,
+     "end": 22.966
+    }
+   ]
+  },
+  {
+   "id": "L04",
+   "scene": "credit",
+   "act": "1",
+   "text": "Time lost to a technical problem is added back, and a message tells you how much and your new end time.",
+   "start": 23.675,
+   "end": 30.199,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "Time",
+     "start": 23.675,
+     "end": 24.023
+    },
+    {
+     "w": "lost",
+     "start": 24.07,
+     "end": 24.36
+    },
+    {
+     "w": "to",
+     "start": 24.406,
+     "end": 24.476
+    },
+    {
+     "w": "a",
+     "start": 24.557,
+     "end": 24.581
+    },
+    {
+     "w": "technical",
+     "start": 24.665,
+     "end": 25.08
+    },
+    {
+     "w": "problem",
+     "start": 25.155,
+     "end": 25.521
+    },
+    {
+     "w": "is",
+     "start": 25.567,
+     "end": 25.649
+    },
+    {
+     "w": "added",
+     "start": 25.695,
+     "end": 25.939
+    },
+    {
+     "w": "back,",
+     "start": 25.997,
+     "end": 26.252
+    },
+    {
+     "w": "and",
+     "start": 26.685,
+     "end": 26.81
+    },
+    {
+     "w": "a",
+     "start": 26.879,
+     "end": 26.903
+    },
+    {
+     "w": "message",
+     "start": 26.961,
+     "end": 27.332
+    },
+    {
+     "w": "tells",
+     "start": 27.379,
+     "end": 27.634
+    },
+    {
+     "w": "you",
+     "start": 27.704,
+     "end": 27.797
+    },
+    {
+     "w": "how",
+     "start": 27.878,
+     "end": 28.04
+    },
+    {
+     "w": "much",
+     "start": 28.11,
+     "end": 28.389
+    },
+    {
+     "w": "and",
+     "start": 28.644,
+     "end": 28.958
+    },
+    {
+     "w": "your",
+     "start": 29.016,
+     "end": 29.143
+    },
+    {
+     "w": "new",
+     "start": 29.201,
+     "end": 29.364
+    },
+    {
+     "w": "end",
+     "start": 29.425,
+     "end": 29.619
+    },
+    {
+     "w": "time.",
+     "start": 29.677,
+     "end": 30.119
+    }
+   ]
+  },
+  {
+   "id": "L05",
+   "scene": "link",
+   "act": "1",
+   "text": "If the connection to the exam server drops, a Reconnecting cover appears. Your answers are saved, and your remaining time is paused.",
+   "start": 30.799,
+   "end": 39.064,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "If",
+     "start": 30.854,
+     "end": 30.938
+    },
+    {
+     "w": "the",
+     "start": 30.985,
+     "end": 31.054
+    },
+    {
+     "w": "connection",
+     "start": 31.089,
+     "end": 31.542
+    },
+    {
+     "w": "to",
+     "start": 31.588,
+     "end": 31.647
+    },
+    {
+     "w": "the",
+     "start": 31.705,
+     "end": 31.774
+    },
+    {
+     "w": "exam",
+     "start": 31.832,
+     "end": 32.181
+    },
+    {
+     "w": "server",
+     "start": 32.262,
+     "end": 32.529
+    },
+    {
+     "w": "drops,",
+     "start": 32.575,
+     "end": 32.982
+    },
+    {
+     "w": "a",
+     "start": 33.439,
+     "end": 33.481
+    },
+    {
+     "w": "Reconnecting",
+     "start": 33.574,
+     "end": 34.154
+    },
+    {
+     "w": "cover",
+     "start": 34.212,
+     "end": 34.468
+    },
+    {
+     "w": "appears.",
+     "start": 34.514,
+     "end": 35.002
+    },
+    {
+     "w": "Your",
+     "start": 35.679,
+     "end": 35.815
+    },
+    {
+     "w": "answers",
+     "start": 35.873,
+     "end": 36.244
+    },
+    {
+     "w": "are",
+     "start": 36.291,
+     "end": 36.395
+    },
+    {
+     "w": "saved,",
+     "start": 36.43,
+     "end": 36.836
+    },
+    {
+     "w": "and",
+     "start": 37.189,
+     "end": 37.393
+    },
+    {
+     "w": "your",
+     "start": 37.452,
+     "end": 37.568
+    },
+    {
+     "w": "remaining",
+     "start": 37.614,
+     "end": 38.02
+    },
+    {
+     "w": "time",
+     "start": 38.078,
+     "end": 38.345
+    },
+    {
+     "w": "is",
+     "start": 38.38,
+     "end": 38.473
+    },
+    {
+     "w": "paused.",
+     "start": 38.569,
+     "end": 38.984
+    }
+   ]
+  },
+  {
+   "id": "L06",
+   "scene": "pause",
+   "act": "1",
+   "text": "If your invigilator pauses the exam, you lose nothing. The paused time is added back.",
+   "start": 39.664,
+   "end": 44.574,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "If",
+     "start": 39.709,
+     "end": 39.815
+    },
+    {
+     "w": "your",
+     "start": 39.873,
+     "end": 40.036
+    },
+    {
+     "w": "invigilator",
+     "start": 40.082,
+     "end": 40.628
+    },
+    {
+     "w": "pauses",
+     "start": 40.686,
+     "end": 41.034
+    },
+    {
+     "w": "the",
+     "start": 41.069,
+     "end": 41.15
+    },
+    {
+     "w": "exam,",
+     "start": 41.208,
+     "end": 41.603
+    },
+    {
+     "w": "you",
+     "start": 41.673,
+     "end": 41.765
+    },
+    {
+     "w": "lose",
+     "start": 41.847,
+     "end": 42.056
+    },
+    {
+     "w": "nothing.",
+     "start": 42.102,
+     "end": 42.439
+    },
+    {
+     "w": "The",
+     "start": 42.934,
+     "end": 43.019
+    },
+    {
+     "w": "paused",
+     "start": 43.077,
+     "end": 43.402
+    },
+    {
+     "w": "time",
+     "start": 43.437,
+     "end": 43.739
+    },
+    {
+     "w": "is",
+     "start": 43.774,
+     "end": 43.867
+    },
+    {
+     "w": "added",
+     "start": 43.925,
+     "end": 44.18
+    },
+    {
+     "w": "back.",
+     "start": 44.238,
+     "end": 44.494
+    }
+   ]
+  },
+  {
+   "id": "L07",
+   "scene": "left",
+   "act": "1",
+   "text": "If you leave the app, you will see You left the exam. It is recorded for your invigilator.",
+   "start": 45.174,
+   "end": 50.374,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "If",
+     "start": 45.239,
+     "end": 45.325
+    },
+    {
+     "w": "you",
+     "start": 45.371,
+     "end": 45.453
+    },
+    {
+     "w": "leave",
+     "start": 45.522,
+     "end": 45.696
+    },
+    {
+     "w": "the",
+     "start": 45.72,
+     "end": 45.789
+    },
+    {
+     "w": "app,",
+     "start": 45.859,
+     "end": 46.08
+    },
+    {
+     "w": "you",
+     "start": 46.424,
+     "end": 46.532
+    },
+    {
+     "w": "will",
+     "start": 46.567,
+     "end": 46.718
+    },
+    {
+     "w": "see",
+     "start": 46.765,
+     "end": 46.915
+    },
+    {
+     "w": "You",
+     "start": 46.95,
+     "end": 47.055
+    },
+    {
+     "w": "left",
+     "start": 47.148,
+     "end": 47.333
+    },
+    {
+     "w": "the",
+     "start": 47.368,
+     "end": 47.438
+    },
+    {
+     "w": "exam.",
+     "start": 47.496,
+     "end": 47.937
+    },
+    {
+     "w": "It",
+     "start": 48.524,
+     "end": 48.634
+    },
+    {
+     "w": "is",
+     "start": 48.68,
+     "end": 48.75
+    },
+    {
+     "w": "recorded",
+     "start": 48.82,
+     "end": 49.237
+    },
+    {
+     "w": "for",
+     "start": 49.284,
+     "end": 49.388
+    },
+    {
+     "w": "your",
+     "start": 49.435,
+     "end": 49.551
+    },
+    {
+     "w": "invigilator.",
+     "start": 49.609,
+     "end": 50.294
+    }
+   ]
+  },
+  {
+   "id": "L08",
+   "scene": "hand",
+   "act": "1",
+   "text": "Slate has no call button. To get help, raise your hand. If you see Please raise your hand, call your invigilator at once. Your earlier writing is safe.",
+   "start": 50.974,
+   "end": 62.339,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "Slate",
+     "start": 50.974,
+     "end": 51.392
+    },
+    {
+     "w": "has",
+     "start": 51.438,
+     "end": 51.624
+    },
+    {
+     "w": "no",
+     "start": 51.717,
+     "end": 51.903
+    },
+    {
+     "w": "call",
+     "start": 51.989,
+     "end": 52.17
+    },
+    {
+     "w": "button.",
+     "start": 52.228,
+     "end": 52.565
+    },
+    {
+     "w": "To",
+     "start": 53.324,
+     "end": 53.377
+    },
+    {
+     "w": "get",
+     "start": 53.435,
+     "end": 53.586
+    },
+    {
+     "w": "help,",
+     "start": 53.656,
+     "end": 53.946
+    },
+    {
+     "w": "raise",
+     "start": 54.289,
+     "end": 54.527
+    },
+    {
+     "w": "your",
+     "start": 54.561,
+     "end": 54.678
+    },
+    {
+     "w": "hand.",
+     "start": 54.724,
+     "end": 55.049
+    },
+    {
+     "w": "If",
+     "start": 55.679,
+     "end": 55.781
+    },
+    {
+     "w": "you",
+     "start": 55.839,
+     "end": 55.931
+    },
+    {
+     "w": "see",
+     "start": 56.024,
+     "end": 56.338
+    },
+    {
+     "w": "Please",
+     "start": 56.724,
+     "end": 57.023
+    },
+    {
+     "w": "raise",
+     "start": 57.069,
+     "end": 57.267
+    },
+    {
+     "w": "your",
+     "start": 57.301,
+     "end": 57.429
+    },
+    {
+     "w": "hand,",
+     "start": 57.476,
+     "end": 57.766
+    },
+    {
+     "w": "call",
+     "start": 58.209,
+     "end": 58.393
+    },
+    {
+     "w": "your",
+     "start": 58.451,
+     "end": 58.567
+    },
+    {
+     "w": "invigilator",
+     "start": 58.637,
+     "end": 59.287
+    },
+    {
+     "w": "at",
+     "start": 59.349,
+     "end": 59.531
+    },
+    {
+     "w": "once.",
+     "start": 59.574,
+     "end": 60.204
+    },
+    {
+     "w": "Your",
+     "start": 60.729,
+     "end": 60.877
+    },
+    {
+     "w": "earlier",
+     "start": 60.935,
+     "end": 61.26
+    },
+    {
+     "w": "writing",
+     "start": 61.318,
+     "end": 61.69
+    },
+    {
+     "w": "is",
+     "start": 61.748,
+     "end": 61.829
+    },
+    {
+     "w": "safe.",
+     "start": 61.864,
+     "end": 62.259
+    }
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "intro",
+   "act": "1",
+   "start": 0.0,
+   "end": 9.075
+  },
+  {
+   "id": "pen",
+   "act": "1",
+   "start": 9.075,
+   "end": 17.325
+  },
+  {
+   "id": "back",
+   "act": "1",
+   "start": 17.325,
+   "end": 23.375
+  },
+  {
+   "id": "credit",
+   "act": "1",
+   "start": 23.375,
+   "end": 30.554
+  },
+  {
+   "id": "link",
+   "act": "1",
+   "start": 30.554,
+   "end": 39.409
+  },
+  {
+   "id": "pause",
+   "act": "1",
+   "start": 39.409,
+   "end": 44.939
+  },
+  {
+   "id": "left",
+   "act": "1",
+   "start": 44.939,
+   "end": 50.674
+  },
+  {
+   "id": "hand",
+   "act": "1",
+   "start": 50.674,
+   "end": 67.339
+  }
+ ],
+ "acts": [
+  {
+   "id": "1",
+   "name": "",
+   "start": 0.0,
+   "end": 67.339
+  }
+ ]
+}
