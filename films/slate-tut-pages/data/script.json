@@ -1,0 +1,76 @@
+{
+ "lines": [
+  {
+   "id": "L01",
+   "scene": "intro",
+   "text": "Here is everything about pages.",
+   "takes": 1
+  },
+  {
+   "id": "L02",
+   "scene": "bar",
+   "text": "The page bar sits above your page. Its arrows turn to the previous or next page. Page 1 of 2 counts only this answer's pages.",
+   "takes": 1
+  },
+  {
+   "id": "L03",
+   "scene": "tag",
+   "text": "The question tag shows which question this page answers. Tap it to choose another. Rough work is not marked.",
+   "takes": 1
+  },
+  {
+   "id": "L04",
+   "scene": "flag",
+   "text": "The flag marks a page for review.",
+   "takes": 1
+  },
+  {
+   "id": "L05",
+   "scene": "add",
+   "text": "Add page puts a new page at the end of this answer. If your exam offers more than two papers, the paper list opens.",
+   "takes": 1
+  },
+  {
+   "id": "L06",
+   "scene": "paper",
+   "text": "Each page has its own paper. Tap the paper button to change it. Your writing stays put.",
+   "takes": 1
+  },
+  {
+   "id": "L07",
+   "scene": "exam",
+   "text": "Your exam decides which papers you can pick. Its first paper is used for new pages.",
+   "takes": 1
+  },
+  {
+   "id": "L08",
+   "scene": "types",
+   "text": "Ruled, blank, graph five millimetre, graph one millimetre, isometric, polar, semi-log, log-log, dot grid, drawing sheet. Your exam may offer only some.",
+   "takes": 1
+  },
+  {
+   "id": "L09",
+   "scene": "strike",
+   "text": "To drop a page, tap Strike off page. Pages cannot be deleted. A struck page is crossed out and not marked.",
+   "takes": 1
+  },
+  {
+   "id": "L10",
+   "scene": "restore",
+   "text": "Your writing stays on it. Tap Restore page until time is up, and it is marked again.",
+   "takes": 1
+  },
+  {
+   "id": "L11",
+   "scene": "more",
+   "text": "On a narrow bar, some buttons move into More.",
+   "takes": 1
+  },
+  {
+   "id": "L12",
+   "scene": "end",
+   "text": "Remember: every page has its own paper, and a struck page is never deleted.",
+   "takes": 1
+  }
+ ]
+}

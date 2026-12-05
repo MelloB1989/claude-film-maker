@@ -1,0 +1,80 @@
+{
+ "model_id": "eleven_text_to_sound_v2",
+ "output_formats": [
+  "pcm_48000",
+  "pcm_44100",
+  "mp3_44100_128"
+ ],
+ "variants": 2,
+ "seed_base": 3400,
+ "seeds_honoured": null,
+ "send_seed": true,
+ "sounds": {
+  "sting_logo": {
+   "family": "sting",
+   "prompt": "a soft warm rising chime stinger for a calm education app logo, gentle glass and felt, one clean resolving note, no music, no voice",
+   "duration": 2.0,
+   "influence": 0.5,
+   "loop": false,
+   "align": "peak",
+   "gain": -12,
+   "slice": 0,
+   "pick": null
+  },
+  "ui_tick": {
+   "family": "ui",
+   "prompt": "one tiny soft clean interface tap, a dry wooden tick, close, no reverb, no music, no voice",
+   "duration": 0.5,
+   "influence": 0.5,
+   "loop": false,
+   "align": "onset",
+   "gain": -22,
+   "slice": 0,
+   "pick": null
+  },
+  "pen_tap": {
+   "family": "pen",
+   "prompt": "a stylus tip tapping once on a glass tablet screen, dry, close, subtle, no music, no voice",
+   "duration": 0.5,
+   "influence": 0.5,
+   "loop": false,
+   "align": "onset",
+   "gain": -20,
+   "slice": 0,
+   "pick": null
+  },
+  "swish_soft": {
+   "family": "swish",
+   "prompt": "a very soft airy swish, a gentle paper page slide, smooth, quiet, no music, no voice",
+   "duration": 0.8,
+   "influence": 0.5,
+   "loop": false,
+   "align": "peak",
+   "gain": -24,
+   "slice": 0,
+   "pick": null
+  },
+  "pen_scratch": {
+   "family": "pen",
+   "prompt": "a stylus writing quickly on a glass tablet, soft light scratching, dry, close, no music, no voice",
+   "duration": 1.0,
+   "influence": 0.5,
+   "loop": false,
+   "align": "onset",
+   "gain": -26,
+   "slice": 0,
+   "pick": null
+  },
+  "chime_land": {
+   "family": "chime",
+   "prompt": "one soft gentle bell chime note, warm, short decay, calm, no music, no voice",
+   "duration": 1.2,
+   "influence": 0.5,
+   "loop": false,
+   "align": "onset",
+   "gain": -22,
+   "slice": 0,
+   "pick": null
+  }
+ }
+}

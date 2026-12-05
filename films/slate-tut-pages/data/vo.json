@@ -1,0 +1,1211 @@
+{
+ "duration": 86.75,
+ "lines": [
+  {
+   "id": "L01",
+   "scene": "intro",
+   "act": "1",
+   "text": "Here is everything about pages.",
+   "start": 3.2,
+   "end": 5.105,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "Here",
+     "start": 3.25,
+     "end": 3.425
+    },
+    {
+     "w": "is",
+     "start": 3.485,
+     "end": 3.605
+    },
+    {
+     "w": "everything",
+     "start": 3.685,
+     "end": 4.085
+    },
+    {
+     "w": "about",
+     "start": 4.145,
+     "end": 4.405
+    },
+    {
+     "w": "pages.",
+     "start": 4.465,
+     "end": 5.005
+    }
+   ]
+  },
+  {
+   "id": "L02",
+   "scene": "bar",
+   "act": "1",
+   "text": "The page bar sits above your page. Its arrows turn to the previous or next page. Page 1 of 2 counts only this answer's pages.",
+   "start": 5.705,
+   "end": 14.61,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "The",
+     "start": 5.75,
+     "end": 5.855
+    },
+    {
+     "w": "page",
+     "start": 5.91,
+     "end": 6.175
+    },
+    {
+     "w": "bar",
+     "start": 6.215,
+     "end": 6.435
+    },
+    {
+     "w": "sits",
+     "start": 6.495,
+     "end": 6.695
+    },
+    {
+     "w": "above",
+     "start": 6.775,
+     "end": 7.015
+    },
+    {
+     "w": "your",
+     "start": 7.055,
+     "end": 7.155
+    },
+    {
+     "w": "page.",
+     "start": 7.205,
+     "end": 7.595
+    },
+    {
+     "w": "Its",
+     "start": 8.295,
+     "end": 8.475
+    },
+    {
+     "w": "arrows",
+     "start": 8.575,
+     "end": 8.875
+    },
+    {
+     "w": "turn",
+     "start": 8.92,
+     "end": 9.135
+    },
+    {
+     "w": "to",
+     "start": 9.175,
+     "end": 9.235
+    },
+    {
+     "w": "the",
+     "start": 9.275,
+     "end": 9.355
+    },
+    {
+     "w": "previous",
+     "start": 9.395,
+     "end": 9.815
+    },
+    {
+     "w": "or",
+     "start": 9.875,
+     "end": 9.975
+    },
+    {
+     "w": "next",
+     "start": 10.055,
+     "end": 10.275
+    },
+    {
+     "w": "page.",
+     "start": 10.335,
+     "end": 10.655
+    },
+    {
+     "w": "Page",
+     "start": 11.42,
+     "end": 11.675
+    },
+    {
+     "w": "1",
+     "start": 11.775,
+     "end": 11.855
+    },
+    {
+     "w": "of",
+     "start": 11.895,
+     "end": 12.015
+    },
+    {
+     "w": "2",
+     "start": 12.055,
+     "end": 12.235
+    },
+    {
+     "w": "counts",
+     "start": 12.585,
+     "end": 12.895
+    },
+    {
+     "w": "only",
+     "start": 12.9,
+     "end": 13.235
+    },
+    {
+     "w": "this",
+     "start": 13.295,
+     "end": 13.455
+    },
+    {
+     "w": "answer's",
+     "start": 13.515,
+     "end": 13.935
+    },
+    {
+     "w": "pages.",
+     "start": 13.995,
+     "end": 14.515
+    }
+   ]
+  },
+  {
+   "id": "L03",
+   "scene": "tag",
+   "act": "1",
+   "text": "The question tag shows which question this page answers. Tap it to choose another. Rough work is not marked.",
+   "start": 15.21,
+   "end": 22.08,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "The",
+     "start": 15.25,
+     "end": 15.36
+    },
+    {
+     "w": "question",
+     "start": 15.385,
+     "end": 15.8
+    },
+    {
+     "w": "tag",
+     "start": 15.835,
+     "end": 16.14
+    },
+    {
+     "w": "shows",
+     "start": 16.2,
+     "end": 16.48
+    },
+    {
+     "w": "which",
+     "start": 16.54,
+     "end": 16.74
+    },
+    {
+     "w": "question",
+     "start": 16.775,
+     "end": 17.2
+    },
+    {
+     "w": "this",
+     "start": 17.24,
+     "end": 17.4
+    },
+    {
+     "w": "page",
+     "start": 17.45,
+     "end": 17.7
+    },
+    {
+     "w": "answers.",
+     "start": 17.78,
+     "end": 18.3
+    },
+    {
+     "w": "Tap",
+     "start": 18.98,
+     "end": 19.22
+    },
+    {
+     "w": "it",
+     "start": 19.26,
+     "end": 19.32
+    },
+    {
+     "w": "to",
+     "start": 19.38,
+     "end": 19.46
+    },
+    {
+     "w": "choose",
+     "start": 19.52,
+     "end": 19.72
+    },
+    {
+     "w": "another.",
+     "start": 19.78,
+     "end": 20.14
+    },
+    {
+     "w": "Rough",
+     "start": 20.59,
+     "end": 20.88
+    },
+    {
+     "w": "work",
+     "start": 20.915,
+     "end": 21.14
+    },
+    {
+     "w": "is",
+     "start": 21.2,
+     "end": 21.3
+    },
+    {
+     "w": "not",
+     "start": 21.36,
+     "end": 21.58
+    },
+    {
+     "w": "marked.",
+     "start": 21.58,
+     "end": 22.0
+    }
+   ]
+  },
+  {
+   "id": "L04",
+   "scene": "flag",
+   "act": "1",
+   "text": "The flag marks a page for review.",
+   "start": 22.68,
+   "end": 24.435,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "The",
+     "start": 22.725,
+     "end": 22.815
+    },
+    {
+     "w": "flag",
+     "start": 22.875,
+     "end": 23.095
+    },
+    {
+     "w": "marks",
+     "start": 23.155,
+     "end": 23.375
+    },
+    {
+     "w": "a",
+     "start": 23.415,
+     "end": 23.475
+    },
+    {
+     "w": "page",
+     "start": 23.535,
+     "end": 23.735
+    },
+    {
+     "w": "for",
+     "start": 23.805,
+     "end": 23.915
+    },
+    {
+     "w": "review.",
+     "start": 23.975,
+     "end": 24.335
+    }
+   ]
+  },
+  {
+   "id": "L05",
+   "scene": "add",
+   "act": "1",
+   "text": "Add page puts a new page at the end of this answer. If your exam offers more than two papers, the paper list opens.",
+   "start": 25.035,
+   "end": 32.88,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "Add",
+     "start": 25.06,
+     "end": 25.275
+    },
+    {
+     "w": "page",
+     "start": 25.345,
+     "end": 25.655
+    },
+    {
+     "w": "puts",
+     "start": 25.72,
+     "end": 25.875
+    },
+    {
+     "w": "a",
+     "start": 25.915,
+     "end": 25.955
+    },
+    {
+     "w": "new",
+     "start": 26.015,
+     "end": 26.135
+    },
+    {
+     "w": "page",
+     "start": 26.21,
+     "end": 26.615
+    },
+    {
+     "w": "at",
+     "start": 26.675,
+     "end": 26.755
+    },
+    {
+     "w": "the",
+     "start": 26.795,
+     "end": 26.915
+    },
+    {
+     "w": "end",
+     "start": 26.955,
+     "end": 27.115
+    },
+    {
+     "w": "of",
+     "start": 27.155,
+     "end": 27.235
+    },
+    {
+     "w": "this",
+     "start": 27.295,
+     "end": 27.435
+    },
+    {
+     "w": "answer.",
+     "start": 27.495,
+     "end": 27.895
+    },
+    {
+     "w": "If",
+     "start": 28.74,
+     "end": 28.875
+    },
+    {
+     "w": "your",
+     "start": 28.915,
+     "end": 28.995
+    },
+    {
+     "w": "exam",
+     "start": 29.054,
+     "end": 29.455
+    },
+    {
+     "w": "offers",
+     "start": 29.535,
+     "end": 29.795
+    },
+    {
+     "w": "more",
+     "start": 29.855,
+     "end": 30.055
+    },
+    {
+     "w": "than",
+     "start": 30.095,
+     "end": 30.235
+    },
+    {
+     "w": "two",
+     "start": 30.3,
+     "end": 30.435
+    },
+    {
+     "w": "papers,",
+     "start": 30.5,
+     "end": 30.955
+    },
+    {
+     "w": "the",
+     "start": 31.29,
+     "end": 31.415
+    },
+    {
+     "w": "paper",
+     "start": 31.465,
+     "end": 31.755
+    },
+    {
+     "w": "list",
+     "start": 31.815,
+     "end": 32.055
+    },
+    {
+     "w": "opens.",
+     "start": 32.245,
+     "end": 32.775
+    }
+   ]
+  },
+  {
+   "id": "L06",
+   "scene": "paper",
+   "act": "1",
+   "text": "Each page has its own paper. Tap the paper button to change it. Your writing stays put.",
+   "start": 33.48,
+   "end": 39.085,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "Each",
+     "start": 33.525,
+     "end": 33.745
+    },
+    {
+     "w": "page",
+     "start": 33.805,
+     "end": 34.045
+    },
+    {
+     "w": "has",
+     "start": 34.085,
+     "end": 34.205
+    },
+    {
+     "w": "its",
+     "start": 34.245,
+     "end": 34.385
+    },
+    {
+     "w": "own",
+     "start": 34.425,
+     "end": 34.605
+    },
+    {
+     "w": "paper.",
+     "start": 34.645,
+     "end": 34.985
+    },
+    {
+     "w": "Tap",
+     "start": 35.595,
+     "end": 35.805
+    },
+    {
+     "w": "the",
+     "start": 35.845,
+     "end": 35.925
+    },
+    {
+     "w": "paper",
+     "start": 35.965,
+     "end": 36.185
+    },
+    {
+     "w": "button",
+     "start": 36.245,
+     "end": 36.505
+    },
+    {
+     "w": "to",
+     "start": 36.545,
+     "end": 36.645
+    },
+    {
+     "w": "change",
+     "start": 36.685,
+     "end": 36.945
+    },
+    {
+     "w": "it.",
+     "start": 37.005,
+     "end": 37.145
+    },
+    {
+     "w": "Your",
+     "start": 37.725,
+     "end": 37.845
+    },
+    {
+     "w": "writing",
+     "start": 37.885,
+     "end": 38.265
+    },
+    {
+     "w": "stays",
+     "start": 38.38,
+     "end": 38.605
+    },
+    {
+     "w": "put.",
+     "start": 38.71,
+     "end": 38.985
+    }
+   ]
+  },
+  {
+   "id": "L07",
+   "scene": "exam",
+   "act": "1",
+   "text": "Your exam decides which papers you can pick. Its first paper is used for new pages.",
+   "start": 39.685,
+   "end": 44.99,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "Your",
+     "start": 39.73,
+     "end": 39.87
+    },
+    {
+     "w": "exam",
+     "start": 39.91,
+     "end": 40.31
+    },
+    {
+     "w": "decides",
+     "start": 40.37,
+     "end": 40.85
+    },
+    {
+     "w": "which",
+     "start": 40.91,
+     "end": 41.13
+    },
+    {
+     "w": "papers",
+     "start": 41.19,
+     "end": 41.53
+    },
+    {
+     "w": "you",
+     "start": 41.59,
+     "end": 41.65
+    },
+    {
+     "w": "can",
+     "start": 41.69,
+     "end": 41.83
+    },
+    {
+     "w": "pick.",
+     "start": 41.88,
+     "end": 42.11
+    },
+    {
+     "w": "Its",
+     "start": 42.71,
+     "end": 42.91
+    },
+    {
+     "w": "first",
+     "start": 42.97,
+     "end": 43.21
+    },
+    {
+     "w": "paper",
+     "start": 43.265,
+     "end": 43.53
+    },
+    {
+     "w": "is",
+     "start": 43.59,
+     "end": 43.709
+    },
+    {
+     "w": "used",
+     "start": 43.79,
+     "end": 43.99
+    },
+    {
+     "w": "for",
+     "start": 44.03,
+     "end": 44.13
+    },
+    {
+     "w": "new",
+     "start": 44.19,
+     "end": 44.31
+    },
+    {
+     "w": "pages.",
+     "start": 44.37,
+     "end": 44.89
+    }
+   ]
+  },
+  {
+   "id": "L08",
+   "scene": "types",
+   "act": "1",
+   "text": "Ruled, blank, graph five millimetre, graph one millimetre, isometric, polar, semi-log, log-log, dot grid, drawing sheet. Your exam may offer only some.",
+   "start": 45.59,
+   "end": 58.9,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "Ruled,",
+     "start": 45.62,
+     "end": 46.07
+    },
+    {
+     "w": "blank,",
+     "start": 46.37,
+     "end": 46.89
+    },
+    {
+     "w": "graph",
+     "start": 47.305,
+     "end": 47.65
+    },
+    {
+     "w": "five",
+     "start": 47.73,
+     "end": 47.97
+    },
+    {
+     "w": "millimetre,",
+     "start": 48.03,
+     "end": 48.57
+    },
+    {
+     "w": "graph",
+     "start": 48.99,
+     "end": 49.35
+    },
+    {
+     "w": "one",
+     "start": 49.365,
+     "end": 49.59
+    },
+    {
+     "w": "millimetre,",
+     "start": 49.649,
+     "end": 50.15
+    },
+    {
+     "w": "isometric,",
+     "start": 50.65,
+     "end": 51.41
+    },
+    {
+     "w": "polar,",
+     "start": 51.8,
+     "end": 52.19
+    },
+    {
+     "w": "semi-log,",
+     "start": 52.535,
+     "end": 53.29
+    },
+    {
+     "w": "log-log,",
+     "start": 53.61,
+     "end": 54.35
+    },
+    {
+     "w": "dot",
+     "start": 54.65,
+     "end": 55.01
+    },
+    {
+     "w": "grid,",
+     "start": 55.035,
+     "end": 55.39
+    },
+    {
+     "w": "drawing",
+     "start": 55.72,
+     "end": 56.11
+    },
+    {
+     "w": "sheet.",
+     "start": 56.19,
+     "end": 56.51
+    },
+    {
+     "w": "Your",
+     "start": 56.875,
+     "end": 56.99
+    },
+    {
+     "w": "exam",
+     "start": 57.03,
+     "end": 57.47
+    },
+    {
+     "w": "may",
+     "start": 57.53,
+     "end": 57.65
+    },
+    {
+     "w": "offer",
+     "start": 57.73,
+     "end": 57.99
+    },
+    {
+     "w": "only",
+     "start": 58.005,
+     "end": 58.39
+    },
+    {
+     "w": "some.",
+     "start": 58.47,
+     "end": 58.77
+    }
+   ]
+  },
+  {
+   "id": "L09",
+   "scene": "strike",
+   "act": "1",
+   "text": "To drop a page, tap Strike off page. Pages cannot be deleted. A struck page is crossed out and not marked.",
+   "start": 59.5,
+   "end": 66.575,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "To",
+     "start": 59.545,
+     "end": 59.615
+    },
+    {
+     "w": "drop",
+     "start": 59.675,
+     "end": 59.895
+    },
+    {
+     "w": "a",
+     "start": 59.935,
+     "end": 59.975
+    },
+    {
+     "w": "page,",
+     "start": 60.045,
+     "end": 60.375
+    },
+    {
+     "w": "tap",
+     "start": 60.785,
+     "end": 61.035
+    },
+    {
+     "w": "Strike",
+     "start": 61.155,
+     "end": 61.415
+    },
+    {
+     "w": "off",
+     "start": 61.475,
+     "end": 61.615
+    },
+    {
+     "w": "page.",
+     "start": 61.68,
+     "end": 61.995
+    },
+    {
+     "w": "Pages",
+     "start": 62.525,
+     "end": 62.935
+    },
+    {
+     "w": "cannot",
+     "start": 62.975,
+     "end": 63.255
+    },
+    {
+     "w": "be",
+     "start": 63.295,
+     "end": 63.395
+    },
+    {
+     "w": "deleted.",
+     "start": 63.415,
+     "end": 63.855
+    },
+    {
+     "w": "A",
+     "start": 64.225,
+     "end": 64.335
+    },
+    {
+     "w": "struck",
+     "start": 64.43,
+     "end": 64.655
+    },
+    {
+     "w": "page",
+     "start": 64.695,
+     "end": 64.915
+    },
+    {
+     "w": "is",
+     "start": 64.955,
+     "end": 65.055
+    },
+    {
+     "w": "crossed",
+     "start": 65.1,
+     "end": 65.415
+    },
+    {
+     "w": "out",
+     "start": 65.495,
+     "end": 65.715
+    },
+    {
+     "w": "and",
+     "start": 65.755,
+     "end": 65.875
+    },
+    {
+     "w": "not",
+     "start": 65.935,
+     "end": 66.155
+    },
+    {
+     "w": "marked.",
+     "start": 66.215,
+     "end": 66.495
+    }
+   ]
+  },
+  {
+   "id": "L10",
+   "scene": "restore",
+   "act": "1",
+   "text": "Your writing stays on it. Tap Restore page until time is up, and it is marked again.",
+   "start": 67.175,
+   "end": 72.36,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "Your",
+     "start": 67.225,
+     "end": 67.345
+    },
+    {
+     "w": "writing",
+     "start": 67.365,
+     "end": 67.725
+    },
+    {
+     "w": "stays",
+     "start": 67.735,
+     "end": 68.065
+    },
+    {
+     "w": "on",
+     "start": 68.125,
+     "end": 68.225
+    },
+    {
+     "w": "it.",
+     "start": 68.265,
+     "end": 68.425
+    },
+    {
+     "w": "Tap",
+     "start": 68.9,
+     "end": 69.125
+    },
+    {
+     "w": "Restore",
+     "start": 69.185,
+     "end": 69.525
+    },
+    {
+     "w": "page",
+     "start": 69.57,
+     "end": 69.845
+    },
+    {
+     "w": "until",
+     "start": 69.905,
+     "end": 70.125
+    },
+    {
+     "w": "time",
+     "start": 70.19,
+     "end": 70.445
+    },
+    {
+     "w": "is",
+     "start": 70.485,
+     "end": 70.605
+    },
+    {
+     "w": "up,",
+     "start": 70.685,
+     "end": 70.805
+    },
+    {
+     "w": "and",
+     "start": 71.13,
+     "end": 71.285
+    },
+    {
+     "w": "it",
+     "start": 71.345,
+     "end": 71.405
+    },
+    {
+     "w": "is",
+     "start": 71.465,
+     "end": 71.585
+    },
+    {
+     "w": "marked",
+     "start": 71.645,
+     "end": 71.885
+    },
+    {
+     "w": "again.",
+     "start": 71.945,
+     "end": 72.265
+    }
+   ]
+  },
+  {
+   "id": "L11",
+   "scene": "more",
+   "act": "1",
+   "text": "On a narrow bar, some buttons move into More.",
+   "start": 72.96,
+   "end": 75.69,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "On",
+     "start": 72.995,
+     "end": 73.12
+    },
+    {
+     "w": "a",
+     "start": 73.16,
+     "end": 73.22
+    },
+    {
+     "w": "narrow",
+     "start": 73.28,
+     "end": 73.58
+    },
+    {
+     "w": "bar,",
+     "start": 73.66,
+     "end": 73.88
+    },
+    {
+     "w": "some",
+     "start": 74.125,
+     "end": 74.42
+    },
+    {
+     "w": "buttons",
+     "start": 74.46,
+     "end": 74.8
+    },
+    {
+     "w": "move",
+     "start": 74.86,
+     "end": 75.02
+    },
+    {
+     "w": "into",
+     "start": 75.06,
+     "end": 75.26
+    },
+    {
+     "w": "More.",
+     "start": 75.32,
+     "end": 75.6
+    }
+   ]
+  },
+  {
+   "id": "L12",
+   "scene": "end",
+   "act": "1",
+   "text": "Remember: every page has its own paper, and a struck page is never deleted.",
+   "start": 76.29,
+   "end": 81.75,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "Remember:",
+     "start": 76.335,
+     "end": 76.87
+    },
+    {
+     "w": "every",
+     "start": 77.425,
+     "end": 77.73
+    },
+    {
+     "w": "page",
+     "start": 77.825,
+     "end": 78.09
+    },
+    {
+     "w": "has",
+     "start": 78.1,
+     "end": 78.27
+    },
+    {
+     "w": "its",
+     "start": 78.31,
+     "end": 78.45
+    },
+    {
+     "w": "own",
+     "start": 78.49,
+     "end": 78.67
+    },
+    {
+     "w": "paper,",
+     "start": 78.72,
+     "end": 79.07
+    },
+    {
+     "w": "and",
+     "start": 79.485,
+     "end": 79.63
+    },
+    {
+     "w": "a",
+     "start": 79.67,
+     "end": 79.73
+    },
+    {
+     "w": "struck",
+     "start": 79.84,
+     "end": 80.09
+    },
+    {
+     "w": "page",
+     "start": 80.14,
+     "end": 80.55
+    },
+    {
+     "w": "is",
+     "start": 80.575,
+     "end": 80.79
+    },
+    {
+     "w": "never",
+     "start": 80.89,
+     "end": 81.13
+    },
+    {
+     "w": "deleted.",
+     "start": 81.17,
+     "end": 81.67
+    }
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "intro",
+   "act": "1",
+   "start": 0.0,
+   "end": 5.45
+  },
+  {
+   "id": "bar",
+   "act": "1",
+   "start": 5.45,
+   "end": 14.95
+  },
+  {
+   "id": "tag",
+   "act": "1",
+   "start": 14.95,
+   "end": 22.425
+  },
+  {
+   "id": "flag",
+   "act": "1",
+   "start": 22.425,
+   "end": 24.76
+  },
+  {
+   "id": "add",
+   "act": "1",
+   "start": 24.76,
+   "end": 33.225
+  },
+  {
+   "id": "paper",
+   "act": "1",
+   "start": 33.225,
+   "end": 39.43
+  },
+  {
+   "id": "exam",
+   "act": "1",
+   "start": 39.43,
+   "end": 45.32
+  },
+  {
+   "id": "types",
+   "act": "1",
+   "start": 45.32,
+   "end": 59.245
+  },
+  {
+   "id": "strike",
+   "act": "1",
+   "start": 59.245,
+   "end": 66.925
+  },
+  {
+   "id": "restore",
+   "act": "1",
+   "start": 66.925,
+   "end": 72.695
+  },
+  {
+   "id": "more",
+   "act": "1",
+   "start": 72.695,
+   "end": 76.035
+  },
+  {
+   "id": "end",
+   "act": "1",
+   "start": 76.035,
+   "end": 86.75
+  }
+ ],
+ "acts": [
+  {
+   "id": "1",
+   "name": "",
+   "start": 0.0,
+   "end": 86.75
+  }
+ ]
+}

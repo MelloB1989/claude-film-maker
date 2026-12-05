@@ -1,0 +1,434 @@
+[
+ {
+  "file": "p3-01-pagebar",
+  "title": "Page bar (Focus layout)",
+  "state": "Exam tablet, Focus layout (Menu > Focus), Question 2, page 1 of 2 on ruled paper; nothing flagged. Page bar fully visible.",
+  "orientation": "landscape",
+  "controls": [
+   {
+    "name": "prev",
+    "at": [
+     420,
+     148
+    ],
+    "w": 110,
+    "h": 100
+   },
+   {
+    "name": "pageof",
+    "at": [
+     600,
+     148
+    ],
+    "w": 260,
+    "h": 100
+   },
+   {
+    "name": "next",
+    "at": [
+     780,
+     148
+    ],
+    "w": 110,
+    "h": 100
+   },
+   {
+    "name": "qprev",
+    "at": [
+     930,
+     148
+    ],
+    "w": 110,
+    "h": 100
+   },
+   {
+    "name": "qnext",
+    "at": [
+     1060,
+     148
+    ],
+    "w": 110,
+    "h": 100
+   },
+   {
+    "name": "tag",
+    "at": [
+     1330,
+     148
+    ],
+    "w": 330,
+    "h": 100
+   },
+   {
+    "name": "flag",
+    "at": [
+     1560,
+     148
+    ],
+    "w": 110,
+    "h": 100
+   },
+   {
+    "name": "paper",
+    "at": [
+     1670,
+     148
+    ],
+    "w": 110,
+    "h": 100
+   },
+   {
+    "name": "strike",
+    "at": [
+     1930,
+     148
+    ],
+    "w": 380,
+    "h": 100
+   },
+   {
+    "name": "add",
+    "at": [
+     2200,
+     148
+    ],
+    "w": 300,
+    "h": 100
+   },
+   {
+    "name": "zoom",
+    "at": [
+     2420,
+     148
+    ],
+    "w": 300,
+    "h": 100
+   }
+  ]
+ },
+ {
+  "file": "p3-02-question-picker",
+  "title": "Question picker",
+  "state": "As p3-01, then tap the 'Writing 2' question tag: 'Choose a question' sheet open, with 'Rough work (not marked)' and Close.",
+  "orientation": "landscape",
+  "controls": [
+   {
+    "name": "sheet",
+    "at": [
+     1280,
+     800
+    ],
+    "w": 900,
+    "h": 860
+   },
+   {
+    "name": "rough",
+    "at": [
+     1280,
+     1180
+    ],
+    "w": 700,
+    "h": 110
+   },
+   {
+    "name": "close",
+    "at": [
+     1280,
+     1300
+    ],
+    "w": 260,
+    "h": 100
+   }
+  ]
+ },
+ {
+  "file": "p3-03-flag-on",
+  "title": "Page flagged",
+  "state": "As p3-01, after tapping the flag: the flag icon filled and selected.",
+  "orientation": "landscape",
+  "controls": [
+   {
+    "name": "prev",
+    "at": [
+     420,
+     148
+    ],
+    "w": 110,
+    "h": 100
+   },
+   {
+    "name": "pageof",
+    "at": [
+     600,
+     148
+    ],
+    "w": 260,
+    "h": 100
+   },
+   {
+    "name": "next",
+    "at": [
+     780,
+     148
+    ],
+    "w": 110,
+    "h": 100
+   },
+   {
+    "name": "qprev",
+    "at": [
+     930,
+     148
+    ],
+    "w": 110,
+    "h": 100
+   },
+   {
+    "name": "qnext",
+    "at": [
+     1060,
+     148
+    ],
+    "w": 110,
+    "h": 100
+   },
+   {
+    "name": "tag",
+    "at": [
+     1330,
+     148
+    ],
+    "w": 330,
+    "h": 100
+   },
+   {
+    "name": "flag",
+    "at": [
+     1560,
+     148
+    ],
+    "w": 110,
+    "h": 100
+   },
+   {
+    "name": "paper",
+    "at": [
+     1670,
+     148
+    ],
+    "w": 110,
+    "h": 100
+   },
+   {
+    "name": "strike",
+    "at": [
+     1930,
+     148
+    ],
+    "w": 380,
+    "h": 100
+   },
+   {
+    "name": "add",
+    "at": [
+     2200,
+     148
+    ],
+    "w": 300,
+    "h": 100
+   },
+   {
+    "name": "zoom",
+    "at": [
+     2420,
+     148
+    ],
+    "w": 300,
+    "h": 100
+   }
+  ]
+ },
+ {
+  "file": "p3-04-add-paper-list",
+  "title": "Paper list after Add page",
+  "state": "Demo exam (lists 6 papers). Tap 'Add page': the new page is shown and the 'Paper for this page' list is open; the exam's first paper highlighted; graph note and Done visible.",
+  "orientation": "landscape",
+  "controls": [
+   {
+    "name": "add",
+    "at": [
+     2200,
+     148
+    ],
+    "w": 300,
+    "h": 100
+   },
+   {
+    "name": "sheet",
+    "at": [
+     1280,
+     800
+    ],
+    "w": 1000,
+    "h": 980
+   },
+   {
+    "name": "done",
+    "at": [
+     1280,
+     1330
+    ],
+    "w": 300,
+    "h": 100
+   }
+  ]
+ },
+ {
+  "file": "p3-05-paper-list-all",
+  "title": "Paper list, all ten papers",
+  "state": "A van session with ALL ten papers ticked (console: Papers students may use). Tap the paper button in the page bar: 'Paper for this page' with all ten thumbnails visible (scroll if needed, show all).",
+  "orientation": "landscape",
+  "controls": [
+   {
+    "name": "paper",
+    "at": [
+     1670,
+     148
+    ],
+    "w": 110,
+    "h": 100
+   },
+   {
+    "name": "sheet",
+    "at": [
+     1280,
+     800
+    ],
+    "w": 1000,
+    "h": 980
+   }
+  ]
+ },
+ {
+  "file": "p3-06-strike-dialog",
+  "title": "Strike off dialog",
+  "state": "As p3-01, tap 'Strike off page': the 'Strike off this page?' dialog with Cancel and Strike off page buttons.",
+  "orientation": "landscape",
+  "controls": [
+   {
+    "name": "strike",
+    "at": [
+     1930,
+     148
+    ],
+    "w": 380,
+    "h": 100
+   },
+   {
+    "name": "dialog",
+    "at": [
+     1280,
+     800
+    ],
+    "w": 900,
+    "h": 820
+   },
+   {
+    "name": "confirm",
+    "at": [
+     1500,
+     1070
+    ],
+    "w": 420,
+    "h": 110
+   }
+  ]
+ },
+ {
+  "file": "p3-07-struck-page",
+  "title": "Struck page",
+  "state": "After confirming the strike on a page with some handwriting on it: red cross over the page, 'Struck off: this page will not be marked.' banner, the bar's button now reads 'Restore page'.",
+  "orientation": "landscape",
+  "controls": [
+   {
+    "name": "restore",
+    "at": [
+     1930,
+     148
+    ],
+    "w": 380,
+    "h": 100
+   },
+   {
+    "name": "banner",
+    "at": [
+     1280,
+     420
+    ],
+    "w": 1500,
+    "h": 200
+   }
+  ]
+ },
+ {
+  "file": "p3-08-restore-dialog",
+  "title": "Restore dialog",
+  "state": "On the struck page tap 'Restore page': the 'Restore this page?' dialog with Cancel and Restore page.",
+  "orientation": "landscape",
+  "controls": [
+   {
+    "name": "restore",
+    "at": [
+     1930,
+     148
+    ],
+    "w": 380,
+    "h": 100
+   },
+   {
+    "name": "dialog",
+    "at": [
+     1280,
+     800
+    ],
+    "w": 900,
+    "h": 820
+   },
+   {
+    "name": "confirm",
+    "at": [
+     1500,
+     1070
+    ],
+    "w": 420,
+    "h": 110
+   }
+  ]
+ },
+ {
+  "file": "p3-09-more-panel",
+  "title": "Narrow bar: More panel",
+  "state": "Side layout with the paper pane open wide so the page bar is narrow (shows previous/next page, Page N of M, tag, Add page and a '...' More button). Tap More: the 'This page' panel open.",
+  "orientation": "landscape",
+  "controls": [
+   {
+    "name": "more",
+    "at": [
+     2400,
+     148
+    ],
+    "w": 110,
+    "h": 100
+   },
+   {
+    "name": "panel",
+    "at": [
+     2000,
+     820
+    ],
+    "w": 760,
+    "h": 860
+   }
+  ]
+ }
+]
