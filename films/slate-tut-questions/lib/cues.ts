@@ -9,7 +9,8 @@ type PenKey = [number, number, number, boolean] | [number, 'rest'];
 export function cuesFor(shots: ShotSpec[]): Record<string, SceneCues> {
   const out: Record<string, SceneCues> = {};
   for (const s of shots) {
-    const p = (s.params ?? {}) as { offset?: number; pen?: PenKey[]; labels?: { from?: number; text: string }[]; at?: number[] };
+    const lp = (s.params as { layers?: { params?: unknown }[] } | undefined)?.layers;
+    const p = ((lp?.[1]?.params ?? s.params) ?? {}) as { offset?: number; pen?: PenKey[]; labels?: { from?: number; text: string }[]; at?: number[] };
     const start = s.start!, end = s.end!;
     const base = start - (p.offset ?? 0); // scene time 0 on the film's clock
     out[s.id] = () => {

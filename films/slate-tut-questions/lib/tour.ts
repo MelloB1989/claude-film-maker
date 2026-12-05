@@ -5,6 +5,11 @@
 // says "eraser"), so a re-cut voice re-times the picture. Positions are the screenshot's pixels (2560 x 1600).
 // The sting fills the voice's lead-in; the end card fills its tail.
 import type { ShotSpec } from '@engine/film';
+import { Stack } from '@kit/stack';
+import { Hero3D } from '@kit/3d';
+
+/** The series' ground: a deep night with an indigo / periwinkle / plum mesh drifting slowly under everything. */
+export const mesh = (_intensity = 1) => ({ scene: () => import('../scenes/night'), params: {} });
 
 export type XY = [number, number];
 /** Seconds from the scene's start, or '@word' / '@two words' (+/- seconds: '@word+0.4'). */
@@ -31,7 +36,7 @@ const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 
 export function build(o: {
   vo: VO; n: number; title: string; scenes: SceneDir[]; shotFile: (key: string) => string;
-  recap: string[]; recapAt?: T[];
+  recap: string[]; recapAt?: T[]; emphasis?: string[];
 }) {
   const { vo } = o;
   /** Scene time (s from the scene's start) of a T. */
@@ -56,7 +61,10 @@ export function build(o: {
   // the voice starts after the lead-in: the sting plays over it
   const voiceStart = Math.min(...vo.lines.flatMap((l) => l.words.map((w) => w.start)));
   const stingEnd = Math.max(2.6, voiceStart - 0.3);
-  out.push({ id: 'sting', scene: () => import('../scenes/sting'), start: 0, end: stingEnd, params: { n: o.n, title: o.title, exit: 'fade', exitDur: 0.4 } });
+  out.push({
+    id: 'sting', scene: Stack, start: 0, end: stingEnd,
+    params: { layers: [mesh(0.9), { scene: Hero3D, params: { text: 'Slate', size: 230, weight: 800, reveal: 'rise', delay: 0.35, sweep: true, az: -6, camera: 'push', fstop: 4, exit: 'fade', exitDur: 0.4 } }, { scene: () => import('../scenes/sting'), params: { n: o.n, title: o.title } }] },
+  });
 
   let prevView: View = { ...WHOLE, zoom: 0.94 };
   let prevPen: [number, number, number, boolean] | [number, 'rest'] = [0, 'rest'];
@@ -81,19 +89,26 @@ export function build(o: {
     d.shots.forEach(([, key], k) => {
       const start = k === 0 ? sceneStart : span.start + starts[k]!;
       const end = k + 1 < d.shots.length ? span.start + starts[k + 1]! : d === o.scenes.at(-1) ? endStart : span.end;
+      if (d.id === 'intro') { // the chapter card: the film's title in extruded type
+        out.push({
+          id: 'intro', scene: Stack, start, end, transition: 'xfade',
+          params: { layers: [mesh(0.85), { scene: Hero3D, params: { text: o.title, size: 170, weight: 800, reveal: 'rise', delay: 0.3, sweep: true, az: -5, emphasis: o.emphasis ?? [], camera: 'push', fstop: 4, exit: 'fade', exitDur: 0.5 } }] },
+        });
+        return;
+      }
       out.push({
         id: k ? `${d.id}-${k + 1}` : d.id,
-        scene: () => import('../scenes/tablet'),
+        scene: Stack,
         start, end,
         transition: k === 0 ? 'xfade' : 'cut',
-        params: { src: `assets/shots/${o.shotFile(key)}.png`, offset: k === 0 ? sceneStart - span.start : starts[k], entry: 'none', ...scene },
+        params: { layers: [mesh(0.8), { scene: () => import('../scenes/tablet3d'), params: { src: `assets/shots/${o.shotFile(key)}.png`, offset: k === 0 ? sceneStart - span.start : starts[k], ...scene } }] },
       });
     });
   }
   const tail = vo.duration - endStart;
   out.push({
-    id: 'end', scene: () => import('../scenes/endcard'), start: endStart, end: vo.duration, transition: 'xfade',
-    params: { n: o.n, recap: o.recap, at: o.recap.map((_, i) => 0.7 + i * Math.min(0.9, (tail - 2.4) / Math.max(1, o.recap.length))) },
+    id: 'end', scene: Stack, start: endStart, end: vo.duration, transition: 'xfade',
+    params: { layers: [mesh(0.9), { scene: () => import('../scenes/endcard'), params: { n: o.n, recap: o.recap, at: o.recap.map((_, i) => 0.7 + i * Math.min(0.9, (tail - 2.4) / Math.max(1, o.recap.length))) } }] },
   });
   return { shots: out, stingEnd, endStart };
 }
