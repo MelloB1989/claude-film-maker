@@ -1,0 +1,76 @@
+{
+ "lines": [
+  {
+   "id": "L01",
+   "scene": "intro",
+   "text": "Here is graph paper, and the tools that come with it.",
+   "takes": 1
+  },
+  {
+   "id": "L02",
+   "scene": "switch",
+   "text": "Tap the paper button on the page bar and choose graph paper. Your exam must offer it.",
+   "takes": 1
+  },
+  {
+   "id": "L03",
+   "scene": "appear",
+   "text": "On graph paper, a Graph button appears between Shapes and Select in the tool rail.",
+   "takes": 1
+  },
+  {
+   "id": "L04",
+   "scene": "panel",
+   "text": "It offers Point, Axes, Line and Curve.",
+   "takes": 1
+  },
+  {
+   "id": "L05",
+   "scene": "point",
+   "text": "Point: tap where the point goes. It snaps to a grid crossing if one is close, and a small cross is drawn.",
+   "takes": 1
+  },
+  {
+   "id": "L06",
+   "scene": "axes",
+   "text": "Axes: press where the origin goes, drag a little, and lift. Slate draws x and y axes with arrows and ticks. You write the numbers.",
+   "takes": 1
+  },
+  {
+   "id": "L07",
+   "scene": "line",
+   "text": "Line: tap one point, then another. A straight line joins them.",
+   "takes": 1
+  },
+  {
+   "id": "L08",
+   "scene": "curve",
+   "text": "Curve: tap your crosses in order, then Done. All points, left to right, picks them all.",
+   "takes": 1
+  },
+  {
+   "id": "L09",
+   "scene": "what",
+   "text": "Slate does not number the axes, or fit a line for you.",
+   "takes": 1
+  },
+  {
+   "id": "L10",
+   "scene": "ink",
+   "text": "Everything is ordinary ink: undo, erase or select it.",
+   "takes": 1
+  },
+  {
+   "id": "L11",
+   "scene": "which",
+   "text": "Graph five millimetre, graph one millimetre, semi-log, log-log and dot grid have it. Isometric and polar do not.",
+   "takes": 1
+  },
+  {
+   "id": "L12",
+   "scene": "end",
+   "text": "Remember: pick graph paper first. Then Graph, and a tool. You write the numbers.",
+   "takes": 1
+  }
+ ]
+}

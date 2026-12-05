@@ -1,0 +1,1116 @@
+{
+ "duration": 83.26,
+ "lines": [
+  {
+   "id": "L01",
+   "scene": "intro",
+   "act": "1",
+   "text": "Here is graph paper, and the tools that come with it.",
+   "start": 3.2,
+   "end": 6.235,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "Here",
+     "start": 3.25,
+     "end": 3.395
+    },
+    {
+     "w": "is",
+     "start": 3.435,
+     "end": 3.555
+    },
+    {
+     "w": "graph",
+     "start": 3.595,
+     "end": 3.875
+    },
+    {
+     "w": "paper,",
+     "start": 3.935,
+     "end": 4.235
+    },
+    {
+     "w": "and",
+     "start": 4.77,
+     "end": 4.955
+    },
+    {
+     "w": "the",
+     "start": 4.995,
+     "end": 5.075
+    },
+    {
+     "w": "tools",
+     "start": 5.115,
+     "end": 5.395
+    },
+    {
+     "w": "that",
+     "start": 5.435,
+     "end": 5.555
+    },
+    {
+     "w": "come",
+     "start": 5.59,
+     "end": 5.755
+    },
+    {
+     "w": "with",
+     "start": 5.795,
+     "end": 5.895
+    },
+    {
+     "w": "it.",
+     "start": 5.955,
+     "end": 6.115
+    }
+   ]
+  },
+  {
+   "id": "L02",
+   "scene": "switch",
+   "act": "1",
+   "text": "Tap the paper button on the page bar and choose graph paper. Your exam must offer it.",
+   "start": 6.835,
+   "end": 11.865,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "Tap",
+     "start": 6.875,
+     "end": 7.125
+    },
+    {
+     "w": "the",
+     "start": 7.165,
+     "end": 7.245
+    },
+    {
+     "w": "paper",
+     "start": 7.285,
+     "end": 7.505
+    },
+    {
+     "w": "button",
+     "start": 7.545,
+     "end": 7.825
+    },
+    {
+     "w": "on",
+     "start": 7.865,
+     "end": 7.945
+    },
+    {
+     "w": "the",
+     "start": 7.985,
+     "end": 8.065
+    },
+    {
+     "w": "page",
+     "start": 8.105,
+     "end": 8.365
+    },
+    {
+     "w": "bar",
+     "start": 8.425,
+     "end": 8.645
+    },
+    {
+     "w": "and",
+     "start": 8.685,
+     "end": 8.805
+    },
+    {
+     "w": "choose",
+     "start": 8.865,
+     "end": 9.105
+    },
+    {
+     "w": "graph",
+     "start": 9.165,
+     "end": 9.465
+    },
+    {
+     "w": "paper.",
+     "start": 9.505,
+     "end": 9.865
+    },
+    {
+     "w": "Your",
+     "start": 10.455,
+     "end": 10.585
+    },
+    {
+     "w": "exam",
+     "start": 10.625,
+     "end": 11.045
+    },
+    {
+     "w": "must",
+     "start": 11.105,
+     "end": 11.285
+    },
+    {
+     "w": "offer",
+     "start": 11.365,
+     "end": 11.565
+    },
+    {
+     "w": "it.",
+     "start": 11.625,
+     "end": 11.785
+    }
+   ]
+  },
+  {
+   "id": "L03",
+   "scene": "appear",
+   "act": "1",
+   "text": "On graph paper, a Graph button appears between Shapes and Select in the tool rail.",
+   "start": 12.465,
+   "end": 17.53,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "On",
+     "start": 12.495,
+     "end": 12.645
+    },
+    {
+     "w": "graph",
+     "start": 12.705,
+     "end": 12.945
+    },
+    {
+     "w": "paper,",
+     "start": 13.005,
+     "end": 13.305
+    },
+    {
+     "w": "a",
+     "start": 13.71,
+     "end": 13.805
+    },
+    {
+     "w": "Graph",
+     "start": 13.865,
+     "end": 14.145
+    },
+    {
+     "w": "button",
+     "start": 14.18,
+     "end": 14.465
+    },
+    {
+     "w": "appears",
+     "start": 14.525,
+     "end": 14.885
+    },
+    {
+     "w": "between",
+     "start": 14.945,
+     "end": 15.265
+    },
+    {
+     "w": "Shapes",
+     "start": 15.345,
+     "end": 15.685
+    },
+    {
+     "w": "and",
+     "start": 15.725,
+     "end": 15.845
+    },
+    {
+     "w": "Select",
+     "start": 15.905,
+     "end": 16.285
+    },
+    {
+     "w": "in",
+     "start": 16.575,
+     "end": 16.685
+    },
+    {
+     "w": "the",
+     "start": 16.725,
+     "end": 16.825
+    },
+    {
+     "w": "tool",
+     "start": 16.865,
+     "end": 17.045
+    },
+    {
+     "w": "rail.",
+     "start": 17.125,
+     "end": 17.425
+    }
+   ]
+  },
+  {
+   "id": "L04",
+   "scene": "panel",
+   "act": "1",
+   "text": "It offers Point, Axes, Line and Curve.",
+   "start": 18.13,
+   "end": 20.44,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "It",
+     "start": 18.18,
+     "end": 18.3
+    },
+    {
+     "w": "offers",
+     "start": 18.38,
+     "end": 18.7
+    },
+    {
+     "w": "Point,",
+     "start": 18.79,
+     "end": 19.1
+    },
+    {
+     "w": "Axes,",
+     "start": 19.2,
+     "end": 19.52
+    },
+    {
+     "w": "Line",
+     "start": 19.62,
+     "end": 19.84
+    },
+    {
+     "w": "and",
+     "start": 19.88,
+     "end": 19.96
+    },
+    {
+     "w": "Curve.",
+     "start": 20.025,
+     "end": 20.36
+    }
+   ]
+  },
+  {
+   "id": "L05",
+   "scene": "point",
+   "act": "1",
+   "text": "Point: tap where the point goes. It snaps to a grid crossing if one is close, and a small cross is drawn.",
+   "start": 21.04,
+   "end": 28.545,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "Point:",
+     "start": 21.08,
+     "end": 21.48
+    },
+    {
+     "w": "tap",
+     "start": 22.115,
+     "end": 22.38
+    },
+    {
+     "w": "where",
+     "start": 22.42,
+     "end": 22.54
+    },
+    {
+     "w": "the",
+     "start": 22.58,
+     "end": 22.68
+    },
+    {
+     "w": "point",
+     "start": 22.72,
+     "end": 23.0
+    },
+    {
+     "w": "goes.",
+     "start": 23.1,
+     "end": 23.44
+    },
+    {
+     "w": "It",
+     "start": 24.085,
+     "end": 24.22
+    },
+    {
+     "w": "snaps",
+     "start": 24.34,
+     "end": 24.64
+    },
+    {
+     "w": "to",
+     "start": 24.68,
+     "end": 24.76
+    },
+    {
+     "w": "a",
+     "start": 24.8,
+     "end": 24.84
+    },
+    {
+     "w": "grid",
+     "start": 24.895,
+     "end": 25.1
+    },
+    {
+     "w": "crossing",
+     "start": 25.165,
+     "end": 25.58
+    },
+    {
+     "w": "if",
+     "start": 25.64,
+     "end": 25.74
+    },
+    {
+     "w": "one",
+     "start": 25.8,
+     "end": 25.92
+    },
+    {
+     "w": "is",
+     "start": 25.96,
+     "end": 26.08
+    },
+    {
+     "w": "close,",
+     "start": 26.12,
+     "end": 26.48
+    },
+    {
+     "w": "and",
+     "start": 26.975,
+     "end": 27.12
+    },
+    {
+     "w": "a",
+     "start": 27.16,
+     "end": 27.22
+    },
+    {
+     "w": "small",
+     "start": 27.33,
+     "end": 27.56
+    },
+    {
+     "w": "cross",
+     "start": 27.61,
+     "end": 27.88
+    },
+    {
+     "w": "is",
+     "start": 27.94,
+     "end": 28.04
+    },
+    {
+     "w": "drawn.",
+     "start": 28.08,
+     "end": 28.42
+    }
+   ]
+  },
+  {
+   "id": "L06",
+   "scene": "axes",
+   "act": "1",
+   "text": "Axes: press where the origin goes, drag a little, and lift. Slate draws x and y axes with arrows and ticks. You write the numbers.",
+   "start": 29.145,
+   "end": 40.32,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "Axes:",
+     "start": 29.16,
+     "end": 29.705
+    },
+    {
+     "w": "press",
+     "start": 30.185,
+     "end": 30.485
+    },
+    {
+     "w": "where",
+     "start": 30.525,
+     "end": 30.645
+    },
+    {
+     "w": "the",
+     "start": 30.685,
+     "end": 30.785
+    },
+    {
+     "w": "origin",
+     "start": 30.795,
+     "end": 31.265
+    },
+    {
+     "w": "goes,",
+     "start": 31.325,
+     "end": 31.645
+    },
+    {
+     "w": "drag",
+     "start": 31.945,
+     "end": 32.305
+    },
+    {
+     "w": "a",
+     "start": 32.345,
+     "end": 32.365
+    },
+    {
+     "w": "little,",
+     "start": 32.425,
+     "end": 32.685
+    },
+    {
+     "w": "and",
+     "start": 33.035,
+     "end": 33.285
+    },
+    {
+     "w": "lift.",
+     "start": 33.345,
+     "end": 33.665
+    },
+    {
+     "w": "Slate",
+     "start": 34.36,
+     "end": 34.765
+    },
+    {
+     "w": "draws",
+     "start": 34.825,
+     "end": 35.185
+    },
+    {
+     "w": "x",
+     "start": 35.2,
+     "end": 35.605
+    },
+    {
+     "w": "and",
+     "start": 35.665,
+     "end": 35.805
+    },
+    {
+     "w": "y",
+     "start": 35.965,
+     "end": 36.045
+    },
+    {
+     "w": "axes",
+     "start": 36.125,
+     "end": 36.605
+    },
+    {
+     "w": "with",
+     "start": 36.895,
+     "end": 37.165
+    },
+    {
+     "w": "arrows",
+     "start": 37.19,
+     "end": 37.605
+    },
+    {
+     "w": "and",
+     "start": 37.665,
+     "end": 37.805
+    },
+    {
+     "w": "ticks.",
+     "start": 37.835,
+     "end": 38.265
+    },
+    {
+     "w": "You",
+     "start": 39.105,
+     "end": 39.245
+    },
+    {
+     "w": "write",
+     "start": 39.265,
+     "end": 39.525
+    },
+    {
+     "w": "the",
+     "start": 39.565,
+     "end": 39.645
+    },
+    {
+     "w": "numbers.",
+     "start": 39.705,
+     "end": 40.225
+    }
+   ]
+  },
+  {
+   "id": "L07",
+   "scene": "line",
+   "act": "1",
+   "text": "Line: tap one point, then another. A straight line joins them.",
+   "start": 40.92,
+   "end": 46.605,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "Line:",
+     "start": 40.945,
+     "end": 41.36
+    },
+    {
+     "w": "tap",
+     "start": 41.935,
+     "end": 42.26
+    },
+    {
+     "w": "one",
+     "start": 42.34,
+     "end": 42.52
+    },
+    {
+     "w": "point,",
+     "start": 42.57,
+     "end": 42.96
+    },
+    {
+     "w": "then",
+     "start": 43.41,
+     "end": 43.84
+    },
+    {
+     "w": "another.",
+     "start": 43.865,
+     "end": 44.34
+    },
+    {
+     "w": "A",
+     "start": 44.98,
+     "end": 45.08
+    },
+    {
+     "w": "straight",
+     "start": 45.185,
+     "end": 45.46
+    },
+    {
+     "w": "line",
+     "start": 45.47,
+     "end": 45.82
+    },
+    {
+     "w": "joins",
+     "start": 45.9,
+     "end": 46.2
+    },
+    {
+     "w": "them.",
+     "start": 46.26,
+     "end": 46.5
+    }
+   ]
+  },
+  {
+   "id": "L08",
+   "scene": "curve",
+   "act": "1",
+   "text": "Curve: tap your crosses in order, then Done. All points, left to right, picks them all.",
+   "start": 47.205,
+   "end": 53.31,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "Curve:",
+     "start": 47.245,
+     "end": 47.61
+    },
+    {
+     "w": "tap",
+     "start": 48.08,
+     "end": 48.31
+    },
+    {
+     "w": "your",
+     "start": 48.325,
+     "end": 48.47
+    },
+    {
+     "w": "crosses",
+     "start": 48.51,
+     "end": 48.89
+    },
+    {
+     "w": "in",
+     "start": 48.93,
+     "end": 49.03
+    },
+    {
+     "w": "order,",
+     "start": 49.09,
+     "end": 49.39
+    },
+    {
+     "w": "then",
+     "start": 49.745,
+     "end": 50.07
+    },
+    {
+     "w": "Done.",
+     "start": 50.13,
+     "end": 50.51
+    },
+    {
+     "w": "All",
+     "start": 50.83,
+     "end": 51.11
+    },
+    {
+     "w": "points,",
+     "start": 51.15,
+     "end": 51.55
+    },
+    {
+     "w": "left",
+     "start": 51.585,
+     "end": 51.87
+    },
+    {
+     "w": "to",
+     "start": 51.91,
+     "end": 51.99
+    },
+    {
+     "w": "right,",
+     "start": 52.07,
+     "end": 52.35
+    },
+    {
+     "w": "picks",
+     "start": 52.49,
+     "end": 52.71
+    },
+    {
+     "w": "them",
+     "start": 52.74,
+     "end": 52.91
+    },
+    {
+     "w": "all.",
+     "start": 53.01,
+     "end": 53.23
+    }
+   ]
+  },
+  {
+   "id": "L09",
+   "scene": "what",
+   "act": "1",
+   "text": "Slate does not number the axes, or fit a line for you.",
+   "start": 53.91,
+   "end": 57.32,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "Slate",
+     "start": 53.94,
+     "end": 54.33
+    },
+    {
+     "w": "does",
+     "start": 54.37,
+     "end": 54.55
+    },
+    {
+     "w": "not",
+     "start": 54.59,
+     "end": 54.79
+    },
+    {
+     "w": "number",
+     "start": 54.85,
+     "end": 55.07
+    },
+    {
+     "w": "the",
+     "start": 55.13,
+     "end": 55.21
+    },
+    {
+     "w": "axes,",
+     "start": 55.29,
+     "end": 55.73
+    },
+    {
+     "w": "or",
+     "start": 56.035,
+     "end": 56.29
+    },
+    {
+     "w": "fit",
+     "start": 56.33,
+     "end": 56.49
+    },
+    {
+     "w": "a",
+     "start": 56.53,
+     "end": 56.57
+    },
+    {
+     "w": "line",
+     "start": 56.61,
+     "end": 56.87
+    },
+    {
+     "w": "for",
+     "start": 56.94,
+     "end": 57.01
+    },
+    {
+     "w": "you.",
+     "start": 57.09,
+     "end": 57.23
+    }
+   ]
+  },
+  {
+   "id": "L10",
+   "scene": "ink",
+   "act": "1",
+   "text": "Everything is ordinary ink: undo, erase or select it.",
+   "start": 57.92,
+   "end": 62.22,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "Everything",
+     "start": 57.955,
+     "end": 58.42
+    },
+    {
+     "w": "is",
+     "start": 58.46,
+     "end": 58.56
+    },
+    {
+     "w": "ordinary",
+     "start": 58.6,
+     "end": 59.02
+    },
+    {
+     "w": "ink:",
+     "start": 59.03,
+     "end": 59.4
+    },
+    {
+     "w": "undo,",
+     "start": 60.0,
+     "end": 60.46
+    },
+    {
+     "w": "erase",
+     "start": 60.83,
+     "end": 61.4
+    },
+    {
+     "w": "or",
+     "start": 61.42,
+     "end": 61.56
+    },
+    {
+     "w": "select",
+     "start": 61.62,
+     "end": 61.939
+    },
+    {
+     "w": "it.",
+     "start": 62.0,
+     "end": 62.14
+    }
+   ]
+  },
+  {
+   "id": "L11",
+   "scene": "which",
+   "act": "1",
+   "text": "Graph five millimetre, graph one millimetre, semi-log, log-log and dot grid have it. Isometric and polar do not.",
+   "start": 62.82,
+   "end": 71.775,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "Graph",
+     "start": 62.86,
+     "end": 63.205
+    },
+    {
+     "w": "five",
+     "start": 63.28,
+     "end": 63.485
+    },
+    {
+     "w": "millimetre,",
+     "start": 63.545,
+     "end": 64.045
+    },
+    {
+     "w": "graph",
+     "start": 64.365,
+     "end": 64.705
+    },
+    {
+     "w": "one",
+     "start": 64.725,
+     "end": 64.885
+    },
+    {
+     "w": "millimetre,",
+     "start": 64.945,
+     "end": 65.425
+    },
+    {
+     "w": "semi-log,",
+     "start": 65.755,
+     "end": 66.505
+    },
+    {
+     "w": "log-log",
+     "start": 66.84,
+     "end": 67.485
+    },
+    {
+     "w": "and",
+     "start": 67.745,
+     "end": 67.965
+    },
+    {
+     "w": "dot",
+     "start": 68.035,
+     "end": 68.265
+    },
+    {
+     "w": "grid",
+     "start": 68.325,
+     "end": 68.605
+    },
+    {
+     "w": "have",
+     "start": 68.845,
+     "end": 69.085
+    },
+    {
+     "w": "it.",
+     "start": 69.145,
+     "end": 69.305
+    },
+    {
+     "w": "Isometric",
+     "start": 69.665,
+     "end": 70.325
+    },
+    {
+     "w": "and",
+     "start": 70.39,
+     "end": 70.585
+    },
+    {
+     "w": "polar",
+     "start": 70.675,
+     "end": 71.025
+    },
+    {
+     "w": "do",
+     "start": 71.18,
+     "end": 71.305
+    },
+    {
+     "w": "not.",
+     "start": 71.365,
+     "end": 71.665
+    }
+   ]
+  },
+  {
+   "id": "L12",
+   "scene": "end",
+   "act": "1",
+   "text": "Remember: pick graph paper first. Then Graph, and a tool. You write the numbers.",
+   "start": 72.375,
+   "end": 78.26,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "Remember:",
+     "start": 72.42,
+     "end": 72.895
+    },
+    {
+     "w": "pick",
+     "start": 73.405,
+     "end": 73.575
+    },
+    {
+     "w": "graph",
+     "start": 73.58,
+     "end": 73.995
+    },
+    {
+     "w": "paper",
+     "start": 74.055,
+     "end": 74.335
+    },
+    {
+     "w": "first.",
+     "start": 74.435,
+     "end": 74.775
+    },
+    {
+     "w": "Then",
+     "start": 75.095,
+     "end": 75.315
+    },
+    {
+     "w": "Graph,",
+     "start": 75.355,
+     "end": 75.675
+    },
+    {
+     "w": "and",
+     "start": 75.99,
+     "end": 76.135
+    },
+    {
+     "w": "a",
+     "start": 76.195,
+     "end": 76.255
+    },
+    {
+     "w": "tool.",
+     "start": 76.28,
+     "end": 76.595
+    },
+    {
+     "w": "You",
+     "start": 77.135,
+     "end": 77.275
+    },
+    {
+     "w": "write",
+     "start": 77.295,
+     "end": 77.515
+    },
+    {
+     "w": "the",
+     "start": 77.555,
+     "end": 77.615
+    },
+    {
+     "w": "numbers.",
+     "start": 77.675,
+     "end": 78.155
+    }
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "intro",
+   "act": "1",
+   "start": 0.0,
+   "end": 6.575
+  },
+  {
+   "id": "switch",
+   "act": "1",
+   "start": 6.575,
+   "end": 12.195
+  },
+  {
+   "id": "appear",
+   "act": "1",
+   "start": 12.195,
+   "end": 17.88
+  },
+  {
+   "id": "panel",
+   "act": "1",
+   "start": 17.88,
+   "end": 20.78
+  },
+  {
+   "id": "point",
+   "act": "1",
+   "start": 20.78,
+   "end": 28.86
+  },
+  {
+   "id": "axes",
+   "act": "1",
+   "start": 28.86,
+   "end": 40.645
+  },
+  {
+   "id": "line",
+   "act": "1",
+   "start": 40.645,
+   "end": 46.945
+  },
+  {
+   "id": "curve",
+   "act": "1",
+   "start": 46.945,
+   "end": 53.64
+  },
+  {
+   "id": "what",
+   "act": "1",
+   "start": 53.64,
+   "end": 57.655
+  },
+  {
+   "id": "ink",
+   "act": "1",
+   "start": 57.655,
+   "end": 62.56
+  },
+  {
+   "id": "which",
+   "act": "1",
+   "start": 62.56,
+   "end": 72.12
+  },
+  {
+   "id": "end",
+   "act": "1",
+   "start": 72.12,
+   "end": 83.26
+  }
+ ],
+ "acts": [
+  {
+   "id": "1",
+   "name": "",
+   "start": 0.0,
+   "end": 83.26
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+{
+  "id": "slate-tut-graph",
+  "title": "Slate guide 4: Graph paper",
+  "format": "landscape",
+  "fps": 30,
+  "theme": {
+    "extends": "midnight",
+    "bg": "#090C1C",
+    "bg2": "#121529",
+    "surface": "#161A2E",
+    "surface2": "#1B1F33",
+    "rule": "#272C44",
+    "ruleStrong": "#3b4163",
+    "fg": "#F7F8FA",
+    "fgDim": "#D2D5E0",
+    "fgFaint": "#8B8E9C",
+    "accent": "#8D9CF0",
+    "accentBright": "#AFBCFF",
+    "accentDim": "#2a3270",
+    "accent2": "#D184C6",
+    "accent2Bright": "#E3A6D8",
+    "accent2Dim": "#4a1d47"
+  },
+  "look": "clean",
+  "audio": {
+    "bpm": 80,
+    "mix": "audio/mix/mix.wav",
+    "analysis": "data/audio.json"
+  },
+  "vo": "data/vo.json",
+  "pipeline": {
+    "fonts": [
+      {
+        "src": "fonts/src/HankenGrotesk[wght].ttf",
+        "axes": {
+          "wght": 400
+        },
+        "out": "HankenGrotesk-400.ttf"
+      },
+      {
+        "src": "fonts/src/HankenGrotesk[wght].ttf",
+        "axes": {
+          "wght": 500
+        },
+        "out": "HankenGrotesk-500.ttf"
+      },
+      {
+        "src": "fonts/src/HankenGrotesk[wght].ttf",
+        "axes": {
+          "wght": 600
+        },
+        "out": "HankenGrotesk-600.ttf"
+      },
+      {
+        "src": "fonts/src/HankenGrotesk[wght].ttf",
+        "axes": {
+          "wght": 700
+        },
+        "out": "HankenGrotesk-700.ttf"
+      },
+      {
+        "src": "fonts/src/HankenGrotesk[wght].ttf",
+        "axes": {
+          "wght": 800
+        },
+        "out": "HankenGrotesk-800.ttf"
+      }
+    ],
+    "voice": {
+      "name": "Riya K. Rao (Indian English)",
+      "voice_id": "vYENaCJHl4vFKNDYPr8y",
+      "model": "eleven_multilingual_v2",
+      "speed": 0.95,
+      "settings": {
+        "stability": 0.6,
+        "similarity_boost": 0.75,
+        "style": 0.0,
+        "use_speaker_boost": true
+      },
+      "pace": {
+        "factor": 1.0
+      }
+    },
+    "mix": {
+      "lufs": -16.0,
+      "music_gain_db": -19.0
+    },
+    "sync": {
+      "duration": [
+        45,
+        92
+      ]
+    },
+    "music": {
+      "temp": {
+        "style": "cinematic",
+        "seed": 4,
+        "phrase": 8
+      },
+      "fade_out": 2.5
+    },
+    "sfx": {
+      "palette": "data/sfx_palette.json",
+      "backup": null
+    }
+  }
+}
