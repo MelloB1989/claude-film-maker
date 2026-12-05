@@ -1,0 +1,1271 @@
+{
+ "duration": 88.635,
+ "lines": [
+  {
+   "id": "L01",
+   "scene": "intro",
+   "act": "1",
+   "text": "Here is how you sign in, check your face, and start your exam.",
+   "start": 3.2,
+   "end": 7.095,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "Here",
+     "start": 3.245,
+     "end": 3.445
+    },
+    {
+     "w": "is",
+     "start": 3.485,
+     "end": 3.585
+    },
+    {
+     "w": "how",
+     "start": 3.645,
+     "end": 3.785
+    },
+    {
+     "w": "you",
+     "start": 3.825,
+     "end": 3.945
+    },
+    {
+     "w": "sign",
+     "start": 4.005,
+     "end": 4.245
+    },
+    {
+     "w": "in,",
+     "start": 4.285,
+     "end": 4.445
+    },
+    {
+     "w": "check",
+     "start": 4.795,
+     "end": 5.025
+    },
+    {
+     "w": "your",
+     "start": 5.065,
+     "end": 5.185
+    },
+    {
+     "w": "face,",
+     "start": 5.265,
+     "end": 5.545
+    },
+    {
+     "w": "and",
+     "start": 5.855,
+     "end": 6.005
+    },
+    {
+     "w": "start",
+     "start": 6.145,
+     "end": 6.345
+    },
+    {
+     "w": "your",
+     "start": 6.37,
+     "end": 6.485
+    },
+    {
+     "w": "exam.",
+     "start": 6.525,
+     "end": 6.985
+    }
+   ]
+  },
+  {
+   "id": "L02",
+   "scene": "signin",
+   "act": "1",
+   "text": "Sign in with your roll number. That is all Slate asks for. Then tap Continue. If sign-in has not opened, Slate counts down.",
+   "start": 7.695,
+   "end": 16.985,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "Sign",
+     "start": 7.705,
+     "end": 8.015
+    },
+    {
+     "w": "in",
+     "start": 8.055,
+     "end": 8.135
+    },
+    {
+     "w": "with",
+     "start": 8.175,
+     "end": 8.295
+    },
+    {
+     "w": "your",
+     "start": 8.335,
+     "end": 8.435
+    },
+    {
+     "w": "roll",
+     "start": 8.475,
+     "end": 8.655
+    },
+    {
+     "w": "number.",
+     "start": 8.695,
+     "end": 9.055
+    },
+    {
+     "w": "That",
+     "start": 9.52,
+     "end": 9.735
+    },
+    {
+     "w": "is",
+     "start": 9.775,
+     "end": 9.875
+    },
+    {
+     "w": "all",
+     "start": 9.935,
+     "end": 10.095
+    },
+    {
+     "w": "Slate",
+     "start": 10.155,
+     "end": 10.415
+    },
+    {
+     "w": "asks",
+     "start": 10.495,
+     "end": 10.775
+    },
+    {
+     "w": "for.",
+     "start": 10.815,
+     "end": 10.995
+    },
+    {
+     "w": "Then",
+     "start": 11.79,
+     "end": 12.095
+    },
+    {
+     "w": "tap",
+     "start": 12.155,
+     "end": 12.475
+    },
+    {
+     "w": "Continue.",
+     "start": 12.77,
+     "end": 13.295
+    },
+    {
+     "w": "If",
+     "start": 13.96,
+     "end": 14.115
+    },
+    {
+     "w": "sign-in",
+     "start": 14.175,
+     "end": 14.535
+    },
+    {
+     "w": "has",
+     "start": 14.595,
+     "end": 14.795
+    },
+    {
+     "w": "not",
+     "start": 14.835,
+     "end": 15.015
+    },
+    {
+     "w": "opened,",
+     "start": 15.095,
+     "end": 15.395
+    },
+    {
+     "w": "Slate",
+     "start": 15.7,
+     "end": 16.055
+    },
+    {
+     "w": "counts",
+     "start": 16.115,
+     "end": 16.455
+    },
+    {
+     "w": "down.",
+     "start": 16.485,
+     "end": 16.875
+    }
+   ]
+  },
+  {
+   "id": "L03",
+   "scene": "roll",
+   "act": "1",
+   "text": "Roll number not on the list? Check it and try again.",
+   "start": 17.585,
+   "end": 20.82,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "Roll",
+     "start": 17.625,
+     "end": 17.855
+    },
+    {
+     "w": "number",
+     "start": 17.935,
+     "end": 18.275
+    },
+    {
+     "w": "not",
+     "start": 18.435,
+     "end": 18.635
+    },
+    {
+     "w": "on",
+     "start": 18.675,
+     "end": 18.755
+    },
+    {
+     "w": "the",
+     "start": 18.795,
+     "end": 18.855
+    },
+    {
+     "w": "list?",
+     "start": 18.895,
+     "end": 19.215
+    },
+    {
+     "w": "Check",
+     "start": 19.54,
+     "end": 19.755
+    },
+    {
+     "w": "it",
+     "start": 19.795,
+     "end": 19.895
+    },
+    {
+     "w": "and",
+     "start": 19.935,
+     "end": 20.055
+    },
+    {
+     "w": "try",
+     "start": 20.115,
+     "end": 20.295
+    },
+    {
+     "w": "again.",
+     "start": 20.375,
+     "end": 20.715
+    }
+   ]
+  },
+  {
+   "id": "L04",
+   "scene": "face",
+   "act": "1",
+   "text": "Next, look at the front camera and keep your face in the oval. Slate tells you what to fix. Hold still for a second, and the photo is taken by itself.",
+   "start": 21.42,
+   "end": 31.06,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "Next,",
+     "start": 21.45,
+     "end": 21.86
+    },
+    {
+     "w": "look",
+     "start": 22.275,
+     "end": 22.44
+    },
+    {
+     "w": "at",
+     "start": 22.46,
+     "end": 22.52
+    },
+    {
+     "w": "the",
+     "start": 22.56,
+     "end": 22.64
+    },
+    {
+     "w": "front",
+     "start": 22.71,
+     "end": 22.9
+    },
+    {
+     "w": "camera",
+     "start": 22.96,
+     "end": 23.5
+    },
+    {
+     "w": "and",
+     "start": 23.54,
+     "end": 23.66
+    },
+    {
+     "w": "keep",
+     "start": 23.73,
+     "end": 23.94
+    },
+    {
+     "w": "your",
+     "start": 23.98,
+     "end": 24.12
+    },
+    {
+     "w": "face",
+     "start": 24.18,
+     "end": 24.4
+    },
+    {
+     "w": "in",
+     "start": 24.44,
+     "end": 24.52
+    },
+    {
+     "w": "the",
+     "start": 24.56,
+     "end": 24.64
+    },
+    {
+     "w": "oval.",
+     "start": 24.7,
+     "end": 25.0
+    },
+    {
+     "w": "Slate",
+     "start": 25.49,
+     "end": 25.88
+    },
+    {
+     "w": "tells",
+     "start": 25.94,
+     "end": 26.2
+    },
+    {
+     "w": "you",
+     "start": 26.26,
+     "end": 26.38
+    },
+    {
+     "w": "what",
+     "start": 26.42,
+     "end": 26.56
+    },
+    {
+     "w": "to",
+     "start": 26.6,
+     "end": 26.7
+    },
+    {
+     "w": "fix.",
+     "start": 26.76,
+     "end": 27.1
+    },
+    {
+     "w": "Hold",
+     "start": 27.545,
+     "end": 27.76
+    },
+    {
+     "w": "still",
+     "start": 27.885,
+     "end": 28.08
+    },
+    {
+     "w": "for",
+     "start": 28.14,
+     "end": 28.24
+    },
+    {
+     "w": "a",
+     "start": 28.28,
+     "end": 28.34
+    },
+    {
+     "w": "second,",
+     "start": 28.4,
+     "end": 28.82
+    },
+    {
+     "w": "and",
+     "start": 29.26,
+     "end": 29.38
+    },
+    {
+     "w": "the",
+     "start": 29.42,
+     "end": 29.5
+    },
+    {
+     "w": "photo",
+     "start": 29.539,
+     "end": 29.82
+    },
+    {
+     "w": "is",
+     "start": 29.88,
+     "end": 29.98
+    },
+    {
+     "w": "taken",
+     "start": 30.04,
+     "end": 30.28
+    },
+    {
+     "w": "by",
+     "start": 30.34,
+     "end": 30.46
+    },
+    {
+     "w": "itself.",
+     "start": 30.5,
+     "end": 30.98
+    }
+   ]
+  },
+  {
+   "id": "L05",
+   "scene": "blink",
+   "act": "1",
+   "text": "It may ask you to blink slowly, or turn your head.",
+   "start": 31.66,
+   "end": 34.735,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "It",
+     "start": 31.705,
+     "end": 31.835
+    },
+    {
+     "w": "may",
+     "start": 31.875,
+     "end": 31.995
+    },
+    {
+     "w": "ask",
+     "start": 32.075,
+     "end": 32.275
+    },
+    {
+     "w": "you",
+     "start": 32.315,
+     "end": 32.415
+    },
+    {
+     "w": "to",
+     "start": 32.475,
+     "end": 32.555
+    },
+    {
+     "w": "blink",
+     "start": 32.615,
+     "end": 32.855
+    },
+    {
+     "w": "slowly,",
+     "start": 32.96,
+     "end": 33.315
+    },
+    {
+     "w": "or",
+     "start": 33.835,
+     "end": 33.935
+    },
+    {
+     "w": "turn",
+     "start": 34.015,
+     "end": 34.215
+    },
+    {
+     "w": "your",
+     "start": 34.255,
+     "end": 34.335
+    },
+    {
+     "w": "head.",
+     "start": 34.395,
+     "end": 34.635
+    }
+   ]
+  },
+  {
+   "id": "L06",
+   "scene": "trouble",
+   "act": "1",
+   "text": "If the photo does not match, Slate shows your tries left, and looks again. If the camera has trouble, tap Call my invigilator, or raise your hand.",
+   "start": 35.335,
+   "end": 44.67,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "If",
+     "start": 35.385,
+     "end": 35.505
+    },
+    {
+     "w": "the",
+     "start": 35.565,
+     "end": 35.645
+    },
+    {
+     "w": "photo",
+     "start": 35.685,
+     "end": 35.965
+    },
+    {
+     "w": "does",
+     "start": 36.045,
+     "end": 36.225
+    },
+    {
+     "w": "not",
+     "start": 36.265,
+     "end": 36.445
+    },
+    {
+     "w": "match,",
+     "start": 36.505,
+     "end": 36.745
+    },
+    {
+     "w": "Slate",
+     "start": 37.05,
+     "end": 37.385
+    },
+    {
+     "w": "shows",
+     "start": 37.445,
+     "end": 37.705
+    },
+    {
+     "w": "your",
+     "start": 37.745,
+     "end": 37.865
+    },
+    {
+     "w": "tries",
+     "start": 37.89,
+     "end": 38.225
+    },
+    {
+     "w": "left,",
+     "start": 38.305,
+     "end": 38.565
+    },
+    {
+     "w": "and",
+     "start": 38.82,
+     "end": 39.105
+    },
+    {
+     "w": "looks",
+     "start": 39.165,
+     "end": 39.365
+    },
+    {
+     "w": "again.",
+     "start": 39.425,
+     "end": 39.765
+    },
+    {
+     "w": "If",
+     "start": 40.345,
+     "end": 40.465
+    },
+    {
+     "w": "the",
+     "start": 40.505,
+     "end": 40.585
+    },
+    {
+     "w": "camera",
+     "start": 40.645,
+     "end": 40.965
+    },
+    {
+     "w": "has",
+     "start": 41.025,
+     "end": 41.205
+    },
+    {
+     "w": "trouble,",
+     "start": 41.245,
+     "end": 41.565
+    },
+    {
+     "w": "tap",
+     "start": 41.97,
+     "end": 42.205
+    },
+    {
+     "w": "Call",
+     "start": 42.29,
+     "end": 42.485
+    },
+    {
+     "w": "my",
+     "start": 42.545,
+     "end": 42.665
+    },
+    {
+     "w": "invigilator,",
+     "start": 42.725,
+     "end": 43.385
+    },
+    {
+     "w": "or",
+     "start": 43.56,
+     "end": 43.705
+    },
+    {
+     "w": "raise",
+     "start": 43.785,
+     "end": 44.025
+    },
+    {
+     "w": "your",
+     "start": 44.065,
+     "end": 44.165
+    },
+    {
+     "w": "hand.",
+     "start": 44.225,
+     "end": 44.565
+    }
+   ]
+  },
+  {
+   "id": "L07",
+   "scene": "lobby",
+   "act": "1",
+   "text": "In the lobby, check your name, hall, room and seat. Not you? Tap Not you, sign out.",
+   "start": 45.27,
+   "end": 51.31,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "In",
+     "start": 45.315,
+     "end": 45.425
+    },
+    {
+     "w": "the",
+     "start": 45.465,
+     "end": 45.525
+    },
+    {
+     "w": "lobby,",
+     "start": 45.565,
+     "end": 45.885
+    },
+    {
+     "w": "check",
+     "start": 46.27,
+     "end": 46.465
+    },
+    {
+     "w": "your",
+     "start": 46.505,
+     "end": 46.565
+    },
+    {
+     "w": "name,",
+     "start": 46.625,
+     "end": 46.865
+    },
+    {
+     "w": "hall,",
+     "start": 47.11,
+     "end": 47.425
+    },
+    {
+     "w": "room",
+     "start": 47.615,
+     "end": 47.845
+    },
+    {
+     "w": "and",
+     "start": 47.865,
+     "end": 47.985
+    },
+    {
+     "w": "seat.",
+     "start": 48.065,
+     "end": 48.345
+    },
+    {
+     "w": "Not",
+     "start": 48.67,
+     "end": 48.865
+    },
+    {
+     "w": "you?",
+     "start": 48.965,
+     "end": 49.105
+    },
+    {
+     "w": "Tap",
+     "start": 49.635,
+     "end": 49.845
+    },
+    {
+     "w": "Not",
+     "start": 49.885,
+     "end": 50.045
+    },
+    {
+     "w": "you,",
+     "start": 50.125,
+     "end": 50.245
+    },
+    {
+     "w": "sign",
+     "start": 50.525,
+     "end": 50.905
+    },
+    {
+     "w": "out.",
+     "start": 50.985,
+     "end": 51.205
+    }
+   ]
+  },
+  {
+   "id": "L08",
+   "scene": "pen",
+   "act": "1",
+   "text": "Check your pen: write your name until Pen working appears. Your palm can rest on the screen. Left-handed moves the tools left.",
+   "start": 51.91,
+   "end": 60.235,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "Check",
+     "start": 51.955,
+     "end": 52.14
+    },
+    {
+     "w": "your",
+     "start": 52.18,
+     "end": 52.26
+    },
+    {
+     "w": "pen:",
+     "start": 52.31,
+     "end": 52.58
+    },
+    {
+     "w": "write",
+     "start": 53.075,
+     "end": 53.38
+    },
+    {
+     "w": "your",
+     "start": 53.42,
+     "end": 53.52
+    },
+    {
+     "w": "name",
+     "start": 53.58,
+     "end": 53.82
+    },
+    {
+     "w": "until",
+     "start": 53.86,
+     "end": 54.08
+    },
+    {
+     "w": "Pen",
+     "start": 54.18,
+     "end": 54.38
+    },
+    {
+     "w": "working",
+     "start": 54.48,
+     "end": 54.78
+    },
+    {
+     "w": "appears.",
+     "start": 54.82,
+     "end": 55.28
+    },
+    {
+     "w": "Your",
+     "start": 55.955,
+     "end": 56.1
+    },
+    {
+     "w": "palm",
+     "start": 56.16,
+     "end": 56.38
+    },
+    {
+     "w": "can",
+     "start": 56.415,
+     "end": 56.58
+    },
+    {
+     "w": "rest",
+     "start": 56.62,
+     "end": 56.86
+    },
+    {
+     "w": "on",
+     "start": 56.92,
+     "end": 56.98
+    },
+    {
+     "w": "the",
+     "start": 57.02,
+     "end": 57.1
+    },
+    {
+     "w": "screen.",
+     "start": 57.16,
+     "end": 57.56
+    },
+    {
+     "w": "Left-handed",
+     "start": 58.19,
+     "end": 58.86
+    },
+    {
+     "w": "moves",
+     "start": 58.94,
+     "end": 59.24
+    },
+    {
+     "w": "the",
+     "start": 59.28,
+     "end": 59.38
+    },
+    {
+     "w": "tools",
+     "start": 59.42,
+     "end": 59.74
+    },
+    {
+     "w": "left.",
+     "start": 59.8,
+     "end": 60.14
+    }
+   ]
+  },
+  {
+   "id": "L09",
+   "scene": "info",
+   "act": "1",
+   "text": "Tablet info shows your Wi-Fi, battery and pen.",
+   "start": 60.835,
+   "end": 63.705,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "Tablet",
+     "start": 60.875,
+     "end": 61.21
+    },
+    {
+     "w": "info",
+     "start": 61.27,
+     "end": 61.59
+    },
+    {
+     "w": "shows",
+     "start": 61.67,
+     "end": 61.89
+    },
+    {
+     "w": "your",
+     "start": 61.93,
+     "end": 62.03
+    },
+    {
+     "w": "Wi-Fi,",
+     "start": 62.07,
+     "end": 62.55
+    },
+    {
+     "w": "battery",
+     "start": 62.675,
+     "end": 63.09
+    },
+    {
+     "w": "and",
+     "start": 63.13,
+     "end": 63.25
+    },
+    {
+     "w": "pen.",
+     "start": 63.325,
+     "end": 63.59
+    }
+   ]
+  },
+  {
+   "id": "L10",
+   "scene": "wait",
+   "act": "1",
+   "text": "Then wait. Nobody taps Start. The paper opens on every tablet at once. Until then, you can practise with the tutorial.",
+   "start": 64.305,
+   "end": 72.95,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "Then",
+     "start": 64.345,
+     "end": 64.585
+    },
+    {
+     "w": "wait.",
+     "start": 64.625,
+     "end": 64.885
+    },
+    {
+     "w": "Nobody",
+     "start": 65.415,
+     "end": 65.885
+    },
+    {
+     "w": "taps",
+     "start": 65.945,
+     "end": 66.205
+    },
+    {
+     "w": "Start.",
+     "start": 66.315,
+     "end": 66.625
+    },
+    {
+     "w": "The",
+     "start": 67.195,
+     "end": 67.305
+    },
+    {
+     "w": "paper",
+     "start": 67.345,
+     "end": 67.625
+    },
+    {
+     "w": "opens",
+     "start": 67.635,
+     "end": 68.025
+    },
+    {
+     "w": "on",
+     "start": 68.065,
+     "end": 68.265
+    },
+    {
+     "w": "every",
+     "start": 68.28,
+     "end": 68.585
+    },
+    {
+     "w": "tablet",
+     "start": 68.65,
+     "end": 69.065
+    },
+    {
+     "w": "at",
+     "start": 69.2,
+     "end": 69.245
+    },
+    {
+     "w": "once.",
+     "start": 69.305,
+     "end": 69.605
+    },
+    {
+     "w": "Until",
+     "start": 70.135,
+     "end": 70.465
+    },
+    {
+     "w": "then,",
+     "start": 70.525,
+     "end": 70.745
+    },
+    {
+     "w": "you",
+     "start": 71.145,
+     "end": 71.265
+    },
+    {
+     "w": "can",
+     "start": 71.285,
+     "end": 71.445
+    },
+    {
+     "w": "practise",
+     "start": 71.485,
+     "end": 71.925
+    },
+    {
+     "w": "with",
+     "start": 71.965,
+     "end": 72.065
+    },
+    {
+     "w": "the",
+     "start": 72.105,
+     "end": 72.185
+    },
+    {
+     "w": "tutorial.",
+     "start": 72.225,
+     "end": 72.845
+    }
+   ]
+  },
+  {
+   "id": "L11",
+   "scene": "late",
+   "act": "1",
+   "text": "If your paper opens late, the end time does not move.",
+   "start": 73.55,
+   "end": 76.54,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "If",
+     "start": 73.6,
+     "end": 73.72
+    },
+    {
+     "w": "your",
+     "start": 73.76,
+     "end": 73.86
+    },
+    {
+     "w": "paper",
+     "start": 73.945,
+     "end": 74.28
+    },
+    {
+     "w": "opens",
+     "start": 74.36,
+     "end": 74.64
+    },
+    {
+     "w": "late,",
+     "start": 74.72,
+     "end": 74.92
+    },
+    {
+     "w": "the",
+     "start": 74.935,
+     "end": 75.08
+    },
+    {
+     "w": "end",
+     "start": 75.14,
+     "end": 75.3
+    },
+    {
+     "w": "time",
+     "start": 75.32,
+     "end": 75.6
+    },
+    {
+     "w": "does",
+     "start": 75.66,
+     "end": 75.82
+    },
+    {
+     "w": "not",
+     "start": 75.88,
+     "end": 76.1
+    },
+    {
+     "w": "move.",
+     "start": 76.1,
+     "end": 76.46
+    }
+   ]
+  },
+  {
+   "id": "L12",
+   "scene": "end",
+   "act": "1",
+   "text": "Remember: roll number, then face. Nobody taps Start. Anything wrong? Raise your hand.",
+   "start": 77.14,
+   "end": 83.635,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "Remember:",
+     "start": 77.185,
+     "end": 77.655
+    },
+    {
+     "w": "roll",
+     "start": 78.21,
+     "end": 78.435
+    },
+    {
+     "w": "number,",
+     "start": 78.515,
+     "end": 78.835
+    },
+    {
+     "w": "then",
+     "start": 79.22,
+     "end": 79.415
+    },
+    {
+     "w": "face.",
+     "start": 79.535,
+     "end": 79.875
+    },
+    {
+     "w": "Nobody",
+     "start": 80.245,
+     "end": 80.635
+    },
+    {
+     "w": "taps",
+     "start": 80.705,
+     "end": 80.975
+    },
+    {
+     "w": "Start.",
+     "start": 81.075,
+     "end": 81.375
+    },
+    {
+     "w": "Anything",
+     "start": 81.775,
+     "end": 82.115
+    },
+    {
+     "w": "wrong?",
+     "start": 82.155,
+     "end": 82.435
+    },
+    {
+     "w": "Raise",
+     "start": 82.73,
+     "end": 83.015
+    },
+    {
+     "w": "your",
+     "start": 83.055,
+     "end": 83.135
+    },
+    {
+     "w": "hand.",
+     "start": 83.195,
+     "end": 83.555
+    }
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "intro",
+   "act": "1",
+   "start": 0.0,
+   "end": 7.405
+  },
+  {
+   "id": "signin",
+   "act": "1",
+   "start": 7.405,
+   "end": 17.325
+  },
+  {
+   "id": "roll",
+   "act": "1",
+   "start": 17.325,
+   "end": 21.15
+  },
+  {
+   "id": "face",
+   "act": "1",
+   "start": 21.15,
+   "end": 31.405
+  },
+  {
+   "id": "blink",
+   "act": "1",
+   "start": 31.405,
+   "end": 35.085
+  },
+  {
+   "id": "trouble",
+   "act": "1",
+   "start": 35.085,
+   "end": 45.015
+  },
+  {
+   "id": "lobby",
+   "act": "1",
+   "start": 45.015,
+   "end": 51.655
+  },
+  {
+   "id": "pen",
+   "act": "1",
+   "start": 51.655,
+   "end": 60.575
+  },
+  {
+   "id": "info",
+   "act": "1",
+   "start": 60.575,
+   "end": 64.045
+  },
+  {
+   "id": "wait",
+   "act": "1",
+   "start": 64.045,
+   "end": 73.3
+  },
+  {
+   "id": "late",
+   "act": "1",
+   "start": 73.3,
+   "end": 76.885
+  },
+  {
+   "id": "end",
+   "act": "1",
+   "start": 76.885,
+   "end": 88.635
+  }
+ ],
+ "acts": [
+  {
+   "id": "1",
+   "name": "",
+   "start": 0.0,
+   "end": 88.635
+  }
+ ]
+}

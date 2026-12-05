@@ -1,0 +1,76 @@
+{
+ "lines": [
+  {
+   "id": "L01",
+   "scene": "intro",
+   "text": "Here is how you sign in, check your face, and start your exam.",
+   "takes": 1
+  },
+  {
+   "id": "L02",
+   "scene": "signin",
+   "text": "Sign in with your roll number. That is all Slate asks for. Then tap Continue. If sign-in has not opened, Slate counts down.",
+   "takes": 1
+  },
+  {
+   "id": "L03",
+   "scene": "roll",
+   "text": "Roll number not on the list? Check it and try again.",
+   "takes": 1
+  },
+  {
+   "id": "L04",
+   "scene": "face",
+   "text": "Next, look at the front camera and keep your face in the oval. Slate tells you what to fix. Hold still for a second, and the photo is taken by itself.",
+   "takes": 1
+  },
+  {
+   "id": "L05",
+   "scene": "blink",
+   "text": "It may ask you to blink slowly, or turn your head.",
+   "takes": 1
+  },
+  {
+   "id": "L06",
+   "scene": "trouble",
+   "text": "If the photo does not match, Slate shows your tries left, and looks again. If the camera has trouble, tap Call my invigilator, or raise your hand.",
+   "takes": 1
+  },
+  {
+   "id": "L07",
+   "scene": "lobby",
+   "text": "In the lobby, check your name, hall, room and seat. Not you? Tap Not you, sign out.",
+   "takes": 1
+  },
+  {
+   "id": "L08",
+   "scene": "pen",
+   "text": "Check your pen: write your name until Pen working appears. Your palm can rest on the screen. Left-handed moves the tools left.",
+   "takes": 1
+  },
+  {
+   "id": "L09",
+   "scene": "info",
+   "text": "Tablet info shows your Wi-Fi, battery and pen.",
+   "takes": 1
+  },
+  {
+   "id": "L10",
+   "scene": "wait",
+   "text": "Then wait. Nobody taps Start. The paper opens on every tablet at once. Until then, you can practise with the tutorial.",
+   "takes": 1
+  },
+  {
+   "id": "L11",
+   "scene": "late",
+   "text": "If your paper opens late, the end time does not move.",
+   "takes": 1
+  },
+  {
+   "id": "L12",
+   "scene": "end",
+   "text": "Remember: roll number, then face. Nobody taps Start. Anything wrong? Raise your hand.",
+   "takes": 1
+  }
+ ]
+}

@@ -1,0 +1,396 @@
+[
+ {
+  "file": "s1-01-signin",
+  "title": "Sign in (venue)",
+  "state": "Venue tablet (venue identity loaded, exam build). Sign-in screen, roll number empty. Shows 'Enter your roll number, then look at the camera to check in.', the Roll number field with 'e.g. HT-1001' and Continue. NOT the demo build (no Exam code).",
+  "orientation": "landscape",
+  "controls": [
+   {
+    "name": "card",
+    "at": [
+     2000,
+     760
+    ],
+    "w": 1000,
+    "h": 900
+   },
+   {
+    "name": "roll",
+    "at": [
+     2000,
+     660
+    ],
+    "w": 900,
+    "h": 150
+   },
+   {
+    "name": "continue",
+    "at": [
+     2000,
+     1000
+    ],
+    "w": 900,
+    "h": 130
+   }
+  ]
+ },
+ {
+  "file": "s1-02-signin-countdown",
+  "title": "Sign-in opens at ...",
+  "state": "Venue tablet, roll number typed and Continue tapped BEFORE the sign-in opening time: the blue banner 'Sign-in opens at 9:30 am / That's in M:SS. Stay seated - you can sign in then.' shown above the roll field.",
+  "orientation": "landscape",
+  "controls": [
+   {
+    "name": "banner",
+    "at": [
+     2000,
+     610
+    ],
+    "w": 900,
+    "h": 170
+   },
+   {
+    "name": "continue",
+    "at": [
+     2000,
+     1000
+    ],
+    "w": 900,
+    "h": 130
+   }
+  ]
+ },
+ {
+  "file": "s1-03-roll-error",
+  "title": "Roll number not on the list",
+  "state": "Venue tablet, type a roll number that is not on the exam list (e.g. ZZ-0000) and tap Continue: the red banner 'Couldn't sign you in / That roll number is not on this exam's list. Check it and try again.'",
+  "orientation": "landscape",
+  "controls": [
+   {
+    "name": "banner",
+    "at": [
+     2000,
+     610
+    ],
+    "w": 900,
+    "h": 190
+   },
+   {
+    "name": "roll",
+    "at": [
+     2000,
+     800
+    ],
+    "w": 900,
+    "h": 150
+   }
+  ]
+ },
+ {
+  "file": "03-face-check",
+  "title": "Face check (1 Dec shot)",
+  "state": "1 Dec shot kept: strings still match. (Dev build with a test face; re-shoot with the live camera if possible.)",
+  "orientation": "landscape",
+  "controls": [
+   {
+    "name": "oval",
+    "at": [
+     740,
+     860
+    ],
+    "w": 680,
+    "h": 680
+   },
+   {
+    "name": "hint",
+    "at": [
+     740,
+     495
+    ],
+    "w": 600,
+    "h": 100
+   }
+  ],
+  "real": true
+ },
+ {
+  "file": "s1-05-face-blink",
+  "title": "Face check: blink prompt",
+  "state": "Venue tablet, live camera, face in the oval. The hint line reads 'Now blink slowly, once' (liveness challenge on). Or the 'Hold still...' frame with the progress bar.",
+  "orientation": "landscape",
+  "controls": [
+   {
+    "name": "oval",
+    "at": [
+     740,
+     860
+    ],
+    "w": 680,
+    "h": 680
+   },
+   {
+    "name": "hint",
+    "at": [
+     1900,
+     800
+    ],
+    "w": 1100,
+    "h": 140
+   }
+  ]
+ },
+ {
+  "file": "s1-06-face-mismatch",
+  "title": "Face check: did not match",
+  "state": "Venue tablet, a different person faces the camera: the red caption 'That did not match your registered photo. 2 tries left.' under the hint.",
+  "orientation": "landscape",
+  "controls": [
+   {
+    "name": "oval",
+    "at": [
+     740,
+     860
+    ],
+    "w": 680,
+    "h": 680
+   },
+   {
+    "name": "caption",
+    "at": [
+     1900,
+     900
+    ],
+    "w": 1100,
+    "h": 140
+   }
+  ]
+ },
+ {
+  "file": "s1-07-face-trouble",
+  "title": "Face check: camera trouble",
+  "state": "Venue tablet, camera covered for 20 s: the banner 'Having trouble with the camera? / Ask your invigilator to let you in.' with Try again and Call my invigilator.",
+  "orientation": "landscape",
+  "controls": [
+   {
+    "name": "banner",
+    "at": [
+     1900,
+     1050
+    ],
+    "w": 1200,
+    "h": 200
+   },
+   {
+    "name": "call",
+    "at": [
+     2250,
+     1180
+    ],
+    "w": 420,
+    "h": 110
+   },
+   {
+    "name": "again",
+    "at": [
+     1700,
+     1180
+    ],
+    "w": 300,
+    "h": 110
+   }
+  ]
+ },
+ {
+  "file": "s1-08-lobby",
+  "title": "Venue lobby",
+  "state": "Venue tablet signed in and verified, before T0 (login opens at T0 minus buffer). The whole lobby: the name card with Hall / Room / Seat and 'Not you? Sign out', the 'Your paper opens at ...' heading, the countdown card, the Check your pen card. Header shows Tablet info.",
+  "orientation": "landscape",
+  "controls": [
+   {
+    "name": "who",
+    "at": [
+     360,
+     560
+    ],
+    "w": 520,
+    "h": 760
+   },
+   {
+    "name": "signout",
+    "at": [
+     360,
+     1010
+    ],
+    "w": 460,
+    "h": 100
+   },
+   {
+    "name": "seat",
+    "at": [
+     360,
+     820
+    ],
+    "w": 480,
+    "h": 200
+   },
+   {
+    "name": "tabletinfo",
+    "at": [
+     2300,
+     70
+    ],
+    "w": 300,
+    "h": 90
+   },
+   {
+    "name": "countdown",
+    "at": [
+     2170,
+     450
+    ],
+    "w": 660,
+    "h": 560
+   }
+  ]
+ },
+ {
+  "file": "s1-09-pen-working",
+  "title": "Lobby: pen check done",
+  "state": "Same lobby after writing a name in the pen pad: badge 'Pen working', the pad with blue handwriting, the Left-handed row below the text.",
+  "orientation": "landscape",
+  "controls": [
+   {
+    "name": "pad",
+    "at": [
+     2170,
+     1300
+    ],
+    "w": 620,
+    "h": 430
+   },
+   {
+    "name": "working",
+    "at": [
+     2400,
+     1040
+    ],
+    "w": 260,
+    "h": 80
+   },
+   {
+    "name": "lefty",
+    "at": [
+     2170,
+     1130
+    ],
+    "w": 620,
+    "h": 100
+   }
+  ]
+ },
+ {
+  "file": "s1-10-tablet-info",
+  "title": "Tablet info sheet",
+  "state": "Tap Tablet info in the lobby header: the side sheet open, showing Wi-Fi (network, signal), Exam server link, Battery, Pen Connected/Not connected.",
+  "orientation": "landscape",
+  "controls": [
+   {
+    "name": "sheet",
+    "at": [
+     2100,
+     800
+    ],
+    "w": 900,
+    "h": 1500
+   },
+   {
+    "name": "wifi",
+    "at": [
+     2100,
+     640
+    ],
+    "w": 860,
+    "h": 300
+   },
+   {
+    "name": "power",
+    "at": [
+     2100,
+     1260
+    ],
+    "w": 860,
+    "h": 300
+   },
+   {
+    "name": "close",
+    "at": [
+     2100,
+     1500
+    ],
+    "w": 300,
+    "h": 100
+   }
+  ]
+ },
+ {
+  "file": "s1-11-countdown",
+  "title": "Countdown and tutorial",
+  "state": "Venue lobby with more than 20 s to start: the 'Your exam starts in' card with the big H:MM:SS clock, 'The question paper opens on every tablet at the same moment.', and the buttons 'Practise with the tutorial' and 'Watch the 1-minute video'.",
+  "orientation": "landscape",
+  "controls": [
+   {
+    "name": "card",
+    "at": [
+     2170,
+     450
+    ],
+    "w": 660,
+    "h": 560
+   },
+   {
+    "name": "clock",
+    "at": [
+     2170,
+     420
+    ],
+    "w": 500,
+    "h": 150
+   },
+   {
+    "name": "tutorial",
+    "at": [
+     2170,
+     640
+    ],
+    "w": 560,
+    "h": 100
+   }
+  ]
+ },
+ {
+  "file": "s1-12-late-banner",
+  "title": "Late start banner",
+  "state": "Open the paper more than 60 s after the start time: the write screen with the blue banner 'Welcome - the exam has already started / It started at 9:30 am. Your time ends at 12:30 pm - the timer shows what you have. Tap to close.'",
+  "orientation": "landscape",
+  "controls": [
+   {
+    "name": "banner",
+    "at": [
+     1280,
+     330
+    ],
+    "w": 1400,
+    "h": 200
+   },
+   {
+    "name": "timer",
+    "at": [
+     1280,
+     70
+    ],
+    "w": 400,
+    "h": 100
+   }
+  ]
+ }
+]
