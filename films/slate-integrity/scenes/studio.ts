@@ -109,33 +109,11 @@ export default class Studio extends Scene3D {
     const src = this.p<string | undefined>('src', undefined);
     if (src) this.img = await loadImage(filmUrl(src));
     const kind = this.p<string>('kind', 'tablet');
-    if (kind !== 'hall') this.bokeh();
     if (kind === 'tablet') this.buildTablet();
     else if (kind === 'hall') this.buildHall();
     else if (kind === 'chain') this.buildChain();
     else this.buildBooklet();
     this.frame({ centre: [0, 0, 0], w: 2.2, h: 1.4 }, { az: 0, el: 0 });
-  }
-
-  /** Soft discs far behind the subject, in Slate's periwinkle and plum; the depth of field melts them. */
-  private bokeh() {
-    const cols = ['accent', 'accent2', 'accentBright'];
-    for (let i = 0; i < 26; i++) {
-      const r = (k: number) => {
-        const x = Math.sin((i + 1) * 12.9898 + k * 78.233) * 43758.5453;
-        return x - Math.floor(x);
-      };
-      const m = new THREE.SpriteMaterial({ map: this.disc, color: hex(cols[i % 3]!), transparent: true, opacity: 0.1 + 0.16 * r(1), blending: THREE.AdditiveBlending, depthWrite: false });
-      const s = new THREE.Sprite(this.own(m));
-      const z = -3 - 4 * r(2);
-      s.position.set((r(3) - 0.5) * 10, (r(4) - 0.5) * 5.5, z);
-      const size = 0.25 + 0.6 * r(5);
-      s.scale.set(size, size, 1);
-      s.userData.phase = r(6) * 6.28;
-      s.userData.home = s.position.clone();
-      this.root.add(s);
-      (this.parts[`bokeh${i}`] = s);
-    }
   }
 
   private graphite() {
@@ -694,17 +672,17 @@ export default class Studio extends Scene3D {
     } else if (kind === 'chain') {
       const pt = (o: THREE.Object3D, dx = 0, dy = 0) => this.toScreen(o.localToWorld(new THREE.Vector3(dx, dy, 0)));
       const [px, py] = this.toScreen(new THREE.Vector3(-0.65, -0.05, 0.1));
-      this.pill(c, 'paired', px, py + 40 * this.u, this.ap('paired', 0.5, 0.4), { size: 28 });
+      this.pill(c, 'paired', px, py + 44 * this.u, this.ap('paired', 0.5, 0.4), { size: 34 });
       const [sx, sy] = this.toScreen(new THREE.Vector3(0.72, -0.1, -0.2));
-      this.pill(c, 'signed in', sx, sy + 40 * this.u, this.ap('seat', 0.5, 0.4), { size: 28 });
+      this.pill(c, 'signed in', sx, sy + 44 * this.u, this.ap('seat', 0.5, 0.4), { size: 34 });
       const [qx, qy] = pt(this.parts.pen!, 0, 0.18);
-      this.pill(c, '“accidentally”', qx, qy - 40 * this.u, this.ap('accidentally', 0.4) * (1 - this.ap('wanders', 0.3)), { size: 32, italic: true });
+      this.pill(c, '“accidentally”', qx, qy - 40 * this.u, this.ap('accidentally', 0.4) * (1 - this.ap('wanders', 0.3)), { size: 36, italic: true });
       const [ex, ey] = pt(this.parts.seat!, 0, 0.32);
-      this.pill(c, 'Seat C-14', ex, ey, this.ap('seat', 0.5, 0.3), { size: 32, accent: true });
+      this.pill(c, 'Seat C-14', ex, ey, this.ap('seat', 0.5, 0.3), { size: 36, accent: true });
     } else if (kind === 'hall') {
       if (!this.p('phones', false) && this.ap('earbuds', 0.4) > 0) {
         const [x, y] = this.toScreen((this.parts.buds as THREE.Object3D).position.clone().add(new THREE.Vector3(0, 0.25, 0)));
-        this.pill(c, 'C4', x, y, this.ap('stay', 0.5), { size: 30, accent: true });
+        this.pill(c, 'C4', x, y, this.ap('stay', 0.5), { size: 36, accent: true });
       }
     }
     void glow;

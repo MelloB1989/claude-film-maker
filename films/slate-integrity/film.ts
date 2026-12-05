@@ -60,16 +60,17 @@ const ats = (at: (t: T) => number, o: Record<string, T>) => Object.fromEntries(O
 const times = (at: (t: T) => number, o: Record<string, unknown>) =>
   Object.fromEntries(Object.entries(o).map(([k, v]) => [k, (k === 'from' || k === 'to' || k === 'strike') && v !== undefined ? at(v as T) : v]));
 const keys = (at: (t: T) => number, ks: [T, V3, V3, number?][]) => ks.map(([t, pos, target, fov]) => ({ t: at(t), pos, target, ...(fov ? { fov } : {}) }));
-const hero = (o: Record<string, unknown>): Layer => ({ scene: Hero3D, params: { background: 'none', spot: 0, emphasisColor: 'accent2', rimColor: 'accent', sweep: true, pulse: 0, ...o } });
+// titles stay inside the title-safe area at rest: a modest size, a nearly frontal angle (no curl), a gentle push
+const hero = (o: Record<string, unknown>): Layer => ({ scene: Hero3D, params: { background: 'none', spot: 0, emphasisColor: 'accent2', rimColor: 'accent', sweep: true, pulse: 0, az: -6, el: 3, cameraAmount: 0.5, glow: 3, ...o } });
 
 const SHOTS: ShotDir[] = [
   {
     scene: 'open', to: "@It's-0.12", mood: 0,
-    layers: (at) => [hero({ lines: [{ text: 'Everything we do', at: 0.35 }, { text: 'so that nobody cheats.', at: at('@so') }], size: 150, leading: 1.18, reveal: 'rise', emphasis: ['cheats.'], camera: 'push', exit: 'fade' })],
+    layers: (at) => [hero({ lines: [{ text: 'Everything we do', at: 0.35 }, { text: 'so that nobody cheats.', at: at('@so') }], size: 118, leading: 1.18, reveal: 'rise', emphasis: ['cheats.'], camera: 'push', exit: 'fade' })],
   },
   {
     scene: 'open', from: "@It's-0.12", transition: 'cut', mood: 0.4,
-    layers: (at) => [hero({ lines: [{ text: 'It’s a lot.', at: at('@lot-0.25') }], size: 230, reveal: 'slam', emphasis: ['lot.'], camera: 'push', cameraAmount: 0.6 })],
+    layers: (at) => [hero({ lines: [{ text: 'It’s a lot.', at: at('@lot-0.25') }], size: 190, reveal: 'slam', emphasis: ['lot.'], camera: 'push' })],
   },
   {
     scene: 'face', mood: 1,
@@ -90,20 +91,20 @@ const SHOTS: ShotDir[] = [
   {
     scene: 'proctor', mood: 2,
     layers: (at) => [
-      { scene: studio, params: { kind: 'tablet', src: 'assets/shots/06-writing-handwriting.png', pose: { rx: -5, ry: 20 }, camLed: true, at: ats(at, { three: '@three', stays: '@stays' }), camera: keys(at, [[0, [0.7, 0.3, 3.6], [0.5, 0.05, 0]], ['@three', [0.55, 0.42, 2.7], [0.42, 0.25, 0]], ['@Looking', [0.65, 0.2, 3.3], [0.48, 0.05, 0]], ['@Encouraged+1.5', [0.65, 0.18, 3.15], [0.48, 0.05, 0]]]) } },
+      { scene: studio, params: { kind: 'tablet', src: 'assets/shots/06-writing-handwriting.png', pose: { rx: -5, ry: 20 }, camLed: true, at: ats(at, { three: '@three', stays: '@stays' }), camera: keys(at, [[0, [0.7, 0.3, 3.6], [0.5, 0.05, 0]], ['@three', [0.62, 0.36, 3.05], [0.5, 0.16, 0]], ['@Looking', [0.65, 0.2, 3.3], [0.48, 0.05, 0]], ['@Encouraged+1.5', [0.65, 0.18, 3.15], [0.48, 0.05, 0]]]) } },
       { scene: board, params: { kind: 'proctorChips', background: 'none', at: ats(at, { three: '@three', stays: '@stays', noface: '@no face', two: '@two', head: '@head', looking: '@Looking', encouraged: '@Encouraged' }) } },
     ],
   },
   {
     scene: 'politely', to: '@Politely-0.1', mood: 2.5,
     layers: (at) => [
-      hero({ lines: [{ text: 'It never stops', at: at('@never') }, { text: 'your exam.', at: at('@your') }], size: 130, leading: 1.18, reveal: 'rise', camera: 'drift' }),
+      hero({ lines: [{ text: 'It never stops', at: at('@never') }, { text: 'your exam.', at: at('@your') }], size: 118, leading: 1.18, reveal: 'rise', camera: 'drift' }),
       { scene: board, params: { kind: 'noteCard', background: 'none', at: ats(at, { tells: '@tells' }) } },
     ],
   },
   {
     scene: 'politely', from: '@Politely-0.1', transition: 'cut', mood: 2.9,
-    layers: (at) => [hero({ lines: [{ text: 'Politely.', at: at('@Politely') }], size: 230, reveal: 'tip', emphasis: ['Politely.'], camera: 'push', cameraAmount: 0.5 })],
+    layers: (at) => [hero({ lines: [{ text: 'Politely.', at: at('@Politely') }], size: 190, reveal: 'tip', emphasis: ['Politely.'], camera: 'push' })],
   },
   {
     scene: 'kiosk', mood: 3, transition: { kind: 'xfade', pre: 0.2, post: 0.24 },
@@ -146,8 +147,8 @@ const SHOTS: ShotDir[] = [
   {
     scene: 'credits', mood: 6,
     layers: (at) => [
-      { scene: studio, params: { kind: 'tablet', src: 'assets/shots/06-writing-handwriting.png', pose: { rx: -6, ry: 18 }, camera: keys(at, [[0, [0.3, 0.4, 3.9], [0.55, 0, 0]], ['@forms+1', [0.45, 0.2, 3.4], [0.55, 0, 0]]]), at: {} } },
-      { scene: board, params: { kind: 'timer', background: 'none', place: { dx: 0.27, dy: 0.0, s: 0.78 }, at: ats(at, { freezes: '@freezes', crashes: '@crashes', spare: '@spare', back: '@back', automatically: '@Automatically', forms: '@forms' }) } },
+      { scene: studio, params: { kind: 'tablet', src: 'assets/shots/06-writing-handwriting.png', pose: { rx: -6, ry: 18 }, camera: keys(at, [[0, [0.4, 0.4, 3.9], [0.66, 0, 0]], ['@forms+1', [0.55, 0.2, 3.45], [0.66, 0, 0]]]), at: {} } },
+      { scene: board, params: { kind: 'timerRight', background: 'none', at: ats(at, { freezes: '@freezes', crashes: '@crashes', spare: '@spare', back: '@back', automatically: '@Automatically', forms: '@forms' }) } },
     ],
   },
   {
@@ -163,12 +164,12 @@ const SHOTS: ShotDir[] = [
   },
   {
     scene: 'ceiling', from: '@Staring-0.1', transition: 'cut', mood: 7.4,
-    layers: (at) => [hero({ lines: [{ text: 'Staring at the ceiling', at: at('@Staring') }, { text: 'is all yours.', at: at('@all') }], size: 140, leading: 1.18, reveal: 'rise', emphasis: ['ceiling'], el: -10, camera: 'drift' })],
+    layers: (at) => [hero({ lines: [{ text: 'Staring at the ceiling', at: at('@Staring') }, { text: 'is all yours.', at: at('@all') }], size: 118, leading: 1.18, reveal: 'rise', emphasis: ['ceiling'], el: -8, camera: 'drift' })],
   },
   {
     scene: 'why', mood: 8,
     layers: (at) => [
-      hero({ lines: [{ text: 'So your marks', at: at('@marks-0.5') }, { text: 'mean something.', at: at('@mean') }], size: 140, leading: 1.18, reveal: 'rise', emphasis: ['something.'], emphasisColor: 'accent', camera: 'push', cameraAmount: 0.5 }),
+      hero({ lines: [{ text: 'So your marks', at: at('@marks-0.5') }, { text: 'mean something.', at: at('@mean') }], size: 118, leading: 1.18, reveal: 'rise', emphasis: ['something.'], emphasisColor: 'accent', camera: 'push' }),
       { scene: board, params: { kind: 'calmChips', background: 'none', at: ats(at, { same: '@Same', rules: '@rules', everyone: '@everyone' }) } },
     ],
   },
@@ -181,7 +182,7 @@ const SHOTS: ShotDir[] = [
   },
   {
     scene: 'end', to: '@exam+0.9', mood: 10,
-    layers: (at) => [hero({ lines: [{ text: 'So…', at: at('@So') }, { text: 'just write the exam.', at: at('@just') }], size: 150, leading: 1.18, reveal: 'rise', emphasis: ['exam.'], camera: 'push', cameraAmount: 0.6 })],
+    layers: (at) => [hero({ lines: [{ text: 'So…', at: at('@So') }, { text: 'just write the exam.', at: at('@just') }], size: 128, leading: 1.18, reveal: 'rise', emphasis: ['exam.'], camera: 'push' })],
   },
   {
     scene: 'end', from: '@exam+0.9', transition: 'xfade', mood: 10.5,
