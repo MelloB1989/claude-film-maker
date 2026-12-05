@@ -24,7 +24,7 @@ export default defineFilm({
   scenes: shots,
   sfx: { cues: cuesFor(shots), transitions: {} },
   overlays: [
-    { id: 'chrome', scene: () => import('./scenes/chrome'), params: { n: N, title: TITLE, from: stingEnd, to: endStart } },
+    { id: 'chrome', scene: () => import('./scenes/chrome'), params: { n: N, title: TITLE, from: (vo.scenes[1]?.start ?? stingEnd), to: endStart } },
     {
       id: 'captions', scene: Captions,
       params: { style: 'karaoke', pill: false, maxWords: 12, maxChars: 56, size: 46, weight: 700, box: true, dim: 0.55, position: 'bottom', hold: 0.5 },
