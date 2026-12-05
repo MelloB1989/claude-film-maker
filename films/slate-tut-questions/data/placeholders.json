@@ -1,0 +1,15 @@
+{
+  "orientation": "landscape 2560x1600 (the tablet held landscape, as in the exam)",
+  "shots": {
+    "q-side": { "title": "Side layout", "state": "Exam running, Menu > layout Side. Paper pane beside the answer page, question 2 highlighted on the paper. Bar rows as shipped today (one row at 1280 dp).", "boxes": { "paper": [40, 230, 1050, 1330], "page": [1150, 230, 1200, 1330], "menu": [2410, 40, 150, 110] } },
+    "q-oneq": { "title": "One Q layout", "state": "Menu > layout One Q. Top pane shows one question with its prev/next arrows and 'Question 2 - 2 of 5', answer page below.", "boxes": { "pane": [40, 230, 2370, 420], "arrows": [40, 230, 2370, 90], "page": [40, 700, 2370, 860] } },
+    "q-long": { "title": "Long question, scrolled", "state": "A paper with a long question (several paragraphs, a formula) in Side layout, scrolled down so the end of the question is visible with the next question below it.", "boxes": { "question": [60, 330, 1000, 900] } },
+    "q-split": { "title": "Paper beside (split pane)", "state": "Focus layout, tap 'Paper beside'. The pane header is visible: previous/next arrows, 'Question 2 - 2 of 5', whole-paper button, zoom - 62% + buttons; after browsing to another question the 'Back to question 2' button shows.", "boxes": { "arrows": [1300, 230, 360, 90], "zoom": [2000, 230, 400, 90], "back": [1300, 330, 560, 80] } },
+    "q-fig": { "title": "Question with a picture", "state": "A real exam session (not practice), paper with a question that has a figure, Side layout, time not up. Shows the figure with the 'Enlarge' and 'Copy to my answer' buttons under it.", "boxes": { "figure": [140, 520, 820, 450], "enlarge": [140, 1000, 230, 80], "copy": [390, 1000, 420, 80] } },
+    "q-fig-big": { "title": "Enlarged picture", "state": "From q-fig, tap 'Enlarge'. Full-screen figure with its zoom controls and the 'Close' button.", "boxes": { "close": [2200, 60, 220, 90], "zoom": [1000, 60, 600, 90] } },
+    "q-copied": { "title": "Copied picture on the answer page", "state": "From q-fig, tap 'Copy to my answer'. Answer page with the copied figure selected (Select tool on the rail), its resize corner and the bin button visible.", "boxes": { "figure": [900, 600, 700, 450], "corner": [1570, 1030, 70, 70], "bin": [1560, 530, 90, 90] } },
+    "q-tagbar": { "title": "The page bar with the question tag", "state": "Answer page for question 2, bar row as shipped (one row at 1280 dp): page arrows, question tag 'Writing 2', flag (not set).", "boxes": { "tag": [1580, 120, 320, 90], "flag": [1900, 120, 90, 90] } },
+    "q-flagged": { "title": "Page flagged", "state": "Same as q-tagbar after tapping the flag: the flag filled.", "boxes": { "flag": [1900, 120, 90, 90] } },
+    "review-flagged": { "title": "Review with a marked-for-review answer", "state": "Tap Review with at least one flagged page: the answer's row shows the 'Marked for review' badge.", "boxes": { "badge": [1800, 330, 300, 70] } }
+  }
+}

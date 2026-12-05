@@ -1,0 +1,15 @@
+{
+  "model_id": "eleven_text_to_sound_v2",
+  "output_formats": ["pcm_48000", "pcm_44100", "mp3_44100_128"],
+  "variants": 1,
+  "seed_base": 5120,
+  "seeds_honoured": null,
+  "send_seed": true,
+  "sounds": {
+    "tap":   { "family": "ui", "prompt": "one soft stylus tap on a glass tablet screen, single, dry, close-mic, no music, no voice", "duration": 0.5, "influence": 0.5, "loop": false, "align": "onset", "gain": -14.0, "slice": 0, "pick": null },
+    "pop":   { "family": "ui", "prompt": "one tiny soft clean UI pop, gentle, airy, short, no music, no voice", "duration": 0.5, "influence": 0.5, "loop": false, "align": "onset", "gain": -19.0, "slice": 0, "pick": null },
+    "swish": { "family": "ui", "prompt": "one short soft airy swish, gentle transition whoosh, clean, no music, no voice", "duration": 0.9, "influence": 0.5, "loop": false, "align": "peak", "gain": -20.0, "slice": 0, "pick": null },
+    "sting": { "family": "brand", "prompt": "a warm gentle brand sting: one soft piano-like chime with a low airy pad swell, premium, calm, no voice", "duration": 2.6, "influence": 0.5, "loop": false, "align": "onset", "gain": -13.0, "slice": 0, "pick": null },
+    "chime": { "family": "brand", "prompt": "a soft two-note success chime, gentle, clean, bell-like, no voice, no music", "duration": 1.4, "influence": 0.5, "loop": false, "align": "onset", "gain": -17.0, "slice": 0, "pick": null }
+  }
+}

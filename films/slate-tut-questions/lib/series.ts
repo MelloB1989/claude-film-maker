@@ -13,7 +13,7 @@ export const SERIES: SeriesFilm[] = [
   { n: 3, id: 'slate-tut-pages', title: 'Pages' },
   { n: 4, id: 'slate-tut-graph', title: 'Graph paper' },
   { n: 5, id: 'slate-tut-questions', title: 'The question paper' },
-  { n: 6, id: 'slate-tut-tools', title: 'Shapes, select, text and instruments' },
+  { n: 6, id: 'slate-tut-tools', title: 'Tools' },
   { n: 7, id: 'slate-tut-finish', title: 'Finishing your exam' },
   { n: 8, id: 'slate-tut-help', title: 'When something goes wrong' },
 ];

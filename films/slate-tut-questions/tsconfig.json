@@ -1,0 +1,4 @@
+{
+  "//": "bun (app/scripts/cues.ts) resolves @engine/* and @kit/* for this film's files",
+  "compilerOptions": { "baseUrl": ".", "paths": { "@engine/*": ["../../app/src/engine/*"], "@kit/*": ["../../app/src/kit/*"] } }
+}

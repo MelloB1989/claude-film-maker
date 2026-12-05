@@ -1,0 +1,31 @@
+{
+ "chosen": "audio/music/temp.wav",
+ "chosen_meta": {
+  "bpm": 80.0,
+  "sections": [
+   {
+    "name": "intro",
+    "start": 0.0,
+    "end": 24.0
+   },
+   {
+    "name": "build",
+    "start": 24.0,
+    "end": 48.0
+   },
+   {
+    "name": "build 2",
+    "start": 48.0,
+    "end": 72.0
+   },
+   {
+    "name": "peak",
+    "start": 72.0,
+    "end": 78.165
+   }
+  ]
+ },
+ "variants": [
+  "audio/music/temp.wav"
+ ]
+}

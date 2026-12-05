@@ -18,3 +18,8 @@
 {"ts": "2026-12-05T18:47:02", "path": "/v1/forced-alignment", "cost": 3, "request_id": ""}
 {"ts": "2026-12-05T18:47:03", "path": "/v1/forced-alignment", "cost": 2, "request_id": ""}
 {"ts": "2026-12-05T18:47:05", "path": "/v1/forced-alignment", "cost": 2, "request_id": ""}
+{"ts": "2026-12-05T19:14:51", "path": "/v1/sound-generation", "cost": 5, "request_id": ""}
+{"ts": "2026-12-05T19:14:53", "path": "/v1/sound-generation", "cost": 5, "request_id": ""}
+{"ts": "2026-12-05T19:14:54", "path": "/v1/sound-generation", "cost": 9, "request_id": ""}
+{"ts": "2026-12-05T19:14:57", "path": "/v1/sound-generation", "cost": 26, "request_id": ""}
+{"ts": "2026-12-05T19:14:59", "path": "/v1/sound-generation", "cost": 14, "request_id": ""}
