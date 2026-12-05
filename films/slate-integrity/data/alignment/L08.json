@@ -1,0 +1,119 @@
+{
+ "line": "L08",
+ "take": 1,
+ "text": "And since nobody in the hall carries a phone, not even the invigilators, a phone near your seat rather stands out.",
+ "voice_id": "j33FKwn3yd055HQ1DQKY",
+ "model_id": "eleven_multilingual_v2",
+ "speed": 0.95,
+ "sr": 48000,
+ "duration": 6.1765,
+ "cost": 46,
+ "request_id": "e0jcqo9KbW91woDX9gWf",
+ "words": [
+  {
+   "w": "And",
+   "start": 0.0,
+   "end": 0.163
+  },
+  {
+   "w": "since",
+   "start": 0.209,
+   "end": 0.43
+  },
+  {
+   "w": "nobody",
+   "start": 0.488,
+   "end": 0.848
+  },
+  {
+   "w": "in",
+   "start": 0.882,
+   "end": 0.94
+  },
+  {
+   "w": "the",
+   "start": 0.975,
+   "end": 1.045
+  },
+  {
+   "w": "hall",
+   "start": 1.08,
+   "end": 1.231
+  },
+  {
+   "w": "carries",
+   "start": 1.289,
+   "end": 1.544
+  },
+  {
+   "w": "a",
+   "start": 1.591,
+   "end": 1.625
+  },
+  {
+   "w": "phone,",
+   "start": 1.66,
+   "end": 2.067
+  },
+  {
+   "w": "not",
+   "start": 2.276,
+   "end": 2.531
+  },
+  {
+   "w": "even",
+   "start": 2.589,
+   "end": 2.775
+  },
+  {
+   "w": "the",
+   "start": 2.81,
+   "end": 2.879
+  },
+  {
+   "w": "invigilators,",
+   "start": 2.926,
+   "end": 3.669
+  },
+  {
+   "w": "a",
+   "start": 3.936,
+   "end": 3.994
+  },
+  {
+   "w": "phone",
+   "start": 4.052,
+   "end": 4.272
+  },
+  {
+   "w": "near",
+   "start": 4.307,
+   "end": 4.458
+  },
+  {
+   "w": "your",
+   "start": 4.516,
+   "end": 4.632
+  },
+  {
+   "w": "seat",
+   "start": 4.679,
+   "end": 4.876
+  },
+  {
+   "w": "rather",
+   "start": 4.946,
+   "end": 5.213
+  },
+  {
+   "w": "stands",
+   "start": 5.259,
+   "end": 5.538
+  },
+  {
+   "w": "out.",
+   "start": 5.584,
+   "end": 5.828
+  }
+ ]
+}

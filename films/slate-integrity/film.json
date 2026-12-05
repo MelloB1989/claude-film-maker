@@ -1,0 +1,76 @@
+{
+  "id": "slate-integrity",
+  "title": "Slate: so that nobody cheats",
+  "format": "landscape",
+  "fps": 30,
+  "theme": {
+    "extends": "paper",
+    "bg": "#f7f8fa",
+    "bg2": "#f0f1f5",
+    "surface": "#ffffff",
+    "surface2": "#f4f6ff",
+    "rule": "#e5e5e5",
+    "ruleStrong": "#d2d5e0",
+    "fg": "#121529",
+    "fgDim": "#4d526b",
+    "fgFaint": "#8b8e9c",
+    "accent": "#1e027f",
+    "accentBright": "#424b96",
+    "accentDim": "#ced7ff",
+    "accent2": "#822c79",
+    "accent2Bright": "#b663ab",
+    "accent2Dim": "#f5c9ed"
+  },
+  "look": "clean",
+  "audio": {
+    "bpm": 92,
+    "mix": "audio/mix/mix.wav",
+    "analysis": "data/audio.json"
+  },
+  "vo": "data/vo.json",
+  "pipeline": {
+    "voice": {
+      "name": "Nishant (Indian English), with Riya K. Rao (Indian English) for the ending",
+      "voice_id": "j33FKwn3yd055HQ1DQKY",
+      "model": "eleven_multilingual_v2",
+      "speed": 0.95,
+      "settings": {
+        "stability": 0.7,
+        "similarity_boost": 0.75,
+        "style": 0.0,
+        "use_speaker_boost": true
+      },
+      "pace": {
+        "factor": 1.0
+      }
+    },
+    "mix": {
+      "lufs": -16.0,
+      "music_gain_db": -16.0
+    },
+    "sync": {
+      "duration": [
+        90,
+        120
+      ]
+    },
+    "music": {
+      "temp": {
+        "style": "cinematic",
+        "seed": 7,
+        "phrase": 8
+      },
+      "fade_out": 2.5
+    },
+    "sfx": {
+      "palette": "data/sfx_palette.json"
+    },
+    "fonts": [
+      { "src": "fonts/src/HankenGrotesk[wght].ttf", "axes": { "wght": 400 }, "out": "HankenGrotesk-400.ttf" },
+      { "src": "fonts/src/HankenGrotesk[wght].ttf", "axes": { "wght": 500 }, "out": "HankenGrotesk-500.ttf" },
+      { "src": "fonts/src/HankenGrotesk[wght].ttf", "axes": { "wght": 600 }, "out": "HankenGrotesk-600.ttf" },
+      { "src": "fonts/src/HankenGrotesk[wght].ttf", "axes": { "wght": 700 }, "out": "HankenGrotesk-700.ttf" },
+      { "src": "fonts/src/HankenGrotesk[wght].ttf", "axes": { "wght": 800 }, "out": "HankenGrotesk-800.ttf" }
+    ]
+  }
+}

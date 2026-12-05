@@ -1,0 +1,102 @@
+{
+ "lines": [
+  {
+   "id": "L01",
+   "scene": "open",
+   "speaker": "narrator",
+   "text": "Here is everything we do, so that nobody cheats. Brace yourself. It's a lot.",
+   "takes": 1
+  },
+  {
+   "id": "L02",
+   "scene": "face",
+   "speaker": "narrator",
+   "text": "At sign-in, the tablet checks your face. Exactly one face. Blink or turn when it asks, and it compares you with your registered photo.",
+   "takes": 1
+  },
+  {
+   "id": "L03",
+   "scene": "proctor",
+   "speaker": "narrator",
+   "text": "During the exam, the camera wakes up for three seconds in every fifteen, or stays on, if the exam office says so. It notices no face, two faces, or a head turned away. Looking down to write is fine. Encouraged, even.",
+   "takes": 1
+  },
+  {
+   "id": "L04",
+   "scene": "politely",
+   "speaker": "narrator",
+   "text": "It never stops your exam. It just tells the invigilator. Politely.",
+   "takes": 1
+  },
+  {
+   "id": "L05",
+   "scene": "kiosk",
+   "speaker": "narrator",
+   "text": "The tablet runs one app. No home screen, no notifications, no screenshots. Leave the app, and the invigilator hears about it.",
+   "takes": 1
+  },
+  {
+   "id": "L06",
+   "scene": "pen",
+   "speaker": "narrator",
+   "text": "Every pen is paired to one tablet, and every tablet to one seat. So if a pen gets accidentally broken, or wanders off in a pocket, we know exactly whose seat it came from.",
+   "takes": 1
+  },
+  {
+   "id": "L07",
+   "scene": "bluetooth",
+   "speaker": "narrator",
+   "text": "The tablets also listen for Bluetooth. Earbuds or a phone that stay near one seat? The invigilator gets a note, with the seat number. A pointer, not proof.",
+   "takes": 1
+  },
+  {
+   "id": "L08",
+   "scene": "phones",
+   "speaker": "narrator",
+   "text": "And since nobody in the hall carries a phone, not even the invigilators, a phone near your seat rather stands out.",
+   "takes": 1
+  },
+  {
+   "id": "L09",
+   "scene": "credits",
+   "speaker": "narrator",
+   "text": "Now, when our tech fails, the app freezes, crashes, or you move to a spare tablet, you get that time back. Automatically. No forms.",
+   "takes": 1
+  },
+  {
+   "id": "L10",
+   "scene": "penreport",
+   "speaker": "narrator",
+   "text": "Pen stops writing? Tap, My pen isn't working. The paper pauses, and that time comes back too.",
+   "takes": 1
+  },
+  {
+   "id": "L11",
+   "scene": "ceiling",
+   "speaker": "narrator",
+   "text": "For our failures, that is. Staring at the ceiling is all yours.",
+   "takes": 1
+  },
+  {
+   "id": "L12",
+   "scene": "why",
+   "speaker": "riya",
+   "text": "So, why all this? So your marks mean something. Same exam, same rules, for everyone.",
+   "takes": 1
+  },
+  {
+   "id": "L13",
+   "scene": "marking",
+   "speaker": "riya",
+   "text": "And your script is marked by a person, who sees a booklet number, not your name. No favourites. No grudges. Just your answers.",
+   "takes": 1
+  },
+  {
+   "id": "L14",
+   "scene": "end",
+   "speaker": "narrator",
+   "text": "So... just write the exam.",
+   "takes": 1
+  }
+ ]
+}

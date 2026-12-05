@@ -1,0 +1,1717 @@
+{
+ "duration": 114.887,
+ "lines": [
+  {
+   "id": "L01",
+   "scene": "open",
+   "act": "1",
+   "text": "Here is everything we do, so that nobody cheats. Brace yourself. It's a lot.",
+   "start": 1.2,
+   "end": 5.715,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "Here",
+     "start": 1.2,
+     "end": 1.432
+    },
+    {
+     "w": "is",
+     "start": 1.467,
+     "end": 1.548
+    },
+    {
+     "w": "everything",
+     "start": 1.606,
+     "end": 1.955
+    },
+    {
+     "w": "we",
+     "start": 2.001,
+     "end": 2.071
+    },
+    {
+     "w": "do,",
+     "start": 2.129,
+     "end": 2.291
+    },
+    {
+     "w": "so",
+     "start": 2.44,
+     "end": 2.489
+    },
+    {
+     "w": "that",
+     "start": 2.547,
+     "end": 2.674
+    },
+    {
+     "w": "nobody",
+     "start": 2.733,
+     "end": 3.023
+    },
+    {
+     "w": "cheats.",
+     "start": 3.069,
+     "end": 3.429
+    },
+    {
+     "w": "Brace",
+     "start": 3.94,
+     "end": 4.242
+    },
+    {
+     "w": "yourself.",
+     "start": 4.277,
+     "end": 4.66
+    },
+    {
+     "w": "It's",
+     "start": 5.115,
+     "end": 5.263
+    },
+    {
+     "w": "a",
+     "start": 5.298,
+     "end": 5.322
+    },
+    {
+     "w": "lot.",
+     "start": 5.38,
+     "end": 5.635
+    }
+   ]
+  },
+  {
+   "id": "L02",
+   "scene": "face",
+   "act": "1",
+   "text": "At sign-in, the tablet checks your face. Exactly one face. Blink or turn when it asks, and it compares you with your registered photo.",
+   "start": 6.265,
+   "end": 14.955,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "At",
+     "start": 6.325,
+     "end": 6.428
+    },
+    {
+     "w": "sign-in,",
+     "start": 6.486,
+     "end": 6.962
+    },
+    {
+     "w": "the",
+     "start": 7.235,
+     "end": 7.368
+    },
+    {
+     "w": "tablet",
+     "start": 7.426,
+     "end": 7.821
+    },
+    {
+     "w": "checks",
+     "start": 7.856,
+     "end": 8.099
+    },
+    {
+     "w": "your",
+     "start": 8.134,
+     "end": 8.25
+    },
+    {
+     "w": "face.",
+     "start": 8.297,
+     "end": 8.726
+    },
+    {
+     "w": "Exactly",
+     "start": 8.95,
+     "end": 9.435
+    },
+    {
+     "w": "one",
+     "start": 9.493,
+     "end": 9.632
+    },
+    {
+     "w": "face.",
+     "start": 9.678,
+     "end": 10.143
+    },
+    {
+     "w": "Blink",
+     "start": 10.875,
+     "end": 11.211
+    },
+    {
+     "w": "or",
+     "start": 11.23,
+     "end": 11.362
+    },
+    {
+     "w": "turn",
+     "start": 11.42,
+     "end": 11.606
+    },
+    {
+     "w": "when",
+     "start": 11.652,
+     "end": 11.768
+    },
+    {
+     "w": "it",
+     "start": 11.815,
+     "end": 11.896
+    },
+    {
+     "w": "asks,",
+     "start": 11.954,
+     "end": 12.383
+    },
+    {
+     "w": "and",
+     "start": 12.732,
+     "end": 12.976
+    },
+    {
+     "w": "it",
+     "start": 13.034,
+     "end": 13.103
+    },
+    {
+     "w": "compares",
+     "start": 13.161,
+     "end": 13.533
+    },
+    {
+     "w": "you",
+     "start": 13.579,
+     "end": 13.649
+    },
+    {
+     "w": "with",
+     "start": 13.684,
+     "end": 13.8
+    },
+    {
+     "w": "your",
+     "start": 13.835,
+     "end": 13.939
+    },
+    {
+     "w": "registered",
+     "start": 13.974,
+     "end": 14.427
+    },
+    {
+     "w": "photo.",
+     "start": 14.462,
+     "end": 14.833
+    }
+   ]
+  },
+  {
+   "id": "L03",
+   "scene": "proctor",
+   "act": "1",
+   "text": "During the exam, the camera wakes up for three seconds in every fifteen, or stays on, if the exam office says so. It notices no face, two faces, or a head turned away. Looking down to write is fine. Encouraged, even.",
+   "start": 15.505,
+   "end": 31.026,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "During",
+     "start": 15.545,
+     "end": 15.807
+    },
+    {
+     "w": "the",
+     "start": 15.842,
+     "end": 15.911
+    },
+    {
+     "w": "exam,",
+     "start": 15.958,
+     "end": 16.329
+    },
+    {
+     "w": "the",
+     "start": 16.387,
+     "end": 16.457
+    },
+    {
+     "w": "camera",
+     "start": 16.503,
+     "end": 16.794
+    },
+    {
+     "w": "wakes",
+     "start": 16.84,
+     "end": 17.072
+    },
+    {
+     "w": "up",
+     "start": 17.119,
+     "end": 17.2
+    },
+    {
+     "w": "for",
+     "start": 17.258,
+     "end": 17.374
+    },
+    {
+     "w": "three",
+     "start": 17.465,
+     "end": 17.664
+    },
+    {
+     "w": "seconds",
+     "start": 17.699,
+     "end": 18.024
+    },
+    {
+     "w": "in",
+     "start": 18.071,
+     "end": 18.14
+    },
+    {
+     "w": "every",
+     "start": 18.199,
+     "end": 18.396
+    },
+    {
+     "w": "fifteen,",
+     "start": 18.454,
+     "end": 18.907
+    },
+    {
+     "w": "or",
+     "start": 19.29,
+     "end": 19.418
+    },
+    {
+     "w": "stays",
+     "start": 19.487,
+     "end": 19.777
+    },
+    {
+     "w": "on,",
+     "start": 19.836,
+     "end": 20.056
+    },
+    {
+     "w": "if",
+     "start": 20.39,
+     "end": 20.497
+    },
+    {
+     "w": "the",
+     "start": 20.555,
+     "end": 20.637
+    },
+    {
+     "w": "exam",
+     "start": 20.695,
+     "end": 21.02
+    },
+    {
+     "w": "office",
+     "start": 21.078,
+     "end": 21.333
+    },
+    {
+     "w": "says",
+     "start": 21.356,
+     "end": 21.531
+    },
+    {
+     "w": "so.",
+     "start": 21.565,
+     "end": 21.786
+    },
+    {
+     "w": "It",
+     "start": 22.64,
+     "end": 22.75
+    },
+    {
+     "w": "notices",
+     "start": 22.77,
+     "end": 23.237
+    },
+    {
+     "w": "no",
+     "start": 23.307,
+     "end": 23.435
+    },
+    {
+     "w": "face,",
+     "start": 23.46,
+     "end": 23.992
+    },
+    {
+     "w": "two",
+     "start": 24.295,
+     "end": 24.421
+    },
+    {
+     "w": "faces,",
+     "start": 24.46,
+     "end": 25.014
+    },
+    {
+     "w": "or",
+     "start": 25.48,
+     "end": 25.606
+    },
+    {
+     "w": "a",
+     "start": 25.664,
+     "end": 25.699
+    },
+    {
+     "w": "head",
+     "start": 25.768,
+     "end": 25.931
+    },
+    {
+     "w": "turned",
+     "start": 25.977,
+     "end": 26.233
+    },
+    {
+     "w": "away.",
+     "start": 26.267,
+     "end": 26.546
+    },
+    {
+     "w": "Looking",
+     "start": 27.79,
+     "end": 28.055
+    },
+    {
+     "w": "down",
+     "start": 28.113,
+     "end": 28.311
+    },
+    {
+     "w": "to",
+     "start": 28.357,
+     "end": 28.427
+    },
+    {
+     "w": "write",
+     "start": 28.485,
+     "end": 28.729
+    },
+    {
+     "w": "is",
+     "start": 28.752,
+     "end": 28.833
+    },
+    {
+     "w": "fine.",
+     "start": 28.891,
+     "end": 29.309
+    },
+    {
+     "w": "Encouraged,",
+     "start": 29.935,
+     "end": 30.586
+    },
+    {
+     "w": "even.",
+     "start": 30.644,
+     "end": 30.946
+    }
+   ]
+  },
+  {
+   "id": "L04",
+   "scene": "politely",
+   "act": "1",
+   "text": "It never stops your exam. It just tells the invigilator. Politely.",
+   "start": 31.276,
+   "end": 35.129,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "It",
+     "start": 31.341,
+     "end": 31.439
+    },
+    {
+     "w": "never",
+     "start": 31.497,
+     "end": 31.694
+    },
+    {
+     "w": "stops",
+     "start": 31.729,
+     "end": 31.996
+    },
+    {
+     "w": "your",
+     "start": 32.019,
+     "end": 32.135
+    },
+    {
+     "w": "exam.",
+     "start": 32.193,
+     "end": 32.588
+    },
+    {
+     "w": "It",
+     "start": 32.841,
+     "end": 32.925
+    },
+    {
+     "w": "just",
+     "start": 32.971,
+     "end": 33.122
+    },
+    {
+     "w": "tells",
+     "start": 33.145,
+     "end": 33.377
+    },
+    {
+     "w": "the",
+     "start": 33.412,
+     "end": 33.482
+    },
+    {
+     "w": "invigilator.",
+     "start": 33.528,
+     "end": 34.144
+    },
+    {
+     "w": "Politely.",
+     "start": 34.531,
+     "end": 35.049
+    }
+   ]
+  },
+  {
+   "id": "L05",
+   "scene": "kiosk",
+   "act": "1",
+   "text": "The tablet runs one app. No home screen, no notifications, no screenshots. Leave the app, and the invigilator hears about it.",
+   "start": 35.679,
+   "end": 43.159,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "The",
+     "start": 35.714,
+     "end": 35.842
+    },
+    {
+     "w": "tablet",
+     "start": 35.9,
+     "end": 36.294
+    },
+    {
+     "w": "runs",
+     "start": 36.352,
+     "end": 36.585
+    },
+    {
+     "w": "one",
+     "start": 36.619,
+     "end": 36.91
+    },
+    {
+     "w": "app.",
+     "start": 36.968,
+     "end": 37.281
+    },
+    {
+     "w": "No",
+     "start": 37.729,
+     "end": 37.966
+    },
+    {
+     "w": "home",
+     "start": 38.036,
+     "end": 38.233
+    },
+    {
+     "w": "screen,",
+     "start": 38.256,
+     "end": 38.535
+    },
+    {
+     "w": "no",
+     "start": 38.593,
+     "end": 38.698
+    },
+    {
+     "w": "notifications,",
+     "start": 38.767,
+     "end": 39.499
+    },
+    {
+     "w": "no",
+     "start": 39.557,
+     "end": 39.673
+    },
+    {
+     "w": "screenshots.",
+     "start": 39.731,
+     "end": 40.404
+    },
+    {
+     "w": "Leave",
+     "start": 40.734,
+     "end": 40.996
+    },
+    {
+     "w": "the",
+     "start": 41.02,
+     "end": 41.089
+    },
+    {
+     "w": "app,",
+     "start": 41.147,
+     "end": 41.356
+    },
+    {
+     "w": "and",
+     "start": 41.544,
+     "end": 41.647
+    },
+    {
+     "w": "the",
+     "start": 41.693,
+     "end": 41.763
+    },
+    {
+     "w": "invigilator",
+     "start": 41.809,
+     "end": 42.355
+    },
+    {
+     "w": "hears",
+     "start": 42.401,
+     "end": 42.61
+    },
+    {
+     "w": "about",
+     "start": 42.657,
+     "end": 42.889
+    },
+    {
+     "w": "it.",
+     "start": 42.935,
+     "end": 43.063
+    }
+   ]
+  },
+  {
+   "id": "L06",
+   "scene": "pen",
+   "act": "1",
+   "text": "Every pen is paired to one tablet, and every tablet to one seat. So if a pen gets accidentally broken, or wanders off in a pocket, we know exactly whose seat it came from.",
+   "start": 43.709,
+   "end": 54.329,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "Every",
+     "start": 43.754,
+     "end": 43.999
+    },
+    {
+     "w": "pen",
+     "start": 44.046,
+     "end": 44.185
+    },
+    {
+     "w": "is",
+     "start": 44.243,
+     "end": 44.313
+    },
+    {
+     "w": "paired",
+     "start": 44.404,
+     "end": 44.603
+    },
+    {
+     "w": "to",
+     "start": 44.638,
+     "end": 44.696
+    },
+    {
+     "w": "one",
+     "start": 44.766,
+     "end": 44.893
+    },
+    {
+     "w": "tablet,",
+     "start": 44.928,
+     "end": 45.381
+    },
+    {
+     "w": "and",
+     "start": 45.719,
+     "end": 45.927
+    },
+    {
+     "w": "every",
+     "start": 45.949,
+     "end": 46.356
+    },
+    {
+     "w": "tablet",
+     "start": 46.403,
+     "end": 46.762
+    },
+    {
+     "w": "to",
+     "start": 46.797,
+     "end": 46.855
+    },
+    {
+     "w": "one",
+     "start": 46.925,
+     "end": 47.053
+    },
+    {
+     "w": "seat.",
+     "start": 47.088,
+     "end": 47.378
+    },
+    {
+     "w": "So",
+     "start": 47.912,
+     "end": 48.074
+    },
+    {
+     "w": "if",
+     "start": 48.132,
+     "end": 48.214
+    },
+    {
+     "w": "a",
+     "start": 48.234,
+     "end": 48.307
+    },
+    {
+     "w": "pen",
+     "start": 48.365,
+     "end": 48.539
+    },
+    {
+     "w": "gets",
+     "start": 48.597,
+     "end": 48.783
+    },
+    {
+     "w": "accidentally",
+     "start": 48.829,
+     "end": 49.386
+    },
+    {
+     "w": "broken,",
+     "start": 49.421,
+     "end": 49.793
+    },
+    {
+     "w": "or",
+     "start": 50.289,
+     "end": 50.431
+    },
+    {
+     "w": "wanders",
+     "start": 50.512,
+     "end": 50.896
+    },
+    {
+     "w": "off",
+     "start": 50.954,
+     "end": 51.081
+    },
+    {
+     "w": "in",
+     "start": 51.139,
+     "end": 51.197
+    },
+    {
+     "w": "a",
+     "start": 51.244,
+     "end": 51.267
+    },
+    {
+     "w": "pocket,",
+     "start": 51.314,
+     "end": 51.755
+    },
+    {
+     "w": "we",
+     "start": 52.284,
+     "end": 52.382
+    },
+    {
+     "w": "know",
+     "start": 52.44,
+     "end": 52.579
+    },
+    {
+     "w": "exactly",
+     "start": 52.637,
+     "end": 53.16
+    },
+    {
+     "w": "whose",
+     "start": 53.206,
+     "end": 53.403
+    },
+    {
+     "w": "seat",
+     "start": 53.427,
+     "end": 53.636
+    },
+    {
+     "w": "it",
+     "start": 53.694,
+     "end": 53.763
+    },
+    {
+     "w": "came",
+     "start": 53.821,
+     "end": 54.007
+    },
+    {
+     "w": "from.",
+     "start": 54.042,
+     "end": 54.239
+    }
+   ]
+  },
+  {
+   "id": "L07",
+   "scene": "bluetooth",
+   "act": "1",
+   "text": "The tablets also listen for Bluetooth. Earbuds or a phone that stay near one seat? The invigilator gets a note, with the seat number. A pointer, not proof.",
+   "start": 54.879,
+   "end": 65.569,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "The",
+     "start": 54.934,
+     "end": 55.03
+    },
+    {
+     "w": "tablets",
+     "start": 55.088,
+     "end": 55.494
+    },
+    {
+     "w": "also",
+     "start": 55.552,
+     "end": 55.785
+    },
+    {
+     "w": "listen",
+     "start": 55.843,
+     "end": 56.052
+    },
+    {
+     "w": "for",
+     "start": 56.11,
+     "end": 56.226
+    },
+    {
+     "w": "Bluetooth.",
+     "start": 56.295,
+     "end": 56.818
+    },
+    {
+     "w": "Earbuds",
+     "start": 57.679,
+     "end": 58.153
+    },
+    {
+     "w": "or",
+     "start": 58.169,
+     "end": 58.42
+    },
+    {
+     "w": "a",
+     "start": 58.478,
+     "end": 58.501
+    },
+    {
+     "w": "phone",
+     "start": 58.548,
+     "end": 58.803
+    },
+    {
+     "w": "that",
+     "start": 58.838,
+     "end": 58.977
+    },
+    {
+     "w": "stay",
+     "start": 59.024,
+     "end": 59.221
+    },
+    {
+     "w": "near",
+     "start": 59.291,
+     "end": 59.453
+    },
+    {
+     "w": "one",
+     "start": 59.535,
+     "end": 59.674
+    },
+    {
+     "w": "seat?",
+     "start": 59.709,
+     "end": 59.964
+    },
+    {
+     "w": "The",
+     "start": 60.449,
+     "end": 60.556
+    },
+    {
+     "w": "invigilator",
+     "start": 60.603,
+     "end": 61.253
+    },
+    {
+     "w": "gets",
+     "start": 61.324,
+     "end": 61.532
+    },
+    {
+     "w": "a",
+     "start": 61.578,
+     "end": 61.601
+    },
+    {
+     "w": "note,",
+     "start": 61.659,
+     "end": 61.996
+    },
+    {
+     "w": "with",
+     "start": 62.389,
+     "end": 62.576
+    },
+    {
+     "w": "the",
+     "start": 62.623,
+     "end": 62.716
+    },
+    {
+     "w": "seat",
+     "start": 62.774,
+     "end": 62.971
+    },
+    {
+     "w": "number.",
+     "start": 62.979,
+     "end": 63.354
+    },
+    {
+     "w": "A",
+     "start": 63.914,
+     "end": 63.97
+    },
+    {
+     "w": "pointer,",
+     "start": 64.119,
+     "end": 64.538
+    },
+    {
+     "w": "not",
+     "start": 64.729,
+     "end": 65.038
+    },
+    {
+     "w": "proof.",
+     "start": 65.139,
+     "end": 65.432
+    }
+   ]
+  },
+  {
+   "id": "L08",
+   "scene": "phones",
+   "act": "1",
+   "text": "And since nobody in the hall carries a phone, not even the invigilators, a phone near your seat rather stands out.",
+   "start": 65.869,
+   "end": 71.799,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "And",
+     "start": 65.934,
+     "end": 66.032
+    },
+    {
+     "w": "since",
+     "start": 66.078,
+     "end": 66.299
+    },
+    {
+     "w": "nobody",
+     "start": 66.357,
+     "end": 66.717
+    },
+    {
+     "w": "in",
+     "start": 66.751,
+     "end": 66.809
+    },
+    {
+     "w": "the",
+     "start": 66.844,
+     "end": 66.914
+    },
+    {
+     "w": "hall",
+     "start": 66.949,
+     "end": 67.1
+    },
+    {
+     "w": "carries",
+     "start": 67.158,
+     "end": 67.413
+    },
+    {
+     "w": "a",
+     "start": 67.46,
+     "end": 67.494
+    },
+    {
+     "w": "phone,",
+     "start": 67.529,
+     "end": 67.936
+    },
+    {
+     "w": "not",
+     "start": 68.114,
+     "end": 68.4
+    },
+    {
+     "w": "even",
+     "start": 68.458,
+     "end": 68.644
+    },
+    {
+     "w": "the",
+     "start": 68.679,
+     "end": 68.748
+    },
+    {
+     "w": "invigilators,",
+     "start": 68.795,
+     "end": 69.538
+    },
+    {
+     "w": "a",
+     "start": 69.824,
+     "end": 69.863
+    },
+    {
+     "w": "phone",
+     "start": 69.921,
+     "end": 70.141
+    },
+    {
+     "w": "near",
+     "start": 70.176,
+     "end": 70.327
+    },
+    {
+     "w": "your",
+     "start": 70.385,
+     "end": 70.501
+    },
+    {
+     "w": "seat",
+     "start": 70.548,
+     "end": 70.745
+    },
+    {
+     "w": "rather",
+     "start": 70.779,
+     "end": 71.082
+    },
+    {
+     "w": "stands",
+     "start": 71.128,
+     "end": 71.407
+    },
+    {
+     "w": "out.",
+     "start": 71.453,
+     "end": 71.697
+    }
+   ]
+  },
+  {
+   "id": "L09",
+   "scene": "credits",
+   "act": "1",
+   "text": "Now, when our tech fails, the app freezes, crashes, or you move to a spare tablet, you get that time back. Automatically. No forms.",
+   "start": 72.349,
+   "end": 81.044,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "Now,",
+     "start": 72.369,
+     "end": 72.674
+    },
+    {
+     "w": "when",
+     "start": 72.732,
+     "end": 72.895
+    },
+    {
+     "w": "our",
+     "start": 72.941,
+     "end": 73.034
+    },
+    {
+     "w": "tech",
+     "start": 73.08,
+     "end": 73.255
+    },
+    {
+     "w": "fails,",
+     "start": 73.274,
+     "end": 73.696
+    },
+    {
+     "w": "the",
+     "start": 73.804,
+     "end": 73.882
+    },
+    {
+     "w": "app",
+     "start": 73.924,
+     "end": 74.16
+    },
+    {
+     "w": "freezes,",
+     "start": 74.264,
+     "end": 74.787
+    },
+    {
+     "w": "crashes,",
+     "start": 75.079,
+     "end": 75.542
+    },
+    {
+     "w": "or",
+     "start": 75.624,
+     "end": 75.786
+    },
+    {
+     "w": "you",
+     "start": 75.855,
+     "end": 75.936
+    },
+    {
+     "w": "move",
+     "start": 75.995,
+     "end": 76.204
+    },
+    {
+     "w": "to",
+     "start": 76.238,
+     "end": 76.296
+    },
+    {
+     "w": "a",
+     "start": 76.354,
+     "end": 76.378
+    },
+    {
+     "w": "spare",
+     "start": 76.412,
+     "end": 76.656
+    },
+    {
+     "w": "tablet,",
+     "start": 76.703,
+     "end": 77.167
+    },
+    {
+     "w": "you",
+     "start": 77.324,
+     "end": 77.411
+    },
+    {
+     "w": "get",
+     "start": 77.469,
+     "end": 77.62
+    },
+    {
+     "w": "that",
+     "start": 77.666,
+     "end": 77.852
+    },
+    {
+     "w": "time",
+     "start": 77.899,
+     "end": 78.119
+    },
+    {
+     "w": "back.",
+     "start": 78.154,
+     "end": 78.409
+    },
+    {
+     "w": "Automatically.",
+     "start": 79.334,
+     "end": 80.058
+    },
+    {
+     "w": "No",
+     "start": 80.214,
+     "end": 80.418
+    },
+    {
+     "w": "forms.",
+     "start": 80.514,
+     "end": 80.871
+    }
+   ]
+  },
+  {
+   "id": "L10",
+   "scene": "penreport",
+   "act": "1",
+   "text": "Pen stops writing? Tap, My pen isn't working. The paper pauses, and that time comes back too.",
+   "start": 81.594,
+   "end": 88.274,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "Pen",
+     "start": 81.594,
+     "end": 81.861
+    },
+    {
+     "w": "stops",
+     "start": 81.894,
+     "end": 82.221
+    },
+    {
+     "w": "writing?",
+     "start": 82.244,
+     "end": 82.616
+    },
+    {
+     "w": "Tap,",
+     "start": 83.244,
+     "end": 83.544
+    },
+    {
+     "w": "My",
+     "start": 83.794,
+     "end": 83.962
+    },
+    {
+     "w": "pen",
+     "start": 84.009,
+     "end": 84.264
+    },
+    {
+     "w": "isn't",
+     "start": 84.334,
+     "end": 84.566
+    },
+    {
+     "w": "working.",
+     "start": 84.601,
+     "end": 84.973
+    },
+    {
+     "w": "The",
+     "start": 85.804,
+     "end": 85.901
+    },
+    {
+     "w": "paper",
+     "start": 85.959,
+     "end": 86.238
+    },
+    {
+     "w": "pauses,",
+     "start": 86.296,
+     "end": 86.714
+    },
+    {
+     "w": "and",
+     "start": 86.772,
+     "end": 86.9
+    },
+    {
+     "w": "that",
+     "start": 86.958,
+     "end": 87.132
+    },
+    {
+     "w": "time",
+     "start": 87.178,
+     "end": 87.387
+    },
+    {
+     "w": "comes",
+     "start": 87.434,
+     "end": 87.643
+    },
+    {
+     "w": "back",
+     "start": 87.701,
+     "end": 87.887
+    },
+    {
+     "w": "too.",
+     "start": 87.945,
+     "end": 88.154
+    }
+   ]
+  },
+  {
+   "id": "L11",
+   "scene": "ceiling",
+   "act": "1",
+   "text": "For our failures, that is. Staring at the ceiling is all yours.",
+   "start": 88.724,
+   "end": 92.109,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "For",
+     "start": 88.724,
+     "end": 88.921
+    },
+    {
+     "w": "our",
+     "start": 88.979,
+     "end": 89.119
+    },
+    {
+     "w": "failures,",
+     "start": 89.184,
+     "end": 89.583
+    },
+    {
+     "w": "that",
+     "start": 89.63,
+     "end": 89.804
+    },
+    {
+     "w": "is.",
+     "start": 89.862,
+     "end": 90.036
+    },
+    {
+     "w": "Staring",
+     "start": 90.419,
+     "end": 90.779
+    },
+    {
+     "w": "at",
+     "start": 90.814,
+     "end": 90.872
+    },
+    {
+     "w": "the",
+     "start": 90.907,
+     "end": 90.976
+    },
+    {
+     "w": "ceiling",
+     "start": 91.011,
+     "end": 91.267
+    },
+    {
+     "w": "is",
+     "start": 91.301,
+     "end": 91.371
+    },
+    {
+     "w": "all",
+     "start": 91.429,
+     "end": 91.568
+    },
+    {
+     "w": "yours.",
+     "start": 91.626,
+     "end": 91.928
+    }
+   ]
+  },
+  {
+   "id": "L12",
+   "scene": "why",
+   "act": "1",
+   "text": "So, why all this? So your marks mean something. Same exam, same rules, for everyone.",
+   "start": 93.209,
+   "end": 99.082,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "So,",
+     "start": 93.209,
+     "end": 93.406
+    },
+    {
+     "w": "why",
+     "start": 93.453,
+     "end": 93.65
+    },
+    {
+     "w": "all",
+     "start": 93.708,
+     "end": 93.848
+    },
+    {
+     "w": "this?",
+     "start": 93.917,
+     "end": 94.173
+    },
+    {
+     "w": "So",
+     "start": 94.556,
+     "end": 94.683
+    },
+    {
+     "w": "your",
+     "start": 94.73,
+     "end": 94.858
+    },
+    {
+     "w": "marks",
+     "start": 94.927,
+     "end": 95.229
+    },
+    {
+     "w": "mean",
+     "start": 95.259,
+     "end": 95.496
+    },
+    {
+     "w": "something.",
+     "start": 95.554,
+     "end": 95.972
+    },
+    {
+     "w": "Same",
+     "start": 96.402,
+     "end": 96.704
+    },
+    {
+     "w": "exam,",
+     "start": 96.727,
+     "end": 97.203
+    },
+    {
+     "w": "same",
+     "start": 97.272,
+     "end": 97.54
+    },
+    {
+     "w": "rules,",
+     "start": 97.574,
+     "end": 97.969
+    },
+    {
+     "w": "for",
+     "start": 98.234,
+     "end": 98.399
+    },
+    {
+     "w": "everyone.",
+     "start": 98.468,
+     "end": 99.002
+    }
+   ]
+  },
+  {
+   "id": "L13",
+   "scene": "marking",
+   "act": "1",
+   "text": "And your script is marked by a person, who sees a booklet number, not your name. No favourites. No grudges. Just your answers.",
+   "start": 99.632,
+   "end": 109.757,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "And",
+     "start": 99.647,
+     "end": 99.806
+    },
+    {
+     "w": "your",
+     "start": 99.876,
+     "end": 100.038
+    },
+    {
+     "w": "script",
+     "start": 100.108,
+     "end": 100.445
+    },
+    {
+     "w": "is",
+     "start": 100.48,
+     "end": 100.561
+    },
+    {
+     "w": "marked",
+     "start": 100.63,
+     "end": 100.874
+    },
+    {
+     "w": "by",
+     "start": 100.909,
+     "end": 101.014
+    },
+    {
+     "w": "a",
+     "start": 101.06,
+     "end": 101.083
+    },
+    {
+     "w": "person,",
+     "start": 101.167,
+     "end": 101.571
+    },
+    {
+     "w": "who",
+     "start": 102.087,
+     "end": 102.198
+    },
+    {
+     "w": "sees",
+     "start": 102.279,
+     "end": 102.593
+    },
+    {
+     "w": "a",
+     "start": 102.639,
+     "end": 102.674
+    },
+    {
+     "w": "booklet",
+     "start": 102.777,
+     "end": 103.103
+    },
+    {
+     "w": "number,",
+     "start": 103.161,
+     "end": 103.521
+    },
+    {
+     "w": "not",
+     "start": 104.092,
+     "end": 104.427
+    },
+    {
+     "w": "your",
+     "start": 104.485,
+     "end": 104.613
+    },
+    {
+     "w": "name.",
+     "start": 104.671,
+     "end": 105.007
+    },
+    {
+     "w": "No",
+     "start": 105.557,
+     "end": 105.739
+    },
+    {
+     "w": "favourites.",
+     "start": 105.82,
+     "end": 106.389
+    },
+    {
+     "w": "No",
+     "start": 107.027,
+     "end": 107.213
+    },
+    {
+     "w": "grudges.",
+     "start": 107.283,
+     "end": 107.805
+    },
+    {
+     "w": "Just",
+     "start": 108.377,
+     "end": 108.769
+    },
+    {
+     "w": "your",
+     "start": 108.827,
+     "end": 108.978
+    },
+    {
+     "w": "answers.",
+     "start": 109.048,
+     "end": 109.617
+    }
+   ]
+  },
+  {
+   "id": "L14",
+   "scene": "end",
+   "act": "1",
+   "text": "So... just write the exam.",
+   "start": 110.757,
+   "end": 112.287,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "So...",
+     "start": 110.757,
+     "end": 111.059
+    },
+    {
+     "w": "just",
+     "start": 111.277,
+     "end": 111.5
+    },
+    {
+     "w": "write",
+     "start": 111.535,
+     "end": 111.755
+    },
+    {
+     "w": "the",
+     "start": 111.779,
+     "end": 111.848
+    },
+    {
+     "w": "exam.",
+     "start": 111.895,
+     "end": 112.197
+    }
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "open",
+   "act": "1",
+   "start": 0.0,
+   "end": 6.025
+  },
+  {
+   "id": "face",
+   "act": "1",
+   "start": 6.025,
+   "end": 15.245
+  },
+  {
+   "id": "proctor",
+   "act": "1",
+   "start": 15.245,
+   "end": 31.046
+  },
+  {
+   "id": "politely",
+   "act": "1",
+   "start": 31.046,
+   "end": 35.414
+  },
+  {
+   "id": "kiosk",
+   "act": "1",
+   "start": 35.414,
+   "end": 43.454
+  },
+  {
+   "id": "pen",
+   "act": "1",
+   "start": 43.454,
+   "end": 54.634
+  },
+  {
+   "id": "bluetooth",
+   "act": "1",
+   "start": 54.634,
+   "end": 65.634
+  },
+  {
+   "id": "phones",
+   "act": "1",
+   "start": 65.634,
+   "end": 72.069
+  },
+  {
+   "id": "credits",
+   "act": "1",
+   "start": 72.069,
+   "end": 81.294
+  },
+  {
+   "id": "penreport",
+   "act": "1",
+   "start": 81.294,
+   "end": 88.424
+  },
+  {
+   "id": "ceiling",
+   "act": "1",
+   "start": 88.424,
+   "end": 92.909
+  },
+  {
+   "id": "why",
+   "act": "1",
+   "start": 92.909,
+   "end": 99.347
+  },
+  {
+   "id": "marking",
+   "act": "1",
+   "start": 99.347,
+   "end": 110.457
+  },
+  {
+   "id": "end",
+   "act": "1",
+   "start": 110.457,
+   "end": 114.887
+  }
+ ],
+ "acts": [
+  {
+   "id": "1",
+   "name": "",
+   "start": 0.0,
+   "end": 114.887
+  }
+ ]
+}

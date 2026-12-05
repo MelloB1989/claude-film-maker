@@ -1,0 +1,4 @@
+# Private inputs, never in this public repo: the app's screenshots and the narration's spoken clips. They are kept
+# with the app's source; see README.md.
+assets/shots/
+audio/vo/cached/

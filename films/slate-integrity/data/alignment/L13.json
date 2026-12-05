@@ -1,0 +1,129 @@
+{
+ "line": "L13",
+ "take": 1,
+ "text": "And your script is marked by a person, who sees a booklet number, not your name. No favourites. No grudges. Just your answers.",
+ "voice_id": "vYENaCJHl4vFKNDYPr8y",
+ "model_id": "eleven_multilingual_v2",
+ "speed": 0.95,
+ "sr": 48000,
+ "duration": 10.3097,
+ "cost": 50,
+ "request_id": "UocbSc0zdrGYpq6SXNz0",
+ "words": [
+  {
+   "w": "And",
+   "start": 0.0,
+   "end": 0.174
+  },
+  {
+   "w": "your",
+   "start": 0.244,
+   "end": 0.406
+  },
+  {
+   "w": "script",
+   "start": 0.476,
+   "end": 0.813
+  },
+  {
+   "w": "is",
+   "start": 0.848,
+   "end": 0.929
+  },
+  {
+   "w": "marked",
+   "start": 0.998,
+   "end": 1.242
+  },
+  {
+   "w": "by",
+   "start": 1.277,
+   "end": 1.382
+  },
+  {
+   "w": "a",
+   "start": 1.428,
+   "end": 1.451
+  },
+  {
+   "w": "person,",
+   "start": 1.521,
+   "end": 1.939
+  },
+  {
+   "w": "who",
+   "start": 2.392,
+   "end": 2.566
+  },
+  {
+   "w": "sees",
+   "start": 2.647,
+   "end": 2.961
+  },
+  {
+   "w": "a",
+   "start": 3.007,
+   "end": 3.042
+  },
+  {
+   "w": "booklet",
+   "start": 3.111,
+   "end": 3.471
+  },
+  {
+   "w": "number,",
+   "start": 3.529,
+   "end": 3.889
+  },
+  {
+   "w": "not",
+   "start": 4.54,
+   "end": 4.795
+  },
+  {
+   "w": "your",
+   "start": 4.853,
+   "end": 4.981
+  },
+  {
+   "w": "name.",
+   "start": 5.039,
+   "end": 5.375
+  },
+  {
+   "w": "No",
+   "start": 5.933,
+   "end": 6.107
+  },
+  {
+   "w": "favourites.",
+   "start": 6.188,
+   "end": 6.757
+  },
+  {
+   "w": "No",
+   "start": 7.407,
+   "end": 7.581
+  },
+  {
+   "w": "grudges.",
+   "start": 7.651,
+   "end": 8.173
+  },
+  {
+   "w": "Just",
+   "start": 8.824,
+   "end": 9.137
+  },
+  {
+   "w": "your",
+   "start": 9.195,
+   "end": 9.346
+  },
+  {
+   "w": "answers.",
+   "start": 9.416,
+   "end": 9.985
+  }
+ ]
+}

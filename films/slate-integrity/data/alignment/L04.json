@@ -1,0 +1,69 @@
+{
+ "line": "L04",
+ "take": 1,
+ "text": "It never stops your exam. It just tells the invigilator. Politely.",
+ "voice_id": "j33FKwn3yd055HQ1DQKY",
+ "model_id": "eleven_multilingual_v2",
+ "speed": 0.95,
+ "sr": 48000,
+ "duration": 4.0867,
+ "cost": 26,
+ "request_id": "wMuNy3kcTSMqYEJyzyTV",
+ "words": [
+  {
+   "w": "It",
+   "start": 0.0,
+   "end": 0.163
+  },
+  {
+   "w": "never",
+   "start": 0.221,
+   "end": 0.418
+  },
+  {
+   "w": "stops",
+   "start": 0.453,
+   "end": 0.72
+  },
+  {
+   "w": "your",
+   "start": 0.743,
+   "end": 0.859
+  },
+  {
+   "w": "exam.",
+   "start": 0.917,
+   "end": 1.312
+  },
+  {
+   "w": "It",
+   "start": 1.521,
+   "end": 1.649
+  },
+  {
+   "w": "just",
+   "start": 1.695,
+   "end": 1.846
+  },
+  {
+   "w": "tells",
+   "start": 1.869,
+   "end": 2.101
+  },
+  {
+   "w": "the",
+   "start": 2.136,
+   "end": 2.206
+  },
+  {
+   "w": "invigilator.",
+   "start": 2.252,
+   "end": 2.868
+  },
+  {
+   "w": "Politely.",
+   "start": 3.193,
+   "end": 3.773
+  }
+ ]
+}

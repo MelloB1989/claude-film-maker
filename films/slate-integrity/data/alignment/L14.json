@@ -1,0 +1,39 @@
+{
+ "line": "L14",
+ "take": 1,
+ "text": "So... just write the exam.",
+ "voice_id": "j33FKwn3yd055HQ1DQKY",
+ "model_id": "eleven_multilingual_v2",
+ "speed": 0.95,
+ "sr": 48000,
+ "duration": 1.6718,
+ "cost": 10,
+ "request_id": "fe8YKKQDO9K2A7UwGNdw",
+ "words": [
+  {
+   "w": "So...",
+   "start": 0.0,
+   "end": 0.302
+  },
+  {
+   "w": "just",
+   "start": 0.557,
+   "end": 0.743
+  },
+  {
+   "w": "write",
+   "start": 0.778,
+   "end": 0.998
+  },
+  {
+   "w": "the",
+   "start": 1.022,
+   "end": 1.091
+  },
+  {
+   "w": "exam.",
+   "start": 1.138,
+   "end": 1.44
+  }
+ ]
+}

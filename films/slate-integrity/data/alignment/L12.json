@@ -1,0 +1,89 @@
+{
+ "line": "L12",
+ "take": 1,
+ "text": "So, why all this? So your marks mean something. Same exam, same rules, for everyone.",
+ "voice_id": "vYENaCJHl4vFKNDYPr8y",
+ "model_id": "eleven_multilingual_v2",
+ "speed": 0.95,
+ "sr": 48000,
+ "duration": 6.0836,
+ "cost": 34,
+ "request_id": "6vtwWuaei2u49UqDO2UB",
+ "words": [
+  {
+   "w": "So,",
+   "start": 0.0,
+   "end": 0.197
+  },
+  {
+   "w": "why",
+   "start": 0.244,
+   "end": 0.441
+  },
+  {
+   "w": "all",
+   "start": 0.499,
+   "end": 0.639
+  },
+  {
+   "w": "this?",
+   "start": 0.708,
+   "end": 0.964
+  },
+  {
+   "w": "So",
+   "start": 1.347,
+   "end": 1.474
+  },
+  {
+   "w": "your",
+   "start": 1.521,
+   "end": 1.649
+  },
+  {
+   "w": "marks",
+   "start": 1.718,
+   "end": 2.02
+  },
+  {
+   "w": "mean",
+   "start": 2.09,
+   "end": 2.287
+  },
+  {
+   "w": "something.",
+   "start": 2.345,
+   "end": 2.763
+  },
+  {
+   "w": "Same",
+   "start": 3.193,
+   "end": 3.495
+  },
+  {
+   "w": "exam,",
+   "start": 3.518,
+   "end": 3.994
+  },
+  {
+   "w": "same",
+   "start": 4.063,
+   "end": 4.331
+  },
+  {
+   "w": "rules,",
+   "start": 4.365,
+   "end": 4.76
+  },
+  {
+   "w": "for",
+   "start": 5.05,
+   "end": 5.19
+  },
+  {
+   "w": "everyone.",
+   "start": 5.259,
+   "end": 5.793
+  }
+ ]
+}

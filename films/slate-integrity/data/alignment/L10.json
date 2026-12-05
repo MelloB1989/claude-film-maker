@@ -1,0 +1,99 @@
+{
+ "line": "L10",
+ "take": 1,
+ "text": "Pen stops writing? Tap, My pen isn't working. The paper pauses, and that time comes back too.",
+ "voice_id": "j33FKwn3yd055HQ1DQKY",
+ "model_id": "eleven_multilingual_v2",
+ "speed": 0.95,
+ "sr": 48000,
+ "duration": 6.8731,
+ "cost": 37,
+ "request_id": "ps5SBRqmgrotzggl36yN",
+ "words": [
+  {
+   "w": "Pen",
+   "start": 0.0,
+   "end": 0.267
+  },
+  {
+   "w": "stops",
+   "start": 0.337,
+   "end": 0.627
+  },
+  {
+   "w": "writing?",
+   "start": 0.65,
+   "end": 1.022
+  },
+  {
+   "w": "Tap,",
+   "start": 1.591,
+   "end": 1.95
+  },
+  {
+   "w": "My",
+   "start": 2.206,
+   "end": 2.368
+  },
+  {
+   "w": "pen",
+   "start": 2.45,
+   "end": 2.67
+  },
+  {
+   "w": "isn't",
+   "start": 2.74,
+   "end": 2.972
+  },
+  {
+   "w": "working.",
+   "start": 3.007,
+   "end": 3.379
+  },
+  {
+   "w": "The",
+   "start": 4.18,
+   "end": 4.307
+  },
+  {
+   "w": "paper",
+   "start": 4.365,
+   "end": 4.644
+  },
+  {
+   "w": "pauses,",
+   "start": 4.702,
+   "end": 5.12
+  },
+  {
+   "w": "and",
+   "start": 5.178,
+   "end": 5.306
+  },
+  {
+   "w": "that",
+   "start": 5.364,
+   "end": 5.538
+  },
+  {
+   "w": "time",
+   "start": 5.584,
+   "end": 5.793
+  },
+  {
+   "w": "comes",
+   "start": 5.84,
+   "end": 6.049
+  },
+  {
+   "w": "back",
+   "start": 6.107,
+   "end": 6.293
+  },
+  {
+   "w": "too.",
+   "start": 6.351,
+   "end": 6.56
+  }
+ ]
+}

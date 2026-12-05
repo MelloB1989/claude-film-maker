@@ -1,0 +1,134 @@
+{
+ "line": "L09",
+ "take": 1,
+ "text": "Now, when our tech fails, the app freezes, crashes, or you move to a spare tablet, you get that time back. Automatically. No forms.",
+ "voice_id": "j33FKwn3yd055HQ1DQKY",
+ "model_id": "eleven_multilingual_v2",
+ "speed": 0.95,
+ "sr": 48000,
+ "duration": 8.87,
+ "cost": 52,
+ "request_id": "vhfc4gokWb2eefGDaM6e",
+ "words": [
+  {
+   "w": "Now,",
+   "start": 0.0,
+   "end": 0.325
+  },
+  {
+   "w": "when",
+   "start": 0.383,
+   "end": 0.546
+  },
+  {
+   "w": "our",
+   "start": 0.592,
+   "end": 0.685
+  },
+  {
+   "w": "tech",
+   "start": 0.731,
+   "end": 0.906
+  },
+  {
+   "w": "fails,",
+   "start": 0.975,
+   "end": 1.347
+  },
+  {
+   "w": "the",
+   "start": 1.416,
+   "end": 1.533
+  },
+  {
+   "w": "app",
+   "start": 1.602,
+   "end": 1.811
+  },
+  {
+   "w": "freezes,",
+   "start": 1.892,
+   "end": 2.438
+  },
+  {
+   "w": "crashes,",
+   "start": 2.694,
+   "end": 3.193
+  },
+  {
+   "w": "or",
+   "start": 3.274,
+   "end": 3.437
+  },
+  {
+   "w": "you",
+   "start": 3.506,
+   "end": 3.587
+  },
+  {
+   "w": "move",
+   "start": 3.646,
+   "end": 3.855
+  },
+  {
+   "w": "to",
+   "start": 3.889,
+   "end": 3.947
+  },
+  {
+   "w": "a",
+   "start": 4.005,
+   "end": 4.029
+  },
+  {
+   "w": "spare",
+   "start": 4.063,
+   "end": 4.307
+  },
+  {
+   "w": "tablet,",
+   "start": 4.354,
+   "end": 4.818
+  },
+  {
+   "w": "you",
+   "start": 4.957,
+   "end": 5.062
+  },
+  {
+   "w": "get",
+   "start": 5.132,
+   "end": 5.271
+  },
+  {
+   "w": "that",
+   "start": 5.317,
+   "end": 5.503
+  },
+  {
+   "w": "time",
+   "start": 5.55,
+   "end": 5.77
+  },
+  {
+   "w": "back.",
+   "start": 5.805,
+   "end": 6.06
+  },
+  {
+   "w": "Automatically.",
+   "start": 6.954,
+   "end": 7.709
+  },
+  {
+   "w": "No",
+   "start": 7.895,
+   "end": 8.069
+  },
+  {
+   "w": "forms.",
+   "start": 8.139,
+   "end": 8.522
+  }
+ ]
+}

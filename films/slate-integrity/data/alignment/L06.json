@@ -1,0 +1,184 @@
+{
+ "line": "L06",
+ "take": 1,
+ "text": "Every pen is paired to one tablet, and every tablet to one seat. So if a pen gets accidentally broken, or wanders off in a pocket, we know exactly whose seat it came from.",
+ "voice_id": "j33FKwn3yd055HQ1DQKY",
+ "model_id": "eleven_multilingual_v2",
+ "speed": 0.95,
+ "sr": 48000,
+ "duration": 10.9134,
+ "cost": 68,
+ "request_id": "bwBAe8XvqU8n57EsFEPq",
+ "words": [
+  {
+   "w": "Every",
+   "start": 0.0,
+   "end": 0.29
+  },
+  {
+   "w": "pen",
+   "start": 0.337,
+   "end": 0.476
+  },
+  {
+   "w": "is",
+   "start": 0.534,
+   "end": 0.604
+  },
+  {
+   "w": "paired",
+   "start": 0.673,
+   "end": 0.894
+  },
+  {
+   "w": "to",
+   "start": 0.929,
+   "end": 0.987
+  },
+  {
+   "w": "one",
+   "start": 1.057,
+   "end": 1.184
+  },
+  {
+   "w": "tablet,",
+   "start": 1.219,
+   "end": 1.672
+  },
+  {
+   "w": "and",
+   "start": 1.974,
+   "end": 2.218
+  },
+  {
+   "w": "every",
+   "start": 2.345,
+   "end": 2.647
+  },
+  {
+   "w": "tablet",
+   "start": 2.694,
+   "end": 3.053
+  },
+  {
+   "w": "to",
+   "start": 3.088,
+   "end": 3.146
+  },
+  {
+   "w": "one",
+   "start": 3.216,
+   "end": 3.344
+  },
+  {
+   "w": "seat.",
+   "start": 3.379,
+   "end": 3.669
+  },
+  {
+   "w": "So",
+   "start": 4.203,
+   "end": 4.365
+  },
+  {
+   "w": "if",
+   "start": 4.423,
+   "end": 4.505
+  },
+  {
+   "w": "a",
+   "start": 4.574,
+   "end": 4.598
+  },
+  {
+   "w": "pen",
+   "start": 4.656,
+   "end": 4.83
+  },
+  {
+   "w": "gets",
+   "start": 4.888,
+   "end": 5.074
+  },
+  {
+   "w": "accidentally",
+   "start": 5.12,
+   "end": 5.677
+  },
+  {
+   "w": "broken,",
+   "start": 5.712,
+   "end": 6.084
+  },
+  {
+   "w": "or",
+   "start": 6.548,
+   "end": 6.722
+  },
+  {
+   "w": "wanders",
+   "start": 6.803,
+   "end": 7.187
+  },
+  {
+   "w": "off",
+   "start": 7.245,
+   "end": 7.372
+  },
+  {
+   "w": "in",
+   "start": 7.43,
+   "end": 7.488
+  },
+  {
+   "w": "a",
+   "start": 7.535,
+   "end": 7.558
+  },
+  {
+   "w": "pocket,",
+   "start": 7.605,
+   "end": 8.046
+  },
+  {
+   "w": "we",
+   "start": 8.545,
+   "end": 8.673
+  },
+  {
+   "w": "know",
+   "start": 8.731,
+   "end": 8.87
+  },
+  {
+   "w": "exactly",
+   "start": 8.928,
+   "end": 9.451
+  },
+  {
+   "w": "whose",
+   "start": 9.497,
+   "end": 9.694
+  },
+  {
+   "w": "seat",
+   "start": 9.718,
+   "end": 9.927
+  },
+  {
+   "w": "it",
+   "start": 9.985,
+   "end": 10.054
+  },
+  {
+   "w": "came",
+   "start": 10.112,
+   "end": 10.298
+  },
+  {
+   "w": "from.",
+   "start": 10.333,
+   "end": 10.53
+  }
+ ]
+}

@@ -1,0 +1,119 @@
+{
+ "line": "L05",
+ "take": 1,
+ "text": "The tablet runs one app. No home screen, no notifications, no screenshots. Leave the app, and the invigilator hears about it.",
+ "voice_id": "j33FKwn3yd055HQ1DQKY",
+ "model_id": "eleven_multilingual_v2",
+ "speed": 0.95,
+ "sr": 48000,
+ "duration": 7.709,
+ "cost": 50,
+ "request_id": "KP5WTqczz7XdVsSnLwdS",
+ "words": [
+  {
+   "w": "The",
+   "start": 0.0,
+   "end": 0.163
+  },
+  {
+   "w": "tablet",
+   "start": 0.221,
+   "end": 0.615
+  },
+  {
+   "w": "runs",
+   "start": 0.673,
+   "end": 0.906
+  },
+  {
+   "w": "one",
+   "start": 0.998,
+   "end": 1.231
+  },
+  {
+   "w": "app.",
+   "start": 1.289,
+   "end": 1.602
+  },
+  {
+   "w": "No",
+   "start": 2.067,
+   "end": 2.287
+  },
+  {
+   "w": "home",
+   "start": 2.357,
+   "end": 2.554
+  },
+  {
+   "w": "screen,",
+   "start": 2.577,
+   "end": 2.856
+  },
+  {
+   "w": "no",
+   "start": 2.914,
+   "end": 3.019
+  },
+  {
+   "w": "notifications,",
+   "start": 3.088,
+   "end": 3.82
+  },
+  {
+   "w": "no",
+   "start": 3.878,
+   "end": 3.994
+  },
+  {
+   "w": "screenshots.",
+   "start": 4.052,
+   "end": 4.725
+  },
+  {
+   "w": "Leave",
+   "start": 5.074,
+   "end": 5.317
+  },
+  {
+   "w": "the",
+   "start": 5.341,
+   "end": 5.41
+  },
+  {
+   "w": "app,",
+   "start": 5.468,
+   "end": 5.677
+  },
+  {
+   "w": "and",
+   "start": 5.817,
+   "end": 5.968
+  },
+  {
+   "w": "the",
+   "start": 6.014,
+   "end": 6.084
+  },
+  {
+   "w": "invigilator",
+   "start": 6.13,
+   "end": 6.676
+  },
+  {
+   "w": "hears",
+   "start": 6.722,
+   "end": 6.931
+  },
+  {
+   "w": "about",
+   "start": 6.978,
+   "end": 7.21
+  },
+  {
+   "w": "it.",
+   "start": 7.256,
+   "end": 7.384
+  }
+ ]
+}

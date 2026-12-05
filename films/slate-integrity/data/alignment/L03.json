@@ -1,0 +1,219 @@
+{
+ "line": "L03",
+ "take": 1,
+ "text": "During the exam, the camera wakes up for three seconds in every fifteen, or stays on, if the exam office says so. It notices no face, two faces, or a head turned away. Looking down to write is fine. Encouraged, even.",
+ "voice_id": "j33FKwn3yd055HQ1DQKY",
+ "model_id": "eleven_multilingual_v2",
+ "speed": 0.95,
+ "sr": 48000,
+ "duration": 15.7896,
+ "cost": 86,
+ "request_id": "3Ba4nlw4nGS3B2215FWE",
+ "words": [
+  {
+   "w": "During",
+   "start": 0.0,
+   "end": 0.302
+  },
+  {
+   "w": "the",
+   "start": 0.337,
+   "end": 0.406
+  },
+  {
+   "w": "exam,",
+   "start": 0.453,
+   "end": 0.824
+  },
+  {
+   "w": "the",
+   "start": 0.882,
+   "end": 0.952
+  },
+  {
+   "w": "camera",
+   "start": 0.998,
+   "end": 1.289
+  },
+  {
+   "w": "wakes",
+   "start": 1.335,
+   "end": 1.567
+  },
+  {
+   "w": "up",
+   "start": 1.614,
+   "end": 1.695
+  },
+  {
+   "w": "for",
+   "start": 1.753,
+   "end": 1.869
+  },
+  {
+   "w": "three",
+   "start": 1.939,
+   "end": 2.159
+  },
+  {
+   "w": "seconds",
+   "start": 2.194,
+   "end": 2.519
+  },
+  {
+   "w": "in",
+   "start": 2.566,
+   "end": 2.635
+  },
+  {
+   "w": "every",
+   "start": 2.694,
+   "end": 2.891
+  },
+  {
+   "w": "fifteen,",
+   "start": 2.949,
+   "end": 3.402
+  },
+  {
+   "w": "or",
+   "start": 3.75,
+   "end": 3.913
+  },
+  {
+   "w": "stays",
+   "start": 3.982,
+   "end": 4.272
+  },
+  {
+   "w": "on,",
+   "start": 4.331,
+   "end": 4.551
+  },
+  {
+   "w": "if",
+   "start": 4.841,
+   "end": 4.992
+  },
+  {
+   "w": "the",
+   "start": 5.05,
+   "end": 5.132
+  },
+  {
+   "w": "exam",
+   "start": 5.19,
+   "end": 5.515
+  },
+  {
+   "w": "office",
+   "start": 5.573,
+   "end": 5.828
+  },
+  {
+   "w": "says",
+   "start": 5.851,
+   "end": 6.026
+  },
+  {
+   "w": "so.",
+   "start": 6.06,
+   "end": 6.281
+  },
+  {
+   "w": "It",
+   "start": 7.105,
+   "end": 7.245
+  },
+  {
+   "w": "notices",
+   "start": 7.314,
+   "end": 7.732
+  },
+  {
+   "w": "no",
+   "start": 7.802,
+   "end": 7.93
+  },
+  {
+   "w": "face,",
+   "start": 8.011,
+   "end": 8.487
+  },
+  {
+   "w": "two",
+   "start": 8.719,
+   "end": 8.916
+  },
+  {
+   "w": "faces,",
+   "start": 8.998,
+   "end": 9.509
+  },
+  {
+   "w": "or",
+   "start": 9.927,
+   "end": 10.101
+  },
+  {
+   "w": "a",
+   "start": 10.159,
+   "end": 10.194
+  },
+  {
+   "w": "head",
+   "start": 10.263,
+   "end": 10.426
+  },
+  {
+   "w": "turned",
+   "start": 10.472,
+   "end": 10.728
+  },
+  {
+   "w": "away.",
+   "start": 10.762,
+   "end": 11.041
+  },
+  {
+   "w": "Looking",
+   "start": 12.26,
+   "end": 12.55
+  },
+  {
+   "w": "down",
+   "start": 12.608,
+   "end": 12.806
+  },
+  {
+   "w": "to",
+   "start": 12.852,
+   "end": 12.922
+  },
+  {
+   "w": "write",
+   "start": 12.98,
+   "end": 13.224
+  },
+  {
+   "w": "is",
+   "start": 13.247,
+   "end": 13.328
+  },
+  {
+   "w": "fine.",
+   "start": 13.386,
+   "end": 13.804
+  },
+  {
+   "w": "Encouraged,",
+   "start": 14.408,
+   "end": 15.081
+  },
+  {
+   "w": "even.",
+   "start": 15.139,
+   "end": 15.441
+  }
+ ]
+}

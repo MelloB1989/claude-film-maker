@@ -1,0 +1,74 @@
+{
+ "line": "L11",
+ "take": 1,
+ "text": "For our failures, that is. Staring at the ceiling is all yours.",
+ "voice_id": "j33FKwn3yd055HQ1DQKY",
+ "model_id": "eleven_multilingual_v2",
+ "speed": 0.95,
+ "sr": 48000,
+ "duration": 3.5759,
+ "cost": 25,
+ "request_id": "JCN8UjdBar8RUpO0nYQU",
+ "words": [
+  {
+   "w": "For",
+   "start": 0.0,
+   "end": 0.197
+  },
+  {
+   "w": "our",
+   "start": 0.255,
+   "end": 0.395
+  },
+  {
+   "w": "failures,",
+   "start": 0.464,
+   "end": 0.859
+  },
+  {
+   "w": "that",
+   "start": 0.906,
+   "end": 1.08
+  },
+  {
+   "w": "is.",
+   "start": 1.138,
+   "end": 1.312
+  },
+  {
+   "w": "Staring",
+   "start": 1.695,
+   "end": 2.055
+  },
+  {
+   "w": "at",
+   "start": 2.09,
+   "end": 2.148
+  },
+  {
+   "w": "the",
+   "start": 2.183,
+   "end": 2.252
+  },
+  {
+   "w": "ceiling",
+   "start": 2.287,
+   "end": 2.543
+  },
+  {
+   "w": "is",
+   "start": 2.577,
+   "end": 2.647
+  },
+  {
+   "w": "all",
+   "start": 2.705,
+   "end": 2.844
+  },
+  {
+   "w": "yours.",
+   "start": 2.902,
+   "end": 3.204
+  }
+ ]
+}

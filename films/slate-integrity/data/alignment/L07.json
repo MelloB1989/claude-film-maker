@@ -1,0 +1,154 @@
+{
+ "line": "L07",
+ "take": 1,
+ "text": "The tablets also listen for Bluetooth. Earbuds or a phone that stay near one seat? The invigilator gets a note, with the seat number. A pointer, not proof.",
+ "voice_id": "j33FKwn3yd055HQ1DQKY",
+ "model_id": "eleven_multilingual_v2",
+ "speed": 0.95,
+ "sr": 48000,
+ "duration": 10.9134,
+ "cost": 62,
+ "request_id": "6pt5JUIPxcBzri1GbVzi",
+ "words": [
+  {
+   "w": "The",
+   "start": 0.0,
+   "end": 0.151
+  },
+  {
+   "w": "tablets",
+   "start": 0.209,
+   "end": 0.615
+  },
+  {
+   "w": "also",
+   "start": 0.673,
+   "end": 0.906
+  },
+  {
+   "w": "listen",
+   "start": 0.964,
+   "end": 1.173
+  },
+  {
+   "w": "for",
+   "start": 1.231,
+   "end": 1.347
+  },
+  {
+   "w": "Bluetooth.",
+   "start": 1.416,
+   "end": 1.939
+  },
+  {
+   "w": "Earbuds",
+   "start": 2.763,
+   "end": 3.274
+  },
+  {
+   "w": "or",
+   "start": 3.367,
+   "end": 3.541
+  },
+  {
+   "w": "a",
+   "start": 3.599,
+   "end": 3.622
+  },
+  {
+   "w": "phone",
+   "start": 3.669,
+   "end": 3.924
+  },
+  {
+   "w": "that",
+   "start": 3.959,
+   "end": 4.098
+  },
+  {
+   "w": "stay",
+   "start": 4.145,
+   "end": 4.342
+  },
+  {
+   "w": "near",
+   "start": 4.412,
+   "end": 4.574
+  },
+  {
+   "w": "one",
+   "start": 4.656,
+   "end": 4.795
+  },
+  {
+   "w": "seat?",
+   "start": 4.83,
+   "end": 5.085
+  },
+  {
+   "w": "The",
+   "start": 5.55,
+   "end": 5.677
+  },
+  {
+   "w": "invigilator",
+   "start": 5.724,
+   "end": 6.374
+  },
+  {
+   "w": "gets",
+   "start": 6.444,
+   "end": 6.653
+  },
+  {
+   "w": "a",
+   "start": 6.699,
+   "end": 6.722
+  },
+  {
+   "w": "note,",
+   "start": 6.78,
+   "end": 7.117
+  },
+  {
+   "w": "with",
+   "start": 7.5,
+   "end": 7.697
+  },
+  {
+   "w": "the",
+   "start": 7.744,
+   "end": 7.837
+  },
+  {
+   "w": "seat",
+   "start": 7.895,
+   "end": 8.092
+  },
+  {
+   "w": "number.",
+   "start": 8.162,
+   "end": 8.475
+  },
+  {
+   "w": "A",
+   "start": 9.009,
+   "end": 9.091
+  },
+  {
+   "w": "pointer,",
+   "start": 9.218,
+   "end": 9.659
+  },
+  {
+   "w": "not",
+   "start": 9.892,
+   "end": 10.159
+  },
+  {
+   "w": "proof.",
+   "start": 10.228,
+   "end": 10.553
+  }
+ ]
+}

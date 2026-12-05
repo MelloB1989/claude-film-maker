@@ -1,0 +1,134 @@
+{
+ "line": "L02",
+ "take": 1,
+ "text": "At sign-in, the tablet checks your face. Exactly one face. Blink or turn when it asks, and it compares you with your registered photo.",
+ "voice_id": "j33FKwn3yd055HQ1DQKY",
+ "model_id": "eleven_multilingual_v2",
+ "speed": 0.95,
+ "sr": 48000,
+ "duration": 8.9165,
+ "cost": 54,
+ "request_id": "Pji1Uc1UQI0skOQ3KUdA",
+ "words": [
+  {
+   "w": "At",
+   "start": 0.0,
+   "end": 0.163
+  },
+  {
+   "w": "sign-in,",
+   "start": 0.221,
+   "end": 0.697
+  },
+  {
+   "w": "the",
+   "start": 0.987,
+   "end": 1.103
+  },
+  {
+   "w": "tablet",
+   "start": 1.161,
+   "end": 1.556
+  },
+  {
+   "w": "checks",
+   "start": 1.591,
+   "end": 1.834
+  },
+  {
+   "w": "your",
+   "start": 1.869,
+   "end": 1.985
+  },
+  {
+   "w": "face.",
+   "start": 2.032,
+   "end": 2.461
+  },
+  {
+   "w": "Exactly",
+   "start": 2.647,
+   "end": 3.17
+  },
+  {
+   "w": "one",
+   "start": 3.228,
+   "end": 3.367
+  },
+  {
+   "w": "face.",
+   "start": 3.413,
+   "end": 3.878
+  },
+  {
+   "w": "Blink",
+   "start": 4.644,
+   "end": 4.946
+  },
+  {
+   "w": "or",
+   "start": 5.016,
+   "end": 5.097
+  },
+  {
+   "w": "turn",
+   "start": 5.155,
+   "end": 5.341
+  },
+  {
+   "w": "when",
+   "start": 5.387,
+   "end": 5.503
+  },
+  {
+   "w": "it",
+   "start": 5.55,
+   "end": 5.631
+  },
+  {
+   "w": "asks,",
+   "start": 5.689,
+   "end": 6.118
+  },
+  {
+   "w": "and",
+   "start": 6.467,
+   "end": 6.711
+  },
+  {
+   "w": "it",
+   "start": 6.769,
+   "end": 6.838
+  },
+  {
+   "w": "compares",
+   "start": 6.896,
+   "end": 7.268
+  },
+  {
+   "w": "you",
+   "start": 7.314,
+   "end": 7.384
+  },
+  {
+   "w": "with",
+   "start": 7.419,
+   "end": 7.535
+  },
+  {
+   "w": "your",
+   "start": 7.57,
+   "end": 7.674
+  },
+  {
+   "w": "registered",
+   "start": 7.709,
+   "end": 8.162
+  },
+  {
+   "w": "photo.",
+   "start": 8.197,
+   "end": 8.568
+  }
+ ]
+}

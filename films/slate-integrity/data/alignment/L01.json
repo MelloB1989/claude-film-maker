@@ -1,0 +1,84 @@
+{
+ "line": "L01",
+ "take": 1,
+ "text": "Here is everything we do, so that nobody cheats. Brace yourself. It's a lot.",
+ "voice_id": "j33FKwn3yd055HQ1DQKY",
+ "model_id": "eleven_multilingual_v2",
+ "speed": 0.95,
+ "sr": 48000,
+ "duration": 4.7833,
+ "cost": 30,
+ "request_id": "zC1x5cmEP0ySIT9exV1f",
+ "words": [
+  {
+   "w": "Here",
+   "start": 0.0,
+   "end": 0.232
+  },
+  {
+   "w": "is",
+   "start": 0.267,
+   "end": 0.348
+  },
+  {
+   "w": "everything",
+   "start": 0.406,
+   "end": 0.755
+  },
+  {
+   "w": "we",
+   "start": 0.801,
+   "end": 0.871
+  },
+  {
+   "w": "do,",
+   "start": 0.929,
+   "end": 1.091
+  },
+  {
+   "w": "so",
+   "start": 1.173,
+   "end": 1.289
+  },
+  {
+   "w": "that",
+   "start": 1.347,
+   "end": 1.474
+  },
+  {
+   "w": "nobody",
+   "start": 1.533,
+   "end": 1.823
+  },
+  {
+   "w": "cheats.",
+   "start": 1.869,
+   "end": 2.229
+  },
+  {
+   "w": "Brace",
+   "start": 2.752,
+   "end": 3.042
+  },
+  {
+   "w": "yourself.",
+   "start": 3.077,
+   "end": 3.46
+  },
+  {
+   "w": "It's",
+   "start": 3.866,
+   "end": 4.063
+  },
+  {
+   "w": "a",
+   "start": 4.098,
+   "end": 4.122
+  },
+  {
+   "w": "lot.",
+   "start": 4.18,
+   "end": 4.435
+  }
+ ]
+}

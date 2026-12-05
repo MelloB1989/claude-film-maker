@@ -1,0 +1,13 @@
+{
+ "lead_in": 1.2,
+ "tail": 2.6,
+ "gap": {"line": 0.35, "scene": 0.55, "act": 0.9},
+ "scene_lead": 0.3,
+ "overrides": {
+  "L04": {"gap_before": 0.25},
+  "L08": {"gap_before": 0.3},
+  "L11": {"gap_before": 0.45},
+  "L12": {"gap_before": 1.1},
+  "L14": {"gap_before": 1.0}
+ }
+}
