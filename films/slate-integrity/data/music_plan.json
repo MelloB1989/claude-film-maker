@@ -1,0 +1,41 @@
+{
+ "chosen": "audio/music/temp.wav",
+ "chosen_meta": {
+  "bpm": 92.0,
+  "sections": [
+   {
+    "name": "intro",
+    "start": 0.0,
+    "end": 20.869565
+   },
+   {
+    "name": "build",
+    "start": 20.869565,
+    "end": 41.73913
+   },
+   {
+    "name": "build 2",
+    "start": 41.73913,
+    "end": 62.608696
+   },
+   {
+    "name": "peak",
+    "start": 62.608696,
+    "end": 83.478261
+   },
+   {
+    "name": "peak 2",
+    "start": 83.478261,
+    "end": 104.347826
+   },
+   {
+    "name": "outro",
+    "start": 104.347826,
+    "end": 114.887
+   }
+  ]
+ },
+ "variants": [
+  "audio/music/temp.wav"
+ ]
+}

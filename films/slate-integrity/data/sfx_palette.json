@@ -1,0 +1,178 @@
+{
+  "model_id": "eleven_text_to_sound_v2",
+  "output_formats": [
+    "pcm_48000",
+    "pcm_44100",
+    "mp3_44100_128"
+  ],
+  "variants": 1,
+  "seed_base": 8100,
+  "send_seed": true,
+  "sounds": {
+    "whoosh_soft": {
+      "family": "transitions",
+      "prompt": "a soft airy short whoosh, smooth gentle air passing, silky and quiet, no rumble, close-mic, dry, no music, no voice",
+      "duration": 0.8,
+      "influence": 0.5,
+      "loop": false,
+      "align": "peak",
+      "gain": -24,
+      "slice": 0,
+      "pick": null
+    },
+    "pop_soft": {
+      "family": "ui",
+      "prompt": "one soft clean user-interface pop, a gentle rounded bubble click, short, close-mic, dry, no music, no voice",
+      "duration": 0.5,
+      "influence": 0.55,
+      "loop": false,
+      "align": "onset",
+      "gain": -20,
+      "slice": 0,
+      "pick": null
+    },
+    "tick": {
+      "family": "ui",
+      "prompt": "one single soft wooden tick, like a quiet clock tick, short and crisp, close-mic, dry, no music, no voice",
+      "duration": 0.5,
+      "influence": 0.55,
+      "loop": false,
+      "align": "onset",
+      "gain": -22,
+      "slice": 0,
+      "pick": null
+    },
+    "camera_click": {
+      "family": "ui",
+      "prompt": "one soft modern camera shutter click, small and quiet, close-mic, dry, no music, no voice",
+      "duration": 0.5,
+      "influence": 0.55,
+      "loop": false,
+      "align": "onset",
+      "gain": -20,
+      "slice": 0,
+      "pick": null
+    },
+    "chime": {
+      "family": "ui",
+      "prompt": "a gentle two-note notification chime, warm and soft, rising, short, close-mic, dry, no music, no voice",
+      "duration": 1.0,
+      "influence": 0.55,
+      "loop": false,
+      "align": "onset",
+      "gain": -20,
+      "slice": 0,
+      "pick": null
+    },
+    "ding": {
+      "family": "comic",
+      "prompt": "one tiny polite bell ding, a small desk service bell tapped once lightly, bright and dry, close-mic, dry, no music, no voice",
+      "duration": 0.8,
+      "influence": 0.55,
+      "loop": false,
+      "align": "onset",
+      "gain": -18,
+      "slice": 0,
+      "pick": null
+    },
+    "strike": {
+      "family": "ui",
+      "prompt": "a quick felt marker swipe across paper, one short stroke, close-mic, dry, no music, no voice",
+      "duration": 0.6,
+      "influence": 0.55,
+      "loop": false,
+      "align": "onset",
+      "gain": -20,
+      "slice": 0,
+      "pick": null
+    },
+    "snap": {
+      "family": "comic",
+      "prompt": "a small plastic snap, a thin plastic stick cracking once, short, close-mic, dry, no music, no voice",
+      "duration": 0.5,
+      "influence": 0.55,
+      "loop": false,
+      "align": "onset",
+      "gain": -18,
+      "slice": 0,
+      "pick": null
+    },
+    "pocket": {
+      "family": "comic",
+      "prompt": "cloth rustle, a small object sliding down into a trouser pocket, short, close-mic, dry, no music, no voice",
+      "duration": 1.0,
+      "influence": 0.55,
+      "loop": false,
+      "align": "onset",
+      "gain": -20,
+      "slice": 0,
+      "pick": null
+    },
+    "ping": {
+      "family": "ui",
+      "prompt": "one soft airy sonar ping, subtle and clean, gentle decay, close-mic, dry, no music, no voice",
+      "duration": 1.0,
+      "influence": 0.55,
+      "loop": false,
+      "align": "onset",
+      "gain": -24,
+      "slice": 0,
+      "pick": null
+    },
+    "boing": {
+      "family": "comic",
+      "prompt": "one short comedic cartoon spring boing, light and playful, not loud, close-mic, dry, no music, no voice",
+      "duration": 0.7,
+      "influence": 0.55,
+      "loop": false,
+      "align": "onset",
+      "gain": -20,
+      "slice": 0,
+      "pick": null
+    },
+    "stamp": {
+      "family": "comic",
+      "prompt": "one rubber stamp thump pressed onto paper on a wooden desk, close-mic, dry, no music, no voice",
+      "duration": 0.6,
+      "influence": 0.55,
+      "loop": false,
+      "align": "onset",
+      "gain": -18,
+      "slice": 0,
+      "pick": null
+    },
+    "tap": {
+      "family": "ui",
+      "prompt": "a stylus tip tapping once on a glass tablet screen, single small tap, close-mic, dry, no music, no voice",
+      "duration": 0.5,
+      "influence": 0.55,
+      "loop": false,
+      "align": "onset",
+      "gain": -18,
+      "slice": 0,
+      "pick": null
+    },
+    "fan": {
+      "family": "room",
+      "prompt": "a slow ceiling fan turning, soft rhythmic whir and hum, calm room tone, close-mic, dry, no music, no voice",
+      "duration": 3.0,
+      "influence": 0.45,
+      "loop": false,
+      "align": "onset",
+      "gain": -28,
+      "slice": 0,
+      "pick": null
+    },
+    "shimmer": {
+      "family": "music",
+      "prompt": "a soft warm shimmer swell, airy chime cluster, gentle resolve, short, close-mic, dry, no music, no voice",
+      "duration": 2.0,
+      "influence": 0.45,
+      "loop": false,
+      "align": "peak",
+      "gain": -22,
+      "slice": 0,
+      "pick": null
+    }
+  }
+}

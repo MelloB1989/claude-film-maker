@@ -46,7 +46,8 @@
     },
     "mix": {
       "lufs": -16.0,
-      "music_gain_db": -16.0
+      "music_gain_db": -6.0,
+      "sfx_gain_db": 4.0
     },
     "sync": {
       "duration": [
@@ -66,11 +67,41 @@
       "palette": "data/sfx_palette.json"
     },
     "fonts": [
-      { "src": "fonts/src/HankenGrotesk[wght].ttf", "axes": { "wght": 400 }, "out": "HankenGrotesk-400.ttf" },
-      { "src": "fonts/src/HankenGrotesk[wght].ttf", "axes": { "wght": 500 }, "out": "HankenGrotesk-500.ttf" },
-      { "src": "fonts/src/HankenGrotesk[wght].ttf", "axes": { "wght": 600 }, "out": "HankenGrotesk-600.ttf" },
-      { "src": "fonts/src/HankenGrotesk[wght].ttf", "axes": { "wght": 700 }, "out": "HankenGrotesk-700.ttf" },
-      { "src": "fonts/src/HankenGrotesk[wght].ttf", "axes": { "wght": 800 }, "out": "HankenGrotesk-800.ttf" }
+      {
+        "src": "fonts/src/HankenGrotesk[wght].ttf",
+        "axes": {
+          "wght": 400
+        },
+        "out": "HankenGrotesk-400.ttf"
+      },
+      {
+        "src": "fonts/src/HankenGrotesk[wght].ttf",
+        "axes": {
+          "wght": 500
+        },
+        "out": "HankenGrotesk-500.ttf"
+      },
+      {
+        "src": "fonts/src/HankenGrotesk[wght].ttf",
+        "axes": {
+          "wght": 600
+        },
+        "out": "HankenGrotesk-600.ttf"
+      },
+      {
+        "src": "fonts/src/HankenGrotesk[wght].ttf",
+        "axes": {
+          "wght": 700
+        },
+        "out": "HankenGrotesk-700.ttf"
+      },
+      {
+        "src": "fonts/src/HankenGrotesk[wght].ttf",
+        "axes": {
+          "wght": 800
+        },
+        "out": "HankenGrotesk-800.ttf"
+      }
     ]
   }
 }

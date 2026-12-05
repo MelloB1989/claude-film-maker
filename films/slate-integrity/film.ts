@@ -10,6 +10,7 @@ import { defineFilm, type ShotSpec } from '@engine/film';
 import { Captions } from '@kit/overlays';
 import vo from './data/vo.json';
 import config from './film.json';
+import { cues } from './sfx/cues';
 
 type XY = [number, number];
 type T = number | string; // seconds from the scene's start, or '@word' / '@two words' (+/- seconds: '@word+0.4')
@@ -32,7 +33,7 @@ const SCENES: SceneDir[] = [
   { id: 'open', board: 'title', at: { title: 0.3, cheats: '@nobody', brace: '@Brace', lot: '@lot' } },
   {
     id: 'face', shot: '03-face-check', view: { at: [1150, 860], zoom: 1.3 },
-    rings: [{ at: [740, 860], w: 560, h: 720, from: '@Exactly' }],
+    rings: [{ at: [740, 860], r: 380, from: '@Exactly' }],
     labels: [
       { at: [740, 480], text: 'Exactly one face', from: '@Exactly', to: '@Blink' },
       { at: [740, 480], text: 'Blink or turn, when it asks', from: '@Blink', to: '@compares' },
@@ -125,6 +126,7 @@ export default defineFilm({
   // Slate's own face (the app's brand type) for every headline, label and caption
   fonts: { faces: [...HANKEN.map((f) => ({ ...f, role: 'display' })), ...HANKEN.map((f) => ({ ...f, family: `${f.family}-ui`, role: 'ui' }))], replace: ['display', 'ui'] },
   scenes: shots(),
+  sfx: { cues },
   overlays: [
     {
       // captions for a phone on mute: whole phrases, each word lit as it is spoken

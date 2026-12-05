@@ -39,7 +39,7 @@ export default class Board extends Scene2D {
 
   draw(c: C, f: Frame) {
     this.st = f.lt;
-    const kind = this.p('kind', 'title');
+    const kind = this.p<string>('kind', 'title');
     switch (kind) {
       case 'title': return this.title(c);
       case 'camera': return this.camera(c);
@@ -184,7 +184,7 @@ export default class Board extends Scene2D {
     if (a <= 0) return;
     const g = this.glow;
     const gr = g.createRadialGradient(x, y, 0, x, y, r);
-    gr.addColorStop(0, glowInk(key, 0.55 * a));
+    gr.addColorStop(0, glowInk(key, 0.32 * a));
     gr.addColorStop(1, glowInk(key, 0));
     g.fillStyle = gr;
     g.beginPath();
@@ -764,7 +764,7 @@ export default class Board extends Scene2D {
 
   private ceiling(c: C) {
     const u = this.u, cx = W / 2;
-    this.chip(c, 'Our failures: time back', cx, 250 * u, this.ap('failures', 0.45), { mark: 'check', size: 38 });
+    this.chip(c, 'Our failures: time back', cx, 420 * u, this.ap('failures', 0.45) * (1 - this.ap('staring', 0.4)), { mark: 'check', size: 38 });
     const k = this.ap('staring', 0.6);
     if (k > 0) {
       // a ceiling, and its fan turning slowly
