@@ -1,0 +1,1222 @@
+{
+ "duration": 86.55,
+ "lines": [
+  {
+   "id": "L01",
+   "scene": "intro",
+   "act": "1",
+   "text": "Here is everything about writing.",
+   "start": 3.0,
+   "end": 4.63,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "Here",
+     "start": 3.055,
+     "end": 3.195
+    },
+    {
+     "w": "is",
+     "start": 3.235,
+     "end": 3.335
+    },
+    {
+     "w": "everything",
+     "start": 3.375,
+     "end": 3.695
+    },
+    {
+     "w": "about",
+     "start": 3.775,
+     "end": 4.015
+    },
+    {
+     "w": "writing.",
+     "start": 4.045,
+     "end": 4.515
+    }
+   ]
+  },
+  {
+   "id": "L02",
+   "scene": "pen",
+   "act": "1",
+   "text": "Only the pen writes. A finger or palm never marks the page. Press harder for a thicker line.",
+   "start": 5.08,
+   "end": 11.94,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "Only",
+     "start": 5.115,
+     "end": 5.36
+    },
+    {
+     "w": "the",
+     "start": 5.4,
+     "end": 5.5
+    },
+    {
+     "w": "pen",
+     "start": 5.55,
+     "end": 5.78
+    },
+    {
+     "w": "writes.",
+     "start": 5.82,
+     "end": 6.28
+    },
+    {
+     "w": "A",
+     "start": 6.82,
+     "end": 6.92
+    },
+    {
+     "w": "finger",
+     "start": 7.0,
+     "end": 7.32
+    },
+    {
+     "w": "or",
+     "start": 7.38,
+     "end": 7.5
+    },
+    {
+     "w": "palm",
+     "start": 7.555,
+     "end": 7.9
+    },
+    {
+     "w": "never",
+     "start": 8.1,
+     "end": 8.42
+    },
+    {
+     "w": "marks",
+     "start": 8.48,
+     "end": 8.74
+    },
+    {
+     "w": "the",
+     "start": 8.8,
+     "end": 8.88
+    },
+    {
+     "w": "page.",
+     "start": 8.93,
+     "end": 9.32
+    },
+    {
+     "w": "Press",
+     "start": 10.1,
+     "end": 10.38
+    },
+    {
+     "w": "harder",
+     "start": 10.46,
+     "end": 10.8
+    },
+    {
+     "w": "for",
+     "start": 10.87,
+     "end": 10.96
+    },
+    {
+     "w": "a",
+     "start": 11.02,
+     "end": 11.12
+    },
+    {
+     "w": "thicker",
+     "start": 11.16,
+     "end": 11.44
+    },
+    {
+     "w": "line.",
+     "start": 11.5,
+     "end": 11.84
+    }
+   ]
+  },
+  {
+   "id": "L03",
+   "scene": "palm",
+   "act": "1",
+   "text": "Your palm can rest on the screen. Slate ignores anything as wide as a palm.",
+   "start": 12.39,
+   "end": 17.36,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "Your",
+     "start": 12.43,
+     "end": 12.545
+    },
+    {
+     "w": "palm",
+     "start": 12.63,
+     "end": 12.845
+    },
+    {
+     "w": "can",
+     "start": 12.895,
+     "end": 13.045
+    },
+    {
+     "w": "rest",
+     "start": 13.085,
+     "end": 13.305
+    },
+    {
+     "w": "on",
+     "start": 13.345,
+     "end": 13.405
+    },
+    {
+     "w": "the",
+     "start": 13.445,
+     "end": 13.525
+    },
+    {
+     "w": "screen.",
+     "start": 13.635,
+     "end": 13.965
+    },
+    {
+     "w": "Slate",
+     "start": 14.615,
+     "end": 15.025
+    },
+    {
+     "w": "ignores",
+     "start": 15.085,
+     "end": 15.525
+    },
+    {
+     "w": "anything",
+     "start": 15.535,
+     "end": 16.065
+    },
+    {
+     "w": "as",
+     "start": 16.075,
+     "end": 16.305
+    },
+    {
+     "w": "wide",
+     "start": 16.385,
+     "end": 16.625
+    },
+    {
+     "w": "as",
+     "start": 16.665,
+     "end": 16.745
+    },
+    {
+     "w": "a",
+     "start": 16.785,
+     "end": 16.865
+    },
+    {
+     "w": "palm.",
+     "start": 16.905,
+     "end": 17.245
+    }
+   ]
+  },
+  {
+   "id": "L04",
+   "scene": "rail",
+   "act": "1",
+   "text": "The tool rail is on the right: undo, redo, pen, highlighter, eraser, ink, shapes, select, text, instruments and calculator, if your exam allows them.",
+   "start": 17.81,
+   "end": 31.415,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "The",
+     "start": 17.855,
+     "end": 17.94
+    },
+    {
+     "w": "tool",
+     "start": 18.005,
+     "end": 18.2
+    },
+    {
+     "w": "rail",
+     "start": 18.28,
+     "end": 18.48
+    },
+    {
+     "w": "is",
+     "start": 18.54,
+     "end": 18.64
+    },
+    {
+     "w": "on",
+     "start": 18.68,
+     "end": 18.76
+    },
+    {
+     "w": "the",
+     "start": 18.8,
+     "end": 18.88
+    },
+    {
+     "w": "right:",
+     "start": 18.94,
+     "end": 19.24
+    },
+    {
+     "w": "undo,",
+     "start": 19.855,
+     "end": 20.34
+    },
+    {
+     "w": "redo,",
+     "start": 20.755,
+     "end": 21.3
+    },
+    {
+     "w": "pen,",
+     "start": 21.845,
+     "end": 22.16
+    },
+    {
+     "w": "highlighter,",
+     "start": 22.56,
+     "end": 23.18
+    },
+    {
+     "w": "eraser,",
+     "start": 23.645,
+     "end": 24.2
+    },
+    {
+     "w": "ink,",
+     "start": 24.7,
+     "end": 25.06
+    },
+    {
+     "w": "shapes,",
+     "start": 25.41,
+     "end": 25.92
+    },
+    {
+     "w": "select,",
+     "start": 26.27,
+     "end": 26.78
+    },
+    {
+     "w": "text,",
+     "start": 27.235,
+     "end": 27.64
+    },
+    {
+     "w": "instruments",
+     "start": 28.0,
+     "end": 28.56
+    },
+    {
+     "w": "and",
+     "start": 28.6,
+     "end": 28.72
+    },
+    {
+     "w": "calculator,",
+     "start": 28.795,
+     "end": 29.46
+    },
+    {
+     "w": "if",
+     "start": 29.905,
+     "end": 30.08
+    },
+    {
+     "w": "your",
+     "start": 30.1,
+     "end": 30.22
+    },
+    {
+     "w": "exam",
+     "start": 30.28,
+     "end": 30.66
+    },
+    {
+     "w": "allows",
+     "start": 30.72,
+     "end": 31.04
+    },
+    {
+     "w": "them.",
+     "start": 31.1,
+     "end": 31.3
+    }
+   ]
+  },
+  {
+   "id": "L05",
+   "scene": "ink",
+   "act": "1",
+   "text": "The ink button gives blue, black, red or green, then fine, medium or bold.",
+   "start": 31.865,
+   "end": 37.45,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "The",
+     "start": 31.91,
+     "end": 32.05
+    },
+    {
+     "w": "ink",
+     "start": 32.075,
+     "end": 32.29
+    },
+    {
+     "w": "button",
+     "start": 32.35,
+     "end": 32.63
+    },
+    {
+     "w": "gives",
+     "start": 32.69,
+     "end": 32.91
+    },
+    {
+     "w": "blue,",
+     "start": 32.99,
+     "end": 33.23
+    },
+    {
+     "w": "black,",
+     "start": 33.615,
+     "end": 33.97
+    },
+    {
+     "w": "red",
+     "start": 34.295,
+     "end": 34.73
+    },
+    {
+     "w": "or",
+     "start": 34.79,
+     "end": 34.89
+    },
+    {
+     "w": "green,",
+     "start": 34.95,
+     "end": 35.21
+    },
+    {
+     "w": "then",
+     "start": 35.465,
+     "end": 35.69
+    },
+    {
+     "w": "fine,",
+     "start": 35.78,
+     "end": 36.09
+    },
+    {
+     "w": "medium",
+     "start": 36.395,
+     "end": 36.81
+    },
+    {
+     "w": "or",
+     "start": 36.87,
+     "end": 36.97
+    },
+    {
+     "w": "bold.",
+     "start": 37.03,
+     "end": 37.37
+    }
+   ]
+  },
+  {
+   "id": "L06",
+   "scene": "hl",
+   "act": "1",
+   "text": "The highlighter has yellow, green, pink and blue.",
+   "start": 37.9,
+   "end": 40.59,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "The",
+     "start": 37.94,
+     "end": 38.045
+    },
+    {
+     "w": "highlighter",
+     "start": 38.085,
+     "end": 38.625
+    },
+    {
+     "w": "has",
+     "start": 38.725,
+     "end": 38.925
+    },
+    {
+     "w": "yellow,",
+     "start": 38.985,
+     "end": 39.305
+    },
+    {
+     "w": "green,",
+     "start": 39.43,
+     "end": 39.725
+    },
+    {
+     "w": "pink",
+     "start": 39.86,
+     "end": 40.085
+    },
+    {
+     "w": "and",
+     "start": 40.105,
+     "end": 40.205
+    },
+    {
+     "w": "blue.",
+     "start": 40.265,
+     "end": 40.485
+    }
+   ]
+  },
+  {
+   "id": "L07",
+   "scene": "eraser",
+   "act": "1",
+   "text": "The eraser rubs out only what you touch, in three sizes. A quick tap on a small mark removes it whole.",
+   "start": 41.04,
+   "end": 48.865,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "The",
+     "start": 41.085,
+     "end": 41.225
+    },
+    {
+     "w": "eraser",
+     "start": 41.265,
+     "end": 41.705
+    },
+    {
+     "w": "rubs",
+     "start": 41.765,
+     "end": 42.025
+    },
+    {
+     "w": "out",
+     "start": 42.105,
+     "end": 42.385
+    },
+    {
+     "w": "only",
+     "start": 42.41,
+     "end": 42.765
+    },
+    {
+     "w": "what",
+     "start": 42.805,
+     "end": 42.945
+    },
+    {
+     "w": "you",
+     "start": 42.965,
+     "end": 43.105
+    },
+    {
+     "w": "touch,",
+     "start": 43.14,
+     "end": 43.445
+    },
+    {
+     "w": "in",
+     "start": 43.85,
+     "end": 44.005
+    },
+    {
+     "w": "three",
+     "start": 44.045,
+     "end": 44.265
+    },
+    {
+     "w": "sizes.",
+     "start": 44.365,
+     "end": 44.845
+    },
+    {
+     "w": "A",
+     "start": 45.765,
+     "end": 45.865
+    },
+    {
+     "w": "quick",
+     "start": 45.92,
+     "end": 46.145
+    },
+    {
+     "w": "tap",
+     "start": 46.185,
+     "end": 46.525
+    },
+    {
+     "w": "on",
+     "start": 46.585,
+     "end": 46.685
+    },
+    {
+     "w": "a",
+     "start": 46.725,
+     "end": 46.785
+    },
+    {
+     "w": "small",
+     "start": 46.9,
+     "end": 47.165
+    },
+    {
+     "w": "mark",
+     "start": 47.245,
+     "end": 47.545
+    },
+    {
+     "w": "removes",
+     "start": 47.865,
+     "end": 48.285
+    },
+    {
+     "w": "it",
+     "start": 48.325,
+     "end": 48.445
+    },
+    {
+     "w": "whole.",
+     "start": 48.505,
+     "end": 48.785
+    }
+   ]
+  },
+  {
+   "id": "L08",
+   "scene": "undo",
+   "act": "1",
+   "text": "Undo and redo work on the page in front of you.",
+   "start": 49.315,
+   "end": 51.795,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "Undo",
+     "start": 49.34,
+     "end": 49.695
+    },
+    {
+     "w": "and",
+     "start": 49.735,
+     "end": 49.875
+    },
+    {
+     "w": "redo",
+     "start": 49.935,
+     "end": 50.295
+    },
+    {
+     "w": "work",
+     "start": 50.375,
+     "end": 50.555
+    },
+    {
+     "w": "on",
+     "start": 50.595,
+     "end": 50.675
+    },
+    {
+     "w": "the",
+     "start": 50.695,
+     "end": 50.775
+    },
+    {
+     "w": "page",
+     "start": 50.81,
+     "end": 51.015
+    },
+    {
+     "w": "in",
+     "start": 51.035,
+     "end": 51.135
+    },
+    {
+     "w": "front",
+     "start": 51.195,
+     "end": 51.375
+    },
+    {
+     "w": "of",
+     "start": 51.375,
+     "end": 51.535
+    },
+    {
+     "w": "you.",
+     "start": 51.595,
+     "end": 51.715
+    }
+   ]
+  },
+  {
+   "id": "L09",
+   "scene": "zoom",
+   "act": "1",
+   "text": "Zoom with minus and plus above the page. Tap the percentage to fit the page. Pinching does not zoom.",
+   "start": 52.245,
+   "end": 59.94,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "Zoom",
+     "start": 52.285,
+     "end": 52.545
+    },
+    {
+     "w": "with",
+     "start": 52.585,
+     "end": 52.765
+    },
+    {
+     "w": "minus",
+     "start": 52.825,
+     "end": 53.265
+    },
+    {
+     "w": "and",
+     "start": 53.305,
+     "end": 53.445
+    },
+    {
+     "w": "plus",
+     "start": 53.515,
+     "end": 53.845
+    },
+    {
+     "w": "above",
+     "start": 54.19,
+     "end": 54.505
+    },
+    {
+     "w": "the",
+     "start": 54.525,
+     "end": 54.605
+    },
+    {
+     "w": "page.",
+     "start": 54.65,
+     "end": 54.965
+    },
+    {
+     "w": "Tap",
+     "start": 55.755,
+     "end": 55.945
+    },
+    {
+     "w": "the",
+     "start": 55.985,
+     "end": 56.065
+    },
+    {
+     "w": "percentage",
+     "start": 56.105,
+     "end": 56.685
+    },
+    {
+     "w": "to",
+     "start": 56.725,
+     "end": 56.825
+    },
+    {
+     "w": "fit",
+     "start": 56.885,
+     "end": 57.025
+    },
+    {
+     "w": "the",
+     "start": 57.065,
+     "end": 57.145
+    },
+    {
+     "w": "page.",
+     "start": 57.205,
+     "end": 57.505
+    },
+    {
+     "w": "Pinching",
+     "start": 58.315,
+     "end": 58.765
+    },
+    {
+     "w": "does",
+     "start": 58.925,
+     "end": 59.125
+    },
+    {
+     "w": "not",
+     "start": 59.185,
+     "end": 59.445
+    },
+    {
+     "w": "zoom.",
+     "start": 59.525,
+     "end": 59.825
+    }
+   ]
+  },
+  {
+   "id": "L10",
+   "scene": "smooth",
+   "act": "1",
+   "text": "Slate smooths your handwriting, so loops look round. It is always on.",
+   "start": 60.39,
+   "end": 65.71,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "Slate",
+     "start": 60.39,
+     "end": 60.83
+    },
+    {
+     "w": "smooths",
+     "start": 60.96,
+     "end": 61.25
+    },
+    {
+     "w": "your",
+     "start": 61.29,
+     "end": 61.39
+    },
+    {
+     "w": "handwriting,",
+     "start": 61.45,
+     "end": 62.13
+    },
+    {
+     "w": "so",
+     "start": 62.655,
+     "end": 62.89
+    },
+    {
+     "w": "loops",
+     "start": 62.97,
+     "end": 63.25
+    },
+    {
+     "w": "look",
+     "start": 63.31,
+     "end": 63.47
+    },
+    {
+     "w": "round.",
+     "start": 63.53,
+     "end": 63.91
+    },
+    {
+     "w": "It",
+     "start": 64.53,
+     "end": 64.63
+    },
+    {
+     "w": "is",
+     "start": 64.69,
+     "end": 64.79
+    },
+    {
+     "w": "always",
+     "start": 64.87,
+     "end": 65.23
+    },
+    {
+     "w": "on.",
+     "start": 65.33,
+     "end": 65.59
+    }
+   ]
+  },
+  {
+   "id": "L11",
+   "scene": "button",
+   "act": "1",
+   "text": "Hold the pen's side button and drag to move the page.",
+   "start": 66.16,
+   "end": 68.815,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "Hold",
+     "start": 66.205,
+     "end": 66.4
+    },
+    {
+     "w": "the",
+     "start": 66.44,
+     "end": 66.5
+    },
+    {
+     "w": "pen's",
+     "start": 66.55,
+     "end": 66.78
+    },
+    {
+     "w": "side",
+     "start": 66.84,
+     "end": 67.08
+    },
+    {
+     "w": "button",
+     "start": 67.12,
+     "end": 67.44
+    },
+    {
+     "w": "and",
+     "start": 67.5,
+     "end": 67.62
+    },
+    {
+     "w": "drag",
+     "start": 67.68,
+     "end": 67.94
+    },
+    {
+     "w": "to",
+     "start": 67.98,
+     "end": 68.04
+    },
+    {
+     "w": "move",
+     "start": 68.1,
+     "end": 68.26
+    },
+    {
+     "w": "the",
+     "start": 68.3,
+     "end": 68.38
+    },
+    {
+     "w": "page.",
+     "start": 68.44,
+     "end": 68.72
+    }
+   ]
+  },
+  {
+   "id": "L12",
+   "scene": "straight",
+   "act": "1",
+   "text": "Hold the pen still at a line's end, and it straightens.",
+   "start": 69.265,
+   "end": 72.52,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "Hold",
+     "start": 69.325,
+     "end": 69.505
+    },
+    {
+     "w": "the",
+     "start": 69.545,
+     "end": 69.625
+    },
+    {
+     "w": "pen",
+     "start": 69.67,
+     "end": 69.885
+    },
+    {
+     "w": "still",
+     "start": 69.905,
+     "end": 70.285
+    },
+    {
+     "w": "at",
+     "start": 70.325,
+     "end": 70.425
+    },
+    {
+     "w": "a",
+     "start": 70.465,
+     "end": 70.505
+    },
+    {
+     "w": "line's",
+     "start": 70.565,
+     "end": 70.885
+    },
+    {
+     "w": "end,",
+     "start": 70.945,
+     "end": 71.145
+    },
+    {
+     "w": "and",
+     "start": 71.5,
+     "end": 71.625
+    },
+    {
+     "w": "it",
+     "start": 71.665,
+     "end": 71.765
+    },
+    {
+     "w": "straightens.",
+     "start": 71.865,
+     "end": 72.425
+    }
+   ]
+  },
+  {
+   "id": "L13",
+   "scene": "left",
+   "act": "1",
+   "text": "Left-handed, in the menu, moves the tools left.",
+   "start": 72.97,
+   "end": 76.09,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "Left-handed,",
+     "start": 73.005,
+     "end": 73.65
+    },
+    {
+     "w": "in",
+     "start": 74.0,
+     "end": 74.11
+    },
+    {
+     "w": "the",
+     "start": 74.15,
+     "end": 74.21
+    },
+    {
+     "w": "menu,",
+     "start": 74.27,
+     "end": 74.57
+    },
+    {
+     "w": "moves",
+     "start": 74.89,
+     "end": 75.19
+    },
+    {
+     "w": "the",
+     "start": 75.23,
+     "end": 75.31
+    },
+    {
+     "w": "tools",
+     "start": 75.345,
+     "end": 75.65
+    },
+    {
+     "w": "left.",
+     "start": 75.71,
+     "end": 75.99
+    }
+   ]
+  },
+  {
+   "id": "L14",
+   "scene": "end",
+   "act": "1",
+   "text": "Remember: only the pen writes. Your palm can rest. Zoom with minus and plus.",
+   "start": 76.54,
+   "end": 82.95,
+   "take": 1,
+   "factor": 1.0,
+   "words": [
+    {
+     "w": "Remember:",
+     "start": 76.58,
+     "end": 77.065
+    },
+    {
+     "w": "only",
+     "start": 77.54,
+     "end": 77.865
+    },
+    {
+     "w": "the",
+     "start": 77.9,
+     "end": 78.005
+    },
+    {
+     "w": "pen",
+     "start": 78.065,
+     "end": 78.285
+    },
+    {
+     "w": "writes.",
+     "start": 78.325,
+     "end": 78.765
+    },
+    {
+     "w": "Your",
+     "start": 79.18,
+     "end": 79.305
+    },
+    {
+     "w": "palm",
+     "start": 79.38,
+     "end": 79.625
+    },
+    {
+     "w": "can",
+     "start": 79.665,
+     "end": 79.825
+    },
+    {
+     "w": "rest.",
+     "start": 79.885,
+     "end": 80.245
+    },
+    {
+     "w": "Zoom",
+     "start": 80.975,
+     "end": 81.405
+    },
+    {
+     "w": "with",
+     "start": 81.445,
+     "end": 81.645
+    },
+    {
+     "w": "minus",
+     "start": 81.705,
+     "end": 82.165
+    },
+    {
+     "w": "and",
+     "start": 82.225,
+     "end": 82.405
+    },
+    {
+     "w": "plus.",
+     "start": 82.465,
+     "end": 82.845
+    }
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "intro",
+   "act": "1",
+   "start": 0.0,
+   "end": 4.815
+  },
+  {
+   "id": "pen",
+   "act": "1",
+   "start": 4.815,
+   "end": 12.13
+  },
+  {
+   "id": "palm",
+   "act": "1",
+   "start": 12.13,
+   "end": 17.555
+  },
+  {
+   "id": "rail",
+   "act": "1",
+   "start": 17.555,
+   "end": 31.61
+  },
+  {
+   "id": "ink",
+   "act": "1",
+   "start": 31.61,
+   "end": 37.64
+  },
+  {
+   "id": "hl",
+   "act": "1",
+   "start": 37.64,
+   "end": 40.785
+  },
+  {
+   "id": "eraser",
+   "act": "1",
+   "start": 40.785,
+   "end": 49.04
+  },
+  {
+   "id": "undo",
+   "act": "1",
+   "start": 49.04,
+   "end": 51.985
+  },
+  {
+   "id": "zoom",
+   "act": "1",
+   "start": 51.985,
+   "end": 60.09
+  },
+  {
+   "id": "smooth",
+   "act": "1",
+   "start": 60.09,
+   "end": 65.905
+  },
+  {
+   "id": "button",
+   "act": "1",
+   "start": 65.905,
+   "end": 69.025
+  },
+  {
+   "id": "straight",
+   "act": "1",
+   "start": 69.025,
+   "end": 72.705
+  },
+  {
+   "id": "left",
+   "act": "1",
+   "start": 72.705,
+   "end": 76.28
+  },
+  {
+   "id": "end",
+   "act": "1",
+   "start": 76.28,
+   "end": 86.55
+  }
+ ],
+ "acts": [
+  {
+   "id": "1",
+   "name": "",
+   "start": 0.0,
+   "end": 86.55
+  }
+ ]
+}

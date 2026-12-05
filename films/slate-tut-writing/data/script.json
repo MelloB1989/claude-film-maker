@@ -1,0 +1,88 @@
+{
+ "lines": [
+  {
+   "id": "L01",
+   "scene": "intro",
+   "text": "Here is everything about writing.",
+   "takes": 1
+  },
+  {
+   "id": "L02",
+   "scene": "pen",
+   "text": "Only the pen writes. A finger or palm never marks the page. Press harder for a thicker line.",
+   "takes": 1
+  },
+  {
+   "id": "L03",
+   "scene": "palm",
+   "text": "Your palm can rest on the screen. Slate ignores anything as wide as a palm.",
+   "takes": 1
+  },
+  {
+   "id": "L04",
+   "scene": "rail",
+   "text": "The tool rail is on the right: undo, redo, pen, highlighter, eraser, ink, shapes, select, text, instruments and calculator, if your exam allows them.",
+   "takes": 1
+  },
+  {
+   "id": "L05",
+   "scene": "ink",
+   "text": "The ink button gives blue, black, red or green, then fine, medium or bold.",
+   "takes": 1
+  },
+  {
+   "id": "L06",
+   "scene": "hl",
+   "text": "The highlighter has yellow, green, pink and blue.",
+   "takes": 1
+  },
+  {
+   "id": "L07",
+   "scene": "eraser",
+   "text": "The eraser rubs out only what you touch, in three sizes. A quick tap on a small mark removes it whole.",
+   "takes": 1
+  },
+  {
+   "id": "L08",
+   "scene": "undo",
+   "text": "Undo and redo work on the page in front of you.",
+   "takes": 1
+  },
+  {
+   "id": "L09",
+   "scene": "zoom",
+   "text": "Zoom with minus and plus above the page. Tap the percentage to fit the page. Pinching does not zoom.",
+   "takes": 1
+  },
+  {
+   "id": "L10",
+   "scene": "smooth",
+   "text": "Slate smooths your handwriting, so loops look round. It is always on.",
+   "takes": 1
+  },
+  {
+   "id": "L11",
+   "scene": "button",
+   "text": "Hold the pen's side button and drag to move the page.",
+   "takes": 1
+  },
+  {
+   "id": "L12",
+   "scene": "straight",
+   "text": "Hold the pen still at a line's end, and it straightens.",
+   "takes": 1
+  },
+  {
+   "id": "L13",
+   "scene": "left",
+   "text": "Left-handed, in the menu, moves the tools left.",
+   "takes": 1
+  },
+  {
+   "id": "L14",
+   "scene": "end",
+   "text": "Remember: only the pen writes. Your palm can rest. Zoom with minus and plus.",
+   "takes": 1
+  }
+ ]
+}
