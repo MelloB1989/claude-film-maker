@@ -28,7 +28,7 @@ function at(c: CueCtx, spec: string): { t: number; anchor: string } {
   const m = /^@(.+?)([+-][\d.]+)?$/.exec(spec);
   if (!m) throw new Error(`cue: bad time '${spec}'`);
   const want = m[1]!.split(/\s+/).map(norm);
-  const lines = c.vo.lines.filter((l) => l.scene === c.scene.id);
+  const lines = c.vo.lines.filter((l) => l.scene === c.scene.id.replace(/-2$/, ''));
   for (const l of lines) {
     const i = l.words.findIndex((_, k) => want.every((w, j) => norm(l.words[k + j]?.w ?? '') === w));
     if (i >= 0) {

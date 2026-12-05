@@ -40,7 +40,19 @@ export default class Board extends Scene2D {
   draw(c: C, f: Frame) {
     this.st = f.lt;
     const kind = this.p<string>('kind', 'title');
+    // place: move and scale the whole board about the frame's centre (an overlay beside a 3D subject)
+    const pl = this.p<{ dx?: number; dy?: number; s?: number }>('place', {});
+    c.translate(W / 2 + (pl.dx ?? 0) * W, H / 2 + (pl.dy ?? 0) * H);
+    c.scale(pl.s ?? 1, pl.s ?? 1);
+    c.translate(-W / 2, -H / 2);
     switch (kind) {
+      case 'proctorChips': return this.proctorChips(c);
+      case 'noteCard': return this.noteCard(c);
+      case 'chainCard': return this.chainCard(c);
+      case 'hallCards': return this.hallCards(c);
+      case 'penPill': return this.penPill(c);
+      case 'calmChips': return this.calmChips(c);
+      case 'scriptChips': return this.scriptChips(c);
       case 'title': return this.title(c);
       case 'camera': return this.camera(c);
       case 'note': return this.note(c);
@@ -87,7 +99,7 @@ export default class Board extends Scene2D {
     if (alpha <= 0) return;
     c.save();
     c.globalAlpha *= alpha;
-    c.shadowColor = 'rgba(18,21,41,0.13)';
+    c.shadowColor = 'rgba(0,0,0,0.45)';
     c.shadowBlur = 40 * this.u;
     c.shadowOffsetY = 14 * this.u;
     c.fillStyle = rgba(fill, 1);
@@ -113,7 +125,7 @@ export default class Board extends Scene2D {
     c.globalAlpha *= clamp(k * 1.6) * (1 - (o.dim ?? 0) * 0.65);
     c.translate(x, y);
     c.scale(s, s);
-    c.shadowColor = 'rgba(18,21,41,0.10)';
+    c.shadowColor = 'rgba(0,0,0,0.4)';
     c.shadowBlur = 24 * u;
     c.shadowOffsetY = 8 * u;
     c.fillStyle = rgba(o.fill ?? 'surface', 1);
@@ -383,7 +395,128 @@ export default class Board extends Scene2D {
     c.stroke();
     c.restore();
     this.text(c, label, cx + size * 0.6, y + 2 * u, size, { align: 'left', weight: 700 });
-    if (plusK > 0) this.chip(c, plus, x + w / 2 + 120 * u, y, plusK, { size: 34, fill: 'accent2', ink: 'surface' });
+    if (plusK > 0) this.chip(c, plus, x + w / 2 + 120 * u, y, plusK, { size: 34, fill: 'accent2', ink: 'fg' });
+  }
+
+  // ------------------------------------------------------------------ overlays beside the 3D scenes
+
+  private proctorChips(c: C) {
+    const u = this.u, rx = 1440 * u;
+    const cyc = this.since('three') >= 0 ? (this.since('three') * 5) % 15 : 0;
+    const always = this.ap('stays', 0.6);
+    const k = this.ap('three', 0.5);
+    if (k > 0) {
+      const cw = 30 * u, gap = 4 * u, x0 = rx - (15 * cw + 14 * gap) / 2, y = 250 * u;
+      for (let i = 0; i < 15; i++) {
+        const lit = Math.max(i < 3 ? 1 : 0, always);
+        const here = Math.floor(cyc) === i && always < 1;
+        c.save();
+        c.globalAlpha = k;
+        c.fillStyle = lit ? rgba('accent2', 0.95) : 'rgba(175,188,255,0.16)';
+        c.beginPath();
+        c.roundRect(x0 + i * (cw + gap), y - 14 * u, cw, 28 * u, 7 * u);
+        c.fill();
+        if (here) {
+          c.strokeStyle = rgba('fg', 0.9);
+          c.lineWidth = 2.5 * u;
+          c.stroke();
+        }
+        c.restore();
+      }
+      this.text(c, 'Camera: 3 s in every 15', rx, 310 * u, 34, { alpha: k * (1 - always), weight: 700 });
+      this.text(c, 'or always on: the exam office decides', rx, 310 * u, 30, { alpha: always, weight: 700, color: 'accentBright' });
+    }
+    const ok = this.ap('looking', 0.5);
+    this.chip(c, 'No face', rx, 450 * u, this.ap('noface', 0.4), { mark: 'dot', dim: ok });
+    this.chip(c, 'Two faces', rx, 550 * u, this.ap('two', 0.4), { mark: 'dot', dim: ok });
+    this.chip(c, 'Head turned away', rx, 650 * u, this.ap('head', 0.4), { mark: 'dot', dim: ok });
+    this.chip(c, 'Looking down to write', rx, 790 * u, ok, { mark: 'check', fill: 'accent', ink: 'bg', size: 38 });
+    this.rise(c, 'encouraged, even', rx, 875 * u, 32, this.ap('encouraged', 0.5), { italic: true, color: 'accent2Bright', weight: 600 });
+  }
+
+  private noteCard(c: C) {
+    const u = this.u, cx = W / 2;
+    const k = this.ap('tells', 0.6);
+    if (k <= 0) return;
+    const w = 760 * u, h = 160 * u, x = cx - w / 2, y = 700 * u + (1 - k) * 40 * u;
+    this.card(c, x, y, w, h, 26, k);
+    c.save();
+    c.globalAlpha = k;
+    this.stroke(c, 'accent', 6);
+    const bx = x + 90 * u, by = y + h / 2;
+    c.beginPath();
+    c.moveTo(bx - 30 * u, by + 22 * u);
+    c.quadraticCurveTo(bx - 28 * u, by - 34 * u, bx, by - 36 * u);
+    c.quadraticCurveTo(bx + 28 * u, by - 34 * u, bx + 30 * u, by + 22 * u);
+    c.closePath();
+    c.moveTo(bx - 8 * u, by + 34 * u);
+    c.lineTo(bx + 8 * u, by + 34 * u);
+    c.stroke();
+    c.restore();
+    this.text(c, 'A note to the invigilator', x + 160 * u, y + 60 * u, 42, { align: 'left', alpha: k, weight: 800 });
+    this.text(c, 'with a snapshot, for them to look at', x + 160 * u, y + 112 * u, 30, { align: 'left', alpha: k, color: 'fgDim', weight: 500 });
+  }
+
+  private chainCard(c: C) {
+    const u = this.u, ex = this.ap('exactly', 0.5, 0.4);
+    if (ex <= 0) return;
+    const w = 500 * u, h = 124 * u, x = 120 * u, y = 120 * u + (1 - ex) * 30 * u;
+    this.card(c, x, y, w, h, 22, ex);
+    this.text(c, 'Pen · Seat C-14', x + 34 * u, y + 46 * u, 36, { align: 'left', alpha: ex, weight: 800 });
+    this.text(c, 'logged with the time', x + 34 * u, y + 90 * u, 28, { align: 'left', alpha: ex, weight: 500, color: 'fgDim' });
+  }
+
+  private hallCards(c: C) {
+    const u = this.u, phones = this.p('phones', false);
+    if (!phones) {
+      const nk = this.ap('note', 0.55);
+      if (nk <= 0) return;
+      const w = 520 * u, h = 220 * u, x = 1330 * u + (1 - nk) * 60 * u, y = 120 * u;
+      this.card(c, x, y, w, h, 24, nk);
+      this.text(c, 'Earbuds near seat C4', x + 36 * u, y + 62 * u, 38, { align: 'left', alpha: nk, weight: 800 });
+      this.text(c, 'for 1 min', x + 36 * u, y + 112 * u, 30, { align: 'left', alpha: nk, weight: 500, color: 'fgDim' });
+      this.text(c, 'a pointer, not proof', x + 36 * u, y + 168 * u, 30, { align: 'left', alpha: this.ap('pointer', 0.5), weight: 700, italic: true, color: 'accent2Bright' });
+      return;
+    }
+    const ck = this.ap('nobody', 0.5), one = this.ap('phonenear', 0.35);
+    if (ck > 0) {
+      const w = 500 * u, h = 110 * u, x = 1340 * u, y = 120 * u;
+      this.card(c, x, y, w, h, 24, ck);
+      this.text(c, 'Phones in the hall:', x + 36 * u, y + h / 2 + 2 * u, 36, { align: 'left', alpha: ck, weight: 700 });
+      this.text(c, one > 0.5 ? '1' : '0', x + w - 50 * u, y + h / 2 + 2 * u, 50, { alpha: ck, weight: 800, color: one > 0.5 ? 'accent2Bright' : 'accentBright' });
+    }
+    this.chip(c, 'Invigilators too', 1590 * u, 300 * u, this.ap('invigilators', 0.5), { size: 30, mark: 'cross' });
+    this.rise(c, 'rather stands out', 1590 * u, 420 * u, 44, this.ap('stands', 0.5), { italic: true, color: 'accent2Bright', weight: 700 });
+  }
+
+  private penPill(c: C) {
+    const u = this.u, rx = 1440 * u;
+    const bk = this.ap('pen', 0.5), tap = this.since('tap');
+    this.chip(c, 'My pen isn’t working', rx, 420 * u, bk, { size: 40, fill: 'accent', ink: 'bg' });
+    if (tap >= 0 && tap < 0.7) {
+      c.save();
+      c.globalAlpha = 0.45 * (1 - tap / 0.7);
+      c.fillStyle = rgba('accent2Bright', 1);
+      c.beginPath();
+      c.arc(rx + 160 * u, 420 * u, 20 * u + 90 * u * outC(tap / 0.7), 0, TAU);
+      c.fill();
+      c.restore();
+    }
+    this.chip(c, '+ that time, back', rx, 600 * u, this.ap('comes', 0.5), { size: 36, fill: 'accent2', ink: 'fg' });
+  }
+
+  private calmChips(c: C) {
+    const u = this.u, cx = W / 2;
+    const words: [string, string][] = [['same', 'Same exam.'], ['rules', 'Same rules.'], ['everyone', 'For everyone.']];
+    words.forEach(([k, s], i) => this.chip(c, s, cx + (i - 1) * 400 * u, 800 * u, this.ap(k, 0.45), { size: 40, fill: i === 2 ? 'accent' : 'surface', ink: i === 2 ? 'bg' : 'fg' }));
+  }
+
+  private scriptChips(c: C) {
+    const u = this.u, rx = 1460 * u;
+    this.chip(c, 'Marked by a person', rx, 230 * u, this.ap('person', 0.45), { size: 36, mark: 'check' });
+    this.chip(c, 'No favourites.', rx, 420 * u, this.ap('favourites', 0.45), { size: 42 });
+    this.chip(c, 'No grudges.', rx, 540 * u, this.ap('grudges', 0.45), { size: 42 });
+    this.chip(c, 'Just your answers.', rx, 680 * u, this.ap('answers', 0.45), { size: 46, fill: 'accent', ink: 'bg' });
   }
 
   // ------------------------------------------------------------------ boards
@@ -698,7 +831,7 @@ export default class Board extends Scene2D {
       this.text(c, '4 minutes added for a technical problem', x + 40 * u, y + 52 * u, 36, { align: 'left', alpha: bk, weight: 800 });
       this.text(c, 'Your time has been given back. New end time 12:34.', x + 40 * u, y + 98 * u, 28, { align: 'left', alpha: bk, weight: 500, color: 'fgDim' });
     }
-    this.chip(c, 'No forms', cx + 640 * u, 540 * u, this.ap('forms', 0.4), { mark: 'cross', strike: 0 });
+    this.chip(c, 'No forms', cx, 880 * u, this.ap('forms', 0.4), { mark: 'cross', strike: 0 });
   }
 
   private penreport(c: C) {
