@@ -7,6 +7,7 @@
 //   kind       'tablet' | 'hall' | 'chain' | 'booklet'
 //   at         { <name>: s } moments in shot time (film.ts resolves them from the voice)
 //   camera     keys [{ t, pos, target, fov? }] in world units (the subject sits round the origin, about 2 units wide)
+//   band       the screenshot's header band (shot px, from the top), painted out: it names the institution and the student
 //   tablet:    src (a 2560 x 1600 screenshot), pose { rx, ry, rz } (degrees), rings [{ at: [x, y] shot px, r, from }],
 //              labels [{ at: [x, y] shot px, text, from, to }], chips [{ text, at: [fx, fy], from, strike?, accent? }],
 //              camLed true (the front camera's light: on in bursts of 3 s in 15 from at.three, steady from at.stays),
@@ -171,6 +172,13 @@ export default class Studio extends Scene3D {
     const g = cv.getContext('2d')!;
     const k = cv.width / SHOT_W;
     g.drawImage(img, 0, 0, cv.width, cv.height);
+    // band: the screenshot's header band, painted out in the colour of its own blank middle
+    const band = this.p('band', 0) * k;
+    if (band > 0) {
+      const [r, gr, b] = g.getImageData(cv.width / 2, 2, 1, 1).data;
+      g.fillStyle = `rgb(${r},${gr},${b})`;
+      g.fillRect(0, 0, cv.width, band);
+    }
     rings.forEach((r, i) => {
       const s = ringState[i]!;
       if (!s) return;
