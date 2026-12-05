@@ -12,7 +12,7 @@ The picture is `tour.ts` (what happens on each line, times named by the spoken w
 
 ## Private inputs (not in this repo)
 
-The app's screenshots (`assets/shots/`), the narration's spoken clips (`audio/vo/cached/`) and the sound-effect takes
+The app's screenshots (`assets/shots/`, painted by `paint_out.py`: the header band with the student and the institution, and the receipt's institution and student rows, are painted out), the narration's spoken clips (`audio/vo/cached/`) and the sound-effect takes
 (`audio/sfx/lib/`) are the app's and are kept with its source, in slate-native `tools/tutorial-videos/slate-tut-finish/`
 (and `tools/explainer-video/shots/` for the 1 Dec screens). Copy them in before a render (see that README).
 
