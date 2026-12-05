@@ -5,6 +5,8 @@
 // words (data/vo.json, film-edit), so a re-cut voice re-times the picture. Positions are the screenshot's pixels
 // (2560 x 1600).
 import { Captions } from '@kit/overlays';
+import { Hero3D } from '@kit/3d';
+import { Stack } from '@kit/stack';
 import type { FilmSpec, ShotSpec } from '@engine/film';
 import type { Cue, SceneCues } from '../../../app/src/sfx/cue';
 
@@ -71,15 +73,25 @@ export function buildFilm(o: {
     const span = vo.scenes.find((s) => s.id === d.id);
     if (!span) throw new Error(`no scene '${d.id}' in data/vo.json`);
     if (d.sting) {
-      out.push({ id: d.id, scene: () => import('../scenes/sting'), start: span.start, end: span.end, params: { num: o.n, title: o.title } });
+      out.push({
+        id: d.id, scene: Stack, start: span.start, end: span.end,
+        params: { layers: [
+          { scene: () => import('../scenes/night') },
+          { scene: Hero3D, params: { text: 'Slate', size: 250, reveal: 'rise', camera: 'push', exit: 'none', background: 'none', glow: 3 } },
+          { scene: () => import('../scenes/sting'), params: { num: o.n, title: o.title } },
+        ] },
+      });
       first = false;
       continue;
     }
     if (d.end) {
       sounds(d.id, span.start, d.end.at.map((t, i) => ['chime_land', timeIn(d.id, t), `recap${i}`, -2 * i] as [string, number, string, number]));
       out.push({
-        id: d.id, scene: () => import('../scenes/endcard'), start: span.start, end: span.end, transition: xfade(span.end - span.start),
-        params: { num: o.n, recap: d.end.recap, at: d.end.at.map((t) => timeIn(d.id, t)), exit: 'none' },
+        id: d.id, scene: Stack, start: span.start, end: span.end, transition: xfade(span.end - span.start),
+        params: { layers: [
+          { scene: () => import('../scenes/night') },
+          { scene: () => import('../scenes/endcard'), params: { num: o.n, recap: d.end.recap, at: d.end.at.map((t) => timeIn(d.id, t)) } },
+        ] },
       });
       continue;
     }
@@ -117,11 +129,16 @@ export function buildFilm(o: {
       const end = k + 1 < shots.length ? span.start + starts[k + 1]! : span.end;
       out.push({
         id: k ? `${d.id}-${k + 1}` : d.id,
-        scene: () => import('../scenes/tablet'),
+        scene: () => import('@kit/stack'),
         start, end,
         // a new scene cross-fades in (between the voice's lines); within a scene the app's screen simply changes
         transition: first ? undefined : k === 0 ? xfade(end - start) : 'cut',
-        params: { src: `assets/shots/${src}.png`, offset: starts[k], entry: 'none', exit: 'none', ...scene },
+        params: {
+          layers: [
+            { scene: () => import('../scenes/night') },
+            { scene: () => import('../scenes/tablet3d'), params: { src: `assets/shots/${src}.png`, offset: starts[k], ...scene } },
+          ],
+        },
       });
       first = false;
     });
