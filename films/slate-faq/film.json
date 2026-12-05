@@ -1,0 +1,34 @@
+{
+  "id": "slate-faq",
+  "title": "Slate: exam day questions",
+  "format": "landscape",
+  "fps": 30,
+  "look": "clean",
+  "theme": {
+    "extends": "paper",
+    "bg": "#F7F8FA",
+    "bg2": "#F0F1F5",
+    "surface": "#FFFFFF",
+    "surface2": "#F0F1F5",
+    "accent": "#1E027F",
+    "accentBright": "#424B96",
+    "accentDim": "#E7ECFF",
+    "accent2": "#1d3fbf",
+    "accent2Bright": "#3b5bd6",
+    "accent2Dim": "#dfe5ff"
+  },
+  "audio": { "bpm": 80, "mix": "audio/mix/mix.wav", "analysis": "data/audio.json" },
+  "vo": "data/vo.json",
+  "pipeline": {
+    "voice": {
+      "name": "Riya K. Rao (Indian English)",
+      "voice_id": "vYENaCJHl4vFKNDYPr8y",
+      "model": "eleven_multilingual_v2",
+      "speed": 0.95,
+      "settings": { "stability": 0.6, "similarity_boost": 0.75, "style": 0.0, "use_speaker_boost": true },
+      "pace": { "factor": 1.0 }
+    },
+    "mix": { "lufs": -16.0, "music_gain_db": -18.0 },
+    "music": { "temp": { "style": "cinematic", "seed": 3, "phrase": 8 }, "fade_out": 2.5 }
+  }
+}

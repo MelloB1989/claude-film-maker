@@ -1,0 +1,11 @@
+# Private inputs, never in this public repo: the app's screenshots and the narration's spoken clips.
+# They are kept with the app's source (slate-native tools/tutorial-videos/slate-faq); see README.md.
+assets/shots/
+audio/vo/cached/
+audio/vo/takes/
+audio/vo/paced/
+audio/vo/*.wav
+audio/music/
+audio/mix/
+audio/sfx/
+fonts/src/

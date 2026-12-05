@@ -1,0 +1,200 @@
+// Slate, the exam-day FAQ for students: twenty-five questions, each answered in a sentence or two, in six chapters.
+// One scene of the narration per question (data/script.json, one line each); the voice says the answer, the question
+// stands on the screen, and what the student will see (the app's real screen, or a notice quoted from the app) is on
+// the right. Every time below is anchored to a word of the answer ('@eraser': when the voice says "eraser"), so a
+// re-cut voice re-times the picture. Screens are positions in the 2560 x 1600 screenshots (assets/shots/).
+import { defineFilm, type ShotSpec } from '@engine/film';
+import vo from './data/vo.json';
+import config from './film.json';
+
+type XY = [number, number];
+type T = number | string; // seconds from the scene's start, or '@word' / '@two words' (+/- seconds: '@word+0.4')
+type Obj = Record<string, unknown>;
+
+const TB = 2488; // the tool dock's column
+const BAR = 148; // the page bar's row
+const shot = (src: string, o: Obj = {}) => ({ kind: 'shot', src: `assets/shots/${src}.png`, ...o });
+const view = (t: T, at: XY, zoom: number) => ({ t, at, zoom });
+const ring = (at: XY, w: number, h: number, from: T, to?: T) => ({ at, w, h, from, to });
+const label = (at: XY, text: string, from: T, to?: T, below = false) => ({ at, text, from, to, below });
+
+interface Q { id: string; chapter?: number; q: string; visuals: ({ at: T } & Obj)[] }
+
+const CHAPTERS = ['If something goes wrong', 'Writing and pages', 'Reading the question', 'Drawing and tools', 'Time and handing in', 'Rules and your camera'];
+
+const QS: Q[] = [
+  { id: 'q01', chapter: 1, q: 'My tablet froze or restarted. Are my answers lost?', visuals: [
+    { at: 0, ...shot('06-writing-handwriting', { views: [view(0, [1700, 330], 2)], rings: [ring([1722, 49], 330, 90, 0.6)], labels: [label([1722, 140], 'Saved as you write', 0.8, undefined, true)] }) },
+    { at: '@Open', kind: 'notice', title: 'Restored — nothing was lost', body: 'Your exam reopened exactly where you left it.' },
+  ] },
+  { id: 'q02', chapter: 1, q: 'Do I lose time when my tablet has a problem?', visuals: [
+    { at: 0, kind: 'notice', title: '3 minutes added for a technical problem', body: 'Your time has been given back. New end time 11:42. Tap to close.', example: true },
+  ] },
+  { id: 'q03', chapter: 1, q: 'The app closed or crashed.', visuals: [
+    { at: 0, kind: 'steps', items: ['Open the exam app again.', 'It will not open, or the screen stays frozen? Raise your hand; the invigilator will help.'] },
+  ] },
+  { id: 'q04', chapter: 1, q: 'The Wi-Fi dropped. Are my answers lost? Can I keep writing?', visuals: [
+    { at: 0, kind: 'facts', heading: 'When the Wi-Fi drops', items: ['Keep writing', 'Answers are saved on the tablet first'] },
+    { at: '@If', kind: 'notice', title: 'Reconnecting to the exam server', body: 'Your answers are saved on this tablet. Your remaining time is paused until the connection returns, so you lose nothing. Please stay seated.' },
+  ] },
+  { id: 'q05', chapter: 1, q: 'My pen stopped writing, its battery died, or I lost it.', visuals: [
+    { at: 0, kind: 'notice', title: "Your pen isn't working", body: 'Your exam is paused until your pen works. Your time is paused too.', body2: 'Touch the screen with your pen and your exam carries on.', button: 'My pen works again' },
+    { at: '@If', kind: 'notice', title: 'Pen dead or lost?', body: 'Raise your hand; the invigilator will help.' },
+  ] },
+  { id: 'q06', chapter: 1, q: 'The face check does not recognise me.', visuals: [
+    { at: 0, ...shot('03-face-check', { views: [view(0, [1280, 800], 1)], rings: [ring([740, 860], 700, 700, 0.8, '@After')], labels: [label([740, 495], 'Look at the camera', 0.8, '@After')] }) },
+    { at: '@After', kind: 'notice', title: 'Waiting for your invigilator', body: "Your photo did not match. Your invigilator has been asked to confirm it's you. Please stay seated." },
+  ] },
+  { id: 'q07', chapter: 1, q: "My tablet's battery is low.", visuals: [
+    { at: 0, kind: 'notice', title: 'Tablet info', body: 'Battery 78%', example: true },
+    { at: '@If', kind: 'notice', title: 'Battery low?', body: 'Raise your hand; the invigilator will help.' },
+  ] },
+  { id: 'q08', chapter: 1, q: 'I need the washroom, or I feel unwell.', visuals: [
+    { at: 0, kind: 'notice', title: 'Raise your hand', body: 'The invigilator will help.' },
+  ] },
+  { id: 'q09', chapter: 1, q: 'My tablet is broken. Can I carry on?', visuals: [
+    { at: 0, kind: 'notice', title: 'Raise your hand', body: 'The invigilator will help.' },
+    { at: '@Your invigilator', kind: 'notice', title: 'Your exam is open on another tablet', body: 'You can continue it on this tablet. Your invigilator confirms the move, and everything you wrote comes with it.' },
+  ] },
+  { id: 'q10', chapter: 2, q: 'How do I move between questions and pages?', visuals: [
+    { at: 0, ...shot('05-writing-empty', {
+      views: [view(0, [900, 300], 2)],
+      rings: [ring([1180, BAR], 640, 100, '@Previous', '@Tap'), ring([520, BAR], 340, 100, '@page', '@Tap')],
+      labels: [label([1180, BAR + 60], 'Previous · Next question', '@Previous', '@Tap', true), label([520, BAR + 60], 'Pages', '@page', '@Tap', true)] }) },
+    { at: '@Tap', ...shot('19-question-picker', { views: [view(0, [1500, 560], 1.35)], rings: [ring([1617, BAR], 380, 110, 0, '@Add page')], labels: [label([1617, BAR + 60], 'Writing: tag the page', 0, '@Add page', true)] }) },
+    { at: '@Add page', ...shot('20-add-page', { views: [view(0, [2000, 300], 2)], rings: [ring([2438, BAR], 300, 100, 0)], labels: [label([2438, BAR + 60], 'Add page', 0, undefined, true)] }) },
+  ] },
+  { id: 'q11', chapter: 2, q: 'Can I strike out a page?', visuals: [
+    { at: 0, ...shot('21-strike-dialog', { views: [view(0, [1500, 760], 1.3)], rings: [ring([1818, 998], 330, 110, 0.8, '@Pages')], labels: [label([1818, 900], 'Strike off page', 0.8, '@Pages')] }) },
+    { at: '@Pages', ...shot('22-struck-page', { views: [view(0, [2000, 300], 1.7)], rings: [ring([2202, BAR], 330, 100, '@Restore')], labels: [label([2202, BAR + 60], 'Restore page', '@Restore', undefined, true)] }) },
+  ] },
+  { id: 'q12', chapter: 2, q: 'Can I write with my finger? Can my palm rest on the screen?', visuals: [
+    { at: 0, ...shot('05-writing-empty', { views: [view(0, [1150, 820], 1.25)], rings: [ring([1350, 1150], 760, 460, '@palm')], labels: [label([1350, 960], 'Your palm can rest here', '@palm', '@Move')] }) },
+    { at: '@Move', kind: 'notice', title: 'Move the page', body: "Use two fingers, or hold the pen's button and drag." },
+  ] },
+  { id: 'q13', chapter: 2, q: 'My handwriting looks bad on the screen.', visuals: [
+    { at: 0, ...shot('06-writing-handwriting', { views: [view(0, [900, 720], 1.6)] }) },
+    { at: '@Tap', kind: 'chips', heading: 'Zoom the page', items: ['+  Zoom in', '−  Zoom out'], note: 'From 100% to 300%.' },
+  ] },
+  { id: 'q14', chapter: 3, q: 'The question is long, or has a figure. How do I read all of it?', visuals: [
+    { at: 0, ...shot('17-question-paper', { views: [view(0, [1280, 800], 1)], rings: [ring([192, BAR], 380, 100, '@Open', '@Tap')], labels: [label([300, BAR + 60], 'Question paper', '@Open', '@Tap', true)] }) },
+    { at: '@Tap', kind: 'facts', heading: 'To see all of it', items: ['Enlarge: a figure, full screen', 'Paper beside: the question next to your page'] },
+  ] },
+  { id: 'q15', chapter: 3, q: "Can I copy the question's figure into my answer?", visuals: [
+    { at: 0, kind: 'steps', items: ['Under the figure, tap “Copy to my answer”.', 'Drag it into place, or resize it with Select.', 'Undo removes it.'] },
+  ] },
+  { id: 'q16', chapter: 4, q: 'Which paper can I write on?', visuals: [
+    { at: 0, kind: 'chips', heading: 'Paper for this page', items: ['Ruled', 'Blank', 'Graph 5 mm', 'Graph 1 mm', 'Isometric', 'Polar', 'Semi-log', 'Log-log', 'Dot grid', 'Drawing sheet'], note: 'Your exam decides which are offered.' },
+  ] },
+  { id: 'q17', chapter: 4, q: 'How do I draw a diagram or a graph?', visuals: [
+    { at: 0, ...shot('10-shapes-flyout', { views: [view(0, [1800, 950], 1.4)], rings: [ring([1772, 1070], 1290, 190, 0.8)], labels: [label([1772, 960], 'Shapes', 0.8)] }) },
+    { at: '@On', kind: 'chips', heading: 'Graph tools, on graph paper', items: ['Point', 'Axes', 'Line', 'Curve'] },
+  ] },
+  { id: 'q18', chapter: 4, q: 'Do I get a calculator, a ruler, an eraser, undo?', visuals: [
+    { at: 0, ...shot('09-undo-redo', { views: [view(0, [1800, 950], 1.4)], rings: [ring([TB, 405], 170, 270, 0.5, '@eraser')], labels: [label([TB, 250], 'Undo · Redo', 0.5, '@eraser')] }) },
+    { at: '@eraser', ...shot('08-eraser', { views: [view(0, [1800, 950], 1.4)], rings: [ring([TB, 790], 160, 160, 0, '@ruler')], labels: [label([TB, 690], 'Eraser', 0, '@ruler')] }) },
+    { at: '@ruler', ...shot('15-ruler-on-page', { views: [view(0, [1600, 850], 1.25)], rings: [ring([1208, 896], 1880, 240, 0, '@calculator')], labels: [label([1208, 760], 'Ruler · Protractor', 0, '@calculator')] }) },
+    { at: '@calculator', ...shot('16-calculator', { views: [view(0, [1600, 850], 1.25)], rings: [ring([2068, 888], 980, 1390, 0)], labels: [label([1500, 520], 'Calculator', 0)] }) },
+  ] },
+  { id: 'q19', chapter: 5, q: 'How much time is left? What happens at zero?', visuals: [
+    { at: 0, ...shot('27-submit-confirm', { views: [view(0, [1750, 190], 2.4)], rings: [ring([1747, 96], 280, 90, 0.6)], labels: [label([1747, 170], 'Countdown', 0.6, undefined, true)] }) },
+    { at: '@amber', kind: 'notice', title: 'Time check', body: "5 minutes left. Finish your answer and check each answer's pages." },
+    { at: '@red', kind: 'notice', title: 'Time check', body: '1 minute left. Your exam will be submitted automatically.' },
+    { at: '@zero', kind: 'notice', title: 'Time is up: your paper is being submitted', body: 'Your answers are saved. Please keep the tablet on the desk.' },
+  ] },
+  { id: 'q20', chapter: 5, q: 'Can I submit early?', visuals: [
+    { at: 0, ...shot('26-review', { views: [view(0, [1500, 760], 1.2)], rings: [ring([2370, 95], 310, 110, '@Tap', '@Submit')], labels: [label([2370, 170], 'Review', '@Tap', '@Submit', true)] }) },
+    { at: '@Submit', ...shot('27-submit-confirm', { views: [view(0, [1500, 760], 1.2)], rings: [ring([1603, 970], 320, 110, 0, '@Some')], labels: [label([1603, 880], 'Submit now', 0, '@Some')] }) },
+    { at: '@Some', kind: 'notice', title: 'Submit opens at 12:40 (the last 20 minutes).', example: true },
+  ] },
+  { id: 'q21', chapter: 5, q: 'What happens after I submit?', visuals: [
+    { at: 0, ...shot('28-receipt', { views: [view(0, [1280, 860], 1.1)], rings: [ring([680, 1080], 900, 520, 0.6, '@Tap')], labels: [label([680, 790], 'Your receipt', 0.6, '@Tap')] }) },
+    { at: '@Tap', ...shot('28c-receipt-after-feedback', { views: [view(0, [1280, 1000], 1.4)], rings: [ring([1275, 1475], 650, 110, 0, '@then')], labels: [label([1275, 1380], 'Finish and hand the tablet back', 0, '@then')] }) },
+    { at: '@then', kind: 'notice', title: 'Hand the tablet to your invigilator?', body: 'This screen will close.', button: 'Yes, hand it back' },
+  ] },
+  { id: 'q22', chapter: 5, q: 'I submitted by mistake.', visuals: [
+    { at: 0, ...shot('27-submit-confirm', { views: [view(0, [1280, 800], 1.3)], rings: [ring([1315, 970], 330, 110, '@read', '@Submit now'), ring([1603, 970], 320, 110, '@Submit now', '@If')], labels: [label([1315, 880], 'Keep writing', '@read', '@Submit now'), label([1603, 880], 'Submit now', '@Submit now', '@If')] }) },
+    { at: '@If', kind: 'notice', title: 'Raise your hand', body: 'The invigilator will help.' },
+  ] },
+  { id: 'q23', chapter: 6, q: 'Can I bring earbuds, a smartwatch or a phone?', visuals: [
+    { at: 0, kind: 'chips', items: ['Earbuds', 'Smartwatch', 'Phone'], cross: true, note: 'Keep them away from your desk.' },
+    { at: '@Bluetooth', kind: 'notice', title: 'Bluetooth detection', body: 'Can alert your invigilator when earbuds or a phone stay near your seat. It is a pointer, not proof.' },
+  ] },
+  { id: 'q24', chapter: 6, q: 'Is the camera recording me?', visuals: [
+    { at: 0, kind: 'facts', heading: 'The camera checks, in short bursts', items: ['Your face is in view', 'No one else is in the picture', 'It records no sound'], note: 'Your invigilator reviews any alert.' },
+  ] },
+  { id: 'q25', chapter: 6, q: 'Can I leave the exam app or take a screenshot?', visuals: [
+    { at: 0, kind: 'facts', heading: 'Exam lock', items: ['Locked to the exam app until you submit', 'Screenshots and recording are blocked', 'Leaving the app is recorded and reported'] },
+  ] },
+];
+
+const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+
+interface W { w: string; start: number; end: number }
+const wordsOf = (id: string): W[] => vo.lines.filter((l) => l.scene === id).flatMap((l) => l.words as W[]);
+
+/** Scene time (s from the scene's start) of a T: '@first words' is when the voice starts saying them. */
+function timeIn(id: string, t: T): number {
+  const span = vo.scenes.find((s) => s.id === id)!;
+  if (typeof t === 'number') return t;
+  const m = /^@(.+?)([+-][\d.]+)?$/.exec(t);
+  if (!m) throw new Error(`${id}: bad time '${t}'`);
+  const want = m[1]!.split(/\s+/).map(norm);
+  const words = wordsOf(id);
+  const i = words.findIndex((_, k) => want.every((w, j) => norm(words[k + j]?.w ?? '') === w));
+  if (i < 0) throw new Error(`${id}: the voice never says '${m[1]}'`);
+  return words[i]!.start - span.start + Number(m[2] ?? 0);
+}
+
+/** Resolve every anchor in a visual: its `at`, and the from/to/t of what is in it. */
+function resolve(id: string, o: unknown): unknown {
+  if (Array.isArray(o)) return o.map((x) => resolve(id, x));
+  if (o && typeof o === 'object') {
+    return Object.fromEntries(Object.entries(o as Obj).map(([k, v]) => [k, ['at', 'from', 'to', 't'].includes(k) && (typeof v === 'string') ? timeIn(id, v) : resolve(id, v)]));
+  }
+  return o;
+}
+
+const scene = (id: string, params: Obj, first: boolean, last: boolean): ShotSpec => {
+  const span = vo.scenes.find((s) => s.id === id);
+  if (!span) throw new Error(`no scene '${id}' in data/vo.json`);
+  return {
+    id,
+    scene: () => import('./scenes/qa'),
+    start: span.start,
+    end: span.end,
+    transition: first ? undefined : 'xfade',
+    params: { ...params, entry: first ? 'fade' : 'none', exit: last ? 'fade' : 'none' },
+  };
+};
+
+function shots(): ShotSpec[] {
+  const out: ShotSpec[] = [];
+  out.push(scene('intro', { kind: 'intro', kicker: 'SLATE · STUDENT FAQ', q: 'Exam day,\nanswered.', sub: 'Twenty-five questions, a sentence or two each.' }, true, false));
+  let ch = 0;
+  for (const q of QS) {
+    if (q.chapter && q.chapter !== ch) {
+      ch = q.chapter;
+      out.push(scene(`c${ch}`, { kind: 'chapter', num: ch, count: CHAPTERS.length, q: CHAPTERS[ch - 1] }, false, false));
+    }
+    const ws = wordsOf(q.id);
+    const span = vo.scenes.find((s) => s.id === q.id)!;
+    out.push(scene(q.id, {
+      kind: 'qa', num: ch, count: CHAPTERS.length, kicker: CHAPTERS[ch - 1], q: q.q,
+      words: ws.map((w) => ({ w: w.w, s: w.start - span.start, e: w.end - span.start })),
+      visuals: resolve(q.id, q.visuals),
+    }, false, false));
+  }
+  out.push(scene('outro', { kind: 'outro', kicker: 'SLATE', q: 'All the best.' }, false, true));
+  return out;
+}
+
+export default defineFilm({
+  ...config,
+  fonts: {
+    faces: [400, 500, 600, 700, 800].map((w) => ({ family: `Hanken-${w}`, url: `fonts/HankenGrotesk-${w}.ttf`, role: 'display', weight: w })),
+    replace: ['display'],
+  },
+  post: { exposure: 1.2, vignette: 0.03, grain: 0.012 },
+  scenes: shots(),
+});

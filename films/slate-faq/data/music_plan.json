@@ -1,0 +1,61 @@
+{
+ "chosen": "audio/music/temp.wav",
+ "chosen_meta": {
+  "bpm": 80.0,
+  "sections": [
+   {
+    "name": "intro",
+    "start": 0.0,
+    "end": 24.0
+   },
+   {
+    "name": "build",
+    "start": 24.0,
+    "end": 48.0
+   },
+   {
+    "name": "build 2",
+    "start": 48.0,
+    "end": 72.0
+   },
+   {
+    "name": "build 3",
+    "start": 72.0,
+    "end": 96.0
+   },
+   {
+    "name": "build 4",
+    "start": 96.0,
+    "end": 120.0
+   },
+   {
+    "name": "peak",
+    "start": 120.0,
+    "end": 144.0
+   },
+   {
+    "name": "peak 2",
+    "start": 144.0,
+    "end": 168.0
+   },
+   {
+    "name": "peak 3",
+    "start": 168.0,
+    "end": 192.0
+   },
+   {
+    "name": "peak 4",
+    "start": 192.0,
+    "end": 216.0
+   },
+   {
+    "name": "outro",
+    "start": 216.0,
+    "end": 224.15
+   }
+  ]
+ },
+ "variants": [
+  "audio/music/temp.wav"
+ ]
+}

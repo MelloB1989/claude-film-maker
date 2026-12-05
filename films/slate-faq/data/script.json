@@ -1,0 +1,202 @@
+{
+ "lines": [
+  {
+   "id": "intro",
+   "scene": "intro",
+   "text": "Questions students ask about writing an exam on Slate, answered in a sentence or two.",
+   "takes": 1
+  },
+  {
+   "id": "c1",
+   "scene": "c1",
+   "text": "If something goes wrong.",
+   "takes": 1
+  },
+  {
+   "id": "q01",
+   "scene": "q01",
+   "text": "No. Every stroke is saved on the tablet as you write. Open the app again and you return to the page you were on.",
+   "takes": 1
+  },
+  {
+   "id": "q02",
+   "scene": "q02",
+   "text": "No. Time lost to a lost connection, a frozen screen or a crash is given back automatically. A banner shows your new end time.",
+   "takes": 1
+  },
+  {
+   "id": "q03",
+   "scene": "q03",
+   "text": "Open the exam app again. If it will not open, or the screen stays frozen, raise your hand; the invigilator will help.",
+   "takes": 1
+  },
+  {
+   "id": "q04",
+   "scene": "q04",
+   "text": "Keep writing: answers are saved on the tablet first. If a cover says Reconnecting, stay seated; your time is paused.",
+   "takes": 1
+  },
+  {
+   "id": "q05",
+   "scene": "q05",
+   "text": "Tap My pen isn't working in the menu; your time is given back. If the pen is dead or lost, raise your hand; the invigilator will help.",
+   "takes": 1
+  },
+  {
+   "id": "q06",
+   "scene": "q06",
+   "text": "Follow the hints for light and distance, and try again. After a few tries your invigilator is asked to confirm it is you.",
+   "takes": 1
+  },
+  {
+   "id": "q07",
+   "scene": "q07",
+   "text": "Tablet info shows your battery. If it is low, raise your hand; the invigilator will help.",
+   "takes": 1
+  },
+  {
+   "id": "q08",
+   "scene": "q08",
+   "text": "Raise your hand; the invigilator will help.",
+   "takes": 1
+  },
+  {
+   "id": "q09",
+   "scene": "q09",
+   "text": "Raise your hand. Your invigilator can move your exam to another tablet, with your answers and your time.",
+   "takes": 1
+  },
+  {
+   "id": "c2",
+   "scene": "c2",
+   "text": "Writing and pages.",
+   "takes": 1
+  },
+  {
+   "id": "q10",
+   "scene": "q10",
+   "text": "Use Previous and Next question, and the page arrows. Tap Writing to tag a page with its question, and Add page for more room.",
+   "takes": 1
+  },
+  {
+   "id": "q11",
+   "scene": "q11",
+   "text": "Strike off page crosses it out, and it is not marked. Pages are never deleted: Restore page brings it back until time is up.",
+   "takes": 1
+  },
+  {
+   "id": "q12",
+   "scene": "q12",
+   "text": "Only the pen writes, so your palm can rest on the screen. Move the page with two fingers.",
+   "takes": 1
+  },
+  {
+   "id": "q13",
+   "scene": "q13",
+   "text": "Slate redraws your strokes smoothly. Tap plus to zoom in and write larger.",
+   "takes": 1
+  },
+  {
+   "id": "c3",
+   "scene": "c3",
+   "text": "Reading the question.",
+   "takes": 1
+  },
+  {
+   "id": "q14",
+   "scene": "q14",
+   "text": "Open Question paper and scroll. Tap Enlarge on a figure, or use Paper beside to keep the question next to your page.",
+   "takes": 1
+  },
+  {
+   "id": "q15",
+   "scene": "q15",
+   "text": "Tap Copy to my answer under the figure. Then drag it into place, and Undo removes it.",
+   "takes": 1
+  },
+  {
+   "id": "c4",
+   "scene": "c4",
+   "text": "Drawing and tools.",
+   "takes": 1
+  },
+  {
+   "id": "q16",
+   "scene": "q16",
+   "text": "It depends on your exam: ruled, blank, graph, isometric, polar, log, dot grid or a drawing sheet. Tap the paper button to choose.",
+   "takes": 1
+  },
+  {
+   "id": "q17",
+   "scene": "q17",
+   "text": "Use Shapes for boxes and arrows. On graph paper, the graph tools add points, axes, lines and curves.",
+   "takes": 1
+  },
+  {
+   "id": "q18",
+   "scene": "q18",
+   "text": "Undo, redo and the eraser are always there. The ruler, protractor and calculator appear only if your exam allows them.",
+   "takes": 1
+  },
+  {
+   "id": "c5",
+   "scene": "c5",
+   "text": "Time and handing in.",
+   "takes": 1
+  },
+  {
+   "id": "q19",
+   "scene": "q19",
+   "text": "The countdown is at the top. It turns amber at five minutes and red at one. At zero, your paper locks and is handed in for you.",
+   "takes": 1
+  },
+  {
+   "id": "q20",
+   "scene": "q20",
+   "text": "Yes. Tap Review, check your answers, then Submit now. Some exams open Submit only in the last minutes.",
+   "takes": 1
+  },
+  {
+   "id": "q21",
+   "scene": "q21",
+   "text": "You get a receipt with a code. Tap Finish and hand the tablet back, then tap Yes, hand it back.",
+   "takes": 1
+  },
+  {
+   "id": "q22",
+   "scene": "q22",
+   "text": "After you submit, answers cannot be changed, so read the box: Keep writing, or Submit now. If it happens, raise your hand; the invigilator will help.",
+   "takes": 1
+  },
+  {
+   "id": "c6",
+   "scene": "c6",
+   "text": "Rules and your camera.",
+   "takes": 1
+  },
+  {
+   "id": "q23",
+   "scene": "q23",
+   "text": "No. Keep them away from your desk. Bluetooth detection can alert your invigilator when earbuds or a phone stay near your seat.",
+   "takes": 1
+  },
+  {
+   "id": "q24",
+   "scene": "q24",
+   "text": "It checks in short bursts that your face is in view and you are alone. It records no sound, and your invigilator reviews any alert.",
+   "takes": 1
+  },
+  {
+   "id": "q25",
+   "scene": "q25",
+   "text": "No. The tablet is locked to the exam app, screenshots are blocked, and leaving the app is recorded for your invigilator.",
+   "takes": 1
+  },
+  {
+   "id": "outro",
+   "scene": "outro",
+   "text": "That is Slate. All the best.",
+   "takes": 1
+  }
+ ]
+}
