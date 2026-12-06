@@ -6,5 +6,5 @@
  "h-reconnect": true,
  "h-paused": true,
  "h-left": true,
- "h-fatal": false
+ "h-fatal": true
 }
