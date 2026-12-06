@@ -74,10 +74,13 @@ def main():
             f = font(600, 26 * s)
             al = int(255 * ramp(t, lab["from"], lab["to"]))
             tw = d.textlength(lab["text"], font=f)
-            x = min(max(x0, 12 * s), W - tw - 12 * s)
-            y = y1 + 12 * s
+            x = min(max(x1 - tw, 20 * s), W - tw - 20 * s)
+            y = y1 + 20 * s
             if y + 34 * s > H:  # no room below: above the box
                 y = y0 - 12 * s - 34 * s
+            pad = 7 * s  # a flat chip in the ground colour so the label reads over the UI
+            d.rounded_rectangle((x - pad, y - pad * 0.6, x + tw + pad, y + 34 * s - pad * 0.6), radius=6 * s, fill=(0xF5, 0xF5, 0xF7, al),
+                                outline=(*INK, al), width=max(int(2 * s), 1))
             d.text((x, y), lab["text"], font=f, fill=(*INK, al))
         # captions: the narration phrase in the band under the tablet
         for c in ov["captions"]:
