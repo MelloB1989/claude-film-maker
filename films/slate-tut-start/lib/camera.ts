@@ -64,7 +64,10 @@ export function planCamera(rawRings: RingIn[], dur: number) {
   }
   if (cur !== WHOLE && free + BACK < dur) keys.push({ t: free, cam: cur }, { t: free + BACK, cam: WHOLE });
   keys.sort((a, b) => a.t - b.t);
-  const cam = (st: number): Cam => {
+  // STATIC: one fixed front-on framing, no zooms or push-ins anywhere (operator decision): the camera never moves; attention comes
+  // from the highlight boxes alone. The push-in plan above is kept only as data (keys).
+  const cam = (_st: number): Cam => WHOLE;
+  const camPlanned = (st: number): Cam => {
     let a = keys[0]!, b = keys[0]!;
     for (let i = 0; i < keys.length; i++) {
       if (keys[i]!.t <= st) { a = keys[i]!; b = keys[i + 1] ?? keys[i]!; } else break;
@@ -74,6 +77,7 @@ export function planCamera(rawRings: RingIn[], dur: number) {
     const hw = SHOT_W / (2 * z), hh = SHOT_H / (2 * z);
     return { z, cx: clamp(a.cam.cx + (b.cam.cx - a.cam.cx) * k, hw, SHOT_W - hw), cy: clamp(a.cam.cy + (b.cam.cy - a.cam.cy) * k, hh, SHOT_H - hh) };
   };
+  void camPlanned;
   const ringAt = (st: number) => rings.find((r) => st >= r.from && st < r.end) ?? null;
   return { rings, keys, cam, ringAt };
 }
