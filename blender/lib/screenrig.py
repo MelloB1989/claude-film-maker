@@ -16,8 +16,8 @@ The `card` frames (the opening and end cards) are the beauty shots; the other fr
 The camera. A physical camera, 36 mm sensor fit to the frame's width: the lens is 50 mm at zoom 1 and eases up to 85 mm
 by zoom 3, and the camera's distance is set so the picture is `zoom` times the size of zoom 1 (the tablet's body
 spanning `FRAME_SHARE` of the frame's width at zoom 1). It looks straight at the focus point on the glass (orbit 0: the
-screen is square to the lens, so the UI is not in perspective) from `orbit` / `tilt` round it. Depth of field is subtle
-(f/`FSTOP`) and focused exactly on the focus point: the screen is sharp straight on, and at an angle the far side softens.
+screen is square to the lens, so the UI is not in perspective) from `orbit` / `tilt` round it. Depth of field (f/`FSTOP`, focused on the focus point) is for the beauty shots only: the screen shot has none, no
+motion blur, and stays within MAX_OFF_AXIS degrees of the screen's normal, so the UI is tack sharp in every push-in.
 
 The maths (`lens_for`, `distance_for`, `camera_pose`, `beauty`, `read_camera`, `card_span`) is numpy only (tested
 without Blender); the builders import bpy.
@@ -198,9 +198,14 @@ def look(scene):
             c.denoiser = "OPENIMAGEDENOISE"
 
 
-def make_camera(scene, dev, path: list[dict], f0: int, f1: int, *, aspect_fit="HORIZONTAL", fstop: float = FSTOP):
+MAX_OFF_AXIS = 3.0  # degrees: the most a screen shot's camera leaves the screen's normal
+
+
+def make_camera(scene, dev, path: list[dict], f0: int, f1: int, *, aspect_fit="HORIZONTAL", fstop: float = FSTOP,
+                sharp: bool = False):
     """The physical camera, keyed on every film frame from f0 - 1 to f1 from `path` (see `camera_pose`): position, rotation,
-    lens and focus distance. Returns the camera object (scene.camera is set)."""
+    lens and focus distance. `sharp` (the screen shot): no depth of field, and the camera at most MAX_OFF_AXIS degrees off the
+    screen's normal, so all the UI in frame is in focus. Returns the camera object (scene.camera is set)."""
     import bpy
     from mathutils import Matrix
 
@@ -208,7 +213,7 @@ def make_camera(scene, dev, path: list[dict], f0: int, f1: int, *, aspect_fit="H
     cam_data.sensor_fit = aspect_fit
     cam_data.sensor_width = SENSOR
     cam_data.clip_start, cam_data.clip_end = 0.02, 40.0
-    cam_data.dof.use_dof = True
+    cam_data.dof.use_dof = not sharp
     cam_data.dof.aperture_fstop = fstop
     ob = bpy.data.objects.new("camera", cam_data)
     scene.collection.objects.link(ob)
@@ -218,7 +223,10 @@ def make_camera(scene, dev, path: list[dict], f0: int, f1: int, *, aspect_fit="H
     for f in range(f0 - 1, f1 + 1):
         e = sample(path, f)
         p = dev.px_to_world(*e["focus"])
-        pose = camera_pose(p, e["zoom"], body_w, e.get("orbit", 0.0), e.get("tilt", 0.0))
+        orbit, tilt = e.get("orbit", 0.0), e.get("tilt", 0.0)
+        if sharp:
+            orbit, tilt = max(-MAX_OFF_AXIS, min(MAX_OFF_AXIS, orbit)), max(-MAX_OFF_AXIS, min(MAX_OFF_AXIS, tilt))
+        pose = camera_pose(p, e["zoom"], body_w, orbit, tilt)
         m = Matrix([list(map(float, pose["rotation"][r])) + [float(pose["location"][r])] for r in range(3)] + [[0, 0, 0, 1]])
         loc, quat, _ = m.decompose()
         ob.location = loc
@@ -272,7 +280,11 @@ def build_scene(ctx, path: list[dict], f0: int, f1: int, *, layer, layer_f0: int
     st = studio.build(floor_z=0.0, target=(0.0, 0.0, z), shadow=shadow)
     dev = device.build(spec, lift=z)
     info = device.show(dev, layer, layer_f0=layer_f0, hold=hold)
-    cam = make_camera(scene, dev, path, f0, f1, fstop=fstop)
+    sharp = all(e["card"] is None for e in path)  # a screen shot: tack-sharp UI (no DOF, no motion blur, a narrow pixel filter)
+    cam = make_camera(scene, dev, path, f0, f1, fstop=fstop, sharp=sharp)
+    if sharp:
+        scene.render.use_motion_blur = False
+        scene.cycles.filter_width = 1.0
     names = make_anchors(scene, dev, path, f0, f1, points or {})
     return {"studio": st, "device": dev, "camera": cam, "anchors": names, "layer": info}
 
