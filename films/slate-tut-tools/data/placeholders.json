@@ -114,6 +114,16 @@
           906
         ]
       }
+    },
+    "q-copied": {
+      "title": "Select tool with a figure selected (bench shot)",
+      "state": "bench shot, already shot",
+      "boxes": {}
+    },
+    "t-ruler-only": {
+      "title": "Ruler out on the page (bench shot)",
+      "state": "bench shot, already shot",
+      "boxes": {}
     }
   }
 }

@@ -5,5 +5,7 @@
  "t-instruments": true,
  "t-ruler-line": true,
  "t-protractor": true,
- "t-calc-mode": true
+ "t-calc-mode": true,
+ "q-copied": true,
+ "t-ruler-only": true
 }
