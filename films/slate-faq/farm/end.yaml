@@ -6,7 +6,7 @@
 id: slate-faq-end
 engine: blender
 frames: [8192, 8330]
-chunk: 50
+chunk: 200
 privacy: public
 presenter: false
 output: {prefix: "s3://BUCKET/slate/plates/slate-faq/end/", ext: exr, pad: 4, fps: 30}

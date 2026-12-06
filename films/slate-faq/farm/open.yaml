@@ -6,7 +6,7 @@
 id: slate-faq-open
 engine: blender
 frames: [0, 189]
-chunk: 50
+chunk: 200
 privacy: public
 presenter: false
 output: {prefix: "s3://BUCKET/slate/plates/slate-faq/open/", ext: exr, pad: 4, fps: 30}
