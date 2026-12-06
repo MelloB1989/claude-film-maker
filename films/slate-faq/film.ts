@@ -27,7 +27,7 @@ const CHAPTERS = ['If something goes wrong', 'Writing and pages', 'Reading the q
 const QS: Q[] = [
   { id: 'q01', chapter: 1, q: 'My tablet froze or restarted. Are my answers lost?', big: 'No.', visuals: [
     { at: 0, ...shot('h-save-pill', { views: [view(0, [1700, 330], 2)], rings: [ring([1700, 48], 440, 100, 0.6)], labels: [label([1700, 140], 'Saved, backed up just now', 0.8, undefined, true)] }) },
-    { at: '@Open', kind: 'notice', title: 'Restored — nothing was lost', icon: 'check', body: 'Your exam reopened exactly where you left it.' },
+    { at: '@Open', ...shot('h-restored', { views: [view(0, [1280, 1000], 1.7)], rings: [ring([1283, 1473], 980, 170, 0.4)], labels: [label([1283, 1390], 'Restored — nothing was lost', 0.4)] }) },
   ] },
   { id: 'q02', chapter: 1, q: 'Do I lose time when my tablet has a problem?', visuals: [
     { at: 0, ...shot('h-credit', { views: [view(0, [1280, 1150], 1.9)], rings: [ring([1283, 1453], 980, 210, '@A banner')], labels: [label([1283, 1340], 'Your new end time', '@A banner')] }) },
@@ -108,22 +108,22 @@ const QS: Q[] = [
   ] },
   { id: 'q19', chapter: 5, q: 'How much time is left? What happens at zero?', visuals: [
     { at: 0, ...shot('w2-01-writing', { views: [view(0, [1340, 190], 2.4)], rings: [ring([1340, 48], 310, 100, 0.6)], labels: [label([1340, 130], 'Countdown', 0.6, undefined, true)] }) },
-    { at: '@amber', kind: 'notice', title: 'Time check', icon: 'clock', body: "5 minutes left. Finish your answer and check each answer's pages." },
-    { at: '@red', kind: 'notice', title: 'Time check', icon: 'clock', body: '1 minute left. Your exam will be submitted automatically.' },
+    { at: '@amber', ...shot('f-banner', { views: [view(0, [1280, 800], 1)], rings: [ring([1340, 48], 320, 100, 0.3), ring([1283, 1453], 980, 210, 0.5)], labels: [label([1283, 1340], 'Amber at five minutes', 0.5)] }) },
+    { at: '@red', ...shot('f-banner-1min', { views: [view(0, [1280, 800], 1)], rings: [ring([1335, 48], 320, 100, 0.3), ring([1283, 1475], 980, 190, 0.5)], labels: [label([1283, 1370], 'Red at one minute', 0.5)] }) },
     { at: '@zero', kind: 'notice', title: 'Time is up: your paper is being submitted', icon: 'clock', body: 'Your answers are saved. Please keep the tablet on the desk.' },
   ] },
   { id: 'q20', chapter: 5, q: 'Can I submit early?', visuals: [
-    { at: 0, ...shot('26-review', { views: [view(0, [1500, 760], 1.2)], rings: [ring([2370, 95], 310, 110, '@Tap', '@Submit')], labels: [label([2370, 170], 'Review', '@Tap', '@Submit', true)] }) },
-    { at: '@Submit', ...shot('27-submit-confirm', { views: [view(0, [1500, 760], 1.2)], rings: [ring([1603, 970], 320, 110, 0, '@Some')], labels: [label([1603, 880], 'Submit now', 0, '@Some')] }) },
-    { at: '@Some', kind: 'notice', title: 'Submit opens at 12:40 (the last 20 minutes).', icon: 'clock', example: true },
+    { at: 0, ...shot('26-review-1206', { views: [view(0, [1500, 760], 1.2)], rings: [ring([2370, 95], 310, 110, '@Tap', '@Submit')], labels: [label([2370, 170], 'Review', '@Tap', '@Submit', true)] }) },
+    { at: '@Submit', ...shot('f-submit-confirm', { views: [view(0, [1500, 900], 1.2)], rings: [ring([1603, 970], 320, 110, 0, '@Some')], labels: [label([1603, 880], 'Submit now', 0, '@Some')] }) },
+    { at: '@Some', ...shot('f-held', { views: [view(0, [800, 300], 1.8)], rings: [ring([385, 195], 780, 80, 0.3)], labels: [label([385, 280], 'Submit opens in the last minutes', 0.3, undefined, true)] }) },
   ] },
   { id: 'q21', chapter: 5, q: 'What happens after I submit?', visuals: [
-    { at: 0, ...shot('28-receipt', { views: [view(0, [1280, 860], 1.1)], rings: [ring([680, 1080], 900, 520, 0.6, '@Tap')], labels: [label([680, 790], 'Your receipt', 0.6, '@Tap')] }) },
-    { at: '@Tap', ...shot('28c-receipt-after-feedback', { views: [view(0, [1280, 1000], 1.4)], rings: [ring([1275, 1475], 650, 110, 0, '@then')], labels: [label([1275, 1380], 'Finish and hand the tablet back', 0, '@then')] }) },
-    { at: '@then', kind: 'notice', title: 'Hand the tablet to your invigilator?', icon: 'hand', body: 'This screen will close.', button: 'Yes, hand it back' },
+    { at: 0, ...shot('28c-receipt-after-feedback', { views: [view(0, [1280, 900], 1.3)], rings: [ring([1280, 1040], 800, 700, 0.6, '@Tap')], labels: [label([1280, 660], 'Your receipt', 0.6, '@Tap')] }) },
+    { at: '@Tap', ...shot('28c-receipt-after-feedback', { views: [view(0, [1280, 1100], 1.5)], rings: [ring([1280, 1475], 650, 110, 0, '@then')], labels: [label([1280, 1380], 'Finish and hand the tablet back', 0, '@then')] }) },
+    { at: '@then', ...shot('29a-handback-confirm-1206', { views: [view(0, [1280, 1200], 1.6)], rings: [ring([1388, 1475], 360, 110, 0)], labels: [label([1388, 1380], 'Yes, hand it back', 0)] }) },
   ] },
   { id: 'q22', chapter: 5, q: 'I submitted by mistake.', visuals: [
-    { at: 0, ...shot('27-submit-confirm', { views: [view(0, [1280, 800], 1.3)], rings: [ring([1315, 970], 330, 110, '@read', '@Submit now'), ring([1603, 970], 320, 110, '@Submit now', '@If')], labels: [label([1315, 880], 'Keep writing', '@read', '@Submit now'), label([1603, 880], 'Submit now', '@Submit now', '@If')] }) },
+    { at: 0, ...shot('f-submit-confirm', { views: [view(0, [1280, 900], 1.3)], rings: [ring([1315, 970], 330, 110, '@read', '@Submit now'), ring([1603, 970], 320, 110, '@Submit now', '@If')], labels: [label([1315, 880], 'Keep writing', '@read', '@Submit now'), label([1603, 880], 'Submit now', '@Submit now', '@If')] }) },
     { at: '@If', kind: 'notice', title: 'Raise your hand', icon: 'hand', body: 'The invigilator will help.' },
   ] },
   { id: 'q23', chapter: 6, q: 'Can I bring earbuds, a smartwatch or a phone?', visuals: [
@@ -135,7 +135,7 @@ const QS: Q[] = [
   ] },
   { id: 'q25', chapter: 6, q: 'Can I leave the exam app or take a screenshot?', visuals: [
     { at: 0, ...shot('exam-lock-card', { views: [view(0, [700, 1150], 1.7)], rings: [ring([388, 1328], 700, 470, 0.8)], labels: [label([388, 1090], 'Exam lock', 0.8, '@leaving')] }) },
-    { at: '@leaving', kind: 'facts', heading: 'Exam lock', items: ['Locked to the exam app until you submit', 'Screenshots and recording are blocked', 'Leaving the app is recorded and reported'] },
+    { at: '@leaving', ...shot('h-left', { views: [view(0, [1280, 1000], 1.7)], rings: [ring([1283, 1453], 980, 210, 0.4)], labels: [label([1283, 1340], 'You left the exam', 0.4)] }) },
   ] },
   { id: 'q26', chapter: 6, q: 'Who marks my paper? Will they know it is me?', visuals: [
     { at: 0, kind: 'facts', heading: 'Your script', items: ['Marked by a person', 'They see a booklet number', 'They do not see your name'] },
