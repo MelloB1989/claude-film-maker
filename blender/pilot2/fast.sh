@@ -22,10 +22,10 @@ cd "$D"
 info() { python3 -c "import json;p=json.load(open('plan.json'));s=[x for x in p['shots'] if x['id']=='$1'][0];r=s['render'];print(s['kind'],s['f0'],s['f1'],r[0][0],r[-1][1],s['screen'],1 if s.get('opts',{}).get('anim') else 0)"; }
 comp() {  # comp <out> <frames a> <b> <comp.py args...>: the frames split over J processes
   local out=$1 a=$2 b=$3; shift 3
-  local n=$(( (b - a + J - 1) / J ))
-  for ((s = a; s < b; s += n)); do
-    e=$(( s + n < b ? s + n : b ))
-    "$PY" "$P2/comp.py" "$@" --frames $s:$e --out "$out" > /dev/null &
+  local n=$(( (b - a + J - 1) / J )) c e
+  for ((c = a; c < b; c += n)); do
+    e=$(( c + n < b ? c + n : b ))
+    "$PY" "$P2/comp.py" "$@" --frames $c:$e --out "$out" > /dev/null &
   done
   wait
 }
