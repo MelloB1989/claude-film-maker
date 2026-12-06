@@ -37,7 +37,7 @@ const QS: Q[] = [
   ] },
   { id: 'q04', chapter: 1, q: 'The Wi-Fi dropped. Are my answers lost? Can I keep writing?', visuals: [
     { at: 0, kind: 'facts', heading: 'When the Wi-Fi drops', items: ['Keep writing', 'Answers are saved on the tablet first'] },
-    { at: '@If', kind: 'notice', title: 'Reconnecting to the exam server', icon: 'wifi', body: 'Your answers are saved on this tablet. Your remaining time is paused until the connection returns, so you lose nothing. Please stay seated.' },
+    { at: '@If', ...shot('h-reconnect', { views: [view(0, [1280, 800], 1.5)], rings: [ring([1280, 800], 1060, 590, 0.4)], labels: [label([1280, 480], 'Reconnecting to the exam server', 0.4)] }) },
   ] },
   { id: 'q05', chapter: 1, q: 'My pen stopped writing, its battery died, or I lost it.', visuals: [
     { at: 0, ...shot('h-menu', { views: [view(0, [2150, 900], 1.8)], rings: [ring([2245, 1177], 520, 120, 0.8)], labels: [label([2245, 1100], "My pen isn't working", 0.8)] }) },
