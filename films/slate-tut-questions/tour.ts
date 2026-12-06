@@ -10,7 +10,7 @@ const mid = (b: number[]): [number, number] => [b[0]! + b[2]! / 2, b[1]! + b[3]!
 const BAR = 148;
 
 export const SCENES: SceneDir[] = [
-  { id: 'intro', shots: [[0, '17-question-paper']], view: { at: [1280, 800], zoom: 1 } },
+  { id: 'intro', shots: [[0, 'q-side']], view: { at: [1280, 800], zoom: 1 } },
   {
     id: 'layout', shots: [[0, 'q-side'], ['@One', 'q-oneq'], ['@Focus', 'q-tagbar']], view: { at: [1280, 800], zoom: 1.05 },
     pen: [[0.5, 2478, 48, false], ['@Menu', 2478, 48, true], ['@Menu+1.0', 'rest']],
@@ -32,7 +32,7 @@ export const SCENES: SceneDir[] = [
     id: 'long', shots: [[0, 'q-long']], view: { at: [520, 700], zoom: 1.4 },
     pen: [['@Scroll-0.4', 600, 1100, false], ['@Scroll', 600, 1100, true], ['@read', 600, 500, true]],
     rings: [{ at: mid(B['q-long'].boxes.question), w: 1000, h: 900, from: '@never', to: '@Scroll+3' }],
-    labels: [{ at: [600, 330], text: 'Scroll to read it all', from: '@Scroll', below: true }],
+    labels: [{ at: [600, 330], text: 'Scroll to read', from: '@Scroll', below: true }],
   },
   {
     id: 'pane', shots: [[0, 'q-split']], view: { at: [500, 380], zoom: 1.6 },

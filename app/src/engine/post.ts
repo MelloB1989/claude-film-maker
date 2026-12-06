@@ -41,6 +41,8 @@ export interface PostParams {
   shake: [number, number]; // frame offset in px
   zoom: number; // frame zoom (1 = none), for punch-ins on hits
   invert: number; // 0..1 invert (ink <-> bone), applied before grain
+  /** 1: no tone shoulder, so a flatTone 2D film keeps its sRGB colours exactly (white stays white); 0 (default) rolls highlights off. */
+  flatTone: number;
   // the grade (looks.ts NEUTRAL_GRADE documents each; neutral by default)
   saturation: number;
   contrast: number;
@@ -63,6 +65,7 @@ export const DEFAULT_POST: PostParams = {
   shake: [0, 0],
   zoom: 1,
   invert: 0,
+  flatTone: 0,
   ...NEUTRAL_GRADE,
 };
 
@@ -135,7 +138,7 @@ ${SCALE === 1 ? `        c += texture(src, vUv + texel * vec2(-1, -1)).rgb; c +=
       }`, { src: { value: null }, prev: { value: null }, texel: { value: new THREE.Vector2() }, radius: { value: 1 } });
     this.final = new FSPass(/* glsl */ `
       uniform sampler2D src; uniform sampler2D bloomTex; uniform sampler2D haloTex; uniform sampler2D hudTex;
-      uniform float exposure, bloom, halation, ca, grain, vignette, hud, fade, flash, time, zoom, invert;
+      uniform float exposure, bloom, halation, ca, grain, vignette, hud, fade, flash, time, zoom, invert, flatTone;
       uniform vec2 shake; uniform vec2 res;
       uniform bool graded; uniform float saturation, contrast, warmth, tint, lift, scanlines, bar;
       uniform vec3 tintS; uniform vec3 liftS;
@@ -161,7 +164,7 @@ ${SCALE === 1 ? `        c += texture(src, vUv + texel * vec2(-1, -1)).rgb; c +=
         vec4 h = texture(hudTex, vUv);
         float hudA = h.a * hud;
         if (hudA > 0.0) col = toLinear(mix(toSRGB(max(col, 0.0)), toSRGB(h.rgb), hudA));
-        col = shoulder(col);
+        col = flatTone > 0.5 ? min(col, vec3(1.0)) : shoulder(col);
         col = mix(col, vec3(0.8515) - col * 0.84, invert); // ink<->bone in linear-ish space
         col += C_FG * flash;
         if (graded) {
@@ -205,7 +208,7 @@ ${SCALE === 1 ? `        float g1 = hash12(gl_FragCoord.xy + fract(time * 13.37)
       src: { value: null }, bloomTex: { value: null }, haloTex: { value: null }, hudTex: { value: null },
       exposure: { value: 1 }, bloom: { value: 0.5 }, halation: { value: 0.2 }, ca: { value: 1 }, grain: { value: 0.05 },
       vignette: { value: 0.3 }, hud: { value: 1 }, fade: { value: 0 }, flash: { value: 0 }, time: { value: 0 },
-      zoom: { value: 1 }, invert: { value: 0 }, shake: { value: new THREE.Vector2() }, res: { value: new THREE.Vector2(W, H) },
+      zoom: { value: 1 }, invert: { value: 0 }, flatTone: { value: 0 }, shake: { value: new THREE.Vector2() }, res: { value: new THREE.Vector2(W, H) },
       graded: { value: false }, saturation: { value: 1 }, contrast: { value: 1 }, warmth: { value: 0 }, tint: { value: 0 },
       lift: { value: 0 }, scanlines: { value: 0 }, bar: { value: 0 }, tintS: { value: new THREE.Vector3() }, liftS: { value: new THREE.Vector3() },
     });
@@ -253,6 +256,7 @@ ${SCALE === 1 ? `        float g1 = hash12(gl_FragCoord.xy + fract(time * 13.37)
     f.time!.value = time;
     f.zoom!.value = p.zoom;
     f.invert!.value = p.invert;
+    f.flatTone!.value = p.flatTone;
     (f.shake!.value as THREE.Vector2).set(p.shake[0], p.shake[1]);
     f.graded!.value = isGraded(p);
     f.saturation!.value = p.saturation;

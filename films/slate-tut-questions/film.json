@@ -5,24 +5,24 @@
   "fps": 30,
   "theme": {
     "extends": "mono",
-    "kind": "dark",
-    "bg": "#090c1c",
-    "bg2": "#0e1124",
-    "surface": "#161a2e",
-    "surface2": "#1b1f33",
-    "rule": "#272c44",
-    "ruleStrong": "#3b4263",
-    "fg": "#f7f8fa",
-    "fgDim": "#d2d5e0",
+    "kind": "light",
+    "bg": "#f7f8fa",
+    "bg2": "#ffffff",
+    "surface": "#ffffff",
+    "surface2": "#f0f1f5",
+    "rule": "#e5e5e5",
+    "ruleStrong": "#d2d5e0",
+    "fg": "#121529",
+    "fgDim": "#6a7282",
     "fgFaint": "#8b8e9c",
-    "accent": "#8d9cf0",
-    "accentBright": "#afbcff",
+    "accent": "#1e027f",
+    "accentBright": "#1e027f",
     "accentDim": "#1e027f",
-    "accent2": "#d184c6",
-    "accent2Bright": "#e3a8da",
-    "accent2Dim": "#822c79"
+    "accent2": "#1e027f",
+    "accent2Bright": "#1e027f",
+    "accent2Dim": "#1e027f"
   },
-  "look": "clean",
+  "look": "film",
   "audio": {
     "bpm": 80,
     "mix": "audio/mix/mix.wav",
@@ -104,5 +104,20 @@
       "palette": "data/sfx_palette.json",
       "backup": null
     }
+  },
+  "post": {
+    "bloom": 0,
+    "halation": 0,
+    "ca": 0,
+    "grain": 0,
+    "vignette": 0,
+    "saturation": 1,
+    "contrast": 1,
+    "warmth": 0,
+    "tint": 0,
+    "lift": 0,
+    "scanlines": 0,
+    "letterbox": 0,
+    "flatTone": 1
   }
 }
