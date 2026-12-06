@@ -13,4 +13,4 @@ blender:
   file: "s3://BUCKET/slate/farm/slate-integrity/screen_b.blend"
   assets: "s3://BUCKET/slate/farm/slate-integrity/"   # screen.mov (the screen layer) beside the .blend: the .blend says //screen.mov
   resolution: [1920, 1080]
-  samples: 128
+  samples: 64
