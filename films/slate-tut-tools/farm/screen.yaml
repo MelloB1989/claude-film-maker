@@ -1,0 +1,18 @@
+# slate-tut-tools, tablet shot 'screen' on the farm (docs/BLENDER-TABLET-FARM.md). Pack first:
+#   blender -b -P blender/farm_pack.py -- --film slate-tut-tools --shot screen      -> out/slate-tut-tools/screen.blend
+# then put screen.blend and the screen layer (screen.mp4, 2560x1600) in s3://BUCKET/slate/farm/slate-tut-tools/ beside each other.
+# The plates land in s3://BUCKET/slate/plates/slate-tut-tools/screen/ named by film frame (####); rename to out/<id>/plates/screen/ (frame - 90).
+id: slate-tut-tools-screen
+engine: blender
+frames: [90, 2540]            # film frames [f0, f1): 2450 frames
+chunk: 120
+privacy: public
+presenter: false
+output: {prefix: "s3://BUCKET/slate/plates/slate-tut-tools/screen/", ext: exr, pad: 4, fps: 30}
+blender:
+  version: "5.2.2"
+  device: OPTIX
+  file: "s3://BUCKET/slate/farm/slate-tut-tools/screen.blend"
+  assets: "s3://BUCKET/slate/farm/slate-tut-tools/"
+  resolution: [2560, 1440]
+  samples: 128
