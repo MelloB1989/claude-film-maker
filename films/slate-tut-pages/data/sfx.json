@@ -3,17 +3,6 @@
  "generated_by": "app/scripts/cues.ts (app/src/sfx/sheet.ts buildSheet)",
  "cues": [
   {
-   "id": "intro-bar.0001",
-   "sound": "swish_soft",
-   "t": 5.45,
-   "anchor": "cut:intro-bar",
-   "gain": -24,
-   "pan": 0,
-   "scene": "intro-bar",
-   "prompt": "a very soft airy swish, a gentle paper page slide, smooth, quiet, no music, no voice",
-   "duration": 0.8
-  },
-  {
    "id": "bar.0001",
    "sound": "ui_tick",
    "t": 8.575,
@@ -39,7 +28,7 @@
    "id": "bar.0003",
    "sound": "pen_tap",
    "t": 8.575,
-   "anchor": "bar:tap2",
+   "anchor": "bar:tap3",
    "gain": -20,
    "pan": 0,
    "scene": "bar",
@@ -58,17 +47,6 @@
    "duration": 0.5
   },
   {
-   "id": "bar-tag.0001",
-   "sound": "swish_soft",
-   "t": 14.95,
-   "anchor": "cut:bar-tag",
-   "gain": -24,
-   "pan": 0,
-   "scene": "bar-tag",
-   "prompt": "a very soft airy swish, a gentle paper page slide, smooth, quiet, no music, no voice",
-   "duration": 0.8
-  },
-  {
    "id": "tag.0001",
    "sound": "ui_tick",
    "t": 15.149999999999999,
@@ -83,7 +61,7 @@
    "id": "tag.0002",
    "sound": "pen_tap",
    "t": 18.98,
-   "anchor": "tag:tap2",
+   "anchor": "tag:tap3",
    "gain": -20,
    "pan": 0,
    "scene": "tag",
@@ -102,21 +80,10 @@
    "duration": 0.5
   },
   {
-   "id": "tag-2-flag.0001",
-   "sound": "swish_soft",
-   "t": 22.425,
-   "anchor": "cut:tag-2-flag",
-   "gain": -24,
-   "pan": 0,
-   "scene": "tag-2-flag",
-   "prompt": "a very soft airy swish, a gentle paper page slide, smooth, quiet, no music, no voice",
-   "duration": 0.8
-  },
-  {
    "id": "flag.0001",
    "sound": "pen_tap",
    "t": 22.855,
-   "anchor": "flag:tap2",
+   "anchor": "flag:tap3",
    "gain": -20,
    "pan": 0,
    "scene": "flag",
@@ -135,17 +102,6 @@
    "duration": 0.5
   },
   {
-   "id": "flag-2-add.0001",
-   "sound": "swish_soft",
-   "t": 24.76,
-   "anchor": "cut:flag-2-add",
-   "gain": -24,
-   "pan": 0,
-   "scene": "flag-2-add",
-   "prompt": "a very soft airy swish, a gentle paper page slide, smooth, quiet, no music, no voice",
-   "duration": 0.8
-  },
-  {
    "id": "add.0001",
    "sound": "ui_tick",
    "t": 25.06,
@@ -160,7 +116,7 @@
    "id": "add.0002",
    "sound": "pen_tap",
    "t": 25.16,
-   "anchor": "add:tap2",
+   "anchor": "add:tap3",
    "gain": -20,
    "pan": 0,
    "scene": "add",
@@ -179,17 +135,6 @@
    "duration": 0.5
   },
   {
-   "id": "add-2-paper.0001",
-   "sound": "swish_soft",
-   "t": 33.225,
-   "anchor": "cut:add-2-paper",
-   "gain": -24,
-   "pan": 0,
-   "scene": "add-2-paper",
-   "prompt": "a very soft airy swish, a gentle paper page slide, smooth, quiet, no music, no voice",
-   "duration": 0.8
-  },
-  {
    "id": "paper.0001",
    "sound": "ui_tick",
    "t": 33.525,
@@ -204,7 +149,7 @@
    "id": "paper.0002",
    "sound": "pen_tap",
    "t": 35.595,
-   "anchor": "paper:tap2",
+   "anchor": "paper:tap3",
    "gain": -20,
    "pan": 0,
    "scene": "paper",
@@ -223,17 +168,6 @@
    "duration": 0.5
   },
   {
-   "id": "paper-2-exam.0001",
-   "sound": "swish_soft",
-   "t": 39.43,
-   "anchor": "cut:paper-2-exam",
-   "gain": -24,
-   "pan": 0,
-   "scene": "paper-2-exam",
-   "prompt": "a very soft airy swish, a gentle paper page slide, smooth, quiet, no music, no voice",
-   "duration": 0.8
-  },
-  {
    "id": "exam.0001",
    "sound": "ui_tick",
    "t": 42.97,
@@ -245,17 +179,6 @@
    "duration": 0.5
   },
   {
-   "id": "exam-types.0001",
-   "sound": "swish_soft",
-   "t": 45.32,
-   "anchor": "cut:exam-types",
-   "gain": -24,
-   "pan": 0,
-   "scene": "exam-types",
-   "prompt": "a very soft airy swish, a gentle paper page slide, smooth, quiet, no music, no voice",
-   "duration": 0.8
-  },
-  {
    "id": "types.0001",
    "sound": "ui_tick",
    "t": 45.52,
@@ -265,17 +188,6 @@
    "scene": "types",
    "prompt": "one tiny soft clean interface tap, a dry wooden tick, close, no reverb, no music, no voice",
    "duration": 0.5
-  },
-  {
-   "id": "types-strike.0001",
-   "sound": "swish_soft",
-   "t": 59.245,
-   "anchor": "cut:types-strike",
-   "gain": -24,
-   "pan": 0,
-   "scene": "types-strike",
-   "prompt": "a very soft airy swish, a gentle paper page slide, smooth, quiet, no music, no voice",
-   "duration": 0.8
   },
   {
    "id": "strike.0001",
@@ -292,7 +204,7 @@
    "id": "strike.0002",
    "sound": "pen_tap",
    "t": 61.255,
-   "anchor": "strike:tap2",
+   "anchor": "strike:tap3",
    "gain": -20,
    "pan": 0,
    "scene": "strike",
@@ -322,17 +234,6 @@
    "duration": 0.5
   },
   {
-   "id": "strike-3-restore.0001",
-   "sound": "swish_soft",
-   "t": 66.925,
-   "anchor": "cut:strike-3-restore",
-   "gain": -24,
-   "pan": 0,
-   "scene": "strike-3-restore",
-   "prompt": "a very soft airy swish, a gentle paper page slide, smooth, quiet, no music, no voice",
-   "duration": 0.8
-  },
-  {
    "id": "restore.0001",
    "sound": "ui_tick",
    "t": 67.125,
@@ -347,7 +248,7 @@
    "id": "restore.0002",
    "sound": "pen_tap",
    "t": 69.185,
-   "anchor": "restore:tap2",
+   "anchor": "restore:tap3",
    "gain": -20,
    "pan": 0,
    "scene": "restore",
@@ -366,21 +267,10 @@
    "duration": 0.5
   },
   {
-   "id": "restore-2-more.0001",
-   "sound": "swish_soft",
-   "t": 72.695,
-   "anchor": "cut:restore-2-more",
-   "gain": -24,
-   "pan": 0,
-   "scene": "restore-2-more",
-   "prompt": "a very soft airy swish, a gentle paper page slide, smooth, quiet, no music, no voice",
-   "duration": 0.8
-  },
-  {
    "id": "more.0001",
    "sound": "pen_tap",
    "t": 74.125,
-   "anchor": "more:tap2",
+   "anchor": "more:tap3",
    "gain": -20,
    "pan": 0,
    "scene": "more",
@@ -408,17 +298,6 @@
    "scene": "more",
    "prompt": "one tiny soft clean interface tap, a dry wooden tick, close, no reverb, no music, no voice",
    "duration": 0.5
-  },
-  {
-   "id": "more-end.0001",
-   "sound": "swish_soft",
-   "t": 76.035,
-   "anchor": "cut:more-end",
-   "gain": -24,
-   "pan": 0,
-   "scene": "more-end",
-   "prompt": "a very soft airy swish, a gentle paper page slide, smooth, quiet, no music, no voice",
-   "duration": 0.8
   },
   {
    "id": "end.0001",
