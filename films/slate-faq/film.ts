@@ -95,15 +95,16 @@ const QS: Q[] = [
     { at: '@Tap', ...shot('p3-01-pagebar', { views: [view(0, [1569, 300], 2.2)], rings: [ring([1569, BAR], 110, 100, 0)], labels: [label([1569, BAR + 60], 'Paper', 0, undefined, true)] }) },
   ] },
   { id: 'q17', chapter: 4, q: 'How do I draw a diagram or a graph?', visuals: [
-    { at: 0, ...shot('10-shapes-flyout', { views: [view(0, [1800, 950], 1.4)], rings: [ring([1772, 1070], 1290, 190, 0.8)], labels: [label([1772, 960], 'Shapes', 0.8)] }) },
+    { at: 0, ...shot('10-shapes-flyout-1206', { views: [view(0, [1800, 950], 1.4)], rings: [ring([1772, 1070], 1290, 190, 0.8)], labels: [label([1772, 960], 'Shapes', 0.8)] }) },
     { at: '@On', ...shot('g4-03-graph-panel', { views: [view(0, [1900, 1000], 1.5)], rings: [ring([2057, 1120], 780, 220, 0)], labels: [label([2057, 1000], 'Graph tools', 0)] }) },
     { at: '@lines', ...shot('g4-08-curve-drawn', { views: [view(0, [1500, 1000], 1.1)] }) },
   ] },
   { id: 'q18', chapter: 4, q: 'Do I get a calculator, a ruler, an eraser, undo?', visuals: [
     { at: 0, ...shot('w2-01-writing', { views: [view(0, [1800, 950], 1.4)], rings: [ring([TB, 405], 170, 270, 0.5, '@eraser')], labels: [label([TB, 250], 'Undo · Redo', 0.5, '@eraser')] }) },
     { at: '@eraser', ...shot('w2-04-eraser-flyout', { views: [view(0, [1800, 950], 1.4)], rings: [ring([TB, 790], 160, 160, 0, '@ruler')], labels: [label([TB, 690], 'Eraser', 0, '@ruler')] }) },
-    { at: '@ruler', ...shot('15-ruler-on-page', { views: [view(0, [1600, 850], 1.25)], rings: [ring([1208, 896], 1880, 240, 0, '@calculator')], labels: [label([1208, 760], 'Ruler · Protractor', 0, '@calculator')] }) },
-    { at: '@calculator', ...shot('16-calculator', { views: [view(0, [1600, 850], 1.25)], rings: [ring([2068, 888], 980, 1390, 0)], labels: [label([1500, 520], 'Calculator', 0)] }) },
+    { at: '@ruler', ...shot('t-ruler-only', { views: [view(0, [1700, 850], 1.4)], rings: [ring([1751, 896], 1060, 150, 0, '@protractor')], labels: [label([1751, 800], 'Ruler', 0, '@protractor')] }) },
+    { at: '@protractor', ...shot('t-protractor', { views: [view(0, [1750, 900], 1.4)], rings: [ring([1750, 902], 780, 400, 0, '@calculator')], labels: [label([1750, 700], 'Protractor', 0, '@calculator')] }) },
+    { at: '@calculator', ...shot('16-calculator-1206', { views: [view(0, [1800, 850], 1.2)], rings: [ring([2000, 900], 820, 1400, 0)], labels: [label([2000, 200], 'Calculator', 0)] }) },
   ] },
   { id: 'q19', chapter: 5, q: 'How much time is left? What happens at zero?', visuals: [
     { at: 0, ...shot('w2-01-writing', { views: [view(0, [1340, 190], 2.4)], rings: [ring([1340, 48], 310, 100, 0.6)], labels: [label([1340, 130], 'Countdown', 0.6, undefined, true)] }) },
