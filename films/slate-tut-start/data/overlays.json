@@ -208,7 +208,7 @@
   {
    "kind": "highlight",
    "from": 58.19,
-   "to": 60.575,
+   "to": 60.58,
    "box": [
     1849,
     946,
@@ -220,12 +220,12 @@
    "kind": "label",
    "text": "Left-handed",
    "from": 58.19,
-   "to": 60.575
+   "to": 60.58
   },
   {
    "kind": "highlight",
-   "from": 62.07,
-   "to": 62.675,
+   "from": 62.505,
+   "to": 62.845,
    "box": [
     1843,
     1018,
@@ -236,13 +236,13 @@
   {
    "kind": "label",
    "text": "Exam server: Connected",
-   "from": 62.07,
-   "to": 62.675
+   "from": 62.505,
+   "to": 62.845
   },
   {
    "kind": "highlight",
-   "from": 62.675,
-   "to": 64.045,
+   "from": 62.845,
+   "to": 64.09,
    "box": [
     1843,
     1328,
@@ -253,13 +253,13 @@
   {
    "kind": "label",
    "text": "Battery · Pen",
-   "from": 62.675,
-   "to": 64.045
+   "from": 62.845,
+   "to": 64.09
   },
   {
    "kind": "highlight",
-   "from": 67.635,
-   "to": 71.485,
+   "from": 67.68,
+   "to": 71.53,
    "box": [
     1908,
     216,
@@ -270,13 +270,13 @@
   {
    "kind": "label",
    "text": "No Start button",
-   "from": 67.635,
-   "to": 71.485
+   "from": 67.68,
+   "to": 71.53
   },
   {
    "kind": "highlight",
-   "from": 71.485,
-   "to": 73.3,
+   "from": 71.53,
+   "to": 73.345,
    "box": [
     1878,
     433,
@@ -287,13 +287,13 @@
   {
    "kind": "label",
    "text": "Practise with the tutorial",
-   "from": 71.485,
-   "to": 73.3
+   "from": 71.53,
+   "to": 73.345
   },
   {
    "kind": "highlight",
-   "from": 74.36,
-   "to": 76.1,
+   "from": 74.405,
+   "to": 76.145,
    "box": [
     508,
     224,
@@ -304,13 +304,13 @@
   {
    "kind": "label",
    "text": "Your time ends at …",
-   "from": 74.36,
-   "to": 76.1
+   "from": 74.405,
+   "to": 76.145
   },
   {
    "kind": "highlight",
-   "from": 76.1,
-   "to": 76.885,
+   "from": 76.145,
+   "to": 76.93,
    "box": [
     1193,
     -3,
@@ -446,53 +446,53 @@
    "text": "Left-handed moves the tools left."
   },
   {
-   "start": 60.825,
-   "end": 62.605,
-   "text": "Tablet info shows your Wi-Fi,"
+   "start": 60.830000000000005,
+   "end": 62.775,
+   "text": "Tablet info shows the exam server,"
   },
   {
-   "start": 62.625,
-   "end": 63.89,
+   "start": 62.795,
+   "end": 63.945,
    "text": "battery and pen."
   },
   {
-   "start": 64.295,
-   "end": 66.925,
+   "start": 64.34,
+   "end": 66.97,
    "text": "Then wait. Nobody taps Start."
   },
   {
-   "start": 67.145,
-   "end": 69.905,
+   "start": 67.19,
+   "end": 69.95,
    "text": "The paper opens on every tablet at once."
   },
   {
-   "start": 70.08500000000001,
-   "end": 73.145,
+   "start": 70.13000000000001,
+   "end": 73.19,
    "text": "Until then, you can practise with the tutorial."
   },
   {
-   "start": 73.55,
-   "end": 74.86500000000001,
+   "start": 73.595,
+   "end": 74.91000000000001,
    "text": "If your paper opens late,"
   },
   {
-   "start": 74.885,
-   "end": 76.75999999999999,
+   "start": 74.93,
+   "end": 76.80499999999999,
    "text": "the end time does not move."
   },
   {
-   "start": 77.135,
-   "end": 80.175,
+   "start": 77.18,
+   "end": 80.22,
    "text": "Remember: roll number, then face."
   },
   {
-   "start": 80.19500000000001,
-   "end": 82.66000000000001,
+   "start": 80.24000000000001,
+   "end": 82.70500000000001,
    "text": "Nobody taps Start. Anything wrong?"
   },
   {
-   "start": 82.68,
-   "end": 83.855,
+   "start": 82.72500000000001,
+   "end": 83.89999999999999,
    "text": "Raise your hand."
   }
  ]

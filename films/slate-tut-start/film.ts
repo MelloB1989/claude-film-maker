@@ -58,8 +58,8 @@ export const SCENES: SceneDir[] = [
   },
   {
     id: 'info', shots: [[0, 'tablet-info-lower']], view: view(2000, 800, 1.3),
-    rings: [S.ring('tablet-info-lower', 'server', '@Wi-Fi', '@battery'), S.ring('tablet-info-lower', 'power', '@battery')],
-    labels: [S.label('tablet-info-lower', 'server', 'Exam server: Connected', '@Wi-Fi', '@battery'), S.label('tablet-info-lower', 'power', 'Battery · Pen', '@battery', undefined, true)],
+    rings: [S.ring('tablet-info-lower', 'server', '@server', '@battery'), S.ring('tablet-info-lower', 'power', '@battery')],
+    labels: [S.label('tablet-info-lower', 'server', 'Exam server: Connected', '@server', '@battery'), S.label('tablet-info-lower', 'power', 'Battery · Pen', '@battery', undefined, true)],
   },
   {
     id: 'wait', shots: [[0, 's1-11-countdown']], view: LOBBY_RIGHT,

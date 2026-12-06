@@ -34,3 +34,5 @@
 {"ts": "2026-12-05T19:18:21", "path": "/v1/sound-generation", "cost": 10, "request_id": ""}
 {"ts": "2026-12-05T19:18:23", "path": "/v1/sound-generation", "cost": 12, "request_id": ""}
 {"ts": "2026-12-05T19:18:25", "path": "/v1/sound-generation", "cost": 12, "request_id": ""}
+{"ts": "2026-12-06T05:20:16", "path": "/v1/text-to-speech/vYENaCJHl4vFKNDYPr8y/with-timestamps", "cost": 20, "request_id": "jXPsF4tEeaE792OP4LGO"}
+{"ts": "2026-12-06T05:20:25", "path": "/v1/forced-alignment", "cost": 1, "request_id": ""}

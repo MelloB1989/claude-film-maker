@@ -203,7 +203,7 @@
   {
    "id": "info.0001",
    "sound": "ui_tick",
-   "t": 62.07,
+   "t": 62.505,
    "anchor": "info:ring0",
    "gain": -22,
    "pan": 0,
@@ -214,7 +214,7 @@
   {
    "id": "info.0002",
    "sound": "ui_tick",
-   "t": 62.675,
+   "t": 62.845,
    "anchor": "info:ring1",
    "gain": -22,
    "pan": 0,
@@ -225,7 +225,7 @@
   {
    "id": "wait.0001",
    "sound": "ui_tick",
-   "t": 67.635,
+   "t": 67.68,
    "anchor": "wait:ring0",
    "gain": -22,
    "pan": 0,
@@ -236,7 +236,7 @@
   {
    "id": "wait.0002",
    "sound": "ui_tick",
-   "t": 71.485,
+   "t": 71.53,
    "anchor": "wait:ring1",
    "gain": -22,
    "pan": 0,
@@ -247,7 +247,7 @@
   {
    "id": "late.0001",
    "sound": "ui_tick",
-   "t": 74.36,
+   "t": 74.405,
    "anchor": "late:ring0",
    "gain": -22,
    "pan": 0,
@@ -258,7 +258,7 @@
   {
    "id": "late.0002",
    "sound": "ui_tick",
-   "t": 76.1,
+   "t": 76.145,
    "anchor": "late:ring1",
    "gain": -22,
    "pan": 0,
@@ -269,7 +269,7 @@
   {
    "id": "end.0001",
    "sound": "chime_land",
-   "t": 77.185,
+   "t": 77.23,
    "anchor": "end:recap0",
    "gain": -22,
    "pan": 0,
@@ -280,7 +280,7 @@
   {
    "id": "end.0002",
    "sound": "chime_land",
-   "t": 80.245,
+   "t": 80.29,
    "anchor": "end:recap1",
    "gain": -24,
    "pan": 0,
@@ -291,7 +291,7 @@
   {
    "id": "end.0003",
    "sound": "chime_land",
-   "t": 81.775,
+   "t": 81.82,
    "anchor": "end:recap2",
    "gain": -26,
    "pan": 0,

@@ -1,5 +1,5 @@
 {
- "duration": 88.635,
+ "duration": 88.68,
  "lines": [
   {
    "id": "L01",
@@ -876,51 +876,56 @@
    "id": "L09",
    "scene": "info",
    "act": "1",
-   "text": "Tablet info shows your Wi-Fi, battery and pen.",
+   "text": "Tablet info shows the exam server, battery and pen.",
    "start": 60.835,
-   "end": 63.705,
+   "end": 63.75,
    "take": 1,
    "factor": 1.0,
    "words": [
     {
      "w": "Tablet",
-     "start": 60.875,
-     "end": 61.21
+     "start": 60.88,
+     "end": 61.245
     },
     {
      "w": "info",
-     "start": 61.27,
-     "end": 61.59
+     "start": 61.305,
+     "end": 61.625
     },
     {
      "w": "shows",
-     "start": 61.67,
-     "end": 61.89
+     "start": 61.705,
+     "end": 61.905
     },
     {
-     "w": "your",
-     "start": 61.93,
-     "end": 62.03
+     "w": "the",
+     "start": 61.945,
+     "end": 62.025
     },
     {
-     "w": "Wi-Fi,",
-     "start": 62.07,
-     "end": 62.55
+     "w": "exam",
+     "start": 62.065,
+     "end": 62.425
+    },
+    {
+     "w": "server,",
+     "start": 62.505,
+     "end": 62.745
     },
     {
      "w": "battery",
-     "start": 62.675,
-     "end": 63.09
+     "start": 62.845,
+     "end": 63.145
     },
     {
      "w": "and",
-     "start": 63.13,
-     "end": 63.25
+     "start": 63.185,
+     "end": 63.305
     },
     {
      "w": "pen.",
-     "start": 63.325,
-     "end": 63.59
+     "start": 63.365,
+     "end": 63.645
     }
    ]
   },
@@ -929,115 +934,115 @@
    "scene": "wait",
    "act": "1",
    "text": "Then wait. Nobody taps Start. The paper opens on every tablet at once. Until then, you can practise with the tutorial.",
-   "start": 64.305,
-   "end": 72.95,
+   "start": 64.35,
+   "end": 72.995,
    "take": 1,
    "factor": 1.0,
    "words": [
     {
      "w": "Then",
-     "start": 64.345,
-     "end": 64.585
+     "start": 64.39,
+     "end": 64.63
     },
     {
      "w": "wait.",
-     "start": 64.625,
-     "end": 64.885
+     "start": 64.67,
+     "end": 64.93
     },
     {
      "w": "Nobody",
-     "start": 65.415,
-     "end": 65.885
+     "start": 65.46,
+     "end": 65.93
     },
     {
      "w": "taps",
-     "start": 65.945,
-     "end": 66.205
+     "start": 65.99,
+     "end": 66.25
     },
     {
      "w": "Start.",
-     "start": 66.315,
-     "end": 66.625
+     "start": 66.36,
+     "end": 66.67
     },
     {
      "w": "The",
-     "start": 67.195,
-     "end": 67.305
+     "start": 67.24,
+     "end": 67.35
     },
     {
      "w": "paper",
-     "start": 67.345,
-     "end": 67.625
+     "start": 67.39,
+     "end": 67.67
     },
     {
      "w": "opens",
-     "start": 67.635,
-     "end": 68.025
+     "start": 67.68,
+     "end": 68.07
     },
     {
      "w": "on",
-     "start": 68.065,
-     "end": 68.265
+     "start": 68.11,
+     "end": 68.31
     },
     {
      "w": "every",
-     "start": 68.28,
-     "end": 68.585
+     "start": 68.325,
+     "end": 68.63
     },
     {
      "w": "tablet",
-     "start": 68.65,
-     "end": 69.065
+     "start": 68.695,
+     "end": 69.11
     },
     {
      "w": "at",
-     "start": 69.2,
-     "end": 69.245
+     "start": 69.245,
+     "end": 69.29
     },
     {
      "w": "once.",
-     "start": 69.305,
-     "end": 69.605
+     "start": 69.35,
+     "end": 69.65
     },
     {
      "w": "Until",
-     "start": 70.135,
-     "end": 70.465
+     "start": 70.18,
+     "end": 70.51
     },
     {
      "w": "then,",
-     "start": 70.525,
-     "end": 70.745
+     "start": 70.57,
+     "end": 70.79
     },
     {
      "w": "you",
-     "start": 71.145,
-     "end": 71.265
+     "start": 71.19,
+     "end": 71.31
     },
     {
      "w": "can",
-     "start": 71.285,
-     "end": 71.445
+     "start": 71.33,
+     "end": 71.49
     },
     {
      "w": "practise",
-     "start": 71.485,
-     "end": 71.925
+     "start": 71.53,
+     "end": 71.97
     },
     {
      "w": "with",
-     "start": 71.965,
-     "end": 72.065
+     "start": 72.01,
+     "end": 72.11
     },
     {
      "w": "the",
-     "start": 72.105,
-     "end": 72.185
+     "start": 72.15,
+     "end": 72.23
     },
     {
      "w": "tutorial.",
-     "start": 72.225,
-     "end": 72.845
+     "start": 72.27,
+     "end": 72.89
     }
    ]
   },
@@ -1046,65 +1051,65 @@
    "scene": "late",
    "act": "1",
    "text": "If your paper opens late, the end time does not move.",
-   "start": 73.55,
-   "end": 76.54,
+   "start": 73.595,
+   "end": 76.585,
    "take": 1,
    "factor": 1.0,
    "words": [
     {
      "w": "If",
-     "start": 73.6,
-     "end": 73.72
+     "start": 73.645,
+     "end": 73.765
     },
     {
      "w": "your",
-     "start": 73.76,
-     "end": 73.86
+     "start": 73.805,
+     "end": 73.905
     },
     {
      "w": "paper",
-     "start": 73.945,
-     "end": 74.28
+     "start": 73.99,
+     "end": 74.325
     },
     {
      "w": "opens",
-     "start": 74.36,
-     "end": 74.64
+     "start": 74.405,
+     "end": 74.685
     },
     {
      "w": "late,",
-     "start": 74.72,
-     "end": 74.92
+     "start": 74.765,
+     "end": 74.965
     },
     {
      "w": "the",
-     "start": 74.935,
-     "end": 75.08
+     "start": 74.98,
+     "end": 75.125
     },
     {
      "w": "end",
-     "start": 75.14,
-     "end": 75.3
+     "start": 75.185,
+     "end": 75.345
     },
     {
      "w": "time",
-     "start": 75.32,
-     "end": 75.6
+     "start": 75.365,
+     "end": 75.645
     },
     {
      "w": "does",
-     "start": 75.66,
-     "end": 75.82
+     "start": 75.705,
+     "end": 75.865
     },
     {
      "w": "not",
-     "start": 75.88,
-     "end": 76.1
+     "start": 75.925,
+     "end": 76.145
     },
     {
      "w": "move.",
-     "start": 76.1,
-     "end": 76.46
+     "start": 76.145,
+     "end": 76.505
     }
    ]
   },
@@ -1113,75 +1118,75 @@
    "scene": "end",
    "act": "1",
    "text": "Remember: roll number, then face. Nobody taps Start. Anything wrong? Raise your hand.",
-   "start": 77.14,
-   "end": 83.635,
+   "start": 77.185,
+   "end": 83.68,
    "take": 1,
    "factor": 1.0,
    "words": [
     {
      "w": "Remember:",
-     "start": 77.185,
-     "end": 77.655
+     "start": 77.23,
+     "end": 77.7
     },
     {
      "w": "roll",
-     "start": 78.21,
-     "end": 78.435
+     "start": 78.255,
+     "end": 78.48
     },
     {
      "w": "number,",
-     "start": 78.515,
-     "end": 78.835
+     "start": 78.56,
+     "end": 78.88
     },
     {
      "w": "then",
-     "start": 79.22,
-     "end": 79.415
+     "start": 79.265,
+     "end": 79.46
     },
     {
      "w": "face.",
-     "start": 79.535,
-     "end": 79.875
+     "start": 79.58,
+     "end": 79.92
     },
     {
      "w": "Nobody",
-     "start": 80.245,
-     "end": 80.635
+     "start": 80.29,
+     "end": 80.68
     },
     {
      "w": "taps",
-     "start": 80.705,
-     "end": 80.975
+     "start": 80.75,
+     "end": 81.02
     },
     {
      "w": "Start.",
-     "start": 81.075,
-     "end": 81.375
+     "start": 81.12,
+     "end": 81.42
     },
     {
      "w": "Anything",
-     "start": 81.775,
-     "end": 82.115
+     "start": 81.82,
+     "end": 82.16
     },
     {
      "w": "wrong?",
-     "start": 82.155,
-     "end": 82.435
+     "start": 82.2,
+     "end": 82.48
     },
     {
      "w": "Raise",
-     "start": 82.73,
-     "end": 83.015
+     "start": 82.775,
+     "end": 83.06
     },
     {
      "w": "your",
-     "start": 83.055,
-     "end": 83.135
+     "start": 83.1,
+     "end": 83.18
     },
     {
      "w": "hand.",
-     "start": 83.195,
-     "end": 83.555
+     "start": 83.24,
+     "end": 83.6
     }
    ]
   }
@@ -1233,31 +1238,31 @@
    "id": "pen",
    "act": "1",
    "start": 51.655,
-   "end": 60.575
+   "end": 60.58
   },
   {
    "id": "info",
    "act": "1",
-   "start": 60.575,
-   "end": 64.045
+   "start": 60.58,
+   "end": 64.09
   },
   {
    "id": "wait",
    "act": "1",
-   "start": 64.045,
-   "end": 73.3
+   "start": 64.09,
+   "end": 73.345
   },
   {
    "id": "late",
    "act": "1",
-   "start": 73.3,
-   "end": 76.885
+   "start": 73.345,
+   "end": 76.93
   },
   {
    "id": "end",
    "act": "1",
-   "start": 76.885,
-   "end": 88.635
+   "start": 76.93,
+   "end": 88.68
   }
  ],
  "acts": [
@@ -1265,7 +1270,7 @@
    "id": "1",
    "name": "",
    "start": 0.0,
-   "end": 88.635
+   "end": 88.68
   }
  ]
 }
