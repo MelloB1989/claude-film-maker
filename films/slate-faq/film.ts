@@ -133,6 +133,9 @@ const QS: Q[] = [
   ] },
 ];
 
+const ACCENTS: [string, string][] = [['#AFBCFF', '175,188,255'], ['#E3A6D8', '227,166,216'], ['#F2B173', '242,177,115'], ['#A9C47F', '169,196,127'], ['#8FB4FF', '143,180,255'], ['#D184C6', '209,132,198']];
+const accent = (ch: number) => ({ accent: ACCENTS[(ch - 1) % 6]![0], accentRgb: ACCENTS[(ch - 1) % 6]![1] });
+
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 
 interface W { w: string; start: number; end: number }
@@ -187,19 +190,35 @@ function title(id: string, text: string, o: { kicker?: string; sub?: string; emp
 function shots(): ShotSpec[] {
   const out: ShotSpec[] = [];
   out.push(title('intro', 'Exam day,\nanswered.', { kicker: 'SLATE · STUDENT FAQ', sub: 'Twenty-six questions, a sentence or two each.', emphasis: ['answered.'], size: 200 }, true, false));
-  let ch = 0;
+  let ch = 0, n = 0;
   for (const q of QS) {
     if (q.chapter && q.chapter !== ch) {
       ch = q.chapter;
-      out.push(title(`c${ch}`, CHAPTERS[ch - 1]!, { kicker: `CHAPTER ${ch}`, num: ch, count: CHAPTERS.length, emphasis: [], size: 150 }, false, false));
+      const span = vo.scenes.find((s) => s.id === `c${ch}`)!;
+      const ws = wordsOf(`c${ch}`);
+      out.push({
+        ...scene(`c${ch}`, {
+          kind: 'chapter', num: ch, count: CHAPTERS.length, ...accent(ch),
+          words: ws.map((w) => ({ w: w.w, s: w.start - span.start, e: w.end - span.start })),
+        }, false, false),
+        transition: { kind: 'wipe', dir: 0, edge: 'accent', pre: 0.2, post: 0.2 },
+      });
     }
     const ws = wordsOf(q.id);
     const span = vo.scenes.find((s) => s.id === q.id)!;
-    out.push(scene(q.id, {
-      kind: 'qa', num: ch, count: CHAPTERS.length, kicker: CHAPTERS[ch - 1], q: q.q,
+    const first = ws[0]?.w.replace(/[^A-Za-z]/g, '') ?? '';
+    const yn = QS.indexOf(q) >= 0 && ['No', 'Yes'].includes(first) && /^(No|Yes)[.,]/.test(ws[0]!.w) ? ws[0]!.w : '';
+    const prevIsChapter = out.at(-1)!.id.startsWith('c');
+    const sc = scene(q.id, {
+      kind: 'qa', num: ch, count: CHAPTERS.length, kicker: CHAPTERS[ch - 1], q: q.q, flip: n % 2 === 1, big: yn, ...accent(ch),
       words: ws.map((w) => ({ w: w.w, s: w.start - span.start, e: w.end - span.start })),
       visuals: resolve(q.id, q.visuals),
-    }, false, false));
+    }, false, false);
+    sc.transition = prevIsChapter
+      ? { kind: 'whip', dir: 0, pre: 0.2, post: 0.25 }
+      : n % 2 === 1 ? { kind: 'slide', dir: 0, pre: 0.2, post: 0.2 } : { kind: 'slide', dir: 180, pre: 0.2, post: 0.2 };
+    out.push(sc);
+    n++;
   }
   out.push(title('outro', 'All the best.', { kicker: 'SLATE', emphasis: ['best.'], size: 200 }, false, true));
   return out;

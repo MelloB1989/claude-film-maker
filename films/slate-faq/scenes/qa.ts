@@ -67,6 +67,7 @@ function wrap(c: CanvasRenderingContext2D, text: string, maxW: number) {
 export default class QA extends Scene2D {
   private media = new Map<string, MediaSource>();
   private cv: HTMLCanvasElement[] = [];
+  private fx: HTMLCanvasElement | null = null;
 
   override async init() {
     for (const v of this.p<Visual[]>('visuals', [])) {
@@ -87,19 +88,128 @@ export default class QA extends Scene2D {
     super.dispose();
   }
 
+  /** The scene's layout: which side the text sits on, how wide the panel is (a screen fills the frame), the big yes / no. */
+  private geo() {
+    const flip = !!this.p<boolean>('flip', false);
+    const big = this.p<Visual[]>('visuals', []).some((v) => v.kind === 'shot');
+    const colW = big ? 500 : 640;
+    const L = flip ? W - 80 - colW : big ? 70 : 90;
+    const pw = big ? 1270 : 1040;
+    const pcx = flip ? (big ? 60 + pw / 2 : 70 + pw / 2) : W - (big ? 60 : 70) - pw / 2;
+    return { flip, big, colW, L, pw, pcx, yes: this.p<string>('big', '') };
+  }
+
   draw(c: CanvasRenderingContext2D, f: Frame) {
     const t = f.lt, dur = f.end - f.start;
     const kind = this.p<string>('kind', 'qa');
-    const yaw = 0.12 + 0.03 * Math.sin(f.t * 0.45);
+    const g = this.geo();
+    const sgn = g.flip ? -1 : 1;
+    const yaw = sgn * (0.12 + 0.03 * Math.sin(f.t * 0.45));
     drawNight(c, W, H, f.t, yaw);
-    c.save();
-    c.globalAlpha = clamp((dur - t) / 0.3);
     if (kind === 'qa') {
-      this.drawText(c, t);
-      this.drawVisuals(c, t, dur, yaw);
-    } else this.drawTitleText(c, t);
-    c.restore();
+      // parallax: the text drifts one way, the panel the other, the bokeh behind both
+      c.save();
+      c.translate(-sgn * Math.sin(t * 0.45) * 7, Math.cos(t * 0.37) * 5);
+      this.drawText(c, t, g);
+      c.restore();
+      this.drawVisuals(c, t, dur, yaw, g);
+    } else if (kind === 'chapter') this.drawChapter(c, t, dur);
+    else this.drawTitleText(c, t);
     this.drawTicks(c);
+  }
+
+  /** A chapter's title: a huge ghost number, the name's words flying in on the voice with depth, a light sweep through. */
+  private drawChapter(c: CanvasRenderingContext2D, t: number, dur: number) {
+    const acc = this.p<string>('accent', C.periLight), rgb = this.p<string>('accentRgb', '175,188,255');
+    const num = this.p<number>('num', 1), words = this.p<Word[]>('words', []);
+    const out = sm((t - (dur - 0.45)) / 0.45);
+    const bloom = c.createRadialGradient(W / 2, H * 0.5, 0, W / 2, H * 0.5, 980);
+    bloom.addColorStop(0, `rgba(${rgb},${0.2 + 0.05 * Math.sin(t * 2)})`);
+    bloom.addColorStop(1, `rgba(${rgb},0)`);
+    c.fillStyle = bloom;
+    c.fillRect(0, 0, W, H);
+    c.save();
+    const cam = 1 + 0.07 * (t / dur) + 0.22 * out;
+    c.translate(W / 2, H / 2);
+    c.scale(cam, cam);
+    c.translate(-W / 2, -H / 2);
+    c.globalAlpha *= 1 - 0.6 * out;
+    c.textAlign = 'center';
+    c.textBaseline = 'alphabetic';
+    // the number: a ghost behind, big, sliding slowly the other way from the type
+    const na = ease.outCubic(clamp(t / 0.9));
+    c.save();
+    c.font = fw(800, 640);
+    c.lineWidth = 3;
+    c.strokeStyle = `rgba(${rgb},${0.28 * na})`;
+    c.fillStyle = `rgba(${rgb},${0.07 * na})`;
+    const nx = W / 2 + 90 - t * 26 + (1 - na) * 160, ny = H * 0.76;
+    c.fillText(String(num).padStart(2, '0'), nx, ny);
+    c.strokeText(String(num).padStart(2, '0'), nx, ny);
+    c.restore();
+    const ka = ease.outCubic(clamp((t - 0.1) / 0.6));
+    c.save();
+    c.globalAlpha *= ka;
+    c.fillStyle = acc;
+    c.font = fw(700, 38);
+    c.letterSpacing = '14px';
+    c.fillText(`CHAPTER ${num}`, W / 2 + 7, H * 0.3 - (1 - ka) * 24);
+    c.letterSpacing = '0px';
+    c.restore();
+    // the name: words land as the voice says them
+    const size = 138, lh = 156;
+    c.font = fw(800, size);
+    const lines = wrap(c, words.map((w) => w.w).join(' '), 1560);
+    const y0 = H * 0.5 + 30 - ((lines.length - 1) * lh) / 2;
+    const depth = 8 + 22 * (1 - sm(t / 1.6));
+    lines.forEach((ln, li) => {
+      const lw = ln.words.length ? ln.words.at(-1)!.x + c.measureText(ln.words.at(-1)!.w).width : 0;
+      for (const wd of ln.words) {
+        const sp = words[wd.i]?.s ?? 0;
+        const a = ease.outCubic(clamp((t - Math.max(0.3, sp - 0.3)) / 0.75));
+        if (a <= 0) continue;
+        const sc = lerp(1.7, 1, a), x = W / 2 - lw / 2 + wd.x + c.measureText(wd.w).width / 2, y = y0 + li * lh + (1 - a) * 50 + Math.sin(t * 0.8 + wd.i) * 4;
+        const ww = c.measureText(wd.w).width;
+        c.save();
+        c.translate(x, y);
+        c.scale(sc, sc);
+        c.globalAlpha *= a;
+        c.filter = a < 0.98 ? `blur(${((1 - a) * 22).toFixed(1)}px)` : 'none';
+        c.textAlign = 'center';
+        c.font = fw(800, size);
+        // extrusion: the back faces in a dark shade of the accent, falling away down and right
+        for (let d = depth; d >= 1; d -= 1.5) {
+          c.fillStyle = `rgba(${Math.round(Number(rgb.split(',')[0]) * 0.28)},${Math.round(Number(rgb.split(',')[1]) * 0.28)},${Math.round(Number(rgb.split(',')[2]) * 0.4)},1)`;
+          c.fillText(wd.w, d * 0.55, d * 0.8);
+        }
+        const fg = c.createLinearGradient(0, -size * 0.7, 0, size * 0.1);
+        fg.addColorStop(0, '#FFFFFF');
+        fg.addColorStop(1, wd.i === words.length - 1 ? acc : '#DDE1F4');
+        c.fillStyle = fg;
+        c.fillText(wd.w, 0, 0);
+        c.restore();
+        void ww;
+      }
+    });
+    const bw = 520 * sm((t - 0.9) / 0.8);
+    c.fillStyle = acc;
+    roundRect(c, W / 2 - bw / 2, y0 + (lines.length - 1) * lh + 64, bw, 8, 4);
+    c.fill();
+    c.restore();
+    // a light sweep through the whole frame
+    const k = (t - 0.35) / 1.5;
+    if (k > 0 && k < 1) {
+      c.save();
+      c.globalCompositeOperation = 'lighter';
+      const x = -500 + k * (W + 1000);
+      const g = c.createLinearGradient(x - 380, 0, x + 380, H * 0.5);
+      g.addColorStop(0, `rgba(${rgb},0)`);
+      g.addColorStop(0.5, `rgba(${rgb},${0.2 * Math.sin(k * Math.PI)})`);
+      g.addColorStop(1, `rgba(${rgb},0)`);
+      c.fillStyle = g;
+      c.fillRect(0, 0, W, H);
+      c.restore();
+    }
   }
 
   private drawTicks(c: CanvasRenderingContext2D) {
@@ -107,7 +217,7 @@ export default class QA extends Scene2D {
     if (!num || !count) return;
     const w = 64, gap = 14, total = count * w + (count - 1) * gap, x0 = (W - total) / 2;
     for (let i = 0; i < count; i++) {
-      c.fillStyle = i + 1 === num ? C.periLight : 'rgba(210,213,224,0.18)';
+      c.fillStyle = i + 1 === num ? this.p<string>('accent', C.periLight) : 'rgba(210,213,224,0.18)';
       roundRect(c, x0 + i * (w + gap), H - 44, w, 6, 3);
       c.fill();
     }
@@ -133,79 +243,125 @@ export default class QA extends Scene2D {
     }
   }
 
-  private drawText(c: CanvasRenderingContext2D, t: number) {
-    const L = 90, colW = 650;
+  private drawText(c: CanvasRenderingContext2D, t: number, g: ReturnType<QA['geo']>) {
+    const { L, colW, big } = g;
+    const acc = this.p<string>('accent', C.periLight), rgb = this.p<string>('accentRgb', '175,188,255');
+    const words = this.p<Word[]>('words', []);
     c.textBaseline = 'alphabetic';
     c.textAlign = 'left';
     const ka = ease.outCubic(clamp(t / 0.5));
     c.save();
     c.globalAlpha *= ka;
-    c.fillStyle = C.periLight;
+    c.fillStyle = acc;
     c.font = fw(700, 25);
-    c.fillText(this.p<string>('kicker', '').toUpperCase(), L, 150 - (1 - ka) * 12);
+    c.letterSpacing = '3px';
+    c.fillText(this.p<string>('kicker', '').toUpperCase(), L, 140 - (1 - ka) * 12);
+    c.letterSpacing = '0px';
     c.restore();
-    c.font = fw(800, 64);
+    // the question: with a yes / no, small over the big word
+    const qs = g.yes ? 42 : big ? 50 : 62, ql = g.yes ? 52 : big ? 60 : 74;
+    c.font = fw(800, qs);
     const q = wrap(c, this.p<string>('q', ''), colW);
-    let y = 232;
+    let y = g.yes ? 205 : 222;
     for (const ln of q) {
       for (const wd of ln.words) {
         const a = ease.outCubic(clamp((t - 0.12 - wd.i * 0.05) / 0.45));
         c.save();
         c.globalAlpha *= a;
-        c.fillStyle = C.on;
+        c.filter = a < 0.97 ? `blur(${((1 - a) * 9).toFixed(1)}px)` : 'none';
+        c.fillStyle = g.yes ? C.on2 : C.on;
         c.fillText(wd.w, L + wd.x, y + (1 - a) * 22);
         c.restore();
       }
-      y += 74;
+      y += ql;
     }
-    const rw = 96 * sm((t - 0.5) / 0.6);
-    c.fillStyle = C.periLight;
-    roundRect(c, L, y - 20, rw, 5, 2.5);
-    c.fill();
-    y += 40;
-    const words = this.p<Word[]>('words', []);
-    c.font = fw(500, 36);
-    const al = wrap(c, words.map((w) => w.w).join(' '), colW);
-    for (const ln of al) {
+    let skip = 0;
+    if (g.yes) {
+      // the big word, landing with depth on the voice
+      const w0 = words[0];
+      const a = ease.outCubic(clamp((t - Math.max(0.35, (w0?.s ?? 0) - 0.25)) / 0.6));
+      const size = 330;
+      c.save();
+      c.globalAlpha *= a;
+      c.translate(L - 10, y + 250 + (1 - a) * 40);
+      c.scale(lerp(1.25, 1, a), lerp(1.25, 1, a));
+      c.filter = a < 0.97 ? `blur(${((1 - a) * 18).toFixed(1)}px)` : 'none';
+      c.font = fw(800, size);
+      const depth = 10 + 18 * (1 - sm(t / 1.4));
+      for (let d = depth; d >= 1; d -= 1.5) {
+        c.fillStyle = `rgba(${Math.round(Number(rgb.split(',')[0]) * 0.3)},${Math.round(Number(rgb.split(',')[1]) * 0.3)},${Math.round(Number(rgb.split(',')[2]) * 0.42)},1)`;
+        c.fillText(g.yes, d * 0.55, d * 0.8);
+      }
+      const fg = c.createLinearGradient(0, -size * 0.7, 0, 0);
+      fg.addColorStop(0, '#FFFFFF');
+      fg.addColorStop(1, acc);
+      c.fillStyle = fg;
+      c.fillText(g.yes, 0, 0);
+      c.restore();
+      y += 310;
+      skip = 1;
+    } else {
+      const rw = 96 * sm((t - 0.5) / 0.6);
+      c.fillStyle = acc;
+      roundRect(c, L, y - 20, rw, 5, 2.5);
+      c.fill();
+      y += 40;
+    }
+    const as = big ? 34 : 36, al = big ? 48 : 52;
+    c.font = fw(500, as);
+    const lines = wrap(c, words.slice(skip).map((w) => w.w).join(' '), colW);
+    for (const ln of lines) {
       for (const wd of ln.words) {
-        const w = words[wd.i];
+        const w = words[wd.i + skip];
         if (!w) continue;
         const on = clamp((t - w.s) / 0.12);
         const now = on > 0 && t < w.e + 0.08;
         c.save();
         if (now) {
-          c.shadowColor = 'rgba(175,188,255,0.75)';
+          c.shadowColor = `rgba(${rgb},0.75)`;
           c.shadowBlur = 22;
         }
-        c.fillStyle = now ? C.periLight : `rgba(247,248,250,${lerp(0.26, 0.96, on)})`;
-        c.font = fw(now ? 700 : 500, 36);
+        c.fillStyle = now ? acc : `rgba(247,248,250,${lerp(0.6, 0.97, on)})`;
+        c.font = fw(now ? 700 : 500, as);
         c.fillText(wd.w, L + wd.x, y);
         c.restore();
       }
-      y += 52;
+      y += al;
     }
   }
 
-  private drawVisuals(c: CanvasRenderingContext2D, t: number, dur: number, yaw: number) {
+  private drawVisuals(c: CanvasRenderingContext2D, t: number, dur: number, yaw: number, g: ReturnType<QA['geo']>) {
     const vs = this.p<Visual[]>('visuals', []);
+    const sgn = g.flip ? -1 : 1;
     vs.forEach((v, i) => {
       const from = i === 0 ? 0.35 : v.at;
       const to = i + 1 < vs.length ? vs[i + 1]!.at : 1e9;
       const a = i === 0 ? clamp((to - t) / 0.35) : win(t, from, to);
       const enter = ease.outCubic(clamp((t - from) / 0.9));
       if (a <= 0 || (i === 0 && t < from)) return;
-      const pc = (this.cv[i] ??= document.createElement('canvas'));
-      this.renderVisual(pc, v, t - (i === 0 ? 0 : from), t, from);
-      const push = 1 + 0.05 * clamp(t / dur);
+      let pc = (this.cv[i] ??= document.createElement('canvas'));
+      this.renderVisual(pc, v, t - (i === 0 ? 0 : from), t, from, Math.min(to, dur));
+      // a focus pull: the panel comes in soft and sharpens
+      if (enter < 0.97) {
+        const blur = (this.fx ??= document.createElement('canvas'));
+        blur.width = pc.width;
+        blur.height = pc.height;
+        const bc = blur.getContext('2d')!;
+        bc.filter = `blur(${((1 - enter) * 14).toFixed(1)}px)`;
+        bc.drawImage(pc, 0, 0);
+        pc = blur;
+      }
+      const dolly = 1 + 0.06 * clamp(t / dur);
       drawPanel3D(c, W, H, pc, {
-        cx: 1385 + (1 - enter) * 70, cy: 500 + (1 - enter) * 34, w: 1090 * push, reflect: 0.22,
-        yaw: yaw + (i === 0 ? 0.4 : 0.2) * (1 - enter), alpha: a * enter,
+        cx: g.pcx + sgn * (1 - enter) * 80 + Math.sin(t * 0.5) * 12 - sgn * 14 * clamp(t / dur),
+        cy: 515 + (1 - enter) * 34 + Math.cos(t * 0.42) * 8, w: g.pw * dolly, reflect: 0.22,
+        yaw: yaw + sgn * (i === 0 ? 0.4 : 0.2) * (1 - enter), alpha: a * enter,
       });
     });
   }
 
   /** The visual flat, on its own canvas, at K x the stage's size plus its padding. */
-  private renderVisual(pc: HTMLCanvasElement, v: Visual, lt: number, t: number, from: number) {
+  private renderVisual(pc: HTMLCanvasElement, v: Visual, lt: number, t: number, from: number, to: number) {
     const w = Math.round((SW + 2 * PAD) * K), h = Math.round((SH + 2 * PAD) * K);
     if (pc.width !== w || pc.height !== h) {
       pc.width = w;
@@ -215,7 +371,7 @@ export default class QA extends Scene2D {
     c.setTransform(1, 0, 0, 1, 0, 0);
     c.clearRect(0, 0, w, h);
     c.setTransform(K, 0, 0, K, PAD * K, PAD * K);
-    if (v.kind === 'shot') this.drawShot(c, v, t);
+    if (v.kind === 'shot') this.drawShot(c, v, t, from, to);
     else {
       this.glass(c);
       if (v.kind === 'notice') this.drawNotice(c, v);
@@ -251,7 +407,7 @@ export default class QA extends Scene2D {
     c.restore();
   }
 
-  private drawShot(c: CanvasRenderingContext2D, v: Extract<Visual, { kind: 'shot' }>, t: number) {
+  private drawShot(c: CanvasRenderingContext2D, v: Extract<Visual, { kind: 'shot' }>, t: number, from: number, to: number) {
     const bez = 16;
     // the tablet: a slim dark bezel with a lit metal edge
     const body = c.createLinearGradient(0, 0, SW, SH);
@@ -277,9 +433,12 @@ export default class QA extends Scene2D {
     const idx = views.indexOf(cur);
     const prev = idx > 0 ? views[idx - 1]! : cur;
     const k = idx > 0 ? sm((t - cur.t) / 0.9) : 1;
-    const at: XY = [lerp(prev.at[0], cur.at[0], k), lerp(prev.at[1], cur.at[1], k)];
-    // a slow push-in over the screenshot
-    const zoom = lerp(prev.zoom, cur.zoom, k);
+    // the camera: the whole screen first, a push in to the control, a pull back out before the next picture
+    const wide = Math.max(1 - sm((t - from - 0.25) / 1.1), to - from > 3.4 ? sm((t - (to - 1.1)) / 0.9) : 0);
+    const mid: XY = [SHOT_W / 2, SHOT_H / 2];
+    const at: XY = [lerp(lerp(prev.at[0], cur.at[0], k), mid[0], wide), lerp(lerp(prev.at[1], cur.at[1], k), mid[1], wide)];
+    // a slow push-in over the screenshot, never still
+    const zoom = lerp(lerp(prev.zoom, cur.zoom, k), 1, wide) * (1 + 0.012 * (t - from));
     const vw = SHOT_W / zoom, vh = SHOT_H / zoom;
     const sx = clamp(at[0] - vw / 2, 0, SHOT_W - vw), sy = clamp(at[1] - vh / 2, 0, SHOT_H - vh);
     const sc = SW / vw;
@@ -473,7 +632,7 @@ export default class QA extends Scene2D {
         n++;
         c.save();
         c.globalAlpha *= a;
-        c.translate(0, (1 - a) * 16);
+        c.translate(Math.sin(lt * 0.7 + n) * 5, (1 - a) * 34 + Math.cos(lt * 0.6 + n) * 4);
         c.fillStyle = 'rgba(175,188,255,0.12)';
         roundRect(c, x, y, ch.w, ph, ph / 2);
         c.fill();
@@ -515,7 +674,7 @@ export default class QA extends Scene2D {
       const a = ease.outCubic(clamp((lt - 0.2 - i * 0.3) / 0.5));
       c.save();
       c.globalAlpha *= a;
-      c.translate((1 - a) * 30, 0);
+      c.translate((1 - a) * 90 + Math.sin(lt * 0.7 + i) * 6, Math.cos(lt * 0.55 + i * 1.7) * 4);
       c.fillStyle = 'rgba(175,188,255,0.10)';
       roundRect(c, 40, y, SW - 80, rowH - 24, 28);
       c.fill();
@@ -569,7 +728,7 @@ export default class QA extends Scene2D {
       const a = ease.outCubic(clamp((lt - 0.2 - i * 0.28) / 0.45));
       c.save();
       c.globalAlpha *= a;
-      c.translate((1 - a) * 24, 0);
+      c.translate((1 - a) * 80 + Math.sin(lt * 0.7 + i) * 6, Math.cos(lt * 0.55 + i * 1.7) * 4);
       const cy = y + rowH / 2;
       const g = c.createLinearGradient(70, cy - 26, 122, cy + 26);
       g.addColorStop(0, '#4A35E0');
