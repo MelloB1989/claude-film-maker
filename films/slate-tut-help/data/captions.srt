@@ -1,0 +1,92 @@
+1
+00:00:03,210 --> 00:00:04,568
+If something goes wrong,
+
+2
+00:00:04,601 --> 00:00:08,945
+stay calm. Everything you write is saved
+on the tablet as you go.
+
+3
+00:00:09,325 --> 00:00:10,964
+If your pen stops working,
+
+4
+00:00:10,985 --> 00:00:14,563
+open the Menu and tap My pen isn't
+working.
+
+5
+00:00:14,855 --> 00:00:17,245
+Your exam and your time pause.
+
+6
+00:00:17,575 --> 00:00:20,944
+Touch the screen with your pen and your
+exam carries on.
+
+7
+00:00:21,510 --> 00:00:23,266
+Or tap My pen works again.
+
+8
+00:00:23,625 --> 00:00:26,552
+Time lost to a technical problem is added
+back,
+
+9
+00:00:26,635 --> 00:00:30,419
+and a message tells you how much and your
+new end time.
+
+10
+00:00:30,804 --> 00:00:33,282
+If the connection to the exam server
+drops,
+
+11
+00:00:33,389 --> 00:00:35,302
+a Reconnecting cover appears.
+
+12
+00:00:35,629 --> 00:00:39,284
+Your answers are saved, and your remaining
+time is paused.
+
+13
+00:00:39,659 --> 00:00:41,603
+If your invigilator pauses the exam,
+
+14
+00:00:41,623 --> 00:00:44,794
+you lose nothing. The paused time is added
+back.
+
+15
+00:00:45,189 --> 00:00:48,237
+If you leave the app, you will see You
+left the exam.
+
+16
+00:00:48,474 --> 00:00:50,594
+It is recorded for your invigilator.
+
+17
+00:00:50,924 --> 00:00:52,865
+Slate has no call button.
+
+18
+00:00:53,274 --> 00:00:55,349
+To get help, raise your hand.
+
+19
+00:00:55,629 --> 00:00:58,066
+If you see Please raise your hand,
+
+20
+00:00:58,159 --> 00:01:00,504
+call your invigilator at once.
+
+21
+00:01:00,679 --> 00:01:02,559
+Your earlier writing is safe.
