@@ -1,0 +1,17 @@
+# slate-tut-graph: the 'open' tablet shot on the farm (docs/BLENDER-TABLET-FARM.md). Frames [0, 198) = film frames from data/camera.json.
+# Pack first: blender -b -P blender/farm_pack.py -- --film slate-tut-graph --shot open  -> out/slate-tut-graph/open.blend; upload it and the layer
+# (out/slate-tut-graph/screen.mov) to the inputs prefix below, the layer next to the .blend as `assets`.
+id: slate-tut-graph-open
+engine: blender
+frames: [0, 198]
+chunk: 120
+privacy: public
+presenter: false
+output: {prefix: "s3://BUCKET/slate/plates/slate-tut-graph/open/", ext: exr, pad: 4, fps: 30}
+blender:
+  version: "5.2.2"
+  device: OPTIX
+  file: "s3://BUCKET/slate/inputs/slate-tut-graph/open.blend"
+  assets: "s3://BUCKET/slate/inputs/slate-tut-graph/screen/"
+  resolution: [1920, 1080]
+  samples: 128
