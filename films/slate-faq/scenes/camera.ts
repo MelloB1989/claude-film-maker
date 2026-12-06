@@ -17,23 +17,27 @@ export const MID: XY = [SHOT_W / 2, SHOT_H / 2];
 /** The camera over one screenshot: wide, a zoom to each highlighted control as the voice names it, a hold, back out. */
 export function plan(rings: Ring[], from: number, to: number): KF[] {
   const kf: KF[] = [{ t: -1e9, at: MID, zoom: 1 }];
-  let state: KF = kf[0]!;
-  let freeAt = from;
-  for (const r of rings) {
+  let cur: KF = kf[0]!;
+  rings.forEach((r, i) => {
     const rf = r.from ?? from;
     const w = r.w ?? (r.r ?? 60) * 2;
     const zoom = clamp((SHOT_W * 0.42) / Math.max(w, 1), 1.6, 2.2);
-    const tin = Math.max(freeAt, rf - 0.7);
-    const tout = Math.max(rf + 1.5, Math.min(r.to ?? to - 0.6, to - 0.6));
-    kf.push({ ...state, t: tin });
-    state = { t: tin + 0.7, at: r.at, zoom };
-    kf.push(state);
-    kf.push({ ...state, t: tout });
-    state = { t: tout, at: r.at, zoom };
-    freeAt = tout;
-    kf.push({ t: tout + 0.6, at: MID, zoom: 1 });
-    state = kf.at(-1)!;
-  }
+    // start moving 0.7 s before the voice names the control, so the push-in lands as it does
+    const tin = Math.max(cur.t, rf - 0.7);
+    kf.push({ ...cur, t: tin });
+    const arrive: KF = { t: tin + 0.7, at: r.at, zoom };
+    kf.push(arrive);
+    // hold at least 1.5 s after the voice names it
+    const tout = Math.max(arrive.t, rf + 1.5, Math.min(r.to ?? to, to) - 0.6);
+    cur = { ...arrive, t: tout };
+    kf.push(cur);
+    // back to the whole screen, unless the next control is close: then pan straight to it
+    const next = rings[i + 1];
+    if (!next || (next.from ?? from) - 0.7 > tout + 0.6 + 0.3) {
+      cur = { t: tout + 0.6, at: MID, zoom: 1 };
+      kf.push(cur);
+    }
+  });
   return kf;
 }
 

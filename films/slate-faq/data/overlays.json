@@ -1,0 +1,1551 @@
+{
+ "film": "slate-faq",
+ "highlights_and_labels": [
+  {
+   "kind": "highlight",
+   "from": 9.865,
+   "to": 14.615,
+   "box": [
+    1472,
+    -10,
+    456,
+    116
+   ],
+   "tap": false,
+   "tap_at": null
+  },
+  {
+   "kind": "label",
+   "text": "Saved, backed up",
+   "from": 10.065,
+   "to": 14.615,
+   "at": [
+    1700,
+    140
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 9.665,
+   "to": 18.88,
+   "box": [
+    785,
+    1380,
+    996,
+    186
+   ],
+   "tap": false,
+   "tap_at": null
+  },
+  {
+   "kind": "label",
+   "text": "Restored, nothing lost",
+   "from": 9.665,
+   "to": 18.88,
+   "at": [
+    1283,
+    1390
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 28.08,
+   "to": 30.6,
+   "box": [
+    785,
+    1340,
+    996,
+    226
+   ],
+   "tap": false,
+   "tap_at": null
+  },
+  {
+   "kind": "label",
+   "text": "Your new end time",
+   "from": 28.08,
+   "to": 30.6,
+   "at": [
+    1283,
+    1340
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 40.29,
+   "to": 50.295,
+   "box": [
+    742,
+    497,
+    1076,
+    606
+   ],
+   "tap": false,
+   "tap_at": null
+  },
+  {
+   "kind": "label",
+   "text": "Reconnecting cover",
+   "from": 40.29,
+   "to": 50.295,
+   "at": [
+    1280,
+    480
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 51.095,
+   "to": 51.295,
+   "box": [
+    1977,
+    1109,
+    536,
+    136
+   ],
+   "tap": false,
+   "tap_at": null
+  },
+  {
+   "kind": "label",
+   "text": "My pen isn't working",
+   "from": 51.095,
+   "to": 54.58,
+   "at": [
+    2245,
+    1100
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 50.695,
+   "to": 56.24,
+   "box": [
+    1082,
+    757,
+    396,
+    126
+   ],
+   "tap": false,
+   "tap_at": null
+  },
+  {
+   "kind": "label",
+   "text": "My pen works again",
+   "from": 50.695,
+   "to": 56.24,
+   "at": [
+    1280,
+    740
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 62.105,
+   "to": 66.18,
+   "box": [
+    382,
+    502,
+    716,
+    716
+   ],
+   "tap": false,
+   "tap_at": null
+  },
+  {
+   "kind": "label",
+   "text": "Look at the camera",
+   "from": 62.105,
+   "to": 66.18,
+   "at": [
+    740,
+    495
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 95.825,
+   "to": 98.085,
+   "box": [
+    752,
+    90,
+    296,
+    116
+   ],
+   "tap": false,
+   "tap_at": null
+  },
+  {
+   "kind": "highlight",
+   "from": 98.085,
+   "to": 99.295,
+   "box": [
+    339,
+    90,
+    356,
+    116
+   ],
+   "tap": false,
+   "tap_at": null
+  },
+  {
+   "kind": "label",
+   "text": "Previous · Next question",
+   "from": 95.825,
+   "to": 99.295,
+   "at": [
+    900,
+    208
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Pages",
+   "from": 98.085,
+   "to": 99.295,
+   "at": [
+    517,
+    208
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 94.665,
+   "to": 102.34,
+   "box": [
+    682,
+    522,
+    1196,
+    556
+   ],
+   "tap": false,
+   "tap_at": null
+  },
+  {
+   "kind": "label",
+   "text": "Choose a question",
+   "from": 94.665,
+   "to": 102.34,
+   "at": [
+    1280,
+    520
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 94.365,
+   "to": 95.365,
+   "box": [
+    1872,
+    90,
+    316,
+    116
+   ],
+   "tap": false,
+   "tap_at": null
+  },
+  {
+   "kind": "label",
+   "text": "Add page",
+   "from": 94.365,
+   "to": 104.23,
+   "at": [
+    2030,
+    208
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 105.03,
+   "to": 108.965,
+   "box": [
+    1645,
+    935,
+    346,
+    126
+   ],
+   "tap": true,
+   "tap_at": 105.53
+  },
+  {
+   "kind": "label",
+   "text": "Strike off page",
+   "from": 105.03,
+   "to": 108.965,
+   "at": [
+    1818,
+    900
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 110.64,
+   "to": 105.23,
+   "box": [
+    1613,
+    90,
+    316,
+    116
+   ],
+   "tap": false,
+   "tap_at": null
+  },
+  {
+   "kind": "label",
+   "text": "Restore page",
+   "from": 110.64,
+   "to": 113.825,
+   "at": [
+    1771,
+    208
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 116.84,
+   "to": 118.9,
+   "box": [
+    962,
+    912,
+    776,
+    476
+   ],
+   "tap": false,
+   "tap_at": null
+  },
+  {
+   "kind": "label",
+   "text": "Palm can rest here",
+   "from": 116.84,
+   "to": 118.9,
+   "at": [
+    1350,
+    960
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 125.125,
+   "to": 128.22,
+   "box": [
+    2207,
+    93,
+    346,
+    106
+   ],
+   "tap": true,
+   "tap_at": 125.625
+  },
+  {
+   "kind": "label",
+   "text": "Zoom (+)",
+   "from": 125.125,
+   "to": 128.22,
+   "at": [
+    2380,
+    220
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 132.22,
+   "to": 134.5,
+   "box": [
+    5,
+    90,
+    336,
+    116
+   ],
+   "tap": false,
+   "tap_at": null
+  },
+  {
+   "kind": "label",
+   "text": "Question paper",
+   "from": 132.22,
+   "to": 134.5,
+   "at": [
+    173,
+    208
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 134.765,
+   "to": 135.425,
+   "box": [
+    135,
+    1210,
+    216,
+    116
+   ],
+   "tap": true,
+   "tap_at": 135.265
+  },
+  {
+   "kind": "label",
+   "text": "Enlarge",
+   "from": 134.765,
+   "to": 135.425,
+   "at": [
+    243,
+    1190
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 131.42,
+   "to": 139.81,
+   "box": [
+    -8,
+    247,
+    896,
+    1166
+   ],
+   "tap": false,
+   "tap_at": null
+  },
+  {
+   "kind": "label",
+   "text": "Paper beside",
+   "from": 131.42,
+   "to": 139.81,
+   "at": [
+    440,
+    250
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 140.31,
+   "to": 143.76,
+   "box": [
+    282,
+    1210,
+    476,
+    116
+   ],
+   "tap": true,
+   "tap_at": 140.81
+  },
+  {
+   "kind": "label",
+   "text": "Copy to my answer",
+   "from": 140.31,
+   "to": 143.76,
+   "at": [
+    520,
+    1190
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 140.11,
+   "to": 145.195,
+   "box": [
+    1384,
+    302,
+    816,
+    436
+   ],
+   "tap": false,
+   "tap_at": null
+  },
+  {
+   "kind": "label",
+   "text": "Drag it into place",
+   "from": 140.11,
+   "to": 145.195,
+   "at": [
+    1792,
+    400
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 140.01,
+   "to": 146.735,
+   "box": [
+    2395,
+    282,
+    186,
+    136
+   ],
+   "tap": false,
+   "tap_at": null
+  },
+  {
+   "kind": "label",
+   "text": "Undo",
+   "from": 140.01,
+   "to": 146.735,
+   "at": [
+    2488,
+    440
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 150.945,
+   "to": 160.67,
+   "box": [
+    622,
+    277,
+    1316,
+    486
+   ],
+   "tap": false,
+   "tap_at": null
+  },
+  {
+   "kind": "label",
+   "text": "Paper for this page",
+   "from": 150.945,
+   "to": 160.67,
+   "at": [
+    1280,
+    270
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 149.745,
+   "to": 162.84,
+   "box": [
+    1506,
+    90,
+    126,
+    116
+   ],
+   "tap": true,
+   "tap_at": 150.245
+  },
+  {
+   "kind": "label",
+   "text": "Paper",
+   "from": 149.745,
+   "to": 162.84,
+   "at": [
+    1569,
+    208
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 163.64,
+   "to": 163.84,
+   "box": [
+    1119,
+    967,
+    1306,
+    206
+   ],
+   "tap": false,
+   "tap_at": null
+  },
+  {
+   "kind": "label",
+   "text": "Shapes",
+   "from": 163.64,
+   "to": 166.575,
+   "at": [
+    1772,
+    960
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 162.84,
+   "to": 171.225,
+   "box": [
+    1659,
+    1002,
+    796,
+    236
+   ],
+   "tap": false,
+   "tap_at": null
+  },
+  {
+   "kind": "label",
+   "text": "Graph tools",
+   "from": 162.84,
+   "to": 171.225,
+   "at": [
+    2057,
+    1000
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 173.67,
+   "to": 175.755,
+   "box": [
+    2395,
+    262,
+    186,
+    286
+   ],
+   "tap": false,
+   "tap_at": null
+  },
+  {
+   "kind": "label",
+   "text": "Undo · Redo",
+   "from": 173.67,
+   "to": 175.755,
+   "at": [
+    2488,
+    250
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 173.17,
+   "to": 178.215,
+   "box": [
+    2400,
+    702,
+    176,
+    176
+   ],
+   "tap": false,
+   "tap_at": null
+  },
+  {
+   "kind": "label",
+   "text": "Eraser",
+   "from": 173.17,
+   "to": 178.215,
+   "at": [
+    2488,
+    690
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 173.17,
+   "to": 178.66,
+   "box": [
+    1213,
+    813,
+    1076,
+    166
+   ],
+   "tap": false,
+   "tap_at": null
+  },
+  {
+   "kind": "label",
+   "text": "Ruler",
+   "from": 173.17,
+   "to": 178.66,
+   "at": [
+    1751,
+    800
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 173.17,
+   "to": 179.515,
+   "box": [
+    1352,
+    694,
+    796,
+    416
+   ],
+   "tap": false,
+   "tap_at": null
+  },
+  {
+   "kind": "label",
+   "text": "Protractor",
+   "from": 173.17,
+   "to": 179.515,
+   "at": [
+    1750,
+    700
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 173.17,
+   "to": 183.055,
+   "box": [
+    1582,
+    192,
+    836,
+    1416
+   ],
+   "tap": false,
+   "tap_at": null
+  },
+  {
+   "kind": "label",
+   "text": "Calculator",
+   "from": 173.17,
+   "to": 183.055,
+   "at": [
+    2000,
+    200
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 186.55,
+   "to": 189.375,
+   "box": [
+    1177,
+    -10,
+    326,
+    116
+   ],
+   "tap": false,
+   "tap_at": null
+  },
+  {
+   "kind": "label",
+   "text": "Countdown",
+   "from": 186.55,
+   "to": 189.375,
+   "at": [
+    1340,
+    130
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 186.25,
+   "to": 186.45,
+   "box": [
+    1172,
+    -10,
+    336,
+    116
+   ],
+   "tap": false,
+   "tap_at": null
+  },
+  {
+   "kind": "highlight",
+   "from": 186.45,
+   "to": 191.015,
+   "box": [
+    785,
+    1340,
+    996,
+    226
+   ],
+   "tap": false,
+   "tap_at": null
+  },
+  {
+   "kind": "label",
+   "text": "Amber at five minutes",
+   "from": 186.45,
+   "to": 191.015,
+   "at": [
+    1283,
+    1340
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 186.25,
+   "to": 186.45,
+   "box": [
+    1167,
+    -10,
+    336,
+    116
+   ],
+   "tap": false,
+   "tap_at": null
+  },
+  {
+   "kind": "highlight",
+   "from": 186.45,
+   "to": 192.955,
+   "box": [
+    785,
+    1372,
+    996,
+    206
+   ],
+   "tap": false,
+   "tap_at": null
+  },
+  {
+   "kind": "label",
+   "text": "Red at one minute",
+   "from": 186.45,
+   "to": 192.955,
+   "at": [
+    1283,
+    1370
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 186.35,
+   "to": 196.45,
+   "box": [
+    742,
+    517,
+    1076,
+    566
+   ],
+   "tap": false,
+   "tap_at": null
+  },
+  {
+   "kind": "label",
+   "text": "Time is up",
+   "from": 186.35,
+   "to": 196.45,
+   "at": [
+    1280,
+    500
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 198.87,
+   "to": 201.595,
+   "box": [
+    2207,
+    32,
+    326,
+    126
+   ],
+   "tap": true,
+   "tap_at": 199.37
+  },
+  {
+   "kind": "label",
+   "text": "Review",
+   "from": 198.87,
+   "to": 201.595,
+   "at": [
+    2370,
+    170
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 196.45,
+   "to": 202.865,
+   "box": [
+    1435,
+    907,
+    336,
+    126
+   ],
+   "tap": false,
+   "tap_at": null
+  },
+  {
+   "kind": "label",
+   "text": "Submit now",
+   "from": 196.45,
+   "to": 202.865,
+   "at": [
+    1603,
+    880
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 196.75,
+   "to": 206.96,
+   "box": [
+    -13,
+    147,
+    796,
+    96
+   ],
+   "tap": false,
+   "tap_at": null
+  },
+  {
+   "kind": "label",
+   "text": "Submit opens late",
+   "from": 196.75,
+   "to": 206.96,
+   "at": [
+    385,
+    280
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 207.56,
+   "to": 209.95,
+   "box": [
+    872,
+    682,
+    816,
+    716
+   ],
+   "tap": false,
+   "tap_at": null
+  },
+  {
+   "kind": "label",
+   "text": "Your receipt",
+   "from": 207.56,
+   "to": 209.95,
+   "at": [
+    1280,
+    660
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 206.96,
+   "to": 212.085,
+   "box": [
+    947,
+    1412,
+    666,
+    126
+   ],
+   "tap": true,
+   "tap_at": 207.46
+  },
+  {
+   "kind": "label",
+   "text": "Finish and hand back",
+   "from": 206.96,
+   "to": 212.085,
+   "at": [
+    1280,
+    1380
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 206.96,
+   "to": 207.96,
+   "box": [
+    1200,
+    1412,
+    376,
+    126
+   ],
+   "tap": false,
+   "tap_at": null
+  },
+  {
+   "kind": "label",
+   "text": "Yes, hand it back",
+   "from": 206.96,
+   "to": 214.42,
+   "at": [
+    1388,
+    1380
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 219.04,
+   "to": 221.225,
+   "box": [
+    1142,
+    907,
+    346,
+    126
+   ],
+   "tap": false,
+   "tap_at": null
+  },
+  {
+   "kind": "highlight",
+   "from": 221.225,
+   "to": 222.355,
+   "box": [
+    1435,
+    907,
+    336,
+    126
+   ],
+   "tap": false,
+   "tap_at": null
+  },
+  {
+   "kind": "label",
+   "text": "Keep writing",
+   "from": 219.04,
+   "to": 221.225,
+   "at": [
+    1315,
+    880
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Submit now",
+   "from": 221.225,
+   "to": 222.355,
+   "at": [
+    1603,
+    880
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 256.265,
+   "to": 261.455,
+   "box": [
+    30,
+    1085,
+    716,
+    486
+   ],
+   "tap": false,
+   "tap_at": null
+  },
+  {
+   "kind": "label",
+   "text": "Exam lock",
+   "from": 256.265,
+   "to": 261.455,
+   "at": [
+    388,
+    1090
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 255.865,
+   "to": 264.665,
+   "box": [
+    785,
+    1340,
+    996,
+    226
+   ],
+   "tap": false,
+   "tap_at": null
+  },
+  {
+   "kind": "label",
+   "text": "You left the exam",
+   "from": 255.865,
+   "to": 264.665,
+   "at": [
+    1283,
+    1340
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "from": 9.265,
+   "to": 18.88,
+   "text": "My tablet froze or restarted. Are my answers lost?",
+   "big": "No."
+  },
+  {
+   "from": 18.88,
+   "to": 30.6,
+   "text": "Do I lose time when my tablet has a problem?",
+   "big": "No."
+  },
+  {
+   "from": 30.6,
+   "to": 39.89,
+   "text": "The app closed or crashed.",
+   "big": null
+  },
+  {
+   "from": 39.89,
+   "to": 50.295,
+   "text": "The Wi-Fi dropped. Are my answers lost? Can I keep writing?",
+   "big": null
+  },
+  {
+   "from": 50.295,
+   "to": 61.305,
+   "text": "My pen stopped writing, its battery died, or I lost it.",
+   "big": null
+  },
+  {
+   "from": 61.305,
+   "to": 70.435,
+   "text": "The face check does not recognise me.",
+   "big": null
+  },
+  {
+   "from": 70.435,
+   "to": 78.2,
+   "text": "My tablet's battery is low.",
+   "big": null
+  },
+  {
+   "from": 78.2,
+   "to": 82.455,
+   "text": "I need the washroom, or I feel unwell.",
+   "big": null
+  },
+  {
+   "from": 82.455,
+   "to": 91.385,
+   "text": "My tablet is broken. Can I carry on?",
+   "big": null
+  },
+  {
+   "from": 94.365,
+   "to": 104.23,
+   "text": "How do I move between questions and pages?",
+   "big": null
+  },
+  {
+   "from": 104.23,
+   "to": 113.825,
+   "text": "Can I strike out a page?",
+   "big": null
+  },
+  {
+   "from": 113.825,
+   "to": 121.115,
+   "text": "Can I write with my finger? Can my palm rest on the screen?",
+   "big": null
+  },
+  {
+   "from": 121.115,
+   "to": 128.22,
+   "text": "My handwriting looks bad on the screen.",
+   "big": null
+  },
+  {
+   "from": 131.02,
+   "to": 139.81,
+   "text": "The question is long, or has a figure. How do I read all of it?",
+   "big": null
+  },
+  {
+   "from": 139.81,
+   "to": 146.735,
+   "text": "Can I copy the question's figure into my answer?",
+   "big": null
+  },
+  {
+   "from": 149.745,
+   "to": 162.84,
+   "text": "Which paper can I write on?",
+   "big": null
+  },
+  {
+   "from": 162.84,
+   "to": 173.17,
+   "text": "How do I draw a diagram or a graph?",
+   "big": null
+  },
+  {
+   "from": 173.17,
+   "to": 183.055,
+   "text": "Do I get a calculator, a ruler, an eraser, undo?",
+   "big": null
+  },
+  {
+   "from": 185.95,
+   "to": 196.45,
+   "text": "How much time is left? What happens at zero?",
+   "big": null
+  },
+  {
+   "from": 196.45,
+   "to": 206.96,
+   "text": "Can I submit early?",
+   "big": "Yes."
+  },
+  {
+   "from": 206.96,
+   "to": 214.42,
+   "text": "What happens after I submit?",
+   "big": null
+  },
+  {
+   "from": 214.42,
+   "to": 226.475,
+   "text": "I submitted by mistake.",
+   "big": null
+  },
+  {
+   "from": 229.32,
+   "to": 244.29,
+   "text": "Can I bring earbuds, a smartwatch or a phone?",
+   "big": null
+  },
+  {
+   "from": 244.29,
+   "to": 255.465,
+   "text": "Is the camera recording me?",
+   "big": null
+  },
+  {
+   "from": 255.465,
+   "to": 264.665,
+   "text": "Can I leave the exam app or take a screenshot?",
+   "big": "No."
+  },
+  {
+   "from": 264.665,
+   "to": 273.065,
+   "text": "Who marks my paper? Will they know it is me?",
+   "big": null
+  }
+ ],
+ "chapter_cards": [
+  {
+   "from": 6.28,
+   "to": 9.265,
+   "num": 1,
+   "title": "If something goes wrong"
+  },
+  {
+   "from": 91.385,
+   "to": 94.365,
+   "num": 2,
+   "title": "Writing and pages"
+  },
+  {
+   "from": 128.22,
+   "to": 131.02,
+   "num": 3,
+   "title": "Reading the question"
+  },
+  {
+   "from": 146.735,
+   "to": 149.745,
+   "num": 4,
+   "title": "Drawing and tools"
+  },
+  {
+   "from": 183.055,
+   "to": 185.95,
+   "num": 5,
+   "title": "Time and handing in"
+  },
+  {
+   "from": 226.475,
+   "to": 229.32,
+   "num": 6,
+   "title": "Rules and your camera"
+  }
+ ],
+ "captions": [
+  {
+   "start": 10.415,
+   "end": 14.235,
+   "text": "No. Every stroke is saved on the tablet as you write."
+  },
+  {
+   "start": 14.565,
+   "end": 18.575,
+   "text": "Open the app again and you return to the page you were on."
+  },
+  {
+   "start": 20.03,
+   "end": 27.46,
+   "text": "No. Time lost to a lost connection, a frozen screen or a crash is given back automatically."
+  },
+  {
+   "start": 28.03,
+   "end": 30.26,
+   "text": "A banner shows your new end time."
+  },
+  {
+   "start": 31.75,
+   "end": 33.415,
+   "text": "Open the exam app again."
+  },
+  {
+   "start": 33.505,
+   "end": 37.79,
+   "text": "If it will not open, or the screen stays frozen, raise your hand;"
+  },
+  {
+   "start": 37.81,
+   "end": 39.555,
+   "text": "the invigilator will help."
+  },
+  {
+   "start": 41.04,
+   "end": 44.81,
+   "text": "Keep writing: answers are saved on the tablet first."
+  },
+  {
+   "start": 45.13,
+   "end": 48.43,
+   "text": "If a cover says Reconnecting, stay seated;"
+  },
+  {
+   "start": 48.45,
+   "end": 49.97,
+   "text": "your time is paused."
+  },
+  {
+   "start": 51.445,
+   "end": 54.48,
+   "text": "Tap My pen isn't working in the menu;"
+  },
+  {
+   "start": 54.53,
+   "end": 56.06,
+   "text": "your time is given back."
+  },
+  {
+   "start": 56.19,
+   "end": 59.1,
+   "text": "If the pen is dead or lost, raise your hand;"
+  },
+  {
+   "start": 59.25,
+   "end": 61,
+   "text": "the invigilator will help."
+  },
+  {
+   "start": 62.455,
+   "end": 65.94,
+   "text": "Follow the hints for light and distance, and try again."
+  },
+  {
+   "start": 66.13,
+   "end": 70.08,
+   "text": "After a few tries your invigilator is asked to confirm it is you."
+  },
+  {
+   "start": 71.585,
+   "end": 73.6,
+   "text": "Tablet info shows your battery."
+  },
+  {
+   "start": 73.905,
+   "end": 76.14,
+   "text": "If it is low, raise your hand;"
+  },
+  {
+   "start": 76.225,
+   "end": 77.88,
+   "text": "the invigilator will help."
+  },
+  {
+   "start": 79.35,
+   "end": 80.45,
+   "text": "Raise your hand;"
+  },
+  {
+   "start": 80.5,
+   "end": 82.13,
+   "text": "the invigilator will help."
+  },
+  {
+   "start": 83.605,
+   "end": 84.755,
+   "text": "Raise your hand."
+  },
+  {
+   "start": 85.22,
+   "end": 91.035,
+   "text": "Your invigilator can move your exam to another tablet, with your answers and your time."
+  },
+  {
+   "start": 95.515,
+   "end": 99.16,
+   "text": "Use Previous and Next question, and the page arrows."
+  },
+  {
+   "start": 99.245,
+   "end": 103.92,
+   "text": "Tap Writing to tag a page with its question, and Add page for more room."
+  },
+  {
+   "start": 105.38,
+   "end": 108.73,
+   "text": "Strike off page crosses it out, and it is not marked."
+  },
+  {
+   "start": 108.915,
+   "end": 110.57,
+   "text": "Pages are never deleted:"
+  },
+  {
+   "start": 110.59,
+   "end": 113.51,
+   "text": "Restore page brings it back until time is up."
+  },
+  {
+   "start": 114.975,
+   "end": 118.57,
+   "text": "Only the pen writes, so your palm can rest on the screen."
+  },
+  {
+   "start": 118.85,
+   "end": 120.79,
+   "text": "Move the page with two fingers."
+  },
+  {
+   "start": 122.265,
+   "end": 124.73,
+   "text": "Slate redraws your strokes smoothly."
+  },
+  {
+   "start": 125.075,
+   "end": 127.89,
+   "text": "Tap plus to zoom in and write larger."
+  },
+  {
+   "start": 132.17,
+   "end": 134.265,
+   "text": "Open Question paper and scroll."
+  },
+  {
+   "start": 134.45,
+   "end": 139.465,
+   "text": "Tap Enlarge on a figure, or use Paper beside to keep the question next to your page."
+  },
+  {
+   "start": 140.96,
+   "end": 143.355,
+   "text": "Tap Copy to my answer under the figure."
+  },
+  {
+   "start": 143.71,
+   "end": 146.415,
+   "text": "Then drag it into place, and Undo removes it."
+  },
+  {
+   "start": 150.895,
+   "end": 152.61,
+   "text": "It depends on your exam:"
+  },
+  {
+   "start": 152.695,
+   "end": 160.27,
+   "text": "ruled, blank, graph, isometric, polar, log, dot grid or a drawing sheet."
+  },
+  {
+   "start": 160.62,
+   "end": 162.51,
+   "text": "Tap the paper button to choose."
+  },
+  {
+   "start": 163.99,
+   "end": 166.275,
+   "text": "Use Shapes for boxes and arrows."
+  },
+  {
+   "start": 166.525,
+   "end": 172.855,
+   "text": "On graph paper, the graph tools add points, axes, lines and curves."
+  },
+  {
+   "start": 174.32,
+   "end": 177.695,
+   "text": "Undo, redo and the eraser are always there."
+  },
+  {
+   "start": 177.985,
+   "end": 182.694,
+   "text": "The ruler, protractor and calculator appear only if your exam allows them."
+  },
+  {
+   "start": 187.1,
+   "end": 188.755,
+   "text": "The countdown is at the top."
+  },
+  {
+   "start": 188.785,
+   "end": 192.295,
+   "text": "It turns amber at five minutes and red at one."
+  },
+  {
+   "start": 192.625,
+   "end": 196.135,
+   "text": "At zero, your paper locks and is handed in for you."
+  },
+  {
+   "start": 197.6,
+   "end": 202.555,
+   "text": "Yes. Tap Review, check your answers, then Submit now."
+  },
+  {
+   "start": 202.815,
+   "end": 206.595,
+   "text": "Some exams open Submit only in the last minutes."
+  },
+  {
+   "start": 208.11,
+   "end": 209.78,
+   "text": "You get a receipt with a code."
+  },
+  {
+   "start": 209.9,
+   "end": 214.12,
+   "text": "Tap Finish and hand the tablet back, then tap Yes, hand it back."
+  },
+  {
+   "start": 215.57,
+   "end": 220,
+   "text": "After you submit, answers cannot be changed, so read the box:"
+  },
+  {
+   "start": 220.12,
+   "end": 222.18,
+   "text": "Keep writing, or Submit now."
+  },
+  {
+   "start": 222.305,
+   "end": 224.4,
+   "text": "If it happens, raise your hand;"
+  },
+  {
+   "start": 224.505,
+   "end": 226.14,
+   "text": "the invigilator will help."
+  },
+  {
+   "start": 230.47,
+   "end": 232.18,
+   "text": "Leave them all outside:"
+  },
+  {
+   "start": 232.395,
+   "end": 237.2,
+   "text": "phones, earbuds and smartwatches are not allowed in the hall."
+  },
+  {
+   "start": 237.6,
+   "end": 243.92,
+   "text": "The tablets also listen for earbuds and phones near your seat, and tell the invigilator."
+  },
+  {
+   "start": 245.44,
+   "end": 250.16,
+   "text": "It checks in short bursts that your face is in view and you are alone."
+  },
+  {
+   "start": 250.365,
+   "end": 255.14,
+   "text": "It records no sound, and your invigilator reviews any alert."
+  },
+  {
+   "start": 256.615,
+   "end": 264.295,
+   "text": "No. The tablet is locked to the exam app, screenshots are blocked, and leaving the app is recorded for your invigilator."
+  },
+  {
+   "start": 265.815,
+   "end": 270.305,
+   "text": "Your script is marked by a person who sees a booklet number, not your name."
+  },
+  {
+   "start": 270.505,
+   "end": 272.705,
+   "text": "No favourites, no grudges."
+  }
+ ]
+}

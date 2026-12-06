@@ -10,7 +10,7 @@ import film from './film';
 import vo from './data/vo.json';
 import { focusAt, plan, ringsOf, type Ring } from './scenes/camera';
 
-const here = path.dirname(new URL(import.meta.url).pathname);
+const here = process.env.CAM_OUT ?? path.dirname(new URL(import.meta.url).pathname);
 const fps = (film.fps ?? 30) as number;
 const dur = film.duration ?? vo.duration;
 type P = { kind: string; card?: string; num?: number; title?: string; q?: string; big?: string; visuals?: any[]; words?: { w: string; s: number; e: number }[] };
@@ -27,18 +27,23 @@ for (let f = 0; f < n; f++) {
     continue;
   }
   const lt = t - sh.start, sd = sh.end - sh.start;
-  const vs = sh.params.visuals ?? [];
-  let i = 0;
-  vs.forEach((v, k) => { if (lt >= (k === 0 ? 0 : v.at)) i = k; });
-  const v = vs[i];
-  const from = i === 0 ? 0 : v?.at ?? 0, to = i + 1 < vs.length ? vs[i + 1].at : sd;
-  const key = `${sh.id}:${i}`;
+  // one camera over the whole scene: each highlight of each screen, in order, so a state change keeps the camera moving
+  const key = sh.id;
   let kf = plans.get(key);
-  if (!kf) plans.set(key, (kf = plan(v?.kind === 'shot' ? ringsOf(v.rings as Ring[], from, to) : [], from, to)));
+  if (!kf) {
+    const vs = sh.params.visuals ?? [];
+    const rs: (Ring & { from: number; to: number })[] = [];
+    vs.forEach((v, k) => {
+      if (v.kind !== 'shot') return;
+      rs.push(...ringsOf(v.rings as Ring[], k === 0 ? 0 : v.at, k + 1 < vs.length ? vs[k + 1].at : sd));
+    });
+    rs.sort((x, y) => x.from - y.from).forEach((r, k) => { r.to = Math.min(r.to, rs[k + 1]?.from ?? 1e9); });
+    plans.set(key, (kf = plan(rs, 0, sd)));
+  }
   const c = focusAt(kf, lt);
   frames.push({ f, t: +t.toFixed(4), scene: sh.id, card: null, zoom: +c.zoom.toFixed(4), focus: [+c.at[0].toFixed(1), +c.at[1].toFixed(1)] });
 }
-writeFileSync(path.join(here, 'data/camera.json'), JSON.stringify({ film: film.id, fps, width: 2560, height: 1600, frames }) + '\n');
+writeFileSync(path.join(here, process.env.CAM_OUT ? 'camera.json' : 'data/camera.json'), JSON.stringify({ film: film.id, fps, width: 2560, height: 1600, frames }) + '\n');
 
 // overlays, times in film seconds
 const hl: unknown[] = [], questions: unknown[] = [], chapters: unknown[] = [], captions: { start: number; end: number; text: string }[] = [];
@@ -73,5 +78,5 @@ for (const s of shots) {
   flush();
 }
 captions.forEach((c, i) => { const nx = captions[i + 1]; if (nx) c.end = Math.min(c.end, nx.start - 0.02); });
-writeFileSync(path.join(here, 'data/overlays.json'), JSON.stringify({ film: film.id, highlights_and_labels: hl, questions, chapter_cards: chapters, captions }, null, 1) + '\n');
+writeFileSync(path.join(here, process.env.CAM_OUT ? 'overlays.json' : 'data/overlays.json'), JSON.stringify({ film: film.id, highlights_and_labels: hl, questions, chapter_cards: chapters, captions }, null, 1) + '\n');
 console.log(`${film.id}: ${frames.length} frames, ${hl.length} highlight/label items, ${captions.length} captions`);
