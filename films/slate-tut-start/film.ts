@@ -17,7 +17,7 @@ const SCENES: SceneDir[] = [
   { id: 'intro', sting: true },
   {
     id: 'signin', shots: [[0, SI], ['@opened', 's1-02-signin-countdown']], view: view(2000, 760, 1.45),
-    pen: [['@roll-0.4', ...S.at(SI, 'roll'), false], ['@roll', ...S.at(SI, 'roll'), true], ['@Continue-0.3', ...S.at(SI, 'continue'), false], ['@Continue', ...S.at(SI, 'continue'), true]],
+    pen: [[0, 'rest'], ['@roll-0.4', ...S.at(SI, 'roll'), false], ['@roll', ...S.at(SI, 'roll'), true], ['@Continue-0.3', ...S.at(SI, 'continue'), false], ['@Continue', ...S.at(SI, 'continue'), true], ['@Continue+0.8', 'rest']],
     rings: [S.ring(SI, 'roll', '@roll', '@Continue'), S.ring(SI, 'continue', '@Continue', '@opened'), S.ring('s1-02-signin-countdown', 'banner', '@opened')],
     labels: [S.label(SI, 'roll', 'Roll number: nothing else', '@roll', '@Continue'), S.label(SI, 'continue', 'Continue', '@Continue', '@opened', true), S.label('s1-02-signin-countdown', 'banner', 'Sign-in opens at …', '@opened', undefined, true)],
   },
@@ -39,13 +39,13 @@ const SCENES: SceneDir[] = [
   },
   {
     id: 'trouble', shots: [[0, 's1-06-face-mismatch'], ['@camera', 's1-07-face-trouble']], view: view(1500, 900, 1.25),
-    pen: [['@Call-0.5', ...S.at('s1-07-face-trouble', 'call'), false], ['@Call', ...S.at('s1-07-face-trouble', 'call'), true]],
+    pen: [[0, 'rest'], ['@Call-0.5', ...S.at('s1-07-face-trouble', 'call'), false], ['@Call', ...S.at('s1-07-face-trouble', 'call'), true], ['@Call+0.8', 'rest']],
     rings: [S.ring('s1-06-face-mismatch', 'caption', '@tries', '@camera'), S.ring('s1-07-face-trouble', 'call', '@Call', undefined, 30)],
     labels: [S.label('s1-06-face-mismatch', 'caption', 'Tries left', '@tries', '@camera', true), S.label('s1-07-face-trouble', 'call', 'Call my invigilator', '@Call', undefined, true)],
   },
   {
     id: 'lobby', shots: [[0, LOBBY]], view: view(900, 800, 1.35),
-    pen: [['@Not-0.5', ...S.at(LOBBY, 'signout'), false], ['@Not', ...S.at(LOBBY, 'signout'), true]],
+    pen: [[0, 'rest'], ['@Not-0.5', ...S.at(LOBBY, 'signout'), false], ['@Not', ...S.at(LOBBY, 'signout'), true], ['@Not+0.8', 'rest']],
     rings: [S.ring(LOBBY, 'who', '@check', '@Not', 20), S.ring(LOBBY, 'signout', '@Not')],
     labels: [S.label(LOBBY, 'who', 'Name · Hall · Room · Seat', '@check', '@Not'), S.label(LOBBY, 'signout', 'Not you? Sign out', '@Not', undefined, true)],
   },

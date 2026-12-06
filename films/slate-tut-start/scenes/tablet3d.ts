@@ -40,6 +40,7 @@ const SHOT_W = 2560, SHOT_H = 1600;
 const CW = 1920, CH = 1200; // the screen's texture
 const SW = 1.6, SH = 1.0; // the screen's size in world units
 const BEZ = 0.05, DEPTH = 0.034;
+const PEN_SCALE = 0.7; // the stylus's size against its drawn size
 const HOVER = 46; // shot px the pen hovers above the glass
 /** The warm accent of the night look (the landing page's signal): rings, taps and callout marks. */
 const SIGNAL = '#E4853B';
@@ -326,6 +327,7 @@ export default class Tablet3D extends Scene3D {
     c.save();
     c.translate(p.x + p.h * 0.9, p.y + p.h * 0.5);
     c.rotate(Math.atan2(dy, dx));
+    c.scale(PEN_SCALE, PEN_SCALE);
     c.fillStyle = `rgba(20,20,30,${0.16 + 0.1 * (1 - p.h / HOVER)})`;
     c.filter = `blur(${4 + 10 * (p.h / HOVER)}px)`;
     c.beginPath();
@@ -334,6 +336,7 @@ export default class Tablet3D extends Scene3D {
     c.restore();
     c.translate(x, y);
     c.rotate(Math.atan2(dy, dx));
+    c.scale(PEN_SCALE, PEN_SCALE);
     const g = c.createLinearGradient(0, -r, 0, r);
     g.addColorStop(0, '#fafafc');
     g.addColorStop(0.55, '#d9dbe3');
