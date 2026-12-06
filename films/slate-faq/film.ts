@@ -40,8 +40,8 @@ const QS: Q[] = [
     { at: '@If', ...shot('h-reconnect', { views: [view(0, [1280, 800], 1.5)], rings: [ring([1280, 800], 1060, 590, 0.4)], labels: [label([1280, 480], 'Reconnecting cover', 0.4)] }) },
   ] },
   { id: 'q05', chapter: 1, q: 'My pen stopped writing, its battery died, or I lost it.', visuals: [
-    { at: 0, ...shot('h-menu', { views: [view(0, [2150, 900], 1.8)], rings: [ring([2245, 1177], 520, 120, 0.8, true)], labels: [label([2245, 1100], "My pen isn't working", 0.8)] }) },
-    { at: '@your time', ...shot('pen-cover', { views: [view(0, [1280, 800], 1.5)], rings: [ring([1280, 820], 380, 110, 0.4, '@If')], labels: [label([1280, 740], 'My pen works again', 0.4, '@If')] }) },
+    { at: 0, ...shot('h-menu', { views: [view(0, [2150, 900], 1.8)], rings: [ring([2245, 1177], 520, 120, 0.8, undefined, true)], labels: [label([2245, 1100], "My pen isn't working", 0.8)] }) },
+    { at: '@your time', ...shot('pen-cover', { views: [view(0, [1280, 800], 1.5)], rings: [ring([1280, 1041], 400, 104, 0.4, '@If')], labels: [label([1280, 960], 'My pen works again', 0.4, '@If')] }) },
     { at: '@If', kind: 'notice', title: 'Pen dead or lost?', icon: 'hand', body: 'Raise your hand; the invigilator will help.' },
   ] },
   { id: 'q06', chapter: 1, q: 'The face check does not recognise me.', visuals: [
@@ -65,11 +65,11 @@ const QS: Q[] = [
       rings: [ring([900, BAR], 280, 100, '@Previous', '@Tap'), ring([517, BAR], 340, 100, '@page', '@Tap')],
       labels: [label([900, BAR + 60], 'Previous · Next question', '@Previous', '@Tap', true), label([517, BAR + 60], 'Pages', '@page', '@Tap', true)] }) },
     { at: '@Tap', ...shot('p3-02-question-picker', { views: [view(0, [1280, 700], 1.35)], rings: [ring([1280, 800], 1180, 540, 0.3, '@Add page')], labels: [label([1280, 520], 'Choose a question', 0.3, '@Add page')] }) },
-    { at: '@Add page', ...shot('20-add-page-1206', { views: [view(0, [2000, 300], 2)], rings: [ring([2030, BAR], 300, 100, 0, true)], labels: [label([2030, BAR + 60], 'Add page', 0, undefined, true)] }) },
+    { at: '@Add page', ...shot('p3-01-pagebar', { views: [view(0, [2000, 300], 2)], rings: [ring([2030, BAR], 200, 70, 0, undefined, true)], labels: [label([2030, BAR + 60], 'Add page', 0, undefined, true)] }) },
   ] },
   { id: 'q11', chapter: 2, q: 'Can I strike out a page?', visuals: [
     { at: 0, ...shot('p3-06-strike-dialog', { views: [view(0, [1500, 760], 1.3)], rings: [ring([1818, 998], 330, 110, 0.8, '@Pages', true)], labels: [label([1818, 900], 'Strike off page', 0.8, '@Pages')] }) },
-    { at: '@Pages', ...shot('p3-07-struck-page', { views: [view(0, [1771, 300], 1.8)], rings: [ring([1771, BAR], 300, 100, '@Restore', true)], labels: [label([1771, BAR + 60], 'Restore page', '@Restore', undefined, true)] }) },
+    { at: '@Pages', ...shot('p3-07-struck-page', { views: [view(0, [1771, 300], 1.8)], rings: [ring([1771, BAR], 300, 100, '@Restore', undefined, true)], labels: [label([1771, BAR + 60], 'Restore page', '@Restore', undefined, true)] }) },
   ] },
   { id: 'q12', chapter: 2, q: 'Can I write with my finger? Can my palm rest on the screen?', visuals: [
     { at: 0, ...shot('w2-01-writing', { views: [view(0, [1150, 820], 1.25)], rings: [ring([1350, 1150], 760, 460, '@palm')], labels: [label([1350, 960], 'Palm can rest here', '@palm', '@Move')] }) },
@@ -83,10 +83,10 @@ const QS: Q[] = [
     { at: 0, ...shot('w2-01-writing', { views: [view(0, [600, 300], 2)], rings: [ring([173, BAR], 320, 100, '@Open', '@Tap')], labels: [label([173, BAR + 60], 'Question paper', '@Open', '@Tap', true)] }) },
     { at: '@Tap', ...shot('q-fig', { views: [view(0, [600, 1000], 1.8)], rings: [ring([243, 1268], 200, 100, '@Enlarge', '@figure', true)], labels: [label([243, 1190], 'Enlarge', '@Enlarge', '@figure')] }) },
     { at: '@figure', ...shot('q-fig-big', { views: [view(0, [1280, 800], 1)] }) },
-    { at: '@Paper beside', ...shot('q-split', { views: [view(0, [1000, 800], 1.2)], rings: [ring([440, 830], 880, 1150, 0.4)], labels: [label([440, 250], 'Paper beside', 0.4)] }) },
+    { at: '@Paper beside', ...shot('q-split', { views: [view(0, [1000, 800], 1.2)], rings: [ring([441, 736], 880, 1270, 0.4)], labels: [label([440, 250], 'Paper beside', 0.4)] }) },
   ] },
   { id: 'q15', chapter: 3, q: "Can I copy the question's figure into my answer?", visuals: [
-    { at: 0, ...shot('q-fig', { views: [view(0, [600, 1000], 1.8)], rings: [ring([520, 1268], 460, 100, 0.5, '@Then', true)], labels: [label([520, 1190], 'Copy to my answer', 0.5, '@Then')] }) },
+    { at: 0, ...shot('q-fig', { views: [view(0, [600, 1000], 1.8)], rings: [ring([545, 1268], 410, 100, 0.5, '@Then', true)], labels: [label([520, 1190], 'Copy to my answer', 0.5, '@Then')] }) },
     { at: '@Then', ...shot('q-copied-placed', { views: [view(0, [1500, 700], 1.3)], rings: [ring([1792, 520], 800, 420, 0.3, '@Undo')], labels: [label([1792, 400], 'Drag it into place', 0.3, '@Undo')] }) },
     { at: '@Undo', ...shot('q-copied', { views: [view(0, [2000, 500], 1.8)], rings: [ring([2488, 350], 170, 120, 0.2)], labels: [label([2488, 440], 'Undo', 0.2, undefined, true)] }) },
   ] },
@@ -95,7 +95,7 @@ const QS: Q[] = [
     { at: '@Tap', ...shot('p3-01-pagebar', { views: [view(0, [1569, 300], 2.2)], rings: [ring([1569, BAR], 110, 100, 0, undefined, true)], labels: [label([1569, BAR + 60], 'Paper', 0, undefined, true)] }) },
   ] },
   { id: 'q17', chapter: 4, q: 'How do I draw a diagram or a graph?', visuals: [
-    { at: 0, ...shot('10-shapes-flyout-1206', { views: [view(0, [1800, 950], 1.4)], rings: [ring([1772, 1070], 1290, 190, 0.8, true)], labels: [label([1772, 960], 'Shapes', 0.8)] }) },
+    { at: 0, ...shot('10-shapes-flyout-1206', { views: [view(0, [1800, 950], 1.4)], rings: [ring([1772, 1070], 1290, 190, 0.8, undefined, true)], labels: [label([1772, 960], 'Shapes', 0.8)] }) },
     { at: '@On', ...shot('g4-03-graph-panel', { views: [view(0, [1900, 1000], 1.5)], rings: [ring([2057, 1120], 780, 220, 0)], labels: [label([2057, 1000], 'Graph tools', 0)] }) },
     { at: '@lines', ...shot('g4-08-curve-drawn', { views: [view(0, [1500, 1000], 1.1)] }) },
   ] },
@@ -115,15 +115,15 @@ const QS: Q[] = [
   { id: 'q20', chapter: 5, q: 'Can I submit early?', visuals: [
     { at: 0, ...shot('26-review-1206', { views: [view(0, [1500, 760], 1.2)], rings: [ring([2370, 95], 310, 110, '@Tap', '@Submit', true)], labels: [label([2370, 170], 'Review', '@Tap', '@Submit', true)] }) },
     { at: '@Submit', ...shot('f-submit-confirm', { views: [view(0, [1500, 900], 1.2)], rings: [ring([1603, 970], 320, 110, 0, '@Some')], labels: [label([1603, 880], 'Submit now', 0, '@Some')] }) },
-    { at: '@Some', ...shot('f-held', { views: [view(0, [800, 300], 1.8)], rings: [ring([385, 195], 780, 80, 0.3)], labels: [label([385, 280], 'Submit opens late', 0.3, undefined, true)] }) },
+    { at: '@Some', ...shot('f-held', { views: [view(0, [800, 300], 1.8)], rings: [ring([385, 195], 780, 56, 0.3)], labels: [label([385, 280], 'Submit opens late', 0.3, undefined, true)] }) },
   ] },
   { id: 'q21', chapter: 5, q: 'What happens after I submit?', visuals: [
     { at: 0, ...shot('28c-receipt-after-feedback', { views: [view(0, [1280, 900], 1.3)], rings: [ring([1280, 1040], 800, 700, 0.6, '@Tap')], labels: [label([1280, 660], 'Your receipt', 0.6, '@Tap')] }) },
     { at: '@Tap', ...shot('28c-receipt-after-feedback', { views: [view(0, [1280, 1100], 1.5)], rings: [ring([1280, 1475], 650, 110, 0, '@then', true)], labels: [label([1280, 1380], 'Finish and hand back', 0, '@then')] }) },
-    { at: '@then', ...shot('29a-handback-confirm-1206', { views: [view(0, [1280, 1200], 1.6)], rings: [ring([1388, 1475], 360, 110, 0, true)], labels: [label([1388, 1380], 'Yes, hand it back', 0)] }) },
+    { at: '@then', ...shot('29a-handback-confirm-1206', { views: [view(0, [1280, 1200], 1.6)], rings: [ring([1388, 1475], 360, 110, 0, undefined, true)], labels: [label([1388, 1380], 'Yes, hand it back', 0)] }) },
   ] },
   { id: 'q22', chapter: 5, q: 'I submitted by mistake.', visuals: [
-    { at: 0, ...shot('f-submit-confirm', { views: [view(0, [1280, 900], 1.3)], rings: [ring([1315, 970], 330, 110, '@read', '@Submit now'), ring([1603, 970], 320, 110, '@Submit now', '@If')], labels: [label([1315, 880], 'Keep writing', '@read', '@Submit now'), label([1603, 880], 'Submit now', '@Submit now', '@If')] }) },
+    { at: 0, ...shot('f-submit-confirm', { views: [view(0, [1280, 900], 1.3)], rings: [ring([1295, 970], 240, 90, '@read', '@Submit now'), ring([1603, 970], 320, 110, '@Submit now', '@If')], labels: [label([1315, 880], 'Keep writing', '@read', '@Submit now'), label([1603, 880], 'Submit now', '@Submit now', '@If')] }) },
     { at: '@If', kind: 'notice', title: 'Raise your hand', icon: 'hand', body: 'The invigilator will help.' },
   ] },
   { id: 'q23', chapter: 6, q: 'Can I bring earbuds, a smartwatch or a phone?', visuals: [
