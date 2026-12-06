@@ -4,14 +4,14 @@
 id: slate-tut-graph-screen
 engine: blender
 frames: [198, 2164]
-chunk: 120
+chunk: 60
 privacy: public
 presenter: false
 output: {prefix: "s3://BUCKET/slate/plates/slate-tut-graph/screen/", ext: exr, pad: 4, fps: 30}
 blender:
   version: "5.2.2"
   device: OPTIX
-  file: "s3://BUCKET/slate/inputs/slate-tut-graph/screen.blend"
-  assets: "s3://BUCKET/slate/inputs/slate-tut-graph/screen/"
+  file: "s3://BUCKET/slate/farm/slate-tut-graph/screen.blend"
+  assets: "s3://BUCKET/slate/farm/slate-tut-graph/screen/"
   resolution: [1920, 1080]
   samples: 128
