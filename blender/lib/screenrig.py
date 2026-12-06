@@ -148,6 +148,14 @@ def sample(path: list[dict], f: int) -> dict:
 
 
 # ------------------------------------------------------------------------------------------------------ Blender side
+def optix_denoiser_ok() -> bool:
+    """Whether to use the OptiX denoiser: only when $FILM_DENOISER=OPTIX. Blender 5.2.2 on the farm's L4 box (driver 595) fails
+    with "Failed to create OptiX denoiser", so the default is OpenImageDenoise on the GPU, the same denoiser as the CPU's."""
+    import os
+
+    return os.environ.get("FILM_DENOISER", "").upper() == "OPTIX"
+
+
 def look(scene):
     """The scene's settings for the tablet look: the exact colour management, a flat Cycles with the denoiser the GPU has."""
     from . import device
@@ -168,7 +176,7 @@ def look(scene):
         import bpy
 
         prefs = bpy.context.preferences.addons["cycles"].preferences
-        if c.device == "GPU" and prefs.compute_device_type == "OPTIX":
+        if c.device == "GPU" and prefs.compute_device_type == "OPTIX" and optix_denoiser_ok():
             c.denoiser = "OPTIX"
             c.denoising_input_passes = "RGB_ALBEDO_NORMAL"
         else:
