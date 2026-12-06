@@ -1,0 +1,8 @@
+{
+  "id": "slate-faq-screen",
+  "title": "Slate: exam day questions (screen layer)",
+  "format": { "width": 2560, "height": 1600 },
+  "fps": 30,
+  "look": "clean",
+  "theme": { "extends": "midnight", "bg": "#F5F5F7", "bg2": "#F5F5F7", "surface": "#F5F5F7", "surface2": "#F5F5F7", "rule": "#D2D2D7", "ruleStrong": "#6E6E73", "fg": "#1D1D1F", "fgDim": "#6E6E73", "fgFaint": "#6E6E73", "accent": "#1D1D1F", "accentBright": "#1D1D1F", "accentDim": "#6E6E73", "accent2": "#1D1D1F", "accent2Bright": "#1D1D1F", "accent2Dim": "#6E6E73" }
+}
