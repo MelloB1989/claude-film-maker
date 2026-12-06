@@ -81,10 +81,14 @@ const QS: Q[] = [
   ] },
   { id: 'q14', chapter: 3, q: 'The question is long, or has a figure. How do I read all of it?', visuals: [
     { at: 0, ...shot('17-question-paper', { views: [view(0, [1280, 800], 1)], rings: [ring([192, BAR], 380, 100, '@Open', '@Tap')], labels: [label([300, BAR + 60], 'Question paper', '@Open', '@Tap', true)] }) },
-    { at: '@Tap', kind: 'facts', heading: 'To see all of it', items: ['Enlarge: a figure, full screen', 'Paper beside: the question next to your page'] },
+    { at: '@Tap', ...shot('q-fig', { views: [view(0, [600, 1000], 1.8)], rings: [ring([243, 1268], 200, 100, '@Enlarge', '@figure')], labels: [label([243, 1190], 'Enlarge', '@Enlarge', '@figure')] }) },
+    { at: '@figure', ...shot('q-fig-big', { views: [view(0, [1280, 800], 1)] }) },
+    { at: '@Paper beside', ...shot('q-split', { views: [view(0, [1000, 800], 1.2)], rings: [ring([440, 830], 880, 1150, 0.4)], labels: [label([440, 250], 'The question, beside your page', 0.4)] }) },
   ] },
   { id: 'q15', chapter: 3, q: "Can I copy the question's figure into my answer?", visuals: [
-    { at: 0, kind: 'steps', items: ['Under the figure, tap “Copy to my answer”.', 'Drag it into place, or resize it with Select.', 'Undo removes it.'] },
+    { at: 0, ...shot('q-fig', { views: [view(0, [600, 1000], 1.8)], rings: [ring([520, 1268], 460, 100, 0.5, '@Then')], labels: [label([520, 1190], 'Copy to my answer', 0.5, '@Then')] }) },
+    { at: '@Then', ...shot('q-copied-placed', { views: [view(0, [1500, 700], 1.3)], rings: [ring([1792, 520], 800, 420, 0.3, '@Undo')], labels: [label([1792, 400], 'Drag it into place', 0.3, '@Undo')] }) },
+    { at: '@Undo', ...shot('q-copied', { views: [view(0, [2000, 500], 1.8)], rings: [ring([2488, 350], 170, 120, 0.2)], labels: [label([2488, 440], 'Undo', 0.2, undefined, true)] }) },
   ] },
   { id: 'q16', chapter: 4, q: 'Which paper can I write on?', visuals: [
     { at: 0, ...shot('paper-picker', { views: [view(0, [1280, 700], 1.5)], rings: [ring([1280, 520], 1300, 470, '@It depends', '@Tap')], labels: [label([1280, 270], 'Paper for this page', '@It depends', '@Tap')] }) },
