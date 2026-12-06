@@ -1,0 +1,560 @@
+{
+ "film": "slate-tut-tools",
+ "highlights_and_labels": [
+  {
+   "kind": "highlight",
+   "from": 3.28,
+   "to": 7.066,
+   "box": [
+    2430,
+    395,
+    120,
+    1010
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 7.066,
+   "to": 3.28,
+   "box": [
+    2413,
+    1110,
+    150,
+    380
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Not allowed: not shown",
+   "from": 3.28,
+   "to": 7.066
+  },
+  {
+   "kind": "label",
+   "text": "Text · Ruler · Calculator",
+   "from": 7.066,
+   "to": 3.28
+  },
+  {
+   "kind": "highlight",
+   "from": 10.033,
+   "to": 11.433,
+   "box": [
+    2443,
+    953,
+    90,
+    90
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 11.433,
+   "to": 16.408,
+   "box": [
+    1145,
+    977,
+    1290,
+    190
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 18.427,
+   "to": 20.503,
+   "box": [
+    1743,
+    697,
+    270,
+    70
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 20.503,
+   "to": 22.336,
+   "box": [
+    1143,
+    977,
+    190,
+    190
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Shapes",
+   "from": 10.033,
+   "to": 16.408
+  },
+  {
+   "kind": "label",
+   "text": "Size",
+   "from": 18.427,
+   "to": 20.503
+  },
+  {
+   "kind": "label",
+   "text": "Pin shape",
+   "from": 20.503,
+   "to": 22.336
+  },
+  {
+   "kind": "highlight",
+   "from": 22.636,
+   "to": 23.881,
+   "box": [
+    2428,
+    1045,
+    120,
+    120
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 23.881,
+   "to": 29.971,
+   "box": [
+    1299,
+    690,
+    840,
+    410
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 29.971,
+   "to": 31.973,
+   "box": [
+    2082,
+    1050,
+    90,
+    90
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Select",
+   "from": 22.636,
+   "to": 23.881
+  },
+  {
+   "kind": "label",
+   "text": "Tap or draw loop",
+   "from": 23.881,
+   "to": 29.971
+  },
+  {
+   "kind": "label",
+   "text": "Resize",
+   "from": 29.971,
+   "to": 31.973
+  },
+  {
+   "kind": "highlight",
+   "from": 32.273,
+   "to": 35.638,
+   "box": [
+    1335,
+    1457,
+    780,
+    110
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 35.638,
+   "to": 38.058,
+   "box": [
+    2403,
+    218,
+    170,
+    270
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Copy · Cut · Paste · Delete",
+   "from": 32.273,
+   "to": 35.638
+  },
+  {
+   "kind": "label",
+   "text": "Undo",
+   "from": 35.638,
+   "to": 38.058
+  },
+  {
+   "kind": "highlight",
+   "from": 38.358,
+   "to": 42.236,
+   "box": [
+    2428,
+    1150,
+    120,
+    120
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 42.236,
+   "to": 45.038,
+   "box": [
+    1315,
+    226.5,
+    870,
+    115
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 45.038,
+   "to": 46.723,
+   "box": [
+    1996,
+    235,
+    190,
+    100
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Text",
+   "from": 38.358,
+   "to": 42.236
+  },
+  {
+   "kind": "label",
+   "text": "Size · Bold · Italic",
+   "from": 42.236,
+   "to": 45.038
+  },
+  {
+   "kind": "label",
+   "text": "Done",
+   "from": 45.038,
+   "to": 46.723
+  },
+  {
+   "kind": "highlight",
+   "from": 47.194,
+   "to": 48.098,
+   "box": [
+    2443,
+    1295,
+    90,
+    90
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 48.098,
+   "to": 51.454,
+   "box": [
+    1235,
+    830,
+    880,
+    130
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 51.454,
+   "to": 54.136,
+   "box": [
+    1235,
+    830,
+    880,
+    130
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 54.136,
+   "to": 55.271,
+   "box": [
+    1821,
+    727.5,
+    190,
+    70
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Drag · Turn",
+   "from": 48.098,
+   "to": 51.454
+  },
+  {
+   "kind": "label",
+   "text": "Length",
+   "from": 54.136,
+   "to": 55.271
+  },
+  {
+   "kind": "highlight",
+   "from": 56.22,
+   "to": 58.22,
+   "box": [
+    1688.5,
+    1306,
+    740,
+    280
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 60.854,
+   "to": 63.236,
+   "box": [
+    1359,
+    692,
+    780,
+    410
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "If your exam adds",
+   "from": 56.22,
+   "to": 58.22
+  },
+  {
+   "kind": "label",
+   "text": "Protractor",
+   "from": 60.854,
+   "to": 63.236
+  },
+  {
+   "kind": "highlight",
+   "from": 63.67,
+   "to": 67.861,
+   "box": [
+    2428,
+    1385,
+    120,
+    120
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 67.861,
+   "to": 70.261,
+   "box": [
+    1613,
+    217,
+    770,
+    90
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 70.261,
+   "to": 71.592,
+   "box": [
+    2213,
+    217,
+    200,
+    90
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Calculator",
+   "from": 63.67,
+   "to": 67.861
+  },
+  {
+   "kind": "label",
+   "text": "Drag to move",
+   "from": 67.861,
+   "to": 70.261
+  },
+  {
+   "kind": "label",
+   "text": "Close",
+   "from": 70.261,
+   "to": 71.592
+  },
+  {
+   "kind": "highlight",
+   "from": 73.487,
+   "to": 73.487,
+   "box": [
+    1673,
+    217,
+    350,
+    90
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 73.487,
+   "to": 77.992,
+   "box": [
+    1604,
+    675,
+    170,
+    90
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 77.992,
+   "to": 82.492,
+   "box": [
+    1604.5,
+    366,
+    790,
+    930
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "MODE",
+   "from": 73.487,
+   "to": 77.992
+  },
+  {
+   "kind": "label",
+   "text": "Matrices · Equations · Statistics…",
+   "from": 77.992,
+   "to": 82.492
+  }
+ ],
+ "captions": [
+  {
+   "start": 3.23,
+   "end": 5.648,
+   "text": "Your exam decides which tools you get."
+  },
+  {
+   "start": 5.925,
+   "end": 7.645,
+   "text": "If one is missing from the bar,"
+  },
+  {
+   "start": 7.755,
+   "end": 9.653,
+   "text": "your exam does not allow it."
+  },
+  {
+   "start": 9.982999999999999,
+   "end": 13.347999999999999,
+   "text": "Shapes has Line, Arrow, Rectangle,"
+  },
+  {
+   "start": 13.367999999999999,
+   "end": 15.906,
+   "text": "Ellipse, Triangle and Table."
+  },
+  {
+   "start": 16.358,
+   "end": 20.155,
+   "text": "Drag corner to corner, and a badge shows the size."
+  },
+  {
+   "start": 20.453,
+   "end": 22.256,
+   "text": "Pin shape keeps the tool on."
+  },
+  {
+   "start": 22.586,
+   "end": 25.966,
+   "text": "Select: tap your writing or a shape,"
+  },
+  {
+   "start": 25.986,
+   "end": 27.859,
+   "text": "or draw a loop right round it."
+  },
+  {
+   "start": 28.261,
+   "end": 31.818,
+   "text": "Drag to move it, or a corner square to resize."
+  },
+  {
+   "start": 32.223000000000006,
+   "end": 35.366,
+   "text": "Copy, Cut, Paste and Delete are in the bar below."
+  },
+  {
+   "start": 35.588,
+   "end": 37.977999999999994,
+   "text": "Undo brings back anything you delete."
+  },
+  {
+   "start": 38.308,
+   "end": 40.248999999999995,
+   "text": "Text, if your exam allows it:"
+  },
+  {
+   "start": 40.368,
+   "end": 43.315,
+   "text": "tap the page and type. The bar sets size,"
+  },
+  {
+   "start": 43.335,
+   "end": 46.564,
+   "text": "bold and italic. Tap Done to close the box."
+  },
+  {
+   "start": 46.973000000000006,
+   "end": 49.711,
+   "text": "The ruler: drag it with one finger,"
+  },
+  {
+   "start": 49.888000000000005,
+   "end": 53.705,
+   "text": "turn it with two. Start a pen line along its edge,"
+  },
+  {
+   "start": 53.728,
+   "end": 55.190999999999995,
+   "text": "and it rules straight."
+  },
+  {
+   "start": 55.521,
+   "end": 57.659,
+   "text": "Some exams add a protractor,"
+  },
+  {
+   "start": 57.692,
+   "end": 63.034,
+   "text": "set square or compass. The protractor shows the angle as you write near it."
+  },
+  {
+   "start": 63.486000000000004,
+   "end": 66.455,
+   "text": "The calculator, if your exam allows it:"
+  },
+  {
+   "start": 66.711,
+   "end": 69.65100000000001,
+   "text": "tap to open it, drag its top bar to move it,"
+  },
+  {
+   "start": 69.671,
+   "end": 71.447,
+   "text": "and tap Close when done."
+  },
+  {
+   "start": 71.842,
+   "end": 74.286,
+   "text": "The scientific one has SHIFT,"
+  },
+  {
+   "start": 74.462,
+   "end": 79.447,
+   "text": "DEG and RAD, a history, and MODE for matrices,"
+  },
+  {
+   "start": 79.467,
+   "end": 81.54299999999999,
+   "text": "equations and statistics."
+  },
+  {
+   "start": 81.977,
+   "end": 84.062,
+   "text": "It never writes onto your page."
+  }
+ ]
+}

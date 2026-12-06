@@ -11,8 +11,11 @@ import { phrasesOf } from './lib/phrases';
 import { SCENES, RECAP } from './tour';
 
 const N = 6, TITLE = 'Tools';
+// VITE_LAYER=screen renders the screen layer alone (2560 x 1600, no frame, background, captions or labels): a Blender
+// tablet's screen. Without it, the plain product look in the same palette.
+const SCREEN = import.meta.env.VITE_LAYER === 'screen';
 const { shots, endStart } = build({
-  vo, n: N, title: TITLE, scenes: SCENES, recap: RECAP,
+  vo, n: N, title: TITLE, scenes: SCENES, recap: RECAP, layer: SCREEN ? 'screen' : undefined,
   shotFile: (k) => (/^\d/.test(k) || (real as Record<string, boolean>)[k] ? k : `PH-${k}`),
 });
 
@@ -20,11 +23,12 @@ const hanken = (w: number, role: string) => ({ family: `Hanken-${role}-${w}`, ur
 
 export default defineFilm({
   ...config,
+  ...(SCREEN ? { format: { width: 2560, height: 1600 } } : {}),
   wordGuard: false,
   fonts: { faces: [400, 500, 600, 700].map((w) => hanken(w, 'ui')).concat([600, 700, 800].map((w) => hanken(w, 'display'))), replace: ['ui', 'display'] },
   scenes: shots,
   sfx: { cues: cuesFor(shots), transitions: {} },
-  overlays: [
+  overlays: SCREEN ? [] : [
     { id: 'captions', scene: () => import('./scenes/captions'), params: { phrases: phrasesOf(vo.lines) } },
   ],
 });
