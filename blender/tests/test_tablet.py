@@ -129,3 +129,11 @@ def test_shot_for(tmp_path, monkeypatch):
     s = screenrig.shot_for(tmp_path, "screen")
     assert s["frames"] == [3, 8] and s["track"][0] == "focus"
     assert screenrig.shot_for(tmp_path, "end")["frames"] == [8, 10]
+
+
+def test_quiet_frame_skips_highlights():
+    path = [{"f": f, "t": f / 10, "card": None if 5 <= f < 40 else ("open" if f < 5 else "end")} for f in range(45)]
+    hl = [{"from": 3.0, "to": 4.0}]  # frames 30..39 outlined
+    assert screenrig.quiet_frame(path, hl, 39, -1, margin=0.0) == 29
+    assert screenrig.quiet_frame(path, [], 39, -1) == 39
+    assert screenrig.quiet_frame(path, [{"from": 0.5, "to": 0.8}], 5, 1, margin=0.0) == 8
