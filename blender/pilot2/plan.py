@@ -6,13 +6,14 @@ Every other step reads plan.json, not the film file. Pure Python (no bpy).
 A film file defines (see films/pilot.py for a full one):
   FILM      the film id ("slate-tut-tools"): names the farm jobs, the S3 prefix films/<FILM>/, the outputs
   VO        {line: start s}; the takes are vo/<line>.mp3 + .json (word timings)
-  SHOTS     [(id, kind, screen png, t0, t1[, opts])], kind open | teach | macro | end; opts per kind, see shots.py
+  SHOTS     [(id, kind, screen png, t0, t1[, opts])], kind open | teach | macro | end | desk; opts per kind, see shots.py
   SAMPLES   {kind: spp}
   track()   [(t, x_px, y_px, height_m)] the stylus over the teaching shots, eased between points
   TITLE     {"label": "SLATE · STUDENT GUIDE 7", "lines": ["Finishing", "your exam"]}
   ENDCARD   {"label": ..., "heading": "Handed in.", "items": ["...", "...", "..."]}
   MIX       optional, see post.py (bed edit, music drops, foley gains, swishes)
-  TAPS      optional extra tap times (s) outside the teaching track (a macro's touch)"""
+  TAPS      optional extra tap times (s) outside the teaching track (a macro's touch)
+  QUIET     optional [(t0, t1)] spans with no tap foley (the nib writing: it meets the glass at every word)"""
 import importlib.util
 import json
 import sys
@@ -67,6 +68,12 @@ def anim_changes(opts, fps):
             ts += [L["keys"][0][0], L["keys"][-1][0]]
         if L.get("type"):
             ts += L["type"][:2]
+        for a, b, *_ in L.get("fade", []):
+            ts += [a, b]
+    ck = an.get("clock")
+    if ck:  # it ticks every second
+        t0 = ck["start"][0]
+        ts += [t0 + i for i in range(-600, 600)] + [j[0] for j in ck.get("jumps", [])]
     return sorted({round(t * fps) for t in ts})
 
 
@@ -74,7 +81,13 @@ def renders(kind, f0, f1, track, fps, opts=None):
     """[a, b) frame ranges to render: one span per shot, so one farm job (a farm claim costs far more than a few held
     frames inside the span). A moving camera renders every frame; a teaching shot (locked camera, one screen) renders
     from the last still frame before the stylus first moves to its last moving frame, or its first frame alone if
-    nothing moves. assemble.sh holds the frames outside the span."""
+    nothing moves; a desk still (nothing moves) its first frame only. assemble.sh holds the frames outside the span."""
+    if kind == "desk":
+        mv = [p["move"]["t"] for p in (opts or {}).get("props", []) if p.get("move")]
+        if not mv:
+            return [[f0, f0 + 1]]
+        a, b = min(m[0] for m in mv), max(m[1] for m in mv)
+        return [[max(f0, int(a * fps)), min(f1, int(b * fps) + 2)]]
     if kind != "teach":
         return [[f0, f1]]
     pos = [sample(track, f / fps) for f in range(f0, f1)]
@@ -95,7 +108,8 @@ def plan(m):
         shots.append({"id": i, "kind": k, "screen": scr, "t0": a, "t1": b, "f0": f0, "f1": f1,
                       "opts": s[5] if len(s) > 5 else {}, "render": renders(k, f0, f1, tr, fps, s[5] if len(s) > 5 else None)})
     return {"film": m.FILM, "fps": fps, "vo": m.VO, "samples": m.SAMPLES, "track": tr,
-            "taps": sorted(taps(tr) + list(getattr(m, "TAPS", []))), "title": m.TITLE, "endcard": m.ENDCARD,
+            "taps": sorted(t for t in taps(tr) + list(getattr(m, "TAPS", []))
+                           if not any(a < t < b for a, b in getattr(m, "QUIET", []))), "title": m.TITLE, "endcard": m.ENDCARD,
             "mix": getattr(m, "MIX", {}), "shots": shots}
 
 

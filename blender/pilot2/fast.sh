@@ -8,7 +8,8 @@
 #          where it is in the picture (passes.py --what stylus); a shot with an 'anim' option gets its screen
 #          sequence from screen.py first (anim/<shot>/) and the stylus renders over it
 #   macro  path-traced as before (out/blend/<shot>.blend), at $MACRO_SPP (64) samples
-# Env: SHARED (~/films/shared), BL (Blender), GPU (the OptiX prefs script, ~/films/gpu.py), J (parallel composites, 6), PYV (a python with PIL for screen.py).
+# Env: SHARED (~/films/shared), BL (Blender), GPU (the OptiX prefs script, ~/films/gpu.py), J (parallel composites, 6,
+# at most nproc; each single-threaded), NICE (their niceness, 10), PYV (a python with PIL for screen.py).
 set -e
 D=$(cd "$1" && pwd); shift
 SHARED=${SHARED:-$HOME/films/shared}
@@ -16,18 +17,31 @@ BL=${BL:-$HOME/tools/blender/blender-5.2.2-linux-x64/blender}
 PY=$(ls -d "$(dirname "$BL")"/5.2/python/bin/python3.* | head -1)
 PYV=${PYV:-$HOME/a08p/venv/bin/python}
 J=${J:-6}
+NP=$(nproc)
+J=$(( J < NP ? J : NP ))  # never more composites than cores
+NICE=${NICE:-10}
 MACRO_SPP=${MACRO_SPP:-64}
 P2=$(cd "$(dirname "$0")" && pwd)
 cd "$D"
 info() { python3 -c "import json;p=json.load(open('plan.json'));s=[x for x in p['shots'] if x['id']=='$1'][0];r=s['render'];print(s['kind'],s['f0'],s['f1'],r[0][0],r[-1][1],s['screen'],1 if s.get('opts',{}).get('anim') else 0)"; }
-comp() {  # comp <out> <frames a> <b> <comp.py args...>: the frames split over J processes
+comp() {  # comp <out> <frames a> <b> <comp.py args...>: the frames split over J processes, one thread each; any
+          # failure stops the film (its log in <out>.comp-<frame>.log)
   local out=$1 a=$2 b=$3; shift 3
-  local n=$(( (b - a + J - 1) / J )) c e
+  local n=$(( (b - a + J - 1) / J )) c e pids=() logs=() i bad=0
   for ((c = a; c < b; c += n)); do
     e=$(( c + n < b ? c + n : b ))
-    "$PY" "$P2/comp.py" "$@" --frames $c:$e --out "$out" > /dev/null &
+    logs+=("$out.comp-$c.log")
+    OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 \
+      nice -n "$NICE" "$PY" "$P2/comp.py" "$@" --frames $c:$e --out "$out" > "$out.comp-$c.log" 2>&1 &
+    pids+=($!)
   done
-  wait
+  for i in "${!pids[@]}"; do
+    if ! wait "${pids[$i]}"; then
+      echo "comp FAILED: $out frames from ${logs[$i]#$out.comp-}:" >&2; tail -5 "${logs[$i]}" >&2; bad=1
+    fi
+  done
+  [ $bad = 0 ] || exit 1
+  rm -f "${logs[@]}"
 }
 for s in "$@"; do
   read kind f0 f1 ra rb screen anim < <(info "$s")

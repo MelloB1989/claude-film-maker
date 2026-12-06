@@ -10,12 +10,19 @@ sampled at the plate's UV with a Gaussian as wide as the pixel's footprint on th
 and the lens's circle of confusion at that depth (cam.json): the same softness the path tracer gives a still screen.
 Then the sRGB curve of the Standard view, to 8-bit PNG."""
 import argparse
+import os
+
+# one thread per process: fast.sh runs J of them side by side, and the box is shared (agent-13 d0e09a63)
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
+    os.environ.setdefault(_v, "1")
 import json
 import math
 from pathlib import Path
 
 import numpy as np
 import OpenImageIO as oiio
+
+oiio.attribute("threads", 1)
 
 LEVELS = [0.0, 0.35, 0.7, 1.4, 2.8, 5.6, 11.2, 22.4]  # Gaussian sigmas (screen px) of the screen's blur stack
 FP = float(__import__("os").environ.get("COMP_FP") or 0.22)  # the render filter's spread, as a share of a pixel (Cycles' 1 px Blackman-Harris, measured on the plates)
@@ -190,7 +197,8 @@ def main():
                 x0, y0, x1, y1 = box
                 P = read(Path(a.stylus) / "P" / f"{f:04d}.exr")[..., :3]
                 H, W = rgb.shape[:2]
-                # a box on the frame's edge can come back a pixel short from the border render: use what was rendered
+                # the border render can come back a pixel short of its box (Cycles rounds the border), on the frame's
+                # edge too: paste what was rendered (agent-12 383ff2d9, agent-09 07730db6)
                 y1, x1 = min(y1, H, y0 + P.shape[0]), min(x1, W, x0 + P.shape[1])
                 P = P[:y1 - y0, :x1 - x0]
                 yy, xx = np.mgrid[y0:y1, x0:x1]
