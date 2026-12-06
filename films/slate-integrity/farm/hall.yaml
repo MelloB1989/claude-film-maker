@@ -3,7 +3,7 @@
 id: slate-integrity-hall
 engine: blender
 frames: [1640, 2163]            # film frames [f0, f1): Blender's frame numbers are film frames (data/overlays.json "plates")
-chunk: 40
+chunk: 200
 privacy: public              # FARM.md: private is the face rule (a presenter); none here
 presenter: false
 output: {prefix: "s3://BUCKET/slate/plates/slate-integrity/hall/", ext: exr, pad: 4, fps: 30}

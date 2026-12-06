@@ -3,7 +3,7 @@
 id: slate-integrity-screen_b
 engine: blender
 frames: [2163, 2981]            # film frames [f0, f1): Blender's frame numbers are film frames (data/overlays.json "plates")
-chunk: 60
+chunk: 200
 privacy: public              # FARM.md: private is the face rule (a presenter); none here
 presenter: false
 output: {prefix: "s3://BUCKET/slate/plates/slate-integrity/screen_b/", ext: exr, pad: 4, fps: 30}
