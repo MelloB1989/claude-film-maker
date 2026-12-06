@@ -36,7 +36,7 @@ const SCENES: SceneDir[] = [
     id: 'point', shots: [[0, 'g4-04-point']], view: view(1100, 800, 1.3),
     pen: [[0, 'rest'], ['@tap-0.4', ...S.at('g4-04-point', 'cross'), false], ['@tap', ...S.at('g4-04-point', 'cross'), true], ['@tap+0.8', 'rest']],
     rings: [S.ring('g4-04-point', 'cross', '@small', undefined, 30)],
-    labels: [S.label('g4-04-point', 'cross', 'Snaps to a grid crossing', '@snaps', undefined, true)],
+    labels: [S.label('g4-04-point', 'cross', 'Snaps to grid', '@snaps', undefined, true)],
   },
   {
     id: 'axes', shots: [[0, 'g4-05-origin-ring'], ['@Slate', 'g4-05-axes-drawn']], view: view(1000, 950, 1.3),
@@ -46,13 +46,13 @@ const SCENES: SceneDir[] = [
   {
     id: 'line', shots: [[0, 'g4-06-line']], view: view(1300, 800, 1.3),
     rings: [S.ring('g4-06-line', 'line', '@straight')],
-    labels: [S.label('g4-06-line', 'line', 'A line joins two points', '@one', undefined, true)],
+    labels: [S.label('g4-06-line', 'line', 'Line: two points', '@one', undefined, true)],
   },
   {
     id: 'curve', shots: [[0, 'g4-07-curve']], view: view(1150, 1000, 1.25),
     pen: [[0, 'rest'], ['@Done-0.4', ...S.at('g4-07-curve', 'done'), false], ['@Done', ...S.at('g4-07-curve', 'done'), true], ['@Done+0.8', 'rest']],
     rings: [S.ring('g4-07-curve', 'points', '@crosses', '@Done'), S.ring('g4-07-curve', 'done', '@Done', '@All'), S.ring('g4-07-curve', 'allpoints', '@All')],
-    labels: [S.label('g4-07-curve', 'done', 'Done', '@Done', '@All'), S.label('g4-07-curve', 'allpoints', 'All points, left to right', '@All', undefined, true)],
+    labels: [S.label('g4-07-curve', 'done', 'Done', '@Done', '@All'), S.label('g4-07-curve', 'allpoints', 'All points', '@All', undefined, true)],
   },
   {
     id: 'what', shots: [[0, 'g4-08-curve-drawn']], view: view(1000, 900, 1.2),
