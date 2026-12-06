@@ -68,7 +68,7 @@ const QS: Q[] = [
     { at: '@Add page', ...shot('20-add-page-1206', { views: [view(0, [2000, 300], 2)], rings: [ring([2030, BAR], 300, 100, 0)], labels: [label([2030, BAR + 60], 'Add page', 0, undefined, true)] }) },
   ] },
   { id: 'q11', chapter: 2, q: 'Can I strike out a page?', visuals: [
-    { at: 0, ...shot('21-strike-dialog', { views: [view(0, [1500, 760], 1.3)], rings: [ring([1818, 998], 330, 110, 0.8, '@Pages')], labels: [label([1818, 900], 'Strike off page', 0.8, '@Pages')] }) },
+    { at: 0, ...shot('p3-06-strike-dialog', { views: [view(0, [1500, 760], 1.3)], rings: [ring([1818, 998], 330, 110, 0.8, '@Pages')], labels: [label([1818, 900], 'Strike off page', 0.8, '@Pages')] }) },
     { at: '@Pages', ...shot('p3-07-struck-page', { views: [view(0, [1771, 300], 1.8)], rings: [ring([1771, BAR], 300, 100, '@Restore')], labels: [label([1771, BAR + 60], 'Restore page', '@Restore', undefined, true)] }) },
   ] },
   { id: 'q12', chapter: 2, q: 'Can I write with my finger? Can my palm rest on the screen?', visuals: [
@@ -80,7 +80,7 @@ const QS: Q[] = [
     { at: '@Tap', ...shot('w2-01-writing', { views: [view(0, [2200, 200], 2.4)], rings: [ring([2380, 146], 330, 90, '@Tap')], labels: [label([2380, 220], 'Zoom (+)', '@Tap', undefined, true)] }) },
   ] },
   { id: 'q14', chapter: 3, q: 'The question is long, or has a figure. How do I read all of it?', visuals: [
-    { at: 0, ...shot('17-question-paper', { views: [view(0, [1280, 800], 1)], rings: [ring([192, BAR], 380, 100, '@Open', '@Tap')], labels: [label([300, BAR + 60], 'Question paper', '@Open', '@Tap', true)] }) },
+    { at: 0, ...shot('w2-01-writing', { views: [view(0, [600, 300], 2)], rings: [ring([173, BAR], 320, 100, '@Open', '@Tap')], labels: [label([173, BAR + 60], 'Question paper', '@Open', '@Tap', true)] }) },
     { at: '@Tap', ...shot('q-fig', { views: [view(0, [600, 1000], 1.8)], rings: [ring([243, 1268], 200, 100, '@Enlarge', '@figure')], labels: [label([243, 1190], 'Enlarge', '@Enlarge', '@figure')] }) },
     { at: '@figure', ...shot('q-fig-big', { views: [view(0, [1280, 800], 1)] }) },
     { at: '@Paper beside', ...shot('q-split', { views: [view(0, [1000, 800], 1.2)], rings: [ring([440, 830], 880, 1150, 0.4)], labels: [label([440, 250], 'The question, beside your page', 0.4)] }) },
