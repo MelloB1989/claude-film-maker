@@ -298,7 +298,7 @@ def build_stylus(parent_loc, yaw, name="stylus"):
 def build_desk(top_z=0.74, size=(1.10, 0.62), loc=(0.0, 0.0)):
     """A clean white desk: a slab top with soft edges and four slim aluminium legs. Returns the top's upper surface z."""
     top_m = material("desk_top", "#D4D4D8", 0.45, 0.0, 0.4)
-    leg_m = material("desk_leg", "#C7C7CC", 0.32, 1.0, 0.5)
+    leg_m = material("desk_leg", "#E2E2E6", 0.42, 0.0, 0.4)
     t = 0.028
     rbox("desk_top", (size[0], size[1], t), (loc[0], loc[1], top_z - t / 2), 0.004, top_m, 4)
     lw = 0.038
@@ -324,7 +324,7 @@ def build_chair(loc, yaw=0.0, tag_text="C4"):
     root.rotation_euler = (0, 0, yaw)
     link(root)
     seat_m = material("chair_seat", "#CFCFD3", 0.55, 0.0, 0.4)
-    leg_m = material("chair_leg", "#C7C7CC", 0.32, 1.0, 0.5)
+    leg_m = material("chair_leg", "#E2E2E6", 0.42, 0.0, 0.4)
     sh = 0.45  # seat height
     sw, sd = 0.42, 0.41
     rbox("chair_seat", (sw, sd, 0.034), (0, 0, sh - 0.017), 0.011, seat_m, 4, parent=root)

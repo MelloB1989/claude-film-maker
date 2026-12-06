@@ -1,17 +1,16 @@
-# Slate integrity, plate `hall` on the farm (docs/BLENDER-TABLET-FARM.md). Pack first:
+# Slate integrity, plate `hall` on the farm (docs/BLENDER-TABLET-FARM.md). Pack first (see farm/README.md):
 #   blender -b -P blender/farm_pack.py -- --film slate-integrity --shot hall --res 1920x1080   (-> out/slate-integrity/hall.blend)
-# then put the .blend and the screen layer (out/slate-integrity/screen.mov or screen/ PNG frames) in S3 as the paths below say.
 id: slate-integrity-hall
 engine: blender
 frames: [1640, 2163]            # film frames [f0, f1): Blender's frame numbers are film frames (data/overlays.json "plates")
-chunk: 120
-privacy: public              # FARM.md: private is the face rule (a presenter); none here. The bucket path below is the operator's: the .blend holds the app's private screenshots, so keep the bucket private
+chunk: 40
+privacy: public              # FARM.md: private is the face rule (a presenter); none here
 presenter: false
-output: {prefix: "s3://BUCKET/farm/slate-integrity/hall/frames/", ext: exr, pad: 4, fps: 30}
+output: {prefix: "s3://BUCKET/slate/plates/slate-integrity/hall/", ext: exr, pad: 4, fps: 30}
 blender:
   version: "5.2.2"
   device: OPTIX
-  file: "s3://BUCKET/farm/slate-integrity/hall.blend"
-  assets: "s3://BUCKET/farm/slate-integrity/screen/"   # the layer, synced next to the .blend (the .blend says //screen/00000.png, or //screen.mov)
+  file: "s3://BUCKET/slate/farm/slate-integrity/hall.blend"
+  assets: "s3://BUCKET/slate/farm/slate-integrity/"   # screen.mov (the screen layer) beside the .blend: the .blend says //screen.mov
   resolution: [1920, 1080]
   samples: 128
