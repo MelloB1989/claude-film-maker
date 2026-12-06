@@ -4,14 +4,15 @@ teaching shots, the type and the mix. A film file for plan.py:
 
 Script (film/slate-tut-questions data/script.json, tightened): L02a is re-voiced (the layouts named while the stylus
 touches each one in the open Menu); L02b-d are L02's own sentences, cut apart so each lands on its layout; L03's
-"Compulsory ones say so" is dropped (no real screen shows the badge); every other line is the film's take."""
+"Compulsory ones say so" is dropped (no real screen shows the badge); L09n is new (the page arrows against the question
+arrows, which students mix up); every other line is the film's take."""
 from plan import AWAY, HOVER
 
 FILM = "slate-tut-questions"
 
 # VO line -> start (s). L02b-d and L03a-b are sentences of the L02 and L03 takes (vo/<id>.mp3 cut on the pauses).
 VO = {"L01": 0.9, "L02a": 6.8, "L02b": 11.25, "L02c": 13.9, "L02d": 16.45, "L03a": 20.6, "L03b": 22.6, "L04": 26.1,
-      "L05": 31.95, "L06": 37.0, "L07": 45.5, "L08": 51.95, "L09": 62.2, "L10": 69.9}
+      "L05": 31.95, "L06": 37.0, "L07": 45.5, "L08": 51.95, "L09": 62.2, "L09n": 70.0, "L10": 83.4}
 
 SHOTS = [
     ("s01-open", "open", "q-fig.png", 0.0, 6.4),
@@ -32,18 +33,34 @@ SHOTS = [
     ("s16-copied", "teach", "q-copied.png", 52.5, 61.9),
     ("s17-tag", "teach", "q-tagbar.png", 61.9, 65.85),
     ("s18-picker", "teach", "p3-02-question-picker.png", 65.85, 69.6),
-    ("s19-tag", "teach", "q-tagbar.png", 69.6, 70.4),
-    ("s20-flagged", "teach", "q-flagged.png", 70.4, 72.85),
-    ("s21-review", "teach", "review-flagged.png", 72.85, 76.4),
-    ("s22-end", "end", "q-fig.png", 76.4, 82.4),
+    # the two navigations (operator note 3): page arrows turn this answer's pages, the barred arrows change question
+    ("s19-arrows", "teach", "p3-01-pagebar.png", 69.6, 83.1),
+    ("s20-tag", "teach", "q-tagbar.png", 83.1, 83.9),
+    ("s21-flagged", "teach", "q-flagged.png", 83.9, 86.35),
+    ("s22-review", "teach", "review-flagged.png", 86.35, 89.9),
+    ("s23-end", "end", "q-fig.png", 89.9, 95.9),
 ]
 SAMPLES = {"open": 128, "teach": 32, "macro": 128, "end": 128}
+
+# The screen changing inside a shot, on the nib's tap (film s -> png). nav-*.png are built from real screens only
+# (comp.py): Q2 page 2 of 2 = p3-01's top bar, the counter and arrows of paper-type-ruled (Page 2 of 2), the blank
+# ruled page of w2-01-writing-blank; Q3 page 1 of 1 = the same with p3-07's counter and tag (Writing 3).
+SCREENS = {"s19-arrows": [(74.75, "nav-q2-page2.png"), (76.3, "p3-01-pagebar.png"), (79.3, "nav-q3-page1.png"),
+                          (82.6, "p3-01-pagebar.png")]}
+
+# Examples in use (operator note 2): the screen layer animated between two real screens under the stylus.
+#   ("scroll", t0, t1, before, after, pane): the pane's content follows the nib's drag from before to after
+#   ("carry", t0, t1, before, after, rect0, rect1): after's object (rect1) flies from rect0 to rect1 with the nib,
+#     then the screen is after
+# Rects (x0, y0, x1, y1) on the 2560x1600 screen; None = the bbox of before/after's difference.
+FX = [("scroll", 34.25, 35.05, "long-question-top.png", "q-long.png", None),
+      ("carry", 52.4, 53.1, "q-fig.png", "q-copied.png", None, None)]
 
 TITLE = {"label": "SLATE · STUDENT GUIDE 5", "lines": ["The question", "paper"]}
 ENDCARD = {"label": "SLATE · STUDENT GUIDE 5", "heading": "Read, then write.",
            "items": ["Choose a layout in the Menu", "Tap a question to go to its page", "Flag a page to come back to"]}
-# the bed (80 bpm, 78.2 s) extended by repeating bars 13-16 (36-48 s) on the bar line; up under the end card
-MIX = {"bed": [[0, 48.0], [36, 78.165]], "lift_from": 76.4}
+# the bed (80 bpm, 78.2 s) extended by repeating bars 13-16 (36-48 s) twice on the bar line; up under the end card
+MIX = {"bed": [[0, 48.0], [36, 48.0], [36, 78.165]], "lift_from": 89.9}
 
 REST = 0.004  # the nib just above the glass: pointing at a control the voice names, no tap
 
@@ -116,10 +133,22 @@ def track():
     point(62.7, 64.9, 1210, 144)
     tap(65.75, 1210, 144, 0.3)
     point(67.4, 68.9, 1018, 944)
-    # 19-21 the flag; Review lists it as Marked for review
-    tap(70.3, 1466, 144, 0.3)
-    point(71.4, 72.2, 1466, 210)
-    tap(72.75, 2314, 48, 0.35)
-    point(73.9, 75.2, 1930, 600)
-    away(75.4, 76.3)
+    # 19 the two kinds of arrows (L09n): both pairs, then a page turn (Page 1 of 2 -> 2 of 2 and back), then a question
+    # change (the tag 2 -> 3 and back); the counter and the tag change under the nib
+    point(71.0, 72.1, 517, 146)
+    point(72.6, 74.2, 657, 146)
+    tap(74.75, 657, 146, 0.3)
+    point(75.2, 75.7, 516, 146)
+    tap(76.3, 378, 146, 0.3)
+    point(77.1, 78.0, 952, 146)
+    point(78.4, 78.9, 847, 146)
+    tap(79.3, 952, 146, 0.3)
+    point(80.8, 82.0, 1210, 144)
+    tap(82.6, 847, 146, 0.3)
+    # 20-22 the flag; Review lists it as Marked for review
+    tap(83.8, 1466, 144, 0.3)
+    point(84.9, 85.7, 1466, 210)
+    tap(86.25, 2314, 48, 0.35)
+    point(87.4, 88.7, 1930, 600)
+    away(88.9, 89.8)
     return k
