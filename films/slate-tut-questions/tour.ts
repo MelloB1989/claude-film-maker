@@ -53,12 +53,12 @@ export const SCENES: SceneDir[] = [
   {
     id: 'tag', shots: [[0, 'q-tagbar'], ['@Tap it', '19-question-picker']], view: { at: [1500, 700], zoom: 1.3 },
     pen: [['@Tap it-0.5', 1700, 500, false], ['@Tap it', 1740, 165, true]],
-    rings: [{ at: mid(B['q-tagbar'].boxes.tag), w: 320, h: 90, from: '@tag', to: '@Tap it+0.6' }, { at: [1280, 800], w: 1150, h: 780, from: '@Tap it+0.6', to: '@Rough' }, { at: [1030, 1066], w: 420, h: 100, from: '@Rough' }],
+    rings: [{ at: mid(B['q-tagbar'].boxes.tag), w: 270, h: 90, from: '@tag', to: '@Tap it+0.6' }, { at: [1280, 800], w: 1150, h: 780, from: '@Tap it+0.6', to: '@Rough' }, { at: [1030, 1066], w: 420, h: 100, from: '@Rough' }],
     labels: [{ at: mid(B['q-tagbar'].boxes.tag), text: 'Question tag', from: '@tag', to: '@Tap it+0.6', below: true }, { at: [1030, 1066], text: 'Not marked', from: '@Rough' }],
   },
   {
     id: 'flag', shots: [[0, 'q-flagged'], ['@Review', 'review-flagged']], view: { at: [1700, 500], zoom: 1.5 },
-    pen: [['@flag-0.5', 1700, 400, false], ['@flag', mid(B['q-flagged'].boxes.flag)[0], mid(B['q-flagged'].boxes.flag)[1], true]],
+    pen: [['@flag-0.5', 1700, 300, false], ['@flag', mid(B['q-flagged'].boxes.flag)[0], mid(B['q-flagged'].boxes.flag)[1], true]],
     rings: [{ at: mid(B['q-flagged'].boxes.flag), r: 70, from: '@flag', to: '@Review' }, { at: mid(B['review-flagged'].boxes.badge), w: 300, h: 70, from: '@Marked' }],
     labels: [{ at: mid(B['q-flagged'].boxes.flag), text: 'Flag', from: '@flag', to: '@Review', below: true }, { at: mid(B['review-flagged'].boxes.badge), text: 'Marked for review', from: '@Marked', below: true }],
   },
