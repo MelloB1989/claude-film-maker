@@ -131,6 +131,30 @@ class Plate:
         self.sigma = sig_px * fp
 
 
+def plate(d, pf, S, cache):
+    """Plate frame pf; a frame the move rendered no plate for (passes.py --step) is blended from its neighbours."""
+    if pf in cache:
+        return cache[pf]
+    have = lambda f: (Path(d) / "UV" / f"{f:04d}.exr").exists()
+    if have(pf):
+        p = Plate(d, pf, S.w, S.h)
+    else:
+        lo = next(f for f in range(pf - 1, pf - 64, -1) if have(f))
+        hi = next(f for f in range(pf + 1, pf + 64) if have(f))
+        A = cache.get(lo) or Plate(d, lo, S.w, S.h)
+        Bp = cache.get(hi) or Plate(d, hi, S.w, S.h)
+        cache[lo], cache[hi] = A, Bp
+        t = (pf - lo) / (hi - lo)
+        p = Plate.__new__(Plate)
+        for k in ("B", "G", "x", "y", "sigma"):
+            setattr(p, k, getattr(A, k) * (1 - t) + getattr(Bp, k) * t)
+        p.mask = A.mask | Bp.mask
+    for k in [k for k in cache if k < pf - 8]:
+        del cache[k]
+    cache[pf] = p
+    return p
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--plates", required=True)
@@ -155,10 +179,7 @@ def main():
             screens.clear()
             screens[key] = Screen(sp)
         S = screens[key]
-        if pf not in plates:
-            plates.clear()
-            plates[pf] = Plate(a.plates, pf, S.w, S.h)
-        p = plates[pf]
+        p = plate(a.plates, pf, S, plates)
         rgb = p.B.copy()
         m = p.mask
         rgb[m] += p.G[m] * S.sample(p.x[m], p.y[m], p.sigma[m])
