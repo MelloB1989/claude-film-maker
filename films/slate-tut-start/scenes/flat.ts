@@ -179,7 +179,7 @@ export default class Flat extends Scene2D {
     const p = ease.outCubic(clamp((st - r.from) / 0.25));
     c.save();
     c.strokeStyle = PAL.accent;
-    c.lineWidth = 3;
+    c.lineWidth = 2;
     c.lineJoin = 'round';
     c.setLineDash([per * p, per]);
     c.beginPath();

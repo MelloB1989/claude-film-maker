@@ -1,14 +1,14 @@
 // The one palette of the Slate guide's clean product look: every colour of every scene comes from here, so a change of
-// scheme is an edit of this object. (Values: the app's own tokens, slate-native src/theme/tokens/palette.ts.)
+// scheme is an edit of this object. (The "light studio" palette.)
 import { F, font } from '@engine/type';
 
 export const PAL = {
-  canvas: '#F7F8FA', // neutral-50
-  ink: '#121529', // neutral-900
-  second: '#6A7282', // neutral-600
-  accent: '#1E027F', // brand-800, the app's primary button
+  canvas: '#F5F5F7', // light studio
+  ink: '#1D1D1F',
+  second: '#6E6E73',
+  accent: '#1D1D1F', // the highlight: a 2 px ink box, no colour accent
   card: '#FFFFFF', // the screen's own white, behind a screenshot
-  frame: '#121529', // the tablet's flat bezel
+  frame: '#1D1D1F', // the tablet's flat bezel (flat look only)
   onAccent: '#FFFFFF', // type on an accent frame
   ink2: '#1E3A9E', // the pen's blue ink, for the handwriting the film shows being written
 } as const;

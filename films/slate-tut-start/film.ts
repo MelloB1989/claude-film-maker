@@ -13,7 +13,7 @@ const view = (x: number, y: number, zoom: number) => ({ at: [x, y] as [number, n
 const SI = 's1-01-signin', FACE = '03-face-check', LOBBY = 's1-08-lobby';
 const LOBBY_RIGHT = view(2000, 800, 1.35);
 
-const SCENES: SceneDir[] = [
+export const SCENES: SceneDir[] = [
   { id: 'intro', sting: true },
   {
     id: 'signin', shots: [[0, SI], ['@opened', 's1-02-signin-countdown']], view: view(2000, 760, 1.45),
@@ -74,4 +74,5 @@ const SCENES: SceneDir[] = [
   { id: 'end', end: { recap: ['Roll number, then face', 'Nobody taps Start', 'Anything wrong? Raise your hand'], at: ['@Remember', '@Nobody', '@Anything'] } },
 ];
 
-export default defineFilm(buildFilm({ config, vo, n: 1, title: 'Sign in and start', scenes: SCENES }));
+export const N = 1, TITLE = 'Sign in and start';
+export default defineFilm(buildFilm({ config, vo, n: N, title: TITLE, scenes: SCENES }));
