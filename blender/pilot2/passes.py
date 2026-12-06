@@ -17,6 +17,7 @@ stylus  teaching shots: for each frame where the stylus is in the picture, a Cyc
 Samples: --samples, else plates 256 (once only) and the stylus the plan's teach samples, OIDN on both."""
 import argparse
 import json
+import os
 import math
 import sys
 from pathlib import Path
@@ -156,7 +157,10 @@ def stylus_box(st, sc, pad=40):
     return [x0, y0, x1, y1]
 
 
-def stylus(st, frames, out, samples):
+def stylus(st, frames, out, samples, screen_key=lambda f: None):
+    """The stylus's corner per frame. A frame with the pen where it was and the same screen under it (screen_key: the
+    screen image's identity, a hard link in an anim sequence being the same file) is the previous render, linked: a
+    resting nib costs nothing."""
     sc = st.scene
     sc.cycles.samples = samples
     (out / "P").mkdir(parents=True, exist_ok=True)
@@ -164,6 +168,7 @@ def stylus(st, frames, out, samples):
     sc.render.use_border = True
     sc.render.use_crop_to_border = True
     n = 0
+    prev = None
     for f in frames:
         sc.frame_set(f)
         bpy.context.view_layer.update()
@@ -171,6 +176,16 @@ def stylus(st, frames, out, samples):
         js = out / "P" / f"{f:04d}.json"
         if box is None:
             js.write_text(json.dumps({"box": None}))
+            prev = None
+            continue
+        key = (tuple(round(v, 6) for o in pen_objects(st) for row in o.matrix_world for v in row), screen_key(f), box)
+        if prev and prev[0] == key:
+            e = out / "P" / f"{f:04d}.exr"
+            if e.exists():
+                e.unlink()
+            os.link(prev[1], e)
+            js.write_text(json.dumps({"box": box}))
+            print("stylus", f, "held", flush=True)
             continue
         x0, y0, x1, y1 = box
         r = sc.render
@@ -178,6 +193,7 @@ def stylus(st, frames, out, samples):
         r.border_min_y, r.border_max_y = 1 - y1 / H, 1 - y0 / H
         exr(sc, out / "P" / f"{f:04d}.exr")
         js.write_text(json.dumps({"box": box}))
+        prev = (key, out / "P" / f"{f:04d}.exr")
         n += (x1 - x0) * (y1 - y0)
         print("stylus", f, box, f"{100 * (x1 - x0) * (y1 - y0) / (W * H):.0f} %", flush=True)
     return n
@@ -221,7 +237,9 @@ def main():
         frames = [f for f in frames if not (out / "UV" / f"{f:04d}.exr").exists()] if shot["kind"] != "teach" else frames
         plates(st, shot, frames, out, a.samples or 256)
     else:
-        stylus(st, list(range(fa, fb)), out, a.samples or P["samples"]["teach"])
+        an = Path(a.anim) / shot["id"] if a.anim and shot.get("opts", {}).get("anim") else None
+        key = (lambda f: (an / f"{f:04d}.png").stat().st_ino) if an else (lambda f: None)
+        stylus(st, list(range(fa, fb)), out, a.samples or P["samples"]["teach"], key)
 
 
 main()

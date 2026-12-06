@@ -54,7 +54,7 @@ def taps(k):
 
 def anim_changes(opts, fps):
     """Film frames where a shot's animated screen (screen.py) changes by itself: base switches, layers on and off, keyed
-    moves, typing. A layer that follows the stylus changes only while the stylus moves, which renders() counts already."""
+    moves, fades, typing. A layer that follows the stylus changes only while the stylus moves, which renders() counts already."""
     an = (opts or {}).get("anim")
     if not an:
         return []
@@ -67,6 +67,8 @@ def anim_changes(opts, fps):
             ts += [L["keys"][0][0], L["keys"][-1][0]]
         if L.get("type"):
             ts += L["type"][:2]
+        for a, b, *_ in L.get("fade", []):
+            ts += [a, b]
     return sorted({round(t * fps) for t in ts})
 
 

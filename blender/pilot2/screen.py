@@ -15,9 +15,13 @@ anim = {
                      "rows":  [[x0, y0, x1, y1, row_y(, "min"(, screen))], ...],  # the same down the box (a vertical
                                                                  # stroke)
                      "patch": [[x0, y0, x1, y1, sx, sy], ...],  # copy the box from (sx, sy) of the screen itself
-                     "from":  [[x0, y0, x1, y1, name], ...],    # the box from another screen, in place
-                     "ink":   [[x0, y0, x1, y1, [r, g, b], [r, g, b]], ...]}},  # recolour one ink to another (a
-                                                                 # greyed button to its enabled colour, as its neighbour)
+                     "from":  [[x0, y0, x1, y1, name(, sx, sy)], ...],  # the box from another screen, in place (or
+                                                                 # from its (sx, sy): the same thing scrolled elsewhere)
+                     "ink":   [[x0, y0, x1, y1, [r, g, b], [r, g, b](, bg, bg2)], ...],  # recolour one ink to another
+                                                                 # (a greyed button to its enabled colour, as its
+                                                                 # neighbour); on a page of colour bg (white), put on bg2
+                     "swap":  [[x0, y0, x1, y1, [r, g, b], [r, g, b], tol], ...],  # one flat colour for another
+                     "undim": [[x0, y0, x1, y1, k], ...]}},     # times k: a scrim's dimming taken off
   "base":   [[t, name], ...],             # the screen under everything from t on (the first from the shot's start)
   "layers": [{"src": name, "clean": name, "box": [x0, y0, x1, y1],
               "on": t, "off": t,          # shown on [on, off); a tap that makes something appear puts `on` at the tap
@@ -28,7 +32,10 @@ anim = {
               "grow":  [[ta, tb, m]],     # drawn out from its top-left to the stylus, nine-slice: the m px border
                                           # (the stroke) keeps its width; from zero size at ta
               "type":  [ta, tb, [x, ...]],  # revealed left to right up to each x in turn, evenly over [ta, tb] (typing)
-              "keys":  [[t, dx, dy, deg], ...]}]}  # eased offsets and a turn about the box's centre (a finger's drag)
+              "keys":  [[t, dx, dy, deg], ...],  # eased offsets and a turn about the box's centre (a finger's drag)
+              "fade":  [[ta, tb, a0, a1], ...],  # its opacity eased from a0 to a1 (a sheet's fade, a page settling)
+              "opacity": a, "shadow": [blur, alpha, dx, dy],  # as the app draws a lifted page (opacity.muted, elevation)
+              "clip":  [x0, y0, x1, y1]}]}  # drawn only inside this box (a list scrolling under a fixed header)
 Times are film seconds. A layer's moves add up: after a drag it stays where it was left."""
 import json
 import os
@@ -36,7 +43,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from plan import ease, sample  # noqa: E402
@@ -63,13 +70,21 @@ class Screens:
                     a[y0:y1, x0:x1] = np.minimum(a[y0:y1, x0:x1], v) if mode[:1] == ["min"] else v
                 for x0, y0, x1, y1, sx, sy in d.get("patch", []):
                     a[y0:y1, x0:x1] = a[sy:sy + y1 - y0, sx:sx + x1 - x0].copy()
-                for x0, y0, x1, y1, other in d.get("from", []):
-                    a[y0:y1, x0:x1] = self(other)[y0:y1, x0:x1]
-                for x0, y0, x1, y1, c0, c1 in d.get("ink", []):
+                for x0, y0, x1, y1, other, *at in d.get("from", []):
+                    sx, sy = at if at else (x0, y0)
+                    a[y0:y1, x0:x1] = self(other)[sy:sy + y1 - y0, sx:sx + x1 - x0]
+                for x0, y0, x1, y1, c0, c1, *bgs in d.get("ink", []):
                     s = a[y0:y1, x0:x1].astype(float)
-                    bg = np.array([255.0, 255.0, 255.0])
+                    bg = np.array(bgs[0] if bgs else [255.0, 255.0, 255.0], float)
+                    bg2 = np.array(bgs[1], float) if bgs else bg
                     k = np.clip((bg - s).mean(axis=2) / max(1.0, (bg - np.array(c0)).mean()), 0, 1)[..., None]
-                    a[y0:y1, x0:x1] = np.round(bg - k * (bg - np.array(c1))).astype(np.uint8)
+                    a[y0:y1, x0:x1] = np.round(bg2 - k * (bg2 - np.array(c1))).astype(np.uint8)
+                for x0, y0, x1, y1, c0, c1, tol in d.get("swap", []):
+                    s = a[y0:y1, x0:x1]
+                    m = np.abs(s.astype(int) - np.array(c0)).max(axis=2) <= tol
+                    s[m] = c1
+                for x0, y0, x1, y1, k in d.get("undim", []):
+                    a[y0:y1, x0:x1] = np.clip(np.round(a[y0:y1, x0:x1] * float(k)), 0, 255).astype(np.uint8)
                 self.cache[name] = a
         return self.cache[name]
 
@@ -87,7 +102,7 @@ def _cut(L, scr):
 
 
 def _state(L, t, track, fps):
-    """(dx, dy, s, deg, w, h, reveal_x) of the layer at t."""
+    """(dx, dy, s, deg, w, h, reveal_x, opacity) of the layer at t."""
     x0, y0, x1, y1 = L["box"]
     dx = dy = deg = 0.0
     s = 1.0
@@ -124,7 +139,15 @@ def _state(L, t, track, fps):
         n = len(cuts)
         i = int(np.floor((t - ta) / (tb - ta) * n)) if t >= ta else -1
         rx = x0 if i < 0 else cuts[min(i, n - 1)]
-    return (round(dx, 2), round(dy, 2), round(s, 4), round(deg, 3), round(w, 1), round(h, 1), rx)
+    op = float(L.get("opacity", 1.0))
+    fd = L.get("fade")
+    if fd:
+        o = fd[0][2]
+        for ta, tb, a0, a1 in fd:
+            if t >= ta:
+                o = a1 if t >= tb else a0 + (a1 - a0) * ease((t - ta) / (tb - ta))
+        op *= o
+    return (round(dx, 2), round(dy, 2), round(s, 4), round(deg, 3), round(w, 1), round(h, 1), rx, round(op, 3))
 
 
 def _nine(img, w, h, m):
@@ -144,8 +167,18 @@ def _nine(img, w, h, m):
     return out
 
 
+def _paste(dst, img, x, y):
+    """alpha_composite at (x, y), the part off the canvas cut away."""
+    cx, cy = max(0, -x), max(0, -y)
+    if cx >= img.width or cy >= img.height:
+        return
+    dst.alpha_composite(img.crop((cx, cy, img.width, img.height)) if cx or cy else img, (x + cx, y + cy))
+
+
 def _draw(canvas, L, cut, st):
-    dx, dy, s, deg, w, h, rx = st
+    dx, dy, s, deg, w, h, rx, op = st
+    if op <= 0:
+        return
     x0, y0, x1, y1 = L["box"]
     img = Image.fromarray(cut, "RGBA")
     if L.get("grow"):
@@ -167,7 +200,38 @@ def _draw(canvas, L, cut, st):
     fx, fy = px - np.floor(px), py - np.floor(py)
     if fx or fy:
         img = img.transform((img.width + 1, img.height + 1), Image.AFFINE, (1, 0, -fx, 0, 1, -fy), resample=Image.BILINEAR)
-    canvas.alpha_composite(img, (int(np.floor(px)), int(np.floor(py))))
+    if op < 1:
+        a = np.asarray(img).copy()
+        a[..., 3] = np.round(a[..., 3] * op).astype(np.uint8)
+        img = Image.fromarray(a, "RGBA")
+    clip = L.get("clip")
+    sh = L.get("shadow")
+    if not clip and not sh:
+        _paste(canvas, img, int(np.floor(px)), int(np.floor(py)))
+        return
+    lay = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+    if sh:
+        blur, sa, sdx, sdy = sh
+        pad = int(3 * blur)
+        m = Image.new("L", (img.width + 2 * pad, img.height + 2 * pad), 0)
+        m.paste(img.getchannel("A"), (pad, pad))
+        m = m.filter(ImageFilter.GaussianBlur(blur)).point(lambda v: round(v * sa))
+        # only around it: a see-through page shows what is under it, not its own shadow
+        hole = Image.new("L", m.size, 0)
+        hole.paste(img.getchannel("A").point(lambda v: 255 if v else 0), (pad - sdx, pad - sdy))
+        m = Image.fromarray((np.asarray(m) * (1 - np.asarray(hole) / 255.0)).astype(np.uint8), "L")
+        sl = Image.new("RGBA", m.size, (0, 0, 0, 0))
+        sl.putalpha(m)
+        _paste(lay, sl, int(np.floor(px)) - pad + sdx, int(np.floor(py)) - pad + sdy)
+    _paste(lay, img, int(np.floor(px)), int(np.floor(py)))
+    if clip:
+        a = np.asarray(lay).copy()
+        x0, y0, x1, y1 = clip
+        keep = np.zeros(a.shape[:2], bool)
+        keep[y0:y1, x0:x1] = True
+        a[~keep, 3] = 0
+        lay = Image.fromarray(a, "RGBA")
+    canvas.alpha_composite(lay)
 
 
 def frames(P, shot, src, out):

@@ -9,7 +9,9 @@
 #          sequence from screen.py first (anim/<shot>/) and the stylus renders over it
 #   macro  path-traced as before (out/blend/<shot>.blend), at $MACRO_SPP (64) samples
 # Env: SHARED (~/films/shared), BL (Blender), GPU (the OptiX prefs script, ~/films/gpu.py), J (parallel composites, 6,
-# at most nproc; each single-threaded), NICE (their niceness, 10), PYV (a python with PIL for screen.py).
+# at most nproc; each single-threaded), NICE (their niceness, 10), PYV (a python with PIL for screen.py), STAGE (all;
+# gpu: only the teaching shots' screens and stylus renders, comp: only the composites, so a film can queue every GPU
+# render before its composites).
 set -e
 D=$(cd "$1" && pwd); shift
 SHARED=${SHARED:-$HOME/films/shared}
@@ -21,6 +23,7 @@ NP=$(nproc)
 J=$(( J < NP ? J : NP ))  # never more composites than cores
 NICE=${NICE:-10}
 MACRO_SPP=${MACRO_SPP:-64}
+STAGE=${STAGE:-all}
 P2=$(cd "$(dirname "$0")" && pwd)
 cd "$D"
 info() { python3 -c "import json;p=json.load(open('plan.json'));s=[x for x in p['shots'] if x['id']=='$1'][0];r=s['render'];print(s['kind'],s['f0'],s['f1'],r[0][0],r[-1][1],s['screen'],1 if s.get('opts',{}).get('anim') else 0)"; }
@@ -49,19 +52,22 @@ for s in "$@"; do
   t=$(date +%s)
   case $kind in
     open)
+      [ $STAGE = gpu ] && continue
       [ $((f1 - f0)) -le 192 ] || { echo "$s: the shared opener is 192 frames (6.4 s)"; exit 1; }
       comp plates/$s $f0 $f1 --plates "$SHARED/open" --plate-start 0 --screen "src/$screen" ;;
     end)
+      [ $STAGE = gpu ] && continue
       [ $((f1 - f0)) -le 180 ] || { echo "$s: the shared end card is 180 frames (6.0 s)"; exit 1; }
       comp plates/$s $f0 $f1 --plates "$SHARED/end" --plate-start 2532 --screen "src/$screen" ;;
     teach)
       scr="src/$screen"; an=()
-      if [ "$anim" = 1 ]; then
-        "$PYV" "$P2/screen.py" plan.json src anim $s > /dev/null
-        scr="anim/$s"; an=(--anim "$D/anim")
+      [ "$anim" = 1 ] && { scr="anim/$s"; an=(--anim "$D/anim"); }
+      if [ $STAGE != comp ]; then
+        [ "$anim" = 1 ] && "$PYV" "$P2/screen.py" plan.json src anim $s > /dev/null
+        ~/render-slot.sh "$BL" -b -P "$P2/passes.py" -- --plan plan.json --src src --shot $s --out "fast/$s" \
+          --what stylus --frames $ra:$rb "${an[@]}" 2>&1 | grep -E "Traceback|rror:" || true
       fi
-      ~/render-slot.sh "$BL" -b -P "$P2/passes.py" -- --plan plan.json --src src --shot $s --out "fast/$s" \
-        --what stylus --frames $ra:$rb "${an[@]}" 2>&1 | grep -E "Traceback|rror:" || true
+      [ $STAGE = gpu ] && { echo "fast $s: stylus in $(( $(date +%s) - t )) s"; continue; }
       comp plates/$s $ra $rb --plates "$SHARED/teach" --plate-start 384 --still --screen "$scr" --stylus "fast/$s" ;;
     macro)
       ~/render-slot.sh "$BL" -b out/blend/$s.blend -P "${GPU:-$HOME/films/gpu.py}" \
