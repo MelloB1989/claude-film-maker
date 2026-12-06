@@ -54,9 +54,12 @@ def _cyclo_object(name, prof, half_width, coll):
     return ob
 
 
-def ground_material(*, shadow: float = 0.30, reach: float = 0.14, ambient: float = 0.8, glossy: float = 0.04):
+def ground_material(*, shadow: float = 0.30, reach: float = 0.14, ambient: float = 0.8, glossy: float = 0.04,
+                    cast=(0.34, 0.075, 0.122, 0.010, 0.025, 0.012)):
     """The cyclorama's material (see the module doc). `shadow` is the darkest the contact shadow gets (0.30: the
-    ground loses 30 % under the device's edge)."""
+    ground loses 30 % under the device's edge). `cast` = (strength, blur, half width, half depth, x offset, y offset): the
+    soft shadow the tablet casts on the floor, a blurred footprint (a rounded box on the floor, offset away from the key
+    light), multiplied with the contact shadow; falls to exactly zero at `blur` from the footprint."""
     import bpy
 
     mat = bpy.data.materials.new("studio_ground")
@@ -91,10 +94,45 @@ def ground_material(*, shadow: float = 0.30, reach: float = 0.14, ambient: float
     lvl.inputs[1].default_value = -shadow
     lvl.inputs[2].default_value = 1.0
     links.new(sm.outputs["Result"], lvl.inputs[0])
+    # the cast shadow: distance (in the floor plane) from the footprint rectangle, smoothstepped over `blur`
+    strength, blur, hw, hd, ox, oy = cast
+    pos = nodes.new("ShaderNodeNewGeometry")
+    sep = nodes.new("ShaderNodeSeparateXYZ")
+    links.new(pos.outputs["Position"], sep.inputs["Vector"])
+
+    def mexp(op, a, b=None, clamp=False):
+        n = nodes.new("ShaderNodeMath")
+        n.operation = op
+        n.use_clamp = clamp
+        for i, v in enumerate((a, b)):
+            if v is None:
+                continue
+            if isinstance(v, (int, float)):
+                n.inputs[i].default_value = v
+            else:
+                links.new(v, n.inputs[i])
+        return n.outputs["Value"]
+
+    dx = mexp("MAXIMUM", mexp("SUBTRACT", mexp("ABSOLUTE", mexp("SUBTRACT", sep.outputs["X"], ox)), hw), 0.0)
+    dy = mexp("MAXIMUM", mexp("SUBTRACT", mexp("ABSOLUTE", mexp("SUBTRACT", sep.outputs["Y"], oy)), hd), 0.0)
+    dist = mexp("SQRT", mexp("ADD", mexp("MULTIPLY", dx, dx), mexp("MULTIPLY", dy, dy)))
+    msk = nodes.new("ShaderNodeMapRange")
+    msk.interpolation_type = "SMOOTHSTEP"
+    msk.inputs["From Min"].default_value = blur
+    msk.inputs["From Max"].default_value = 0.0
+    links.new(dist, msk.inputs["Value"])
+    # only on the floor (the wall behind curves up out of it)
+    fl = nodes.new("ShaderNodeMapRange")
+    fl.interpolation_type = "SMOOTHSTEP"
+    fl.inputs["From Min"].default_value = 0.06
+    fl.inputs["From Max"].default_value = 0.0
+    links.new(sep.outputs["Z"], fl.inputs["Value"])
+    cast_lvl = mexp("SUBTRACT", 1.0, mexp("MULTIPLY", mexp("MULTIPLY", msk.outputs["Result"], fl.outputs["Result"]), strength))
+    both = mexp("MULTIPLY", lvl.outputs["Value"], cast_lvl)
     col = nodes.new("ShaderNodeVectorMath")
     col.operation = "SCALE"
     col.inputs[0].default_value = srgb_to_linear(GROUND)
-    links.new(lvl.outputs["Value"], col.inputs["Scale"])
+    links.new(both, col.inputs["Scale"])
     em = nodes.new("ShaderNodeEmission")
     links.new(col.outputs["Vector"], em.inputs["Color"])
     em.inputs["Strength"].default_value = 1.0
