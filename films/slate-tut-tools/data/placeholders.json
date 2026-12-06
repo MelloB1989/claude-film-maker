@@ -1,12 +1,119 @@
 {
   "orientation": "landscape 2560x1600 (the tablet held landscape, as in the exam)",
   "shots": {
-    "t-rail-limited": { "title": "Tool bar of a restricted exam", "state": "An exam whose rules.tools has calculator off, text off and instruments [ruler] only: the rail shows Undo, Redo, Pen, Highlighter, Eraser, ink, Shapes, Select and one Ruler button, no Text and no Calculator.", "boxes": { "rail": [2400, 280, 160, 1100] } },
-    "t-shape-drag": { "title": "A shape being drawn, with its size badge", "state": "Shapes flyout > Rectangle, then drag on the page with the pen and hold: the live 'w x h' size badge beside the pen. (Second shot-worthy state: Line with its 'x.x cm' badge.)", "boxes": { "shape": [600, 600, 700, 420], "badge": [1330, 960, 260, 80] } },
-    "t-table-picker": { "title": "Table picker", "state": "Shapes > Table, drag a box: the picker panel with '3 rows', '3 columns' steppers, the X ('No table') and the tick ('Draw the table').", "boxes": { "rows": [900, 560, 420, 110], "cols": [900, 700, 420, 110], "tick": [1280, 860, 110, 110], "cross": [900, 860, 110, 110] } },
-    "t-instruments": { "title": "Instruments flyout", "state": "An exam with 3 or more instruments (the demo exam has 4): tap 'Instruments' on the rail: the flyout with Ruler, Protractor, Set square, Compass and their names.", "boxes": { "flyout": [1500, 1100, 900, 220] } },
-    "t-ruler-line": { "title": "A line ruled along the ruler", "state": "Ruler out on the page, a pen line drawn along its top edge, the live 'x.x cm' length badge beside the pen.", "boxes": { "line": [320, 780, 1700, 40], "badge": [1900, 700, 260, 80] } },
-    "t-protractor": { "title": "Protractor with its angle badge", "state": "Protractor out (half face), write a line near it: the angle badge (angle sign and degrees) shows.", "boxes": { "protractor": [700, 600, 1100, 600], "badge": [1500, 560, 240, 80] } },
-    "t-calc-mode": { "title": "Calculator MODE list", "state": "Scientific calculator open, tap MODE: the list headed 'Choose what to work out': Calculate, Matrix, Equation, Statistics, Complex, Base-N, Constants.", "boxes": { "list": [1650, 330, 740, 1100] } }
+    "t-rail-limited": {
+      "title": "Tool bar of a restricted exam",
+      "state": "An exam whose rules.tools has calculator off, text off and instruments [ruler] only: the rail shows Undo, Redo, Pen, Highlighter, Eraser, ink, Shapes, Select and one Ruler button, no Text and no Calculator.",
+      "boxes": {
+        "rail": [
+          2400,
+          280,
+          160,
+          1100
+        ]
+      }
+    },
+    "t-shape-drag": {
+      "title": "A shape being drawn, with its size badge",
+      "state": "Shapes flyout > Rectangle, then drag on the page with the pen and hold: the live 'w x h' size badge beside the pen. (Second shot-worthy state: Line with its 'x.x cm' badge.)",
+      "boxes": {
+        "shape": [
+          1500,
+          520,
+          500,
+          300
+        ],
+        "badge": [
+          1755,
+          708,
+          246,
+          48
+        ]
+      }
+    },
+    "t-table-picker": {
+      "title": "Table picker",
+      "state": "Shapes > Table, drag a box: the picker panel with '3 rows', '3 columns' steppers, the X ('No table') and the tick ('Draw the table').",
+      "boxes": {
+        "rows": [
+          1410,
+          1347,
+          255,
+          48
+        ],
+        "cols": [
+          1700,
+          1347,
+          260,
+          48
+        ],
+        "tick": [
+          2040,
+          1315,
+          90,
+          70
+        ],
+        "cross": [
+          1975,
+          1320,
+          60,
+          60
+        ]
+      }
+    },
+    "t-instruments": {
+      "title": "Instruments flyout",
+      "state": "An exam with 3 or more instruments (the demo exam has 4): tap 'Instruments' on the rail: the flyout with Ruler, Protractor, Set square, Compass and their names.",
+      "boxes": {
+        "flyout": [
+          1695,
+          1311,
+          727,
+          270
+        ]
+      }
+    },
+    "t-ruler-line": {
+      "title": "A line ruled along the ruler",
+      "state": "Ruler out on the page, a pen line drawn along its top edge, the live 'x.x cm' length badge beside the pen.",
+      "boxes": {
+        "line": [
+          1255,
+          845,
+          840,
+          100
+        ],
+        "badge": [
+          1836,
+          735,
+          160,
+          55
+        ]
+      }
+    },
+    "t-protractor": {
+      "title": "Protractor with its angle badge",
+      "state": "Protractor out (half face), write a line near it: the angle badge (angle sign and degrees) shows.",
+      "boxes": {
+        "protractor": [
+          1377,
+          711,
+          744,
+          372
+        ]
+      }
+    },
+    "t-calc-mode": {
+      "title": "Calculator MODE list",
+      "state": "Scientific calculator open, tap MODE: the list headed 'Choose what to work out': Calculate, Matrix, Equation, Statistics, Complex, Base-N, Constants.",
+      "boxes": {
+        "list": [
+          1617,
+          378,
+          765,
+          906
+        ]
+      }
+    }
   }
 }

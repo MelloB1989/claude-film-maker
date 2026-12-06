@@ -20,7 +20,7 @@ export const SCENES: SceneDir[] = [
     id: 'shapes', shots: [[0, '10-shapes-flyout'], ['@Drag', 't-shape-drag'], ['@Pin', '10-shapes-flyout']], view: { at: [1700, 900], zoom: 1.3 },
     pen: [['@Shapes-0.5', TB, RAIL.shapes, false], ['@Shapes', TB, RAIL.shapes, true], ['@Pin+0.4', 1238, 1072, true]],
     rings: [
-      { at: [1790, 1072], w: 1290, h: 190, from: '@Shapes', to: '@Drag' }, { at: mid(B['t-shape-drag'].boxes.badge), w: 260, h: 80, from: '@badge', to: '@Pin' },
+      { at: [1790, 1072], w: 1290, h: 190, from: '@Shapes', to: '@Drag' }, { at: mid(B['t-shape-drag'].boxes.badge), w: 270, h: 70, from: '@badge', to: '@Pin' },
       { at: [1238, 1072], w: 190, h: 190, from: '@Pin' },
     ],
     labels: [{ at: [1790, 960], text: 'Shapes', from: '@Shapes', to: '@Drag' }, { at: mid(B['t-shape-drag'].boxes.badge), text: 'Size', from: '@badge', to: '@Pin', below: true }, { at: [1238, 960], text: 'Pin shape', from: '@Pin' }],
@@ -45,13 +45,13 @@ export const SCENES: SceneDir[] = [
   {
     id: 'ruler', shots: [[0, '15-ruler-on-page'], ['@Start', 't-ruler-line']], view: { at: [1300, 900], zoom: 1.35 },
     pen: [['@ruler-0.5', TB, RAIL.ruler, false], ['@ruler', TB, RAIL.ruler, true]],
-    rings: [{ at: [1208, 896], w: 1880, h: 240, from: '@drag', to: '@Start' }, { at: mid(B['t-ruler-line'].boxes.badge), w: 260, h: 80, from: '@rules' }],
-    labels: [{ at: [1208, 760], text: 'One finger: move  ·  Two: turn', from: '@drag', to: '@Start' }, { at: mid(B['t-ruler-line'].boxes.badge), text: 'Length', from: '@rules', below: true }],
+    rings: [{ at: [1208, 896], w: 1880, h: 240, from: '@drag', to: '@Start' }, { at: mid(B['t-ruler-line'].boxes.line), w: 880, h: 130, from: '@Start', to: '@rules' }, { at: mid(B['t-ruler-line'].boxes.badge), w: 190, h: 70, from: '@rules' }],
+    labels: [{ at: [1208, 740], text: 'One finger: move  ·  Two: turn', from: '@drag', to: '@Start' }, { at: mid(B['t-ruler-line'].boxes.badge), text: 'Length', from: '@rules', below: true }],
   },
   {
     id: 'inst', shots: [[0, 't-instruments'], ['@protractor+0.2', 't-protractor']], view: { at: [1500, 900], zoom: 1.3 },
-    rings: [{ at: mid(B['t-instruments'].boxes.flyout), w: 900, h: 220, from: '@protractor-0.5', to: '@protractor+1.5' }, { at: mid(B['t-protractor'].boxes.badge), w: 240, h: 80, from: '@shows' }],
-    labels: [{ at: mid(B['t-instruments'].boxes.flyout), text: 'Only if your exam adds them', from: '@protractor-0.5', to: '@protractor+1.5' }, { at: mid(B['t-protractor'].boxes.badge), text: 'Angle', from: '@shows', below: true }],
+    rings: [{ at: mid(B['t-instruments'].boxes.flyout), w: 740, h: 280, from: '@protractor-0.5', to: '@protractor+1.5' }, { at: mid(B['t-protractor'].boxes.protractor), w: 780, h: 410, from: '@shows' }],
+    labels: [{ at: mid(B['t-instruments'].boxes.flyout), text: 'Only if your exam adds them', from: '@protractor-0.5', to: '@protractor+1.5' }, { at: mid(B['t-protractor'].boxes.protractor), text: 'Protractor', from: '@shows', below: true }],
   },
   {
     id: 'calc', shots: [[0, '16-calculator']], view: { at: [1900, 900], zoom: 1.35 },
@@ -61,8 +61,8 @@ export const SCENES: SceneDir[] = [
   },
   {
     id: 'calc2', shots: [[0, '16-calculator'], ['@MODE', 't-calc-mode']], view: { at: [2000, 900], zoom: 1.45 },
-    rings: [{ at: [1808, 262], w: 340, h: 80, from: '@SHIFT', to: '@MODE' }, { at: [1650, 400], w: 220, h: 80, from: '@SHIFT', to: '@MODE' }, { at: mid(B['t-calc-mode'].boxes.list), w: 740, h: 1100, from: '@MODE' }],
-    labels: [{ at: [1808, 262], text: 'MODE', from: '@SHIFT', to: '@MODE', below: true }, { at: mid(B['t-calc-mode'].boxes.list), text: 'Matrices · Equations · Statistics…', from: '@MODE' }],
+    rings: [{ at: [1828, 262], w: 380, h: 90, from: '@SHIFT', to: '@MODE' }, { at: [1650, 400], w: 220, h: 80, from: '@SHIFT', to: '@MODE' }, { at: mid(B['t-calc-mode'].boxes.list), w: 790, h: 930, from: '@MODE' }],
+    labels: [{ at: [1848, 262], text: 'MODE', from: '@SHIFT', to: '@MODE', below: true }, { at: mid(B['t-calc-mode'].boxes.list), text: 'Matrices · Equations · Statistics…', from: '@MODE' }],
   },
 ];
 

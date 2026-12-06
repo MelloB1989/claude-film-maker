@@ -1,9 +1,9 @@
 {
  "t-rail-limited": false,
- "t-shape-drag": false,
- "t-table-picker": false,
- "t-instruments": false,
- "t-ruler-line": false,
- "t-protractor": false,
- "t-calc-mode": false
+ "t-shape-drag": true,
+ "t-table-picker": true,
+ "t-instruments": true,
+ "t-ruler-line": true,
+ "t-protractor": true,
+ "t-calc-mode": true
 }
