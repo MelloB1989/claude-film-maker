@@ -35,6 +35,21 @@ Changes from the old film:
 - L07 is re-voiced as "Some exams add a protractor, set square or compass. Pick one from Instruments, and it lies on your page." The protractor shot shows no angle badge, so the old line ("shows the angle as you write near it") was not on screen.
 - Select uses q-copied, the current app. That screen's Copy, Cut and Paste are greyed out because the selected item is a picture. The VO only says the bar is there, so the stylus hovers above the bar and taps none of it.
 
+### Guide 6 v2: the gestures animated (operator feedback: "should have been more visual")
+
+Five shots now show the gesture on the screen under the stylus, made from the real screenshots (`screen.py`):
+
+| Shot | Gesture |
+|---|---|
+| s04-drag | Rectangle drawn out from corner to corner under the nib; the size badge when the drag ends |
+| s06-select | a tap selects the picture (dashed box, corner square, bin); a drag moves it; its corner square grows it |
+| s06b-copy (new, on L04) | 12-select-tool: Copy enables Paste; Paste puts the copy beside the original and selects it (slate-native pasteShift: its width + 3 % of the page, to the right); Delete removes it; Undo brings it back, selected (as the app's undo-selection tests say) |
+| s07-text | a tap opens the box and its bar; "Given:" types in; Done closes the box and leaves the text |
+| s08-ruler | the ruler is dragged in and turned (no stylus: the voice says fingers); then the nib rules along its top edge and the 12.1 cm badge shows. The ruled line itself lies under the ruler's edge in the real app, so it is not seen |
+
+The old s08/s09 jump cut on "rules" is now one shot. The VO and the subtitles are unchanged. The mix is redone, for
+the new taps' foley.
+
 ## Guide 8: When something goes wrong (70.8 s, 14 shots)
 
 The stylus acts only in the pen report. Each of these taps cuts to the screen it opens:

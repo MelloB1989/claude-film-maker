@@ -56,3 +56,21 @@ A film then needs no opener or end-card render at all:
 Rules for a film to fit the shared plates: an opener of at most 6.4 s and an end card of at most 6.0 s, with the
 default `open`/`end` opts (no tablet_at, cam, pen... overrides), and teaching shots with the stock teaching camera.
 The macro is still path-traced (its camera moves with the nib), at 64 spp.
+
+## Screen animation (a teaching shot's `anim` option)
+
+A gesture can play out on the screen under the stylus: a shape drawn out, a selection dragged or resized, a copy pasted
+or deleted, text typed, the ruler dragged and turned. `screen.py` makes the shot's screen an image sequence from the
+real screenshots only. Nothing is drawn by hand:
+- an object is cut from the "after" screenshot by its difference against the same screen with the object cleaned away;
+- the page is cleaned by repeating a clean column of the ruled page across the object;
+- the object is then shown, moved, scaled, turned, drawn out (nine-slice, so its stroke keeps its width) or revealed.
+
+A layer that follows a drag is driven by the plan's own stylus track, so the nib and the object never drift apart.
+`plan.py` counts the frames where the screen changes by itself into the shot's render span, and `fast.sh` runs
+`screen.py` before the stylus renders. With the fast method the animation costs no GPU, beyond the stylus box that
+the shot renders anyway.
+
+The spec is documented at the top of `screen.py`; `films/slate-tut-tools.py` (DRAW, SELECT, COPY, TEXT, RULER) has
+five worked examples. Check a spec in 2D before rendering: `python3 screen.py plan.json src out <shot>`, and look at
+the frames.
