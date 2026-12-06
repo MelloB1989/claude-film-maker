@@ -64,7 +64,7 @@ const keys = (at: (t: T) => number, ks: [T, V3, V3, number?][]) => ks.map(([t, p
 // The app's screens, each with the height (shot px) of its header band, which studio.ts paints out: it carries the
 // institution's crest and name, and the signed-in student's name, none of which belongs in a public film.
 const FACE = { src: 'assets/shots/03-face-check.png', band: 170 };
-const WRITING = { src: 'assets/shots/w2-01-writing.png', band: 0, paint: [[205, 46, 275, 44]] }; // the 6 Dec bench shot: new bars, a fixture student, no crest
+const WRITING = { src: 'assets/shots/w2-01-writing.png', band: 0 }; // the 6 Dec bench shot: new bars, a fixture student, no crest, no build string
 const hero = (o: Record<string, unknown>): Layer => ({ scene: Hero3D, params: { background: 'none', spot: 0, emphasisColor: 'accent2', rimColor: 'accent', sweep: true, pulse: 0, az: -6, el: 3, cameraAmount: 0.5, glow: 3, ...o } });
 
 const SHOTS: ShotDir[] = [
