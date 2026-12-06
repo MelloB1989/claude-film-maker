@@ -13,7 +13,7 @@ const S = spots(PH);
 const view = (x: number, y: number, zoom: number) => ({ at: [x, y] as [number, number], zoom });
 const RULED = 'g4-09-tool-rail-ruled', PICK = 'g4-01-paper-picker-graph', RAIL = 'g4-02-graph-rail', PANEL = 'g4-03-graph-panel';
 
-const SCENES: SceneDir[] = [
+export const SCENES: SceneDir[] = [
   { id: 'intro', sting: true },
   {
     id: 'switch', shots: [[0, RULED], ['@Tap+0.2', PICK]], view: view(1280, 680, 1.4),
@@ -68,4 +68,5 @@ const SCENES: SceneDir[] = [
   { id: 'end', end: { recap: ['Pick graph paper first', 'Then Graph, and a tool', 'You write the numbers'], at: ['@Remember', '@Then', '@You'] } },
 ];
 
-export default defineFilm(buildFilm({ config, vo, n: 4, title: 'Graph paper', scenes: SCENES }));
+export const N = 4, TITLE = 'Graph paper';
+export default defineFilm(buildFilm({ config, vo, n: N, title: TITLE, scenes: SCENES }));
