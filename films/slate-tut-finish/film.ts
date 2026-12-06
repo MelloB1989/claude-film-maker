@@ -7,17 +7,27 @@ import config from './film.json';
 import real from './data/shots.json';
 import { build } from './lib/tour';
 import { cuesFor } from './lib/cues';
+import { compositeShots } from './lib/composite';
 import { phrasesOf } from './lib/phrases';
 import { SCENES, RECAP } from './tour';
 
 const N = 7, TITLE = 'Finishing your exam';
-// VITE_LAYER=screen renders the screen layer alone (2560 x 1600, no frame, background, captions or labels): a Blender
-// tablet's screen. Without it, the plain product look in the same palette.
-const SCREEN = import.meta.env.VITE_LAYER === 'screen';
-const { shots, endStart } = build({
+// The film in three forms, by VITE_LAYER: 'screen' = the screen layer alone (2560 x 1600: the UI, the highlight boxes and the
+// taps, no frame, background, captions or labels; the texture of the Blender tablet); 'flat' = the plain flat look in the
+// same palette (no Blender); unset = the composite: the Blender plates with the captions, labels and titles over them.
+const LAYER = import.meta.env.VITE_LAYER as string | undefined;
+const SCREEN = LAYER === 'screen', COMPOSITE = !LAYER;
+const { shots: layerShots, endStart } = build({
   vo, n: N, title: TITLE, scenes: SCENES, recap: RECAP, layer: SCREEN ? 'screen' : undefined,
   shotFile: (k) => (/^\d/.test(k) || (real as Record<string, boolean>)[k] ? k : `PH-${k}`),
 });
+
+const shots = COMPOSITE ? compositeShots({ n: N, title: TITLE, recap: RECAP }) : layerShots;
+// the sound cues come from the layer's taps (the plates carry no taps): on the screen shot, all of them, and the end chime
+const lc = cuesFor(layerShots);
+const sfxCues = COMPOSITE
+  ? { screen: () => layerShots.flatMap((s) => lc[s.id]?.({} as never) ?? []).filter((c) => c.sound === 'tap'), end: lc.end! }
+  : lc;
 
 const hanken = (w: number, role: string) => ({ family: `Hanken-${role}-${w}`, url: `fonts/HankenGrotesk-${w}.ttf`, role, weight: w });
 
@@ -27,8 +37,8 @@ export default defineFilm({
   wordGuard: false,
   fonts: { faces: [400, 500, 600, 700].map((w) => hanken(w, 'ui')).concat([600, 700, 800].map((w) => hanken(w, 'display'))), replace: ['ui', 'display'] },
   scenes: shots,
-  sfx: { cues: cuesFor(shots), transitions: {} },
-  overlays: SCREEN ? [] : [
+  sfx: { cues: sfxCues, transitions: {} },
+  overlays: [
     { id: 'captions', scene: () => import('./scenes/captions'), params: { phrases: phrasesOf(vo.lines) } },
   ],
 });
