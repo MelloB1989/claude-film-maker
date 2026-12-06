@@ -189,6 +189,9 @@ def main():
             if box:
                 x0, y0, x1, y1 = box
                 P = read(Path(a.stylus) / "P" / f"{f:04d}.exr")[..., :3]
+                # the border render can come out a pixel short of its box (rounding): paste what was rendered
+                x1, y1 = min(x1, x0 + P.shape[1]), min(y1, y0 + P.shape[0])
+                P = P[:y1 - y0, :x1 - x0]
                 H, W = rgb.shape[:2]
                 yy, xx = np.mgrid[y0:y1, x0:x1]
                 e = a.feather
