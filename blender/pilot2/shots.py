@@ -189,4 +189,5 @@ def main():
         print("built", s["id"], s["f0"], s["f1"])
 
 
-main()
+if __name__ == "__main__":
+    main()
