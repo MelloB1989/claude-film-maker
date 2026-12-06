@@ -65,3 +65,15 @@ The film's temp bed (film-temptrack cinematic, seed 1, 80 bpm), its sections [0,
 - Farm: none for the delivered film (the earlier Guide 2 farm jobs rendered nothing before the farm shut down).
   Engine box: ~15 min of L4 for the stylus renders (hard-link reuse: ~880 of 1963 in-picture frames rendered),
   ~45 min of CPU composites (6 single-threaded comp.py), opener and end card from the shared plates.
+
+## v2
+
+- s07: "loop all the little lines" written under the nib before "Slate smooths" (w2-06 with the line filled from the
+  page's own column, revealed by screenfx along the nib).
+- s08: the held line drawn freehand (w2-07's own freehand stroke set down 104 px, revealed as the nib draws), held still
+  1.6 s, then the straight line (w2-07).
+- s11-s13 as one session: p3-01 with p3-10's top bar and tool rail; the exam clock set from the screenshots' own digits
+  (films/slate-tut-writing-screens.py) runs 1:29:05 -> 1:29:00 (p3-10's reading) -> 1:28:56 (p3-13's) across the cuts.
+- Not done: moving the page with the pen's side button (no real screen of a moved page; the area it uncovers would be
+  invented).
+- Only s07, s08, s11-s13 were re-rendered; the rest are v1's. Master 98.6 s, -15.6 LUFS, 14/14 shots qc OK.
