@@ -1,0 +1,526 @@
+{
+ "film": "slate-tut-writing",
+ "highlights_and_labels": [
+  {
+   "kind": "highlight",
+   "from": 10.46,
+   "to": 12.13,
+   "box": [
+    2426,
+    525,
+    124,
+    124
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Pen",
+   "from": 10.46,
+   "to": 12.13
+  },
+  {
+   "kind": "highlight",
+   "from": 13.085,
+   "to": 17.555,
+   "box": [
+    1080,
+    1005,
+    540,
+    390
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Palm resting: ignored",
+   "from": 15.085,
+   "to": 17.555
+  },
+  {
+   "kind": "highlight",
+   "from": 19.855,
+   "to": 20.755,
+   "box": [
+    2426,
+    287,
+    124,
+    124
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 20.755,
+   "to": 21.845,
+   "box": [
+    2426,
+    391,
+    124,
+    124
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 21.845,
+   "to": 22.56,
+   "box": [
+    2426,
+    525,
+    124,
+    124
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 22.56,
+   "to": 23.645,
+   "box": [
+    2426,
+    629,
+    124,
+    124
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 23.645,
+   "to": 24.7,
+   "box": [
+    2426,
+    733,
+    124,
+    124
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 24.7,
+   "to": 25.41,
+   "box": [
+    2426,
+    837,
+    124,
+    124
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 25.41,
+   "to": 26.27,
+   "box": [
+    2426,
+    940,
+    124,
+    124
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 26.27,
+   "to": 27.235,
+   "box": [
+    2426,
+    1044,
+    124,
+    124
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 27.235,
+   "to": 28,
+   "box": [
+    2426,
+    1148,
+    124,
+    124
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 28,
+   "to": 28.795,
+   "box": [
+    2426,
+    1278,
+    124,
+    124
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 28.795,
+   "to": 31.61,
+   "box": [
+    2426,
+    1382,
+    124,
+    124
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 32.99,
+   "to": 35.78,
+   "box": [
+    1648,
+    921,
+    424,
+    124
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Blue · Black · Red · Green",
+   "from": 32.99,
+   "to": 35.78
+  },
+  {
+   "kind": "highlight",
+   "from": 35.78,
+   "to": 37.64,
+   "box": [
+    2128,
+    926,
+    264,
+    114
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Fine · Medium · Bold",
+   "from": 35.78,
+   "to": 37.64
+  },
+  {
+   "kind": "highlight",
+   "from": 38.985,
+   "to": 40.785,
+   "box": [
+    1698,
+    921,
+    424,
+    124
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Yellow · Green · Pink · Blue",
+   "from": 38.985,
+   "to": 40.785
+  },
+  {
+   "kind": "highlight",
+   "from": 44.045,
+   "to": 49.04,
+   "box": [
+    1698,
+    917,
+    324,
+    124
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Small · Medium · Large",
+   "from": 44.045,
+   "to": 49.04
+  },
+  {
+   "kind": "highlight",
+   "from": 49.34,
+   "to": 49.935,
+   "box": [
+    2426,
+    287,
+    124,
+    124
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Undo · Redo",
+   "from": 49.34,
+   "to": 49.935
+  },
+  {
+   "kind": "highlight",
+   "from": 49.935,
+   "to": 51.985,
+   "box": [
+    2426,
+    391,
+    124,
+    124
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 52.825,
+   "to": 52.825,
+   "box": [
+    2215,
+    84,
+    124,
+    124
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 52.825,
+   "to": 56.105,
+   "box": [
+    2434,
+    84,
+    124,
+    124
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 56.105,
+   "to": 58.315,
+   "box": [
+    2311,
+    84,
+    154,
+    124
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Tap % to fit",
+   "from": 56.105,
+   "to": 58.315
+  },
+  {
+   "kind": "highlight",
+   "from": 62.97,
+   "to": 65.905,
+   "box": [
+    276,
+    1017,
+    944,
+    174
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Always on · no setting",
+   "from": 64.87,
+   "to": 65.905
+  },
+  {
+   "kind": "highlight",
+   "from": 66.205,
+   "to": 69.025,
+   "box": [
+    1658,
+    1077,
+    684,
+    134
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Pen button: Move page",
+   "from": 68.1,
+   "to": 69.025
+  },
+  {
+   "kind": "highlight",
+   "from": 69.325,
+   "to": 72.705,
+   "box": [
+    272,
+    1323,
+    1004,
+    194
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Hold still: it straightens",
+   "from": 69.325,
+   "to": 72.705
+  },
+  {
+   "kind": "highlight",
+   "from": 73.005,
+   "to": 74.89,
+   "box": [
+    1958,
+    753,
+    564,
+    114
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Left-handed",
+   "from": 73.005,
+   "to": 74.89
+  },
+  {
+   "kind": "highlight",
+   "from": 74.89,
+   "to": 76.28,
+   "box": [
+    -13,
+    240,
+    170,
+    1320
+   ]
+  }
+ ],
+ "captions": [
+  {
+   "start": 3.0050000000000003,
+   "end": 4.8149999999999995,
+   "text": "Here is everything about writing."
+  },
+  {
+   "start": 5.065,
+   "end": 9.620000000000001,
+   "text": "Only the pen writes. A finger or palm never marks the page."
+  },
+  {
+   "start": 10.049999999999999,
+   "end": 12.14,
+   "text": "Press harder for a thicker line."
+  },
+  {
+   "start": 12.379999999999999,
+   "end": 14.265,
+   "text": "Your palm can rest on the screen."
+  },
+  {
+   "start": 14.565,
+   "end": 17.545,
+   "text": "Slate ignores anything as wide as a palm."
+  },
+  {
+   "start": 17.805,
+   "end": 19.54,
+   "text": "The tool rail is on the right:"
+  },
+  {
+   "start": 19.805,
+   "end": 23.48,
+   "text": "undo, redo, pen, highlighter,"
+  },
+  {
+   "start": 23.595,
+   "end": 27.080000000000002,
+   "text": "eraser, ink, shapes, select,"
+  },
+  {
+   "start": 27.185,
+   "end": 29.76,
+   "text": "text, instruments and calculator,"
+  },
+  {
+   "start": 29.855,
+   "end": 31.6,
+   "text": "if your exam allows them."
+  },
+  {
+   "start": 31.86,
+   "end": 33.529999999999994,
+   "text": "The ink button gives blue,"
+  },
+  {
+   "start": 33.565000000000005,
+   "end": 36.325,
+   "text": "black, red or green, then fine,"
+  },
+  {
+   "start": 36.345000000000006,
+   "end": 37.669999999999995,
+   "text": "medium or bold."
+  },
+  {
+   "start": 37.89,
+   "end": 39.36,
+   "text": "The highlighter has yellow,"
+  },
+  {
+   "start": 39.38,
+   "end": 40.785,
+   "text": "green, pink and blue."
+  },
+  {
+   "start": 41.035000000000004,
+   "end": 43.745,
+   "text": "The eraser rubs out only what you touch,"
+  },
+  {
+   "start": 43.800000000000004,
+   "end": 49.084999999999994,
+   "text": "in three sizes. A quick tap on a small mark removes it whole."
+  },
+  {
+   "start": 49.290000000000006,
+   "end": 52.015,
+   "text": "Undo and redo work on the page in front of you."
+  },
+  {
+   "start": 52.235,
+   "end": 55.265,
+   "text": "Zoom with minus and plus above the page."
+  },
+  {
+   "start": 55.705000000000005,
+   "end": 57.805,
+   "text": "Tap the percentage to fit the page."
+  },
+  {
+   "start": 58.265,
+   "end": 60.125,
+   "text": "Pinching does not zoom."
+  },
+  {
+   "start": 60.34,
+   "end": 62.43,
+   "text": "Slate smooths your handwriting,"
+  },
+  {
+   "start": 62.605000000000004,
+   "end": 65.89,
+   "text": "so loops look round. It is always on."
+  },
+  {
+   "start": 66.155,
+   "end": 69.02,
+   "text": "Hold the pen's side button and drag to move the page."
+  },
+  {
+   "start": 69.275,
+   "end": 71.43,
+   "text": "Hold the pen still at a line's end,"
+  },
+  {
+   "start": 71.45,
+   "end": 72.725,
+   "text": "and it straightens."
+  },
+  {
+   "start": 72.955,
+   "end": 74.82000000000001,
+   "text": "Left-handed, in the menu,"
+  },
+  {
+   "start": 74.84,
+   "end": 76.28999999999999,
+   "text": "moves the tools left."
+  },
+  {
+   "start": 76.53,
+   "end": 79.065,
+   "text": "Remember: only the pen writes."
+  },
+  {
+   "start": 79.13000000000001,
+   "end": 83.145,
+   "text": "Your palm can rest. Zoom with minus and plus."
+  }
+ ]
+}
