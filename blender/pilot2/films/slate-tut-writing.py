@@ -23,14 +23,14 @@ SHOTS = [
     ("s05-erase", "teach", "w2-04-eraser-flyout.png", 46.6, 58.9),
     ("s06-zoom", "teach", "w2-05-zoomed.png", 58.9, 61.6),
     ("s07-smooth", "teach", "w2-06-smooth-closeup.png", 61.6, 70.9),
-    ("s08-straight", "teach", "w2-07-straighten.png", 70.9, 76.55),
+    ("s08-straight", "teach", "w2-07-straighten.png", 70.9, 76.55, {"anim": "held"}),
     ("s09-menu", "teach", "w2-08-menu-left-handed.png", 76.55, 77.6),
     ("s10-left", "teach", "w2-09-left-handed-on.png", 77.6, 79.4),
     # page vs question arrows (p3-*: another bench session, a different exam): the page arrow turns Q2 to page 2 of 2,
     # the question arrow goes to question 3, page 1 of 1
-    ("s11-pages", "teach", "p3-01-pagebar.png", 79.4, 84.7),
-    ("s12-page2", "teach", "p3-10-q2-page2.png", 84.7, 89.1),
-    ("s13-question", "teach", "p3-13-next-question.png", 89.1, 92.6),
+    ("s11-pages", "teach", "p3-10-q2-page2.png", 79.4, 84.7, {"anim": "nav1"}),
+    ("s12-page2", "teach", "p3-10-q2-page2.png", 84.7, 89.1, {"anim": "nav2"}),
+    ("s13-question", "teach", "p3-13-next-question.png", 89.1, 92.6, {"anim": "nav3"}),
     ("s14-end", "end", "p3-13-next-question.png", 92.6, 98.6),
 ]
 SAMPLES = {"open": 128, "teach": 32, "macro": 128, "end": 128}
@@ -50,13 +50,15 @@ STROKES = [
     (9.05, 9.9, 296, 748, 590, 45, "s02-page"),     # line 2
     (10.6, 12.5, 298, 1330, 699, 45, "s02-page"),    # line 3
     (45.25, 45.75, 1447, 318, 482, 30, "s04-hl"),    # the highlighter back across line 1 (right to left)
-    (47.3, 48.2, 540, 1005, 697, 35, "s05-erase"),   # the eraser through "1200 x 3.75": the 1 and the 75 go  # the eraser through "1200 x 3.75": the 1 and the 75 go
+    (47.3, 48.2, 540, 1005, 697, 35, "s05-erase"),   # the eraser through "1200 x 3.75": the 1 and the 75 go
+    (63.4, 65.6, 297, 1205, 1106, 70, "s07-smooth"),  # v2: "loop all the little lines" written, before "Slate smooths"
 ]
 SCREENFX = {"s02-page": "w2-01-writing-blank.png", "s04-hl": "w2-02-ink-flyout.png",
-            "s05-erase": "w2-03-highlighter-flyout.png"}  # shot -> its "before" screen (same bench session)
+            "s05-erase": "w2-03-highlighter-flyout.png", "s07-smooth": "w2-06-noloops.png"}  # shot -> its "before" screen (same bench session)
 
 BAR, BELOW = 146, 215  # the page bar's row (p3-*), and just under it, where the nib leaves the counter and tag readable
 PCOUNT, NEXTPAGE, QPAIR, NEXTQ, QTAG = 515, 657, 900, 953, 1210  # "Page n of m", Next page, the question pair, Next question, the tag
+HELD_X, HELD_Y, WOBBLY_Y = (297, 1250), 1477, 1373  # the held line on w2-07, and the freehand one above it
 RAIL = 2488  # the tool rail's x (right-handed), and its buttons' y
 UNDO, REDO, PEN, HL, ERASER, INK, SHAPES, SELECT, TEXT, INSTR, CALC = 349, 456, 584, 691, 792, 896, 1003, 1104, 1208, 1339, 1443
 
@@ -129,13 +131,18 @@ def track():
     # 6: zoomed to 150 %: tap the percentage ("tap the percentage to fit the page"): the page fits again
     tap(61.4, 2387, 144, 0.3, travel=0.6)
     away(62.0, 62.9)
-    # 7: the smoothed line: under its loops
-    rest(66.2, 68.9, 420, 1160)
+    # 7: the line written with its loops, then the nib under them ("loops look round")
+    stroke(*st[63.4][:5], travel=0.3)
+    rest(66.2, 68.9, 420, 1160, travel=0.5)
     away(69.1, 70.0)
-    # 8: the straightened line: the nib held still at its end
-    rest(72.4, 74.1, 1250, 1475, h=0.0)
-    hold(74.3)
-    k.append((74.6, 1250, 1475, HOVER))
+    # 8: a line drawn freehand (wobbly as the hand is), the nib held still at its end for 1.6 s: it straightens
+    hold(71.0)
+    k.extend([(71.25, HELD_X[0], HELD_Y, HOVER), (71.4, HELD_X[0], HELD_Y, 0.0)])
+    n = 6
+    k.extend((71.4 + 1.1 * i / n, HELD_X[0] + (HELD_X[1] - HELD_X[0]) * i / n, HELD_Y + (5 if i % 2 else -5) * (i < n), 0.0)
+             for i in range(1, n + 1))
+    hold(74.1)
+    k.append((74.4, HELD_X[1], HELD_Y, HOVER))
     # 9-10: the Menu ("in the menu"), Left-handed: the tools move left
     tap(76.3, 2480, 45, 0.3, travel=0.9)
     tap(77.35, 2432, 813, 0.25, travel=0.4)
@@ -152,3 +159,24 @@ def track():
     rest(89.75, 90.2, QTAG, BELOW, travel=0.3)
     away(90.25, 90.95)
     return k
+
+# v2: the page-arrow beat as one session. p3-01 (page 1 of 2) is another bench session than p3-10/p3-13: its top bar and
+# tool rail are taken from p3-10, and the exam clock is set from the screenshots' own digits (clock-digits.png,
+# films/slate-tut-writing-screens.py) and runs one second a second across the two cuts: 1:29:05 when the beat opens,
+# 1:29:00 at the page arrow (p3-10's own reading), 1:28:56 at the question arrow (p3-13's).
+NAV_SCREENS = {"p3-01-same": {"img": "p3-01-pagebar.png", "from": [[0, 0, 2560, 96, "p3-10-q2-page2.png"],
+                                                                     [2380, 200, 2560, 1600, "p3-10-q2-page2.png"]]}}
+NAV_CLOCK = {"atlas": "clock-digits.png", "cells": [[1292, 1317], [1324, 1348], [1348, 1372], [1379, 1402],
+                                                    [1402, 1426]],
+             "y": [26, 70], "start": [79.4 - 0.25, 1 * 3600 + 29 * 60 + 5]}
+# s08: while the pen draws, the line is the freehand one above it (w2-07's own wobbly stroke, set down 104 px), revealed
+# under the nib; held still 1.6 s at its end, it is the straight line (w2-07)
+HELD_ANIM = {"base": [[70.9, "w2-07-noline.png"], [74.0, "w2-07-straighten.png"]],
+             "layers": [{"src": "w2-07-straighten.png", "clean": "w2-07-nolines.png", "box": [290, 1352, 1270, 1398],
+                         "alpha": "diff", "on": 71.4, "off": 74.0, "keys": [[71.4, 0, HELD_Y - WOBBLY_Y, 0]],
+                         "type": [71.4, 72.5, [297 + round(953 * (i + 1) / 33) for i in range(33)]]}]}
+ANIM = {"held": HELD_ANIM, "nav1": {"screens": NAV_SCREENS, "base": [[79.4, "p3-01-same"]], "clock": NAV_CLOCK},
+        "nav2": {"screens": NAV_SCREENS, "base": [[84.7, "p3-10-q2-page2.png"]], "clock": NAV_CLOCK},
+        "nav3": {"screens": NAV_SCREENS, "base": [[89.1, "p3-13-next-question.png"]], "clock": NAV_CLOCK}}
+SHOTS = [x[:5] + ({**x[5], "anim": ANIM[x[5]["anim"]]},) if len(x) > 5 and isinstance(x[5].get("anim"), str) else x
+         for x in SHOTS]
