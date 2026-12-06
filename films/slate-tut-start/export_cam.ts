@@ -6,11 +6,13 @@
 // frames (the screen layer is blank there).
 import { writeFileSync } from 'node:fs';
 import path from 'node:path';
-import film from './film';
 import vo from './data/vo.json';
 import { planCamera, boxOf, type RingIn } from './lib/camera';
 import { phrasesOf } from './lib/phrases';
 
+// the exporter reads the flat build's shots (rings, labels, camera), not the composite's plates
+process.env.VITE_LAYER = 'flat';
+const film = (await import('./film')).default as any;
 const here = path.dirname(new URL(import.meta.url).pathname);
 const fps = (film.fps ?? 30) as number;
 const dur = (film.duration ?? vo.duration) as number;
