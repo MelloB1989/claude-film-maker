@@ -67,7 +67,7 @@ const SCENES: SceneDir[] = [
     labels: [S.label(W1, 'zoompct', 'Zoom: tap the % to fit the page', '@percentage', '@Pinching', true)],
   },
   {
-    id: 'smooth', shots: [[0, 'w2-06-smooth-closeup']], view: view(900, 980, 1.9),
+    id: 'smooth', shots: [[0, 'w2-06-smooth-closeup']], view: view(900, 1130, 1.9),
     rings: [S.ring('w2-06-smooth-closeup', 'ink', '@loops')],
     labels: [S.label('w2-06-smooth-closeup', 'ink', 'Always on · no setting', '@always', undefined, true)],
   },
