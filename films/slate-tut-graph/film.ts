@@ -18,8 +18,8 @@ export const SCENES: SceneDir[] = [
   {
     id: 'switch', shots: [[0, RULED], ['@Tap+0.2', PICK]], view: view(1280, 680, 1.4),
     pen: [[0, 'rest'], ['@paper-0.4', ...S.at(RULED, 'paper'), false], ['@Tap', ...S.at(RULED, 'paper'), true], ['@choose', ...S.at(PICK, 'graph5'), true], ['@choose+0.8', 'rest']],
-    rings: [S.ring(RULED, 'paper', '@Tap', '@Tap+0.2'), S.ring(PICK, 'graph5', '@choose')],
-    labels: [S.label(RULED, 'paper', 'Paper button', '@Tap', '@Tap+0.2', true), S.label(PICK, 'graph5', 'Graph 5 mm', '@choose', undefined, true)],
+    rings: [S.ring(RULED, 'paper', '@Tap-0.6', '@Tap+0.2'), S.ring(PICK, 'graph5', '@choose')],
+    labels: [S.label(RULED, 'paper', 'Paper button', '@Tap-0.6', '@Tap+0.2', true), S.label(PICK, 'graph5', 'Graph 5 mm', '@choose', undefined, true)],
   },
   {
     id: 'appear', shots: [[0, RAIL]], view: view(1800, 1000, 1.4),

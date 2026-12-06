@@ -7,6 +7,7 @@
 import { PAL } from './pal';
 import { SERIES } from './series';
 import { planCamera } from './camera';
+import HLPAD from '../data/hlpad.json';
 import { PlateShot } from '@kit/anime/plateshot';
 
 // VITE_LAYER=screen renders the screen layer alone (2560 x 1600, no frame, background, captions or labels): a Blender
@@ -123,6 +124,8 @@ export function buildFilm(o: {
       if (items.length) sounds(d.id, span.start, items);
     }
     const starts = shots.map(([t]) => timeIn(d.id, t));
+    // each highlight knows the screenshot it is drawn on (for the box's padding check: data/hlpad.json)
+    scene.rings = scene.rings.map((r) => ({ ...r, src: shots[Math.max(0, starts.findLastIndex((t0) => t0 <= ((r.from as number | undefined) ?? 0) + 0.25))]?.[1] }));
     shots.forEach(([, src], k) => {
       const start = span.start + starts[k]!;
       const end = k + 1 < shots.length ? span.start + starts[k + 1]! : span.end;
@@ -134,7 +137,11 @@ export function buildFilm(o: {
           id: k ? `${d.id}-${k + 1}` : d.id, scene: () => import('../scenes/screen'), start, end, transition,
           params: {
             src: `assets/shots/${src}.png`, offset: starts[k],
-            hl: plan.rings.map((r) => { const w = r.w ?? 2 * (r.r ?? 80), h = r.h ?? 2 * (r.r ?? 80); return { box: [r.at[0] - w / 2, r.at[1] - h / 2, w, h], from: r.from, to: r.end }; }),
+            hl: plan.rings.map((r) => {
+              const w = (r as { cw?: number }).cw ?? r.w ?? 2 * (r.r ?? 80), h = (r as { ch?: number }).ch ?? r.h ?? 2 * (r.r ?? 80);
+              const key = `${(r as { src?: string }).src}:${Math.round(r.at[0])},${Math.round(r.at[1])}`;
+              return { box: [r.at[0] - w / 2, r.at[1] - h / 2, w, h], pad: (HLPAD as Record<string, number[]>)[key] ?? [8, 8, 8, 8], from: r.from, to: r.end };
+            }),
             taps, ink: scene.ink,
           },
         });
@@ -197,7 +204,7 @@ export function spots(ph: PlaceholderShot[]) {
     /** A ring round the control (padded). */
     ring: (shot: string, name: string, from?: T, to?: T, pad = 24) => {
       const c = box(shot, name);
-      return { at: c.at, w: c.w + pad, h: c.h + pad, from, to };
+      return { at: c.at, w: c.w + pad, h: c.h + pad, cw: c.w, ch: c.h, from, to };
     },
     /** A callout over the control (below: under it). */
     label: (shot: string, name: string, text: string, from?: T, to?: T, below = false) => {
