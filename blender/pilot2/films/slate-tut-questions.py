@@ -14,6 +14,28 @@ FILM = "slate-tut-questions"
 VO = {"L01": 0.9, "L02a": 6.8, "L02b": 11.25, "L02c": 13.9, "L02d": 16.45, "L03a": 20.6, "L03b": 22.6, "L04": 26.1,
       "L05": 31.95, "L06": 37.0, "L07": 45.5, "L08": 51.95, "L09": 62.2, "L09n": 70.0, "L10": 83.4}
 
+# The screens animated in 2D (screen.py, the fast method): every pixel from the real screenshots.
+# The two navigations: the screen changes on the nib's tap. nav-*.png are built from real screens only (navcomp.py): Q2
+# page 2 of 2 = p3-01's top bar, the counter and arrows of paper-type-ruled (Page 2 of 2), the blank ruled page of
+# w2-01-writing-blank; Q3 page 1 of 1 = the same with p3-07's counter and tag (Writing 3).
+ARROWS = {"base": [[69.6, "p3-01-pagebar.png"], [74.75, "nav-q2-page2.png"], [76.3, "p3-01-pagebar.png"],
+                   [79.3, "nav-q3-page1.png"], [82.6, "p3-01-pagebar.png"]]}
+# A long question scrolled: the paper's pane follows the nib's drag up, 1:1 (q-long is long-question-top scrolled by
+# 1194 px; the two panes travel as one strip, the top bar kept over them), then the screen is q-long.
+PANE = [0, 96, 1040, 1600]
+SCROLL = {"base": [[31.7, "long-question-top.png"], [35.05, "q-long.png"]],
+          "layers": [{"src": "long-question-top.png", "box": PANE, "alpha": "box", "on": 34.35, "off": 35.05,
+                      "move": [[34.35, 35.05]]},
+                     {"src": "q-long.png", "box": PANE, "alpha": "box", "on": 34.35, "off": 35.05,
+                      "keys": [[0, 0, 1194, 0]], "move": [[34.35, 35.05]]},
+                     {"src": "long-question-top.png", "box": [0, 0, 2560, 96], "alpha": "box", "on": 34.35,
+                      "off": 35.05}]}
+# Copy to my answer: the figure, picked on the answer page, flies there from the question's figure
+CARRY = {"screens": {"bare": {"img": "q-copied.png", "fill": [[1298, 596, 2156, 1124, 1280]]}},
+         "base": [[52.5, "bare"], [53.2, "q-copied.png"]],
+         "layers": [{"src": "q-copied.png", "clean": "bare", "box": [1298, 596, 2156, 1124], "on": 52.5, "off": 53.2,
+                     "keys": [[52.5, -1184, 84, 0], [53.2, 0, 0, 0]]}]}
+
 SHOTS = [
     ("s01-open", "open", "q-fig.png", 0.0, 6.4),
     ("s02-focus", "teach", "p3-01-pagebar.png", 6.4, 8.0),
@@ -22,39 +44,24 @@ SHOTS = [
     ("s05-oneq", "teach", "q-oneq.png", 13.8, 16.3),
     ("s06-focus", "teach", "p3-01-pagebar.png", 16.3, 20.3),
     ("s07-cards", "teach", "q-side.png", 20.3, 31.7),
-    ("s08-long", "teach", "long-question-top.png", 31.7, 34.4),
-    ("s09-scrolled", "teach", "q-long.png", 34.4, 36.8),
+    ("s08-long", "teach", "long-question-top.png", 31.7, 36.8, {"anim": SCROLL}),
     ("s10-focus", "teach", "p3-01-pagebar.png", 36.8, 37.55),
     ("s11-pane", "teach", "q-split.png", 37.55, 40.9),
     ("s12-browsed", "teach", "q-split-browsed.png", 40.9, 45.2),
     ("s13-fig", "teach", "q-fig.png", 45.2, 47.15),
     ("s14-big", "teach", "q-fig-big.png", 47.15, 50.75),
     ("s15-fig", "teach", "q-fig.png", 50.75, 52.5),
-    ("s16-copied", "teach", "q-copied.png", 52.5, 61.9),
+    ("s16-copied", "teach", "q-copied.png", 52.5, 61.9, {"anim": CARRY}),
     ("s17-tag", "teach", "q-tagbar.png", 61.9, 65.85),
     ("s18-picker", "teach", "p3-02-question-picker.png", 65.85, 69.6),
     # the two navigations (operator note 3): page arrows turn this answer's pages, the barred arrows change question
-    ("s19-arrows", "teach", "p3-01-pagebar.png", 69.6, 83.1),
+    ("s19-arrows", "teach", "p3-01-pagebar.png", 69.6, 83.1, {"anim": ARROWS}),
     ("s20-tag", "teach", "q-tagbar.png", 83.1, 83.9),
     ("s21-flagged", "teach", "q-flagged.png", 83.9, 86.35),
     ("s22-review", "teach", "review-flagged.png", 86.35, 89.9),
     ("s23-end", "end", "q-fig.png", 89.9, 95.9),
 ]
 SAMPLES = {"open": 128, "teach": 32, "macro": 128, "end": 128}
-
-# The screen changing inside a shot, on the nib's tap (film s -> png). nav-*.png are built from real screens only
-# (comp.py): Q2 page 2 of 2 = p3-01's top bar, the counter and arrows of paper-type-ruled (Page 2 of 2), the blank
-# ruled page of w2-01-writing-blank; Q3 page 1 of 1 = the same with p3-07's counter and tag (Writing 3).
-SCREENS = {"s19-arrows": [(74.75, "nav-q2-page2.png"), (76.3, "p3-01-pagebar.png"), (79.3, "nav-q3-page1.png"),
-                          (82.6, "p3-01-pagebar.png")]}
-
-# Examples in use (operator note 2): the screen layer animated between two real screens under the stylus.
-#   ("scroll", t0, t1, before, after, pane): the pane's content follows the nib's drag from before to after
-#   ("carry", t0, t1, before, after, rect0, rect1): after's object (rect1) flies from rect0 to rect1 with the nib,
-#     then the screen is after
-# Rects (x0, y0, x1, y1) on the 2560x1600 screen; None = the bbox of before/after's difference.
-FX = [("scroll", 34.25, 35.05, "long-question-top.png", "q-long.png", None),
-      ("carry", 52.4, 53.1, "q-fig.png", "q-copied.png", None, None)]
 
 TITLE = {"label": "SLATE · STUDENT GUIDE 5", "lines": ["The question", "paper"]}
 ENDCARD = {"label": "SLATE · STUDENT GUIDE 5", "heading": "Read, then write.",
@@ -108,9 +115,9 @@ def track():
     tap(26.3, 600, 745, 0.35)
     point(28.0, 28.9, 1872, 144)
     away(29.2, 30.4)
-    # 8-9 long questions: the long one, then a scroll (the nib drags up; the cut lands on the scrolled paper)
-    point(32.9, 33.9, 560, 1300, 0.9)
-    k.extend([(34.25, 560, 1250, 0.0), (34.35, 560, 1250, 0.0), (35.05, 560, 760, 0.0), (35.25, 560, 760, HOVER)])
+    # 8-9 long questions: the long one, then a scroll (the nib drags the paper up 1194 px, the pane under it)
+    point(32.9, 33.9, 560, 1450, 0.9)
+    k.extend([(34.25, 560, 1450, 0.0), (34.35, 560, 1450, 0.0), (35.05, 560, 256, 0.0), (35.25, 560, 256, HOVER)])
     # 10-12 Paper beside: tap it, the next arrow, then plus and minus
     tap(37.4, 2064, 48, 0.4)
     point(40.0, 40.4, 406, 157)

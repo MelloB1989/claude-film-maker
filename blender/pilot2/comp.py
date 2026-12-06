@@ -10,6 +10,7 @@ sampled at the plate's UV with a Gaussian as wide as the pixel's footprint on th
 and the lens's circle of confusion at that depth (cam.json): the same softness the path tracer gives a still screen.
 Then the sRGB curve of the Standard view, to 8-bit PNG."""
 import argparse
+import os
 import json
 import math
 from pathlib import Path
@@ -171,9 +172,23 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     scr_path = Path(a.screen)
     screens, plates = {}, {}
+    last = None  # (key, frame) of the last frame made: a still plate's frame with the same screen file and stylus
+    #              render (inodes: both are hard links when nothing changes) is that frame again, as a hard link
     for f in range(fa, fb):
         pf = a.plate_start if a.still else a.plate_start + f - fa
         sp = scr_path / f"{f:04d}.png" if scr_path.is_dir() else scr_path
+        if a.still:
+            pe = Path(a.stylus) / "P" / f"{f:04d}.exr" if a.stylus else None
+            pj = Path(a.stylus) / "P" / f"{f:04d}.json" if a.stylus else None
+            k = (os.stat(sp).st_ino, os.stat(pe).st_ino if pe and pe.exists() else None,
+                 pj.read_text() if pj and pj.exists() else None)
+            o = out / f"{f:04d}.png"
+            if last and k == last[0]:
+                if o.exists():
+                    o.unlink()
+                os.link(out / f"{last[1]:04d}.png", o)
+                continue
+            last = (k, f)
         key = str(sp.resolve()) if not sp.is_symlink() else str(sp.resolve())
         if key not in screens:
             screens.clear()

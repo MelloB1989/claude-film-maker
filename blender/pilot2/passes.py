@@ -156,7 +156,10 @@ def stylus_box(st, sc, pad=40):
     return [x0, y0, x1, y1]
 
 
-def stylus(st, frames, out, samples):
+def stylus(st, frames, out, samples, anim=None):
+    """A frame whose stylus lies exactly where it lay in the last one rendered, over the same screen (the screen file's
+    inode: screen.py hard-links a frame that does not change), is that render again, as a hard link."""
+    import os
     sc = st.scene
     sc.cycles.samples = samples
     (out / "P").mkdir(parents=True, exist_ok=True)
@@ -164,11 +167,23 @@ def stylus(st, frames, out, samples):
     sc.render.use_border = True
     sc.render.use_crop_to_border = True
     n = 0
+    prev = None
     for f in frames:
         sc.frame_set(f)
         bpy.context.view_layer.update()
-        box = stylus_box(st, sc)
         js = out / "P" / f"{f:04d}.json"
+        key = (tuple(round(v, 7) for r in st.pen.matrix_world for v in r),
+               os.stat(anim / f"{f:04d}.png").st_ino if anim else 0)
+        if prev and key == prev[0]:
+            for ext in ("exr", "json"):
+                q = out / "P" / f"{f:04d}.{ext}"
+                if q.exists():
+                    q.unlink()
+                if (out / "P" / f"{prev[1]:04d}.{ext}").exists():
+                    os.link(out / "P" / f"{prev[1]:04d}.{ext}", q)
+            continue
+        prev = (key, f)
+        box = stylus_box(st, sc)
         if box is None:
             js.write_text(json.dumps({"box": None}))
             continue
@@ -221,7 +236,8 @@ def main():
         frames = [f for f in frames if not (out / "UV" / f"{f:04d}.exr").exists()] if shot["kind"] != "teach" else frames
         plates(st, shot, frames, out, a.samples or 256)
     else:
-        stylus(st, list(range(fa, fb)), out, a.samples or P["samples"]["teach"])
+        stylus(st, list(range(fa, fb)), out, a.samples or P["samples"]["teach"],
+               Path(a.anim) / shot["id"] if a.anim and shot.get("opts", {}).get("anim") else None)
 
 
 main()
