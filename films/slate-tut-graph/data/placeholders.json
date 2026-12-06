@@ -1,424 +1,461 @@
 [
- {
-  "file": "g4-01-paper-picker-graph",
-  "title": "Choosing graph paper",
-  "state": "Demo exam. Tap the page bar's paper button: the 'Paper for this page' list open, Graph 5 mm thumbnail highlighted or being tapped; Ruled/Blank/Graph 5 mm/Graph 1 mm/Isometric/Polar all visible.",
-  "orientation": "landscape",
-  "controls": [
-   {
-    "name": "paper",
-    "at": [
-     1670,
-     148
+  {
+    "file": "g4-01-paper-picker-graph",
+    "title": "Choosing graph paper",
+    "state": "Demo exam. Tap the page bar's paper button: the 'Paper for this page' list open, Graph 5 mm thumbnail highlighted or being tapped; Ruled/Blank/Graph 5 mm/Graph 1 mm/Isometric/Polar all visible.",
+    "orientation": "landscape",
+    "controls": [
+      {
+        "name": "sheet",
+        "at": [
+          1280,
+          800
+        ],
+        "w": 1520,
+        "h": 1352
+      },
+      {
+        "name": "graph5",
+        "at": [
+          1372,
+          514
+        ],
+        "w": 300,
+        "h": 462
+      }
     ],
-    "w": 110,
-    "h": 100
-   },
-   {
-    "name": "add",
-    "at": [
-     2200,
-     148
+    "real": true
+  },
+  {
+    "file": "g4-02-graph-rail",
+    "title": "Graph button on the rail",
+    "state": "A page on Graph 5 mm, nothing drawn yet: the tool rail with the Graph button between Shapes and Select (the whole rail visible).",
+    "orientation": "landscape",
+    "controls": [
+      {
+        "name": "paper",
+        "at": [
+          1580,
+          146
+        ],
+        "w": 90,
+        "h": 90
+      },
+      {
+        "name": "add",
+        "at": [
+          2032,
+          146
+        ],
+        "w": 250,
+        "h": 90
+      },
+      {
+        "name": "page",
+        "at": [
+          1200,
+          900
+        ],
+        "w": 2400,
+        "h": 1400
+      },
+      {
+        "name": "shapes",
+        "at": [
+          2488,
+          950
+        ],
+        "w": 110,
+        "h": 110
+      },
+      {
+        "name": "graph",
+        "at": [
+          2488,
+          1054
+        ],
+        "w": 110,
+        "h": 110
+      },
+      {
+        "name": "select",
+        "at": [
+          2488,
+          1158
+        ],
+        "w": 110,
+        "h": 110
+      },
+      {
+        "name": "rail",
+        "at": [
+          2488,
+          900
+        ],
+        "w": 150,
+        "h": 1300
+      }
     ],
-    "w": 300,
-    "h": 100
-   },
-   {
-    "name": "sheet",
-    "at": [
-     1280,
-     1000
+    "real": true
+  },
+  {
+    "file": "g4-03-graph-panel",
+    "title": "Graph panel",
+    "state": "On Graph 5 mm tap the Graph button: the 'Graph' flyout open beside the rail with four captioned buttons Point, Axes, Line, Curve (Point selected). The flyout open at its largest.",
+    "orientation": "landscape",
+    "controls": [
+      {
+        "name": "shapes",
+        "at": [
+          2488,
+          950
+        ],
+        "w": 110,
+        "h": 110
+      },
+      {
+        "name": "graph",
+        "at": [
+          2488,
+          1054
+        ],
+        "w": 110,
+        "h": 110
+      },
+      {
+        "name": "select",
+        "at": [
+          2488,
+          1158
+        ],
+        "w": 110,
+        "h": 110
+      },
+      {
+        "name": "flyout",
+        "at": [
+          2060,
+          1118
+        ],
+        "w": 730,
+        "h": 190
+      },
+      {
+        "name": "point",
+        "at": [
+          1794,
+          1124
+        ],
+        "w": 160,
+        "h": 150
+      },
+      {
+        "name": "axes",
+        "at": [
+          1970,
+          1124
+        ],
+        "w": 170,
+        "h": 150
+      },
+      {
+        "name": "line",
+        "at": [
+          2146,
+          1124
+        ],
+        "w": 170,
+        "h": 150
+      },
+      {
+        "name": "curve",
+        "at": [
+          2322,
+          1124
+        ],
+        "w": 170,
+        "h": 150
+      }
     ],
-    "w": 980,
-    "h": 800
-   },
-   {
-    "name": "graph5",
-    "at": [
-     1280,
-     780
+    "real": true
+  },
+  {
+    "file": "g4-04-point",
+    "title": "Point tool",
+    "state": "Graph tool Point chosen (hint line visible over the page). Three points placed: small crosses on grid crossings.",
+    "orientation": "landscape",
+    "controls": [
+      {
+        "name": "page",
+        "at": [
+          1200,
+          900
+        ],
+        "w": 2400,
+        "h": 1400
+      },
+      {
+        "name": "cross",
+        "at": [
+          696,
+          950
+        ],
+        "w": 120,
+        "h": 120
+      }
     ],
-    "w": 860,
-    "h": 150
-   }
-  ]
- },
- {
-  "file": "g4-02-graph-rail",
-  "title": "Graph button on the rail",
-  "state": "A page on Graph 5 mm, nothing drawn yet: the tool rail with the Graph button between Shapes and Select (the whole rail visible).",
-  "orientation": "landscape",
-  "controls": [
-   {
-    "name": "paper",
-    "at": [
-     1670,
-     148
+    "real": true
+  },
+  {
+    "file": "g4-05-axes-drawn",
+    "title": "Axes drawn",
+    "state": "Graph tool Axes: press near the lower-left, drag a little, lift: the x and y axes drawn through the origin with arrowheads and ticks. Nothing written yet. (Also useful: one frame with the origin ring while the pen is pressed.)",
+    "orientation": "landscape",
+    "controls": [
+      {
+        "name": "origin",
+        "at": [
+          584,
+          1290
+        ],
+        "w": 200,
+        "h": 200
+      },
+      {
+        "name": "xaxis",
+        "at": [
+          1206,
+          1290
+        ],
+        "w": 2300,
+        "h": 100
+      },
+      {
+        "name": "yaxis",
+        "at": [
+          584,
+          930
+        ],
+        "w": 100,
+        "h": 1340
+      }
     ],
-    "w": 110,
-    "h": 100
-   },
-   {
-    "name": "add",
-    "at": [
-     2200,
-     148
+    "real": true
+  },
+  {
+    "file": "g4-06-line",
+    "title": "Line tool",
+    "state": "Graph tool Line: five or six crosses already on the page and one straight line drawn through two of them.",
+    "orientation": "landscape",
+    "controls": [
+      {
+        "name": "line",
+        "at": [
+          807,
+          936
+        ],
+        "w": 640,
+        "h": 480
+      },
+      {
+        "name": "cross",
+        "at": [
+          1264,
+          722
+        ],
+        "w": 120,
+        "h": 120
+      },
+      {
+        "name": "hint",
+        "at": [
+          1206,
+          264
+        ],
+        "w": 1600,
+        "h": 70
+      }
     ],
-    "w": 300,
-    "h": 100
-   },
-   {
-    "name": "shapes",
-    "at": [
-     2488,
-     998
+    "real": true
+  },
+  {
+    "file": "g4-07-curve",
+    "title": "Curve tool and bar",
+    "state": "Graph tool Curve, five crosses placed, three chosen (rings on them): the Curve bar at the page bottom showing 'All points, left to right', 'Start again', '3 chosen' and Done.",
+    "orientation": "landscape",
+    "controls": [
+      {
+        "name": "bar",
+        "at": [
+          1210,
+          1514
+        ],
+        "w": 1010,
+        "h": 110
+      },
+      {
+        "name": "allpoints",
+        "at": [
+          902,
+          1512
+        ],
+        "w": 340,
+        "h": 80
+      },
+      {
+        "name": "done",
+        "at": [
+          1622,
+          1512
+        ],
+        "w": 130,
+        "h": 80
+      },
+      {
+        "name": "points",
+        "at": [
+          1098,
+          820
+        ],
+        "w": 920,
+        "h": 400
+      }
     ],
-    "w": 110,
-    "h": 110
-   },
-   {
-    "name": "graph",
-    "at": [
-     2488,
-     1100
+    "real": true
+  },
+  {
+    "file": "g4-08-curve-drawn",
+    "title": "Curve drawn",
+    "state": "After tapping Done: a smooth curve through the chosen points on graph paper, the axes beside it with the student's own numbers written on the axes.",
+    "orientation": "landscape",
+    "controls": [
+      {
+        "name": "curve",
+        "at": [
+          924,
+          1006
+        ],
+        "w": 760,
+        "h": 620
+      },
+      {
+        "name": "numbers",
+        "at": [
+          1000,
+          1326
+        ],
+        "w": 660,
+        "h": 80
+      }
     ],
-    "w": 110,
-    "h": 110
-   },
-   {
-    "name": "select",
-    "at": [
-     2488,
-     1205
+    "real": true
+  },
+  {
+    "file": "g4-09-tool-rail-ruled",
+    "title": "No Graph button on ruled paper",
+    "state": "A ruled page: the rail WITHOUT a Graph button (Shapes then Select directly), for comparison.",
+    "orientation": "landscape",
+    "controls": [
+      {
+        "name": "paper",
+        "at": [
+          1570,
+          146
+        ],
+        "w": 90,
+        "h": 90
+      },
+      {
+        "name": "add",
+        "at": [
+          2052,
+          146
+        ],
+        "w": 250,
+        "h": 90
+      },
+      {
+        "name": "shapes",
+        "at": [
+          2488,
+          1004
+        ],
+        "w": 110,
+        "h": 110
+      },
+      {
+        "name": "select",
+        "at": [
+          2488,
+          1106
+        ],
+        "w": 110,
+        "h": 110
+      },
+      {
+        "name": "rail",
+        "at": [
+          2488,
+          900
+        ],
+        "w": 150,
+        "h": 1300
+      }
     ],
-    "w": 110,
-    "h": 110
-   },
-   {
-    "name": "page",
-    "at": [
-     1150,
-     900
+    "real": true
+  },
+  {
+    "file": "g4-10-papers-graph",
+    "title": "Graph papers",
+    "state": "A van session with all ten papers ticked. Paper list open showing all ten thumbnails (same as p3-05-paper-list-all).",
+    "orientation": "landscape",
+    "controls": [
+      {
+        "name": "sheet",
+        "at": [
+          1280,
+          800
+        ],
+        "w": 1520,
+        "h": 1352
+      },
+      {
+        "name": "graphs",
+        "at": [
+          1532,
+          514
+        ],
+        "w": 620,
+        "h": 460
+      }
     ],
-    "w": 2100,
-    "h": 1100
-   },
-   {
-    "name": "rail",
-    "at": [
-     2488,
-     900
+    "real": true
+  },
+  {
+    "file": "g4-05-origin-ring",
+    "title": "Axes tool, pen pressed",
+    "state": "Axes chosen, pen pressed on a grid crossing: origin ring and the hint line.",
+    "orientation": "landscape",
+    "controls": [
+      {
+        "name": "origin",
+        "at": [
+          584,
+          1290
+        ],
+        "w": 120,
+        "h": 120
+      },
+      {
+        "name": "hint",
+        "at": [
+          1208,
+          264
+        ],
+        "w": 1780,
+        "h": 76
+      }
     ],
-    "w": 150,
-    "h": 1300
-   }
-  ]
- },
- {
-  "file": "g4-03-graph-panel",
-  "title": "Graph panel",
-  "state": "On Graph 5 mm tap the Graph button: the 'Graph' flyout open beside the rail with four captioned buttons Point, Axes, Line, Curve (Point selected). The flyout open at its largest.",
-  "orientation": "landscape",
-  "controls": [
-   {
-    "name": "shapes",
-    "at": [
-     2488,
-     998
-    ],
-    "w": 110,
-    "h": 110
-   },
-   {
-    "name": "graph",
-    "at": [
-     2488,
-     1100
-    ],
-    "w": 110,
-    "h": 110
-   },
-   {
-    "name": "select",
-    "at": [
-     2488,
-     1205
-    ],
-    "w": 110,
-    "h": 110
-   },
-   {
-    "name": "flyout",
-    "at": [
-     2000,
-     1100
-    ],
-    "w": 720,
-    "h": 520
-   },
-   {
-    "name": "point",
-    "at": [
-     2000,
-     1000
-    ],
-    "w": 300,
-    "h": 200
-   },
-   {
-    "name": "axes",
-    "at": [
-     2000,
-     1000
-    ],
-    "w": 300,
-    "h": 200
-   },
-   {
-    "name": "line",
-    "at": [
-     2000,
-     1100
-    ],
-    "w": 300,
-    "h": 200
-   },
-   {
-    "name": "curve",
-    "at": [
-     2000,
-     1100
-    ],
-    "w": 300,
-    "h": 200
-   }
-  ]
- },
- {
-  "file": "g4-04-point",
-  "title": "Point tool",
-  "state": "Graph tool Point chosen (hint line visible over the page). Three points placed: small crosses on grid crossings.",
-  "orientation": "landscape",
-  "controls": [
-   {
-    "name": "page",
-    "at": [
-     1150,
-     900
-    ],
-    "w": 2100,
-    "h": 1100
-   },
-   {
-    "name": "cross",
-    "at": [
-     1000,
-     900
-    ],
-    "w": 260,
-    "h": 260
-   },
-   {
-    "name": "hint",
-    "at": [
-     1150,
-     330
-    ],
-    "w": 1500,
-    "h": 110
-   }
-  ]
- },
- {
-  "file": "g4-05-axes-drawn",
-  "title": "Axes drawn",
-  "state": "Graph tool Axes: press near the lower-left, drag a little, lift: the x and y axes drawn through the origin with arrowheads and ticks. Nothing written yet. (Also useful: one frame with the origin ring while the pen is pressed.)",
-  "orientation": "landscape",
-  "controls": [
-   {
-    "name": "origin",
-    "at": [
-     600,
-     1200
-    ],
-    "w": 300,
-    "h": 300
-   },
-   {
-    "name": "xaxis",
-    "at": [
-     1200,
-     1200
-    ],
-    "w": 1500,
-    "h": 160
-   },
-   {
-    "name": "yaxis",
-    "at": [
-     600,
-     700
-    ],
-    "w": 160,
-    "h": 1000
-   }
-  ]
- },
- {
-  "file": "g4-06-line",
-  "title": "Line tool",
-  "state": "Graph tool Line: five or six crosses already on the page and one straight line drawn through two of them.",
-  "orientation": "landscape",
-  "controls": [
-   {
-    "name": "line",
-    "at": [
-     1300,
-     800
-    ],
-    "w": 1300,
-    "h": 500
-   },
-   {
-    "name": "cross",
-    "at": [
-     1000,
-     900
-    ],
-    "w": 260,
-    "h": 260
-   }
-  ]
- },
- {
-  "file": "g4-07-curve",
-  "title": "Curve tool and bar",
-  "state": "Graph tool Curve, five crosses placed, three chosen (rings on them): the Curve bar at the page bottom showing 'All points, left to right', 'Start again', '3 chosen' and Done.",
-  "orientation": "landscape",
-  "controls": [
-   {
-    "name": "bar",
-    "at": [
-     1150,
-     1480
-    ],
-    "w": 1800,
-    "h": 150
-   },
-   {
-    "name": "allpoints",
-    "at": [
-     800,
-     1480
-    ],
-    "w": 520,
-    "h": 110
-   },
-   {
-    "name": "done",
-    "at": [
-     1800,
-     1480
-    ],
-    "w": 260,
-    "h": 110
-   },
-   {
-    "name": "points",
-    "at": [
-     1150,
-     800
-    ],
-    "w": 1400,
-    "h": 600
-   }
-  ]
- },
- {
-  "file": "g4-08-curve-drawn",
-  "title": "Curve drawn",
-  "state": "After tapping Done: a smooth curve through the chosen points on graph paper, the axes beside it with the student's own numbers written on the axes.",
-  "orientation": "landscape",
-  "controls": [
-   {
-    "name": "curve",
-    "at": [
-     1250,
-     800
-    ],
-    "w": 1400,
-    "h": 700
-   },
-   {
-    "name": "numbers",
-    "at": [
-     600,
-     1300
-    ],
-    "w": 1100,
-    "h": 200
-   }
-  ]
- },
- {
-  "file": "g4-09-tool-rail-ruled",
-  "title": "No Graph button on ruled paper",
-  "state": "A ruled page: the rail WITHOUT a Graph button (Shapes then Select directly), for comparison.",
-  "orientation": "landscape",
-  "controls": [
-   {
-    "name": "shapes",
-    "at": [
-     2488,
-     998
-    ],
-    "w": 110,
-    "h": 110
-   },
-   {
-    "name": "select",
-    "at": [
-     2488,
-     1105
-    ],
-    "w": 110,
-    "h": 110
-   },
-   {
-    "name": "rail",
-    "at": [
-     2488,
-     900
-    ],
-    "w": 150,
-    "h": 1300
-   }
-  ]
- },
- {
-  "file": "g4-10-papers-graph",
-  "title": "Graph papers",
-  "state": "A van session with all ten papers ticked. Paper list open showing all ten thumbnails (same as p3-05-paper-list-all).",
-  "orientation": "landscape",
-  "controls": [
-   {
-    "name": "sheet",
-    "at": [
-     1280,
-     1000
-    ],
-    "w": 980,
-    "h": 800
-   },
-   {
-    "name": "graphs",
-    "at": [
-     1280,
-     800
-    ],
-    "w": 900,
-    "h": 600
-   }
-  ]
- }
+    "real": true
+  }
 ]

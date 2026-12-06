@@ -11,15 +11,15 @@ import config from './film.json';
 
 const S = spots(PH);
 const view = (x: number, y: number, zoom: number) => ({ at: [x, y] as [number, number], zoom });
-const PICK = 'g4-01-paper-picker-graph', RAIL = 'g4-02-graph-rail', PANEL = 'g4-03-graph-panel';
+const RULED = 'g4-09-tool-rail-ruled', PICK = 'g4-01-paper-picker-graph', RAIL = 'g4-02-graph-rail', PANEL = 'g4-03-graph-panel';
 
 const SCENES: SceneDir[] = [
   { id: 'intro', sting: true },
   {
-    id: 'switch', shots: [[0, PICK]], view: view(1280, 800, 1.15),
-    pen: [['@paper-0.4', ...S.at(PICK, 'paper'), false], ['@paper', ...S.at(PICK, 'paper'), true], ['@choose', ...S.at(PICK, 'graph5'), true]],
-    rings: [S.ring(PICK, 'paper', '@Tap', '@choose'), S.ring(PICK, 'graph5', '@choose')],
-    labels: [S.label(PICK, 'paper', 'Paper button', '@Tap', '@choose', true), S.label(PICK, 'graph5', 'Graph 5 mm', '@choose', undefined, true)],
+    id: 'switch', shots: [[0, RULED], ['@Tap+0.2', PICK]], view: view(1280, 680, 1.4),
+    pen: [['@paper-0.4', ...S.at(RULED, 'paper'), false], ['@Tap', ...S.at(RULED, 'paper'), true], ['@choose', ...S.at(PICK, 'graph5'), true]],
+    rings: [S.ring(RULED, 'paper', '@Tap', '@Tap+0.2'), S.ring(PICK, 'graph5', '@choose')],
+    labels: [S.label(RULED, 'paper', 'Paper button', '@Tap', '@Tap+0.2', true), S.label(PICK, 'graph5', 'Graph 5 mm', '@choose', undefined, true)],
   },
   {
     id: 'appear', shots: [[0, RAIL]], view: view(1800, 1000, 1.4),
@@ -39,9 +39,9 @@ const SCENES: SceneDir[] = [
     labels: [S.label('g4-04-point', 'cross', 'Snaps to a grid crossing', '@snaps', undefined, true)],
   },
   {
-    id: 'axes', shots: [[0, 'g4-05-axes-drawn']], view: view(1000, 950, 1.3),
-    rings: [S.ring('g4-05-axes-drawn', 'origin', '@origin', '@Slate'), S.ring('g4-05-axes-drawn', 'xaxis', '@Slate', '@You', 14), S.ring('g4-05-axes-drawn', 'yaxis', '@Slate', '@You', 14)],
-    labels: [S.label('g4-05-axes-drawn', 'origin', 'Origin', '@origin', '@Slate', true), S.label('g4-05-axes-drawn', 'xaxis', 'Arrows and ticks', '@arrows', '@You', true)],
+    id: 'axes', shots: [[0, 'g4-05-origin-ring'], ['@Slate', 'g4-05-axes-drawn']], view: view(1000, 950, 1.3),
+    rings: [S.ring('g4-05-origin-ring', 'origin', '@origin', '@Slate'), S.ring('g4-05-axes-drawn', 'xaxis', '@Slate', '@You', 14), S.ring('g4-05-axes-drawn', 'yaxis', '@Slate', '@You', 14)],
+    labels: [S.label('g4-05-origin-ring', 'origin', 'Origin', '@origin', '@Slate', true), S.label('g4-05-axes-drawn', 'xaxis', 'Arrows and ticks', '@arrows', '@You', true)],
   },
   {
     id: 'line', shots: [[0, 'g4-06-line']], view: view(1300, 800, 1.3),
@@ -61,7 +61,7 @@ const SCENES: SceneDir[] = [
   },
   { id: 'ink', shots: [[0, 'g4-08-curve-drawn']], view: view(1150, 800, 1.1), rings: [S.ring('g4-08-curve-drawn', 'curve', '@ordinary')], labels: [S.label('g4-08-curve-drawn', 'curve', 'Ordinary ink', '@ordinary', undefined, true)] },
   {
-    id: 'which', shots: [[0, 'g4-10-papers-graph'], ['@Isometric', 'g4-09-tool-rail-ruled']], view: view(1280, 800, 1.1),
+    id: 'which', shots: [[0, 'g4-10-papers-graph'], ['@Isometric', 'g4-09-tool-rail-ruled']], view: view(1600, 690, 1.35),
     rings: [S.ring('g4-10-papers-graph', 'graphs', '@five', '@Isometric'), S.ring('g4-09-tool-rail-ruled', 'rail', '@Isometric', undefined, 20)],
     labels: [S.label('g4-10-papers-graph', 'graphs', 'Graph paper', '@five', '@Isometric'), S.label('g4-09-tool-rail-ruled', 'rail', 'No Graph button', '@Isometric', undefined, true)],
   },
