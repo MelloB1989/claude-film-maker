@@ -93,15 +93,15 @@ export interface ScreenSeg {
   hl: { box: Box; from: number; to: number; r?: number; ellipse?: boolean }[]; taps: { t: number; at: XY }[];
 }
 const SRC = {
-  face: 'assets/shots/03-face-check-1206.png',
+  face: 'assets/shots/face-check.png',
   write: 'assets/shots/w2-01-writing.png',
   left: 'assets/shots/h-left.png',
   credit: 'assets/shots/h-credit.png',
-  menu: 'assets/shots/h-menu.png',
+  menu: 'assets/shots/menu-composite.png',
   penCover: 'assets/shots/h-pen-cover.png',
 };
 // the real controls (screenshot px)
-const OVAL: Box = [467, 506, 538, 717];             // the face oval
+const OVAL: Box = [490, 529, 502, 661];             // the face oval
 const LOOK_BAR: Box = [1344, 659, 538, 122];        // "Look at the camera" and its bar
 const BANNER: Box = [800, 1353, 960, 198];          // the banner at the bottom of the writing screen ("You left the exam", "17 seconds added ...")
 const MENU_BTN: XY = [2480, 49];                    // the Menu button (top right)

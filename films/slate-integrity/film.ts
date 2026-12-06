@@ -17,6 +17,7 @@ import vo from './data/vo.json';
 import config from './film.json';
 import { cues } from './sfx/cues';
 import { SHOTS, SCREENS, TEXT, plateOf, plateFrames, shotWindow } from './lib/plan';
+import type { Phrase } from './scenes/captions';
 import { phrasesOf } from './lib/phrases';
 
 const SCREEN = import.meta.env.VITE_LAYER === 'screen';
@@ -44,6 +45,15 @@ function screenShots(): ShotSpec[] {
   }));
 }
 
+/** One text per moment: a caption is dropped while a column of type already says it (the narration is the column's words). */
+function captionPhrases(): Phrase[] {
+  const cols = TEXT.filter((i) => i.kind === 'column');
+  return phrasesOf(vo.lines).filter((p) => {
+    const mid = (p.start + p.end) / 2;
+    return !cols.some((c) => mid >= c.from && mid < c.to);
+  });
+}
+
 const hanken = (w: number, role: string) => ({ family: `Hanken-${role}-${w}`, url: `fonts/HankenGrotesk-${w}.ttf`, role, weight: w });
 
 export default defineFilm({
@@ -55,6 +65,6 @@ export default defineFilm({
   sfx: SCREEN ? { cues: {}, transitions: {} } : { cues },
   overlays: SCREEN ? [] : [
     { id: 'type', scene: () => import('./scenes/overlay'), params: { items: TEXT } },
-    { id: 'captions', scene: () => import('./scenes/captions'), params: { phrases: phrasesOf(vo.lines) } },
+    { id: 'captions', scene: () => import('./scenes/captions'), params: { phrases: captionPhrases() } },
   ],
 });
