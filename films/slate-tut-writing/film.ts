@@ -58,13 +58,13 @@ const SCENES: SceneDir[] = [
     id: 'undo', shots: [[0, W1]], view: RAILVIEW,
     pen: [[0, 'rest'], ['@Undo-0.4', ...S.at(W1, 'undo'), false], ['@Undo', ...S.at(W1, 'undo'), true], ['@redo', ...S.at(W1, 'redo'), true], ['@redo+0.8', 'rest']],
     rings: [S.ring(W1, 'undo', '@Undo', '@redo', 14), S.ring(W1, 'redo', '@redo', undefined, 14)],
-    labels: [S.label(W1, 'undo', 'Undo · Redo: this page only', '@Undo')],
+    labels: [S.label(W1, 'undo', 'Undo · Redo', '@Undo')],
   },
   {
     id: 'zoom', shots: [[0, W1], ['@minus', 'w2-05-zoomed']], view: view(2000, 320, 1.6),
     pen: [[0, 'rest'], ['@minus-0.4', ...S.at(W1, 'zoomout'), false], ['@minus', ...S.at(W1, 'zoomout'), true], ['@percentage', ...S.at(W1, 'zoompct'), true], ['@percentage+0.8', 'rest']],
     rings: [S.ring(W1, 'zoomout', '@minus', '@percentage'), S.ring(W1, 'zoomin', '@minus', '@percentage'), S.ring(W1, 'zoompct', '@percentage', '@Pinching')],
-    labels: [S.label(W1, 'zoompct', 'Zoom: tap the % to fit the page', '@percentage', '@Pinching', true)],
+    labels: [S.label(W1, 'zoompct', 'Tap % to fit', '@percentage', '@Pinching', true)],
   },
   {
     id: 'smooth', shots: [[0, 'w2-06-smooth-closeup']], view: view(900, 1130, 1.9),
