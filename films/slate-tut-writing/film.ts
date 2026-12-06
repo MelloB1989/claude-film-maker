@@ -40,7 +40,7 @@ const SCENES: SceneDir[] = [
   },
   {
     id: 'ink', shots: [[0, INK]], view: view(1800, 950, 1.4),
-    pen: [['@ink-0.3', ...S.at(INK, 'colours'), false], ['@blue', 2000, 780, true]],
+    pen: [[0, 'rest'], ['@ink-0.3', ...S.at(INK, 'colours'), false], ['@blue', 2000, 780, true], ['@blue+0.8', 'rest']],
     rings: [S.ring(INK, 'colours', '@blue', '@fine'), S.ring(INK, 'widths', '@fine', undefined, 14)],
     labels: [S.label(INK, 'colours', 'Blue · Black · Red · Green', '@blue', '@fine'), S.label(INK, 'widths', 'Fine · Medium · Bold', '@fine', undefined, true)],
   },
@@ -56,13 +56,13 @@ const SCENES: SceneDir[] = [
   },
   {
     id: 'undo', shots: [[0, W1]], view: RAILVIEW,
-    pen: [['@Undo-0.4', ...S.at(W1, 'undo'), false], ['@Undo', ...S.at(W1, 'undo'), true], ['@redo', ...S.at(W1, 'redo'), true]],
+    pen: [[0, 'rest'], ['@Undo-0.4', ...S.at(W1, 'undo'), false], ['@Undo', ...S.at(W1, 'undo'), true], ['@redo', ...S.at(W1, 'redo'), true], ['@redo+0.8', 'rest']],
     rings: [S.ring(W1, 'undo', '@Undo', '@redo', 14), S.ring(W1, 'redo', '@redo', undefined, 14)],
     labels: [S.label(W1, 'undo', 'Undo · Redo: this page only', '@Undo')],
   },
   {
     id: 'zoom', shots: [[0, W1], ['@minus', 'w2-05-zoomed']], view: view(2000, 320, 1.6),
-    pen: [['@minus-0.4', ...S.at(W1, 'zoomout'), false], ['@minus', ...S.at(W1, 'zoomout'), true], ['@percentage', ...S.at(W1, 'zoompct'), true]],
+    pen: [[0, 'rest'], ['@minus-0.4', ...S.at(W1, 'zoomout'), false], ['@minus', ...S.at(W1, 'zoomout'), true], ['@percentage', ...S.at(W1, 'zoompct'), true], ['@percentage+0.8', 'rest']],
     rings: [S.ring(W1, 'zoomout', '@minus', '@percentage'), S.ring(W1, 'zoomin', '@minus', '@percentage'), S.ring(W1, 'zoompct', '@percentage', '@Pinching')],
     labels: [S.label(W1, 'zoompct', 'Zoom: tap the % to fit the page', '@percentage', '@Pinching', true)],
   },
@@ -83,7 +83,7 @@ const SCENES: SceneDir[] = [
   },
   {
     id: 'left', shots: [[0, 'w2-08-menu-left-handed'], ['@moves', 'w2-09-left-handed-on']], view: view(1500, 800, 1.2),
-    pen: [['@menu-0.4', ...S.at('w2-08-menu-left-handed', 'lefty'), false], ['@menu', ...S.at('w2-08-menu-left-handed', 'lefty'), true]],
+    pen: [[0, 'rest'], ['@menu-0.4', ...S.at('w2-08-menu-left-handed', 'lefty'), false], ['@menu', ...S.at('w2-08-menu-left-handed', 'lefty'), true], ['@menu+0.8', 'rest']],
     rings: [S.ring('w2-08-menu-left-handed', 'lefty', '@Left-handed', '@moves'), S.ring('w2-09-left-handed-on', 'rail', '@moves', undefined, 20)],
     labels: [S.label('w2-08-menu-left-handed', 'lefty', 'Left-handed', '@Left-handed', '@moves', true)],
   },
