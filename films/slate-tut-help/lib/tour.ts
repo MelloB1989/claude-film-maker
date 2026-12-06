@@ -89,9 +89,10 @@ export function build(o: {
     d.shots.forEach(([, key], k) => {
       const start = k === 0 ? sceneStart : span.start + starts[k]!;
       const end = k + 1 < d.shots.length ? span.start + starts[k + 1]! : d === o.scenes.at(-1) ? endStart : span.end;
-      if (d.id === 'intro') { // the chapter card: the film's title in extruded type
+      if (d.id === 'intro') { // the chapter card: the film's title in extruded type (one card, whatever the shot list says)
+        if (k) return;
         out.push({
-          id: 'intro', scene: Stack, start, end, transition: 'xfade',
+          id: 'intro', scene: Stack, start, end: d === o.scenes.at(-1) ? endStart : span.end, transition: 'xfade',
           params: { layers: [mesh(0.85), { scene: Hero3D, params: { text: o.title, size: 170, weight: 800, reveal: 'rise', delay: 0.3, sweep: true, az: -5, emphasis: o.emphasis ?? [], camera: 'push', fstop: 4, exit: 'fade', exitDur: 0.5 } }] },
         });
         return;
