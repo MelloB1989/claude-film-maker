@@ -2,7 +2,7 @@
  "f-review": true,
  "f-held": true,
  "f-banner": true,
- "f-timeup": false,
- "f-fail": false,
+ "f-timeup": true,
+ "f-fail": true,
  "f-writing": true
 }

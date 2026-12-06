@@ -29,12 +29,12 @@ export const SCENES: SceneDir[] = [
   },
   {
     id: 'time', shots: [[0, 'f-banner'], ['@hands', 'f-timeup']], view: { at: [1280, 850], zoom: 1.2 },
-    rings: [{ at: mid(B['f-banner'].boxes.banner), w: 1000, h: 210, from: '@warnings' }, { at: mid(B['f-timeup'].boxes.card), w: 1160, h: 400, from: '@hands', to: '@warnings' }],
+    rings: [{ at: mid(B['f-banner'].boxes.banner), w: 1000, h: 210, from: '@warnings' }, { at: mid(B['f-timeup'].boxes.card), w: 1060, h: 560, from: '@hands', to: '@warnings' }],
     labels: [{ at: mid(B['f-timeup'].boxes.card), text: 'Time is up', from: '@locks', to: '@warnings' }, { at: mid(B['f-banner'].boxes.banner), text: 'Time check', from: '@warnings' }],
   },
   {
-    id: 'fail', shots: [[0, 'f-fail']], view: { at: [1280, 600], zoom: 1.4 },
-    rings: [{ at: mid(B['f-fail'].boxes.banner), w: 1560, h: 220, from: '@cannot', to: '@Tap' }, { at: mid(B['f-fail'].boxes.retry), w: 200, h: 80, from: '@Tap' }],
+    id: 'fail', shots: [[0, 'f-fail']], view: { at: [800, 480], zoom: 1.4 },
+    rings: [{ at: mid(B['f-fail'].boxes.banner), w: 980, h: 260, from: '@cannot', to: '@Tap' }, { at: mid(B['f-fail'].boxes.retry), w: 240, h: 100, from: '@Tap' }],
     labels: [{ at: mid(B['f-fail'].boxes.banner), text: 'Your answers are safe', from: '@safe', to: '@Tap' }, { at: mid(B['f-fail'].boxes.retry), text: 'Try again', from: '@Tap', below: true }],
   },
   {

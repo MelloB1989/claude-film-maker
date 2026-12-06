@@ -72,10 +72,10 @@
       "state": "Let the timer run out on the writing screen: the cover 'Time is up: your paper is being submitted / Your answers are saved. Please keep the tablet on the desk.'",
       "boxes": {
         "card": [
-          700,
-          500,
-          1160,
-          400
+          760,
+          528,
+          1040,
+          543
         ]
       }
     },
@@ -84,16 +84,16 @@
       "state": "Review after a failed hand-in (the van refuses, or the link is down): the danger banner 'Couldn't hand in yet - your answers are safe on this tablet.' with the Try again button.",
       "boxes": {
         "banner": [
-          500,
-          400,
-          1560,
-          220
+          267,
+          243,
+          960,
+          252
         ],
         "retry": [
-          1900,
-          540,
-          200,
-          80
+          267,
+          516,
+          222,
+          96
         ]
       }
     },
