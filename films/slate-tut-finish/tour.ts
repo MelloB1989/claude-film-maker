@@ -28,8 +28,8 @@ export const SCENES: SceneDir[] = [
     labels: [{ at: mid(B['f-held'].boxes.submit), text: 'Greyed for now', from: '@grey', to: '@It', below: true }, { at: mid(B['f-held'].boxes.line), text: 'Submit opens at…', from: '@last', below: true }],
   },
   {
-    id: 'time', shots: [[0, 'f-banner'], ['@hands', 'f-timeup']], view: { at: [1280, 850], zoom: 1.2 },
-    rings: [{ at: mid(B['f-banner'].boxes.banner), w: 1000, h: 210, from: '@warnings' }, { at: mid(B['f-timeup'].boxes.card), w: 1060, h: 560, from: '@hands', to: '@warnings' }],
+    id: 'time', shots: [[0, 'f-timeup'], ['@warnings', 'f-banner']], view: { at: [1280, 850], zoom: 1.2 },
+    rings: [{ at: mid(B['f-banner'].boxes.banner), w: 1000, h: 210, from: '@warnings' }, { at: mid(B['f-timeup'].boxes.card), w: 1060, h: 560, from: '@locks', to: '@warnings' }],
     labels: [{ at: mid(B['f-timeup'].boxes.card), text: 'Time is up', from: '@locks', to: '@warnings' }, { at: mid(B['f-banner'].boxes.banner), text: 'Time check', from: '@warnings' }],
   },
   {
