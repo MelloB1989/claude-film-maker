@@ -60,7 +60,7 @@ const SCENES: SceneDir[] = [
     labels: [S.label('p3-07-struck-page', 'restore', 'Restore page', 0.2, '@Restore+0.4', true)],
   },
   {
-    id: 'more', shots: [[0, 'p3-09-more-panel']], view: view(2000, 700, 1.35),
+    id: 'more', shots: [[0, 'p3-09-more-panel']], view: view(2000, 480, 1.35),
     pen: [['@some-0.4', ...S.at('p3-09-more-panel', 'more'), false], ['@some', ...S.at('p3-09-more-panel', 'more'), true]],
     rings: [S.ring('p3-09-more-panel', 'more', '@More'), S.ring('p3-09-more-panel', 'panel', '@More+0.3')],
     labels: [S.label('p3-09-more-panel', 'more', 'More', '@More')],
