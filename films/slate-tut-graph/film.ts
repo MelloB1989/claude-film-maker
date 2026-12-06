@@ -17,13 +17,13 @@ const SCENES: SceneDir[] = [
   { id: 'intro', sting: true },
   {
     id: 'switch', shots: [[0, RULED], ['@Tap+0.2', PICK]], view: view(1280, 680, 1.4),
-    pen: [['@paper-0.4', ...S.at(RULED, 'paper'), false], ['@Tap', ...S.at(RULED, 'paper'), true], ['@choose', ...S.at(PICK, 'graph5'), true]],
+    pen: [[0, 'rest'], ['@paper-0.4', ...S.at(RULED, 'paper'), false], ['@Tap', ...S.at(RULED, 'paper'), true], ['@choose', ...S.at(PICK, 'graph5'), true], ['@choose+0.8', 'rest']],
     rings: [S.ring(RULED, 'paper', '@Tap', '@Tap+0.2'), S.ring(PICK, 'graph5', '@choose')],
     labels: [S.label(RULED, 'paper', 'Paper button', '@Tap', '@Tap+0.2', true), S.label(PICK, 'graph5', 'Graph 5 mm', '@choose', undefined, true)],
   },
   {
     id: 'appear', shots: [[0, RAIL]], view: view(1800, 1000, 1.4),
-    pen: [['@Graph button-0.4', ...S.at(RAIL, 'graph'), false], ['@Graph button', ...S.at(RAIL, 'graph'), true]],
+    pen: [[0, 'rest'], ['@Graph button-0.4', ...S.at(RAIL, 'graph'), false], ['@Graph button', ...S.at(RAIL, 'graph'), true], ['@Graph button+0.8', 'rest']],
     rings: [S.ring(RAIL, 'graph', '@Graph', undefined, 16)],
     labels: [S.label(RAIL, 'graph', 'Graph', '@Graph button')],
   },
@@ -34,7 +34,7 @@ const SCENES: SceneDir[] = [
   },
   {
     id: 'point', shots: [[0, 'g4-04-point']], view: view(1100, 800, 1.3),
-    pen: [['@tap-0.4', ...S.at('g4-04-point', 'cross'), false], ['@tap', ...S.at('g4-04-point', 'cross'), true]],
+    pen: [[0, 'rest'], ['@tap-0.4', ...S.at('g4-04-point', 'cross'), false], ['@tap', ...S.at('g4-04-point', 'cross'), true], ['@tap+0.8', 'rest']],
     rings: [S.ring('g4-04-point', 'cross', '@small', undefined, 30)],
     labels: [S.label('g4-04-point', 'cross', 'Snaps to a grid crossing', '@snaps', undefined, true)],
   },
@@ -50,7 +50,7 @@ const SCENES: SceneDir[] = [
   },
   {
     id: 'curve', shots: [[0, 'g4-07-curve']], view: view(1150, 1000, 1.25),
-    pen: [['@Done-0.4', ...S.at('g4-07-curve', 'done'), false], ['@Done', ...S.at('g4-07-curve', 'done'), true]],
+    pen: [[0, 'rest'], ['@Done-0.4', ...S.at('g4-07-curve', 'done'), false], ['@Done', ...S.at('g4-07-curve', 'done'), true], ['@Done+0.8', 'rest']],
     rings: [S.ring('g4-07-curve', 'points', '@crosses', '@Done'), S.ring('g4-07-curve', 'done', '@Done', '@All'), S.ring('g4-07-curve', 'allpoints', '@All')],
     labels: [S.label('g4-07-curve', 'done', 'Done', '@Done', '@All'), S.label('g4-07-curve', 'allpoints', 'All points, left to right', '@All', undefined, true)],
   },
