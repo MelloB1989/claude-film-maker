@@ -280,7 +280,7 @@ def build_scene(ctx, path: list[dict], f0: int, f1: int, *, layer, layer_f0: int
     st = studio.build(floor_z=0.0, target=(0.0, 0.0, z), shadow=shadow)
     dev = device.build(spec, lift=z)
     info = device.show(dev, layer, layer_f0=layer_f0, hold=hold)
-    sharp = all(e["card"] is None for e in path)  # a screen shot: tack-sharp UI (no DOF, no motion blur, a narrow pixel filter)
+    sharp = all(e["card"] is None for e in path if f0 <= e["f"] < f1)   # a screen shot (the path may span the cards): tack-sharp UI (no DOF, no motion blur, a narrow pixel filter)
     cam = make_camera(scene, dev, path, f0, f1, fstop=fstop, sharp=sharp)
     if sharp:
         scene.render.use_motion_blur = False
