@@ -75,13 +75,14 @@ def read_camera(path: Path) -> list[dict]:
     Checked: one entry per film frame, no gap."""
     doc = json.loads(Path(path).read_text())
     frames = doc["frames"] if isinstance(doc, dict) else doc
+    fps = float(doc.get("fps", 30)) if isinstance(doc, dict) else 30.0
     out = []
     for e in frames:
         zx, fx = float(e["zoom"]), e["focus"]
         if not zx > 0 or len(fx) != 2:
             raise ValueError(f"camera frame {e.get('f')}: zoom {e['zoom']!r} and focus {fx!r} must be a positive number and [x, y]")
         out.append({"f": int(e["f"]), "zoom": zx, "focus": (float(fx[0]), float(fx[1])), "card": e.get("card"),
-                    "orbit": float(e.get("orbit", 0.0)), "tilt": float(e.get("tilt", 0.0)), "scene": e.get("scene", "")})
+                    "t": float(e.get("t", int(e["f"]) / fps)), "orbit": float(e.get("orbit", 0.0)), "tilt": float(e.get("tilt", 0.0)), "scene": e.get("scene", "")})
     out.sort(key=lambda e: e["f"])
     for a, b in zip(out, out[1:]):
         if b["f"] != a["f"] + 1:
