@@ -110,7 +110,7 @@ const QS: Q[] = [
     { at: 0, ...shot('w2-01-writing', { views: [view(0, [1340, 190], 2.4)], rings: [ring([1340, 48], 310, 100, 0.6)], labels: [label([1340, 130], 'Countdown', 0.6, undefined, true)] }) },
     { at: '@amber', ...shot('f-banner', { views: [view(0, [1280, 800], 1)], rings: [ring([1340, 48], 320, 100, 0.3), ring([1283, 1453], 980, 210, 0.5)], labels: [label([1283, 1340], 'Amber at five minutes', 0.5)] }) },
     { at: '@red', ...shot('f-banner-1min', { views: [view(0, [1280, 800], 1)], rings: [ring([1335, 48], 320, 100, 0.3), ring([1283, 1475], 980, 190, 0.5)], labels: [label([1283, 1370], 'Red at one minute', 0.5)] }) },
-    { at: '@zero', kind: 'notice', title: 'Time is up: your paper is being submitted', icon: 'clock', body: 'Your answers are saved. Please keep the tablet on the desk.' },
+    { at: '@zero', ...shot('f-timeup', { views: [view(0, [1280, 800], 1.5)], rings: [ring([1280, 800], 1060, 550, 0.4)], labels: [label([1280, 500], 'Time is up: your paper is being submitted', 0.4)] }) },
   ] },
   { id: 'q20', chapter: 5, q: 'Can I submit early?', visuals: [
     { at: 0, ...shot('26-review-1206', { views: [view(0, [1500, 760], 1.2)], rings: [ring([2370, 95], 310, 110, '@Tap', '@Submit')], labels: [label([2370, 170], 'Review', '@Tap', '@Submit', true)] }) },
