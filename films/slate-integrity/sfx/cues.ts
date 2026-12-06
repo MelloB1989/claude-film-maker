@@ -20,7 +20,7 @@ const SPECS: Record<string, Spec[]> = {
   ceiling: [['pop_soft', '@failures'], ['fan', '@Staring-0.3'], ['tick', '@yours']],
   why: [['pop_soft', '@Same', -4], ['pop_soft', '@rules', -4], ['pop_soft', '@everyone', -2]],
   marking: [['stamp', '@booklet'], ['tick', '@person+0.6'], ['pop_soft', '@favourites'], ['pop_soft', '@grudges'], ['chime', '@answers', -2]],
-  end: [['pop_soft', '@just', -4], ['shimmer', '@exam+0.7']],
+  end: [['pop_soft', '@just', -4], ['shimmer', '@exam+3.1']],
 };
 
 /** The film time of '@words(+/-s)' in this shot's scene, and an anchor naming it. */

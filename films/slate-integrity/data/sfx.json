@@ -786,8 +786,8 @@
   {
    "id": "end.0003",
    "sound": "shimmer",
-   "t": 112.595,
-   "anchor": "word:L14:4+0.7s",
+   "t": 114.99499999999999,
+   "anchor": "word:L14:4+3.1s",
    "gain": -22,
    "pan": 0,
    "scene": "end",

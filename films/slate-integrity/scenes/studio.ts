@@ -7,6 +7,7 @@
 //   kind       'tablet' | 'hall' | 'chain' | 'booklet'
 //   at         { <name>: s } moments in shot time (film.ts resolves them from the voice)
 //   camera     keys [{ t, pos, target, fov? }] in world units (the subject sits round the origin, about 2 units wide)
+//   paint      [[x, y, w, h]] small areas of the screenshot (shot px) painted out, as the band is
 //   band       the screenshot's header band (shot px, from the top), painted out: it names the institution and the student
 //   tablet:    src (a 2560 x 1600 screenshot), pose { rx, ry, rz } (degrees), rings [{ at: [x, y] shot px, r, from }],
 //              labels [{ at: [x, y] shot px, text, from, to }], chips [{ text, at: [fx, fy], from, strike?, accent? }],
@@ -89,6 +90,7 @@ export default class Studio extends Scene3D {
   private rings: THREE.Mesh[] = [];
   private links: { mesh: THREE.Mesh; count: number; at: string }[] = [];
   private hallSeats: THREE.Vector3[] = [];
+  private mirrorPairs: [THREE.Object3D, THREE.Object3D][] = [];
 
   private atT(name: string): number | undefined {
     return this.p<Record<string, number>>('at', {})[name];
@@ -179,6 +181,12 @@ export default class Studio extends Scene3D {
       g.fillStyle = `rgb(${r},${gr},${b})`;
       g.fillRect(0, 0, cv.width, band);
     }
+    // paint: small areas (shot px [x, y, w, h]) painted out in the colour just right of each (a build string)
+    for (const [x, y, w, h] of this.p<[number, number, number, number][]>('paint', [])) {
+      const [r, gr, b] = g.getImageData((x + w + 6) * k, y * k, 1, 1).data;
+      g.fillStyle = `rgb(${r},${gr},${b})`;
+      g.fillRect(x * k, y * k, w * k, h * k);
+    }
     rings.forEach((r, i) => {
       const s = ringState[i]!;
       if (!s) return;
@@ -246,9 +254,13 @@ export default class Studio extends Scene3D {
   }
 
   private buildHall() {
-    const cols = 6, rows = 4, dx = 0.62, dz = 0.62;
+    const cols = 6, rows = 4, dx = 0.62, dz = 0.62, floorY = -0.34;
+    // everything above the floor goes in one group, so the glossy floor can show its mirror image
+    const hall = new THREE.Group();
+    this.root.add(hall);
     const deskGeo = this.own(new THREE.BoxGeometry(0.46, 0.03, 0.3));
-    const deskMat = this.own(new THREE.MeshPhysicalMaterial({ color: new THREE.Color('#232842'), metalness: 0.1, roughness: 0.45, clearcoat: 0.6 }));
+    const deskMat = this.own(new THREE.MeshPhysicalMaterial({ color: new THREE.Color('#1a1e36'), metalness: 0.2, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.15 }));
+    const glowMat = () => this.own(new THREE.SpriteMaterial({ map: this.disc, color: hex('accent'), transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
     const legGeo = this.own(new THREE.BoxGeometry(0.02, 0.32, 0.02));
     // every tablet shows the app's screen, dimmed
     const scr = this.screenMaterial();
@@ -257,31 +269,32 @@ export default class Studio extends Scene3D {
         const x = (i - (cols - 1) / 2) * dx, z = (j - (rows - 1) / 2) * dz;
         const desk = new THREE.Mesh(deskGeo, deskMat);
         desk.position.set(x, 0, z);
-        this.root.add(desk);
+        hall.add(desk);
         for (const [lx, lz] of [[-0.2, -0.12], [0.2, -0.12], [-0.2, 0.12], [0.2, 0.12]] as const) {
           const leg = new THREE.Mesh(legGeo, deskMat);
           leg.position.set(x + lx, -0.17, z + lz);
-          this.root.add(leg);
+          hall.add(leg);
         }
         const tab = this.makeTablet(0.17, scr);
         tab.rotation.x = -Math.PI / 2 + 0.32;
         tab.position.set(x, 0.05, z + 0.02);
-        this.root.add(tab);
+        hall.add(tab);
         this.hallSeats.push(new THREE.Vector3(x, 0.05, z));
         // the tablet's listening ring
         const ring = new THREE.Mesh(this.own(new THREE.RingGeometry(0.96, 1, 48)), this.own(new THREE.MeshBasicMaterial({ color: hex('accent'), transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide })));
         ring.rotation.x = -Math.PI / 2;
         ring.position.set(x, 0.02, z);
         ring.userData.phase = ((i * 0.37 + j * 0.61) % 1) * 2.2;
-        this.root.add(ring);
+        hall.add(ring);
         this.rings.push(ring);
+        // the pulse's glow, hanging in the haze above the seat
+        const gl = new THREE.Sprite(glowMat());
+        gl.position.set(x, 0.14, z);
+        gl.scale.set(0.7, 0.7, 1);
+        hall.add(gl);
+        ring.userData.glow = gl;
       }
     }
-    // a floor that takes a soft sheen
-    const floor = new THREE.Mesh(this.own(new THREE.PlaneGeometry(14, 10)), this.own(new THREE.MeshPhysicalMaterial({ color: new THREE.Color('#0c0f22'), metalness: 0.1, roughness: 0.6, clearcoat: 0.15 })));
-    floor.rotation.x = -Math.PI / 2;
-    floor.position.y = -0.34;
-    this.root.add(floor);
     // earbuds near C4, a phone near B5 (glowing), two invigilators
     const white = this.own(new THREE.MeshPhysicalMaterial({ color: 0xf4f5fa, roughness: 0.25, clearcoat: 1 }));
     const buds = new THREE.Group();
@@ -293,7 +306,7 @@ export default class Studio extends Scene3D {
     }
     const c4 = this.hallSeats[2 * cols + 3]!;
     buds.position.set(c4.x + 0.2, 0.02, c4.z + 0.12);
-    this.root.add(buds);
+    hall.add(buds);
     this.parts.buds = buds;
     const phone = new THREE.Group();
     phone.add(new THREE.Mesh(this.own(new THREE.BoxGeometry(0.07, 0.008, 0.14)), this.mats.body ?? (this.mats.body = this.graphite())));
@@ -304,12 +317,12 @@ export default class Studio extends Scene3D {
     const b5 = this.hallSeats[1 * cols + 4]!;
     phone.position.set(b5.x + 0.18, 0.025, b5.z + 0.1);
     phone.rotation.y = 0.5;
-    this.root.add(phone);
+    hall.add(phone);
     this.parts.phone = phone;
     for (const key of ['halo', 'phoneHalo']) {
       const h = new THREE.Sprite(this.own(new THREE.SpriteMaterial({ map: this.disc, color: hex('accent2'), transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false })));
       h.scale.set(0.6, 0.6, 1);
-      this.root.add(h);
+      hall.add(h);
       this.parts[key] = h;
     }
     (this.parts.halo as THREE.Sprite).position.copy(buds.position).add(new THREE.Vector3(0, 0.05, 0));
@@ -323,10 +336,42 @@ export default class Studio extends Scene3D {
       head.position.y = 0.27;
       p.add(body, head);
       p.visible = false;
-      this.root.add(p);
+      hall.add(p);
       this.parts[`inv${k}`] = p;
     }
-  }
+      // the floor: dark, glossy, and under it the hall's mirror image (it shares the materials, so the pulses and the
+    // halos glow in it too; updateHall copies what moves)
+    const mirror = hall.clone();
+    mirror.scale.y = -1;
+    mirror.position.y = 2 * floorY;
+    this.root.add(mirror);
+    const pairs: [THREE.Object3D, THREE.Object3D][] = [];
+    const a: THREE.Object3D[] = [], b: THREE.Object3D[] = [];
+    hall.traverse((o) => a.push(o));
+    mirror.traverse((o) => b.push(o));
+    a.forEach((o, i) => { if (i > 0) pairs.push([o, b[i]!]); }); // not the groups themselves: the mirror keeps its flip
+    this.mirrorPairs = pairs;
+    const floor = new THREE.Mesh(this.own(new THREE.PlaneGeometry(16, 12)), this.own(new THREE.MeshPhysicalMaterial({ color: new THREE.Color('#05060f'), metalness: 0.0, roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.06, transparent: true, opacity: 0.84 })));
+    floor.rotation.x = -Math.PI / 2;
+    floor.position.y = floorY;
+    this.root.add(floor);
+    // haze: an indigo fog that swallows the far rows, and a few soft veils of light hanging in it
+    this.stage.scene.fog = new THREE.FogExp2(new THREE.Color('#1c1846'), 0.16);
+    const veils: [number, number, number, number, string][] = [[-1.6, 0.5, -1.4, 3.2, 'accentDim'], [1.4, 0.7, -1.9, 3.6, 'accent2Dim'], [0.2, 0.3, -0.4, 2.6, 'accentDim'], [-0.4, 0.9, -2.6, 4.2, 'accent2Dim']];
+    for (const [x, y, z, sc, col] of veils) {
+      const v = new THREE.Sprite(this.own(new THREE.SpriteMaterial({ map: this.disc, color: hex(col), transparent: true, opacity: 0.22, blending: THREE.AdditiveBlending, depthWrite: false, fog: false })));
+      v.position.set(x, y, z);
+      v.scale.set(sc, sc * 0.55, 1);
+      this.root.add(v);
+    }
+    // rim lights from the far end of the hall, periwinkle and plum, that draw the desks' and tablets' edges
+    for (const [x, col, k] of [[1.5, 'accent', 2.4], [-2.0, 'accent2', 1.4]] as const) {
+      const l = new THREE.DirectionalLight(new THREE.Color(hex(col)), k);
+      l.position.set(x, 1.4, -4);
+      l.target.position.set(0, 0, 0.5);
+      this.root.add(l, l.target);
+    }
+}
 
   private buildChain() {
     // the pen: a light satin barrel, a dark tip, a band in the accent; two halves so it can crack
@@ -553,11 +598,13 @@ export default class Studio extends Scene3D {
     const listen = phones ? 0 : this.since('listen');
     this.rings.forEach((r) => {
       const m = r.material as THREE.MeshBasicMaterial;
-      if (listen < 0) { m.opacity = 0; return; }
+      const gm = (r.userData.glow as THREE.Sprite).material as THREE.SpriteMaterial;
+      if (listen < 0) { m.opacity = 0; gm.opacity = 0; return; }
       const ph = ((listen + r.userData.phase) % 2.2) / 2.2;
       const s = 0.06 + ph * 0.32;
       r.scale.set(s, s, s);
       m.opacity = 0.55 * (1 - ph) * clamp(listen / 0.6);
+      gm.opacity = 0.45 * Math.pow(1 - ph, 2) * clamp(listen / 0.6);
     });
     const buds = this.parts.buds!, halo = this.parts.halo as THREE.Sprite;
     const ek = phones ? 1 : this.ap('earbuds', 0.4);
@@ -576,6 +623,11 @@ export default class Studio extends Scene3D {
       const t = this.since('invigilators') + k * 2.3;
       const lane = k ? 0.93 : -0.31;
       p.position.set(-2 + ((t * 0.28 + k * 0.5) % 1) * 4, 0.0, lane);
+    }
+    for (const [o, m] of this.mirrorPairs) {
+      m.visible = o.visible;
+      m.position.copy(o.position);
+      m.scale.copy(o.scale);
     }
     if (phones) return (phone.visible ? phone.position.clone() : new THREE.Vector3(0, 0, 0));
     return buds.visible ? buds.position.clone() : new THREE.Vector3(0, 0, 0);

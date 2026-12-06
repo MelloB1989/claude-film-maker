@@ -64,7 +64,7 @@ const keys = (at: (t: T) => number, ks: [T, V3, V3, number?][]) => ks.map(([t, p
 // The app's screens, each with the height (shot px) of its header band, which studio.ts paints out: it carries the
 // institution's crest and name, and the signed-in student's name, none of which belongs in a public film.
 const FACE = { src: 'assets/shots/03-face-check.png', band: 170 };
-const WRITING = { src: 'assets/shots/06-writing-handwriting.png', band: 196 }; // both rows of the old (pre-3 Dec) top bar
+const WRITING = { src: 'assets/shots/w2-01-writing.png', band: 0, paint: [[205, 46, 275, 44]] }; // the 6 Dec bench shot: new bars, a fixture student, no crest
 const hero = (o: Record<string, unknown>): Layer => ({ scene: Hero3D, params: { background: 'none', spot: 0, emphasisColor: 'accent2', rimColor: 'accent', sweep: true, pulse: 0, az: -6, el: 3, cameraAmount: 0.5, glow: 3, ...o } });
 
 const SHOTS: ShotDir[] = [
@@ -95,7 +95,7 @@ const SHOTS: ShotDir[] = [
   {
     scene: 'proctor', mood: 2,
     layers: (at) => [
-      { scene: studio, params: { kind: 'tablet', ...WRITING, pose: { rx: -5, ry: 20 }, camLed: true, at: ats(at, { three: '@three', stays: '@stays' }), camera: keys(at, [[0, [0.7, 0.3, 3.6], [0.5, 0.05, 0]], ['@three', [0.62, 0.36, 3.05], [0.5, 0.16, 0]], ['@Looking', [0.65, 0.2, 3.3], [0.48, 0.05, 0]], ['@Encouraged+1.5', [0.65, 0.18, 3.15], [0.48, 0.05, 0]]]) } },
+      { scene: studio, params: { kind: 'tablet', ...WRITING, pose: { rx: -5, ry: 20 }, camLed: true, at: ats(at, { three: '@three', stays: '@stays' }), camera: keys(at, [[0, [0.75, -0.62, 3.5], [0.5, 0.12, 0]], ['@three-0.4', [0.6, -0.3, 2.9], [0.4, 0.2, 0]], ['@three+0.7', [0.2, 0.62, 1.05], [0.02, 0.5, 0]], ['@stays+0.6', [0.24, 0.6, 1.2], [0.02, 0.48, 0]], ['@notices+0.3', [0.65, 0.2, 3.3], [0.48, 0.05, 0]], ['@Encouraged+1.5', [0.65, 0.18, 3.15], [0.48, 0.05, 0]]]) } },
       { scene: board, params: { kind: 'proctorChips', background: 'none', at: ats(at, { three: '@three', stays: '@stays', noface: '@no face', two: '@two', head: '@head', looking: '@Looking', encouraged: '@Encouraged' }) } },
     ],
   },
@@ -114,8 +114,8 @@ const SHOTS: ShotDir[] = [
     scene: 'kiosk', mood: 3, transition: { kind: 'xfade', pre: 0.2, post: 0.24 },
     layers: (at) => [{
       scene: studio, params: {
-        kind: 'tablet', ...WRITING, pose: { rx: -8, ry: 16 },
-        camera: keys(at, [[0, [0.1, 0.6, 3.8], [0.5, 0, 0]], ['@Leave+1.5', [0.4, 0.25, 3.2], [0.48, 0, 0]]]),
+        kind: 'tablet', ...WRITING, pose: { rx: -84, ry: 0, rz: 6 },
+        camera: keys(at, [[0, [0.35, 3.9, 1.2], [0.55, 0, 0.05]], ['@Leave+1.5', [0.5, 3.3, 0.9], [0.55, 0, 0.05]]]),
         chips: [
           { text: 'One app', at: [0.8, 0.2], from: '@one app', accent: true },
           { text: 'Home screen', at: [0.8, 0.33], from: '@home', strike: '@home+0.45' },
@@ -137,28 +137,28 @@ const SHOTS: ShotDir[] = [
   {
     scene: 'bluetooth', mood: 5,
     layers: (at) => [
-      { scene: studio, params: { kind: 'hall', ...WRITING, fstop: 2.8, rim: 0.45, softbox: 0.5, key: 0.6, at: ats(at, { listen: '@listen', earbuds: '@Earbuds', stay: '@stay', note: '@note', pointer: '@pointer' }), camera: keys(at, [[0, [-2.4, 1.6, 3.4], [0.5, -0.1, 0]], ['@Earbuds', [-1.2, 1.15, 2.6], [0.6, -0.05, 0.2]], ['@note', [-0.5, 0.85, 1.9], [0.75, 0, 0.3]], ['@proof+1', [-0.4, 0.8, 1.8], [0.75, 0, 0.3]]]) } },
+      { scene: studio, params: { kind: 'hall', ...WRITING, fstop: 2.4, rim: 1.2, softbox: 0.3, key: 0.35, at: ats(at, { listen: '@listen', earbuds: '@Earbuds', stay: '@stay', note: '@note', pointer: '@pointer' }), camera: keys(at, [[0, [-2.9, 0.42, 2.9], [0.2, 0.0, -0.6]], ['@listen', [-2.3, 0.62, 2.6], [0.4, -0.05, -0.2]], ['@Earbuds', [-1.3, 0.95, 2.4], [0.6, -0.05, 0.2]], ['@note', [-0.55, 0.8, 1.9], [0.75, 0, 0.3]], ['@proof+1', [-0.4, 0.74, 1.75], [0.75, 0, 0.3]]]) } },
       { scene: board, params: { kind: 'hallCards', background: 'none', at: ats(at, { note: '@note', pointer: '@pointer' }) } },
     ],
   },
   {
     scene: 'phones', mood: 5.6,
     layers: (at) => [
-      { scene: studio, params: { kind: 'hall', phones: true, ...WRITING, fstop: 2.8, rim: 0.45, softbox: 0.5, key: 0.6, at: ats(at, { invigilators: '@invigilators', phonenear: '@phone near' }), camera: keys(at, [[0, [2.6, 1.8, 3.4], [0.4, -0.1, 0]], ['@phone near', [1.7, 1.2, 2.5], [0.7, 0, -0.15]], ['@out+1', [1.5, 1.0, 2.1], [0.85, 0, -0.2]]]) } },
+      { scene: studio, params: { kind: 'hall', phones: true, ...WRITING, fstop: 2.4, rim: 1.2, softbox: 0.3, key: 0.35, at: ats(at, { invigilators: '@invigilators', phonenear: '@phone near' }), camera: keys(at, [[0, [2.4, 2.3, 3.0], [0.2, -0.2, -0.3]], ['@invigilators', [2.2, 1.6, 2.8], [0.4, -0.1, -0.1]], ['@phone near', [1.7, 1.05, 2.4], [0.7, 0, -0.15]], ['@out+1', [1.5, 0.9, 2.05], [0.85, 0, -0.2]]]) } },
       { scene: board, params: { kind: 'hallCards', phones: true, background: 'none', at: ats(at, { nobody: '@nobody', invigilators: '@invigilators', phonenear: '@phone near', stands: '@stands' }) } },
     ],
   },
   {
     scene: 'credits', mood: 6,
     layers: (at) => [
-      { scene: studio, params: { kind: 'tablet', ...WRITING, pose: { rx: -6, ry: 18 }, camera: keys(at, [[0, [0.4, 0.4, 3.9], [0.66, 0, 0]], ['@forms+1', [0.55, 0.2, 3.45], [0.66, 0, 0]]]), at: {} } },
+      { scene: studio, params: { kind: 'tablet', ...WRITING, pose: { rx: -6, ry: 24 }, camera: keys(at, [[0, [-0.7, -0.35, 3.7], [0.66, 0.05, 0]], ['@forms+1', [0.2, -0.05, 3.35], [0.66, 0, 0]]]), at: {} } },
       { scene: board, params: { kind: 'timerRight', background: 'none', at: ats(at, { freezes: '@freezes', crashes: '@crashes', spare: '@spare', back: '@back', automatically: '@Automatically', forms: '@forms' }) } },
     ],
   },
   {
     scene: 'penreport', mood: 6.5,
     layers: (at) => [
-      { scene: studio, params: { kind: 'tablet', ...WRITING, pose: { rx: -5, ry: 16 }, pauseAt: at('@pauses'), camera: keys(at, [[0, [0.35, 0.3, 3.6], [0.5, 0, 0]], ['@comes+1', [0.45, 0.2, 3.1], [0.48, 0, 0]]]), at: {} } },
+      { scene: studio, params: { kind: 'tablet', ...WRITING, pose: { rx: -5, ry: 12 }, pauseAt: at('@pauses'), camera: keys(at, [[0, [1.3, 1.25, 3.3], [0.5, -0.05, 0]], ['@comes+1', [0.8, 0.55, 3.0], [0.48, 0, 0]]]), at: {} } },
       { scene: board, params: { kind: 'penPill', background: 'none', at: ats(at, { pen: '@Pen', tap: '@Tap', comes: '@comes' }) } },
     ],
   },
@@ -185,11 +185,11 @@ const SHOTS: ShotDir[] = [
     ],
   },
   {
-    scene: 'end', to: '@exam+0.9', mood: 10,
+    scene: 'end', to: '@exam+2.4', mood: 10,
     layers: (at) => [hero({ lines: [{ text: 'So…', at: at('@So') }, { text: 'just write the exam.', at: at('@just') }], size: 128, leading: 1.18, reveal: 'rise', emphasis: ['exam.'], camera: 'push' })],
   },
   {
-    scene: 'end', from: '@exam+0.9', transition: 'xfade', mood: 10.5,
+    scene: 'end', from: '@exam+2.4', transition: 'xfade', mood: 10.5,
     layers: () => [{ scene: Logo3D, params: { background: 'none', spot: 0, name: 'Slate', reveal: 'rise', logoSize: 0.3, landAt: 0.8, sway: 6, rimColor: 'accent', exit: 'fade', exitDur: 1 } }],
   },
 ];
