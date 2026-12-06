@@ -1,0 +1,100 @@
+1
+00:00:00,900 --> 00:00:06,550
+Here's how your exam ends: review,
+submit, and hand the tablet back.
+
+2
+00:00:06,600 --> 00:00:09,750
+Review shows every
+question with its pages.
+
+3
+00:00:09,800 --> 00:00:14,905
+To move a page, hold it until it lifts,
+then drag it onto another answer.
+
+4
+00:00:14,955 --> 00:00:17,413
+A bar shows where it will land.
+
+5
+00:00:17,463 --> 00:00:20,150
+Let go, and it moves there.
+
+6
+00:00:20,200 --> 00:00:22,588
+Or tap Move and pick the answer.
+
+7
+00:00:22,638 --> 00:00:24,980
+Undo takes a move back.
+
+8
+00:00:28,100 --> 00:00:30,558
+Submit exam asks you to confirm.
+
+9
+00:00:30,608 --> 00:00:35,260
+It counts questions with no writing
+and pages marked for review.
+
+10
+00:00:35,356 --> 00:00:38,557
+After you submit, you
+cannot change anything.
+
+11
+00:00:38,800 --> 00:00:42,511
+In some exams Submit stays
+grey until the last minutes.
+
+12
+00:00:42,573 --> 00:00:44,845
+It then turns on by itself.
+
+13
+00:00:45,100 --> 00:00:50,356
+If time runs out, your paper locks and
+Slate hands it in about a minute later.
+
+14
+00:00:50,522 --> 00:00:54,268
+You get warnings at five
+minutes and one minute.
+
+15
+00:00:54,700 --> 00:00:58,980
+If it cannot hand in yet, your
+answers stay safe on the tablet.
+
+16
+00:00:59,112 --> 00:01:02,510
+Tap Try again, or call your invigilator.
+
+17
+00:01:02,900 --> 00:01:08,492
+Your receipt shows your exam,
+name, time, pages and receipt code.
+
+18
+00:01:08,542 --> 00:01:11,639
+Note the code down: it
+proves you handed in.
+
+19
+00:01:11,800 --> 00:01:15,767
+Quick feedback is optional
+and never affects your exam.
+
+20
+00:01:15,817 --> 00:01:17,950
+Tap Submit, or Skip.
+
+21
+00:01:18,000 --> 00:01:22,118
+Last, tap Finish and hand the
+tablet back, then confirm.
+
+22
+00:01:22,168 --> 00:01:24,509
+Give the tablet to your invigilator.

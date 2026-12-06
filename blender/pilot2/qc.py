@@ -23,7 +23,7 @@ for f in range(f0, f1):
     if m < 8 or m > 250:
         bad.append((f, f"mean {m:.0f}"))
     if kind == "teach":
-        y = a[300:800, 500:1400].mean(axis=2)
+        y = a[90:185, 240:800].mean(axis=2)  # the header text, top left: the stylus never goes there
         lap = np.abs(4 * y[1:-1, 1:-1] - y[:-2, 1:-1] - y[2:, 1:-1] - y[1:-1, :-2] - y[1:-1, 2:]).mean()
         sharp[f] = lap
     if (f - f0) % 30 == 0:
