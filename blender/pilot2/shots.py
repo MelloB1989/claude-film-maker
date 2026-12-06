@@ -6,7 +6,8 @@ ready to render here (`blender -b <shot>.blend -a`) or on the farm.
 Shot opts (the 6th SHOTS field), defaults are the pilot's:
   open   tablet_at, tablet_rot, pen [x, y, heading], cam [x, y, z], target [x, y, z], shift [x, y], slide (m)
   end    tablet_at, tablet_rot, pen [x, y, heading]
-  macro  tip [x_px, y_px] (the button the nib taps), focus [x_px, y_px] (the sharp label), touch (s)
+  macro  tip [x_px, y_px] (the button the nib taps), focus [x_px, y_px] (the sharp label), touch (s),
+         aim [dx, dy] (m) the camera's target from the tip
   desk   cam [x, y, z], target, focus (world m), lens, fstop, shift, tablet_at, tablet_rot, no_tablet, pen [x, y, heading]
          (the stylus lying; none: hidden), props [{"type": "tag" | "earbuds" | "phone" | "booklet" | "redpen", "at", "rot"}]"""
 import json
@@ -124,7 +125,7 @@ def build(P, shot, src, samples=None):
         x, y = o.get("tip", (2490, 104))
         fx, fy = o.get("focus", (2360, 96))
         cam0 = st.px(x, y) + Vector((-0.035, -0.065, 0.068))
-        tgt = st.px(x, y) + Vector((-0.010, 0.004, 0.0))
+        tgt = st.px(x, y) + Vector((*o.get("aim", (-0.010, 0.004)), 0.0))
         # focus on the button's label, the nib a touch soft
         cam = st.camera(cam0, tgt, 100, 11.0, st.px(fx, fy))
         d = (st.px(x, y) - cam0).normalized()
@@ -198,4 +199,5 @@ def main():
         print("built", s["id"], s["f0"], s["f1"])
 
 
-main()
+if __name__ == "__main__":
+    main()

@@ -1,5 +1,5 @@
 """A film's plan.json from its film file (films/<film-id>.py): the VO cues, the shots, the stylus track, the taps, the
-type and the mix, plus each shot's render ranges (the frames where something changes: the rest are held in assembly).
+type and the mix, plus each shot's render span (from the first to the last frame where something changes: the rest are held in assembly).
 Every other step reads plan.json, not the film file. Pure Python (no bpy).
   python3 blender/pilot2/plan.py blender/pilot2/films/<film-id>.py > plan.json
 
@@ -21,7 +21,6 @@ from pathlib import Path
 FPS = 30
 AWAY = (3900, 2300, 0.12)  # off frame to the lower right, where a right hand rests
 HOVER = 0.010
-GAP = 30  # held runs shorter than this (frames) are rendered anyway: a farm job's start costs more than a second of frames
 
 
 def load(path):
@@ -53,24 +52,39 @@ def taps(k):
     return [round(t, 3) for (t, _, _, h), (tp, _, _, hp) in zip(k[1:], k[:-1]) if h == 0.0 and hp > 0.0 and t - tp > 0.01]
 
 
-def renders(kind, f0, f1, track, fps):
-    """[a, b) frame ranges to render. A moving camera renders every frame; a teaching shot (locked camera, one screen)
-    only its first frame and the frames where the stylus moves, each held run under GAP frames rendered too; a desk still
-    (nothing moves) its first frame only."""
+def anim_changes(opts, fps):
+    """Film frames where a shot's animated screen (screen.py) changes by itself: base switches, layers on and off, keyed
+    moves, typing. A layer that follows the stylus changes only while the stylus moves, which renders() counts already."""
+    an = (opts or {}).get("anim")
+    if not an:
+        return []
+    ts = [b[0] for b in an["base"][1:]]
+    for L in an.get("layers", []):
+        ts += [L[k] for k in ("on", "off") if k in L]
+        for a, b, *_ in L.get("move", []) + L.get("scale", []) + L.get("grow", []):
+            ts += [a, b]
+        if L.get("keys"):
+            ts += [L["keys"][0][0], L["keys"][-1][0]]
+        if L.get("type"):
+            ts += L["type"][:2]
+    return sorted({round(t * fps) for t in ts})
+
+
+def renders(kind, f0, f1, track, fps, opts=None):
+    """[a, b) frame ranges to render: one span per shot, so one farm job (a farm claim costs far more than a few held
+    frames inside the span). A moving camera renders every frame; a teaching shot (locked camera, one screen) renders
+    from the last still frame before the stylus first moves to its last moving frame, or its first frame alone if
+    nothing moves; a desk still (nothing moves) its first frame only. assemble.sh holds the frames outside the span."""
     if kind == "desk":
         return [[f0, f0 + 1]]
     if kind != "teach":
         return [[f0, f1]]
     pos = [sample(track, f / fps) for f in range(f0, f1)]
-    moving = [i == 0 or any(abs(a - b) > 1e-7 for a, b in zip(pos[i], pos[i - 1])) for i in range(len(pos))]
-    runs = []
-    for i, m in enumerate(moving):
-        if m:
-            if runs and i - runs[-1][1] < GAP:
-                runs[-1][1] = i + 1
-            else:
-                runs.append([i, i + 1])
-    return [[f0 + a, f0 + b] for a, b in runs]
+    moving = [i for i in range(1, len(pos)) if any(abs(a - b) > 1e-7 for a, b in zip(pos[i], pos[i - 1]))]
+    moving = sorted(set(moving) | {f - f0 for f in anim_changes(opts, fps) if f0 < f < f1})
+    if not moving:
+        return [[f0, f0 + 1]]
+    return [[f0 + moving[0] - 1, f0 + moving[-1] + 1]]
 
 
 def plan(m):
@@ -81,7 +95,7 @@ def plan(m):
         i, k, scr, a, b = s[:5]
         f0, f1 = round(a * fps), round(b * fps)
         shots.append({"id": i, "kind": k, "screen": scr, "t0": a, "t1": b, "f0": f0, "f1": f1,
-                      "opts": s[5] if len(s) > 5 else {}, "render": renders(k, f0, f1, tr, fps)})
+                      "opts": s[5] if len(s) > 5 else {}, "render": renders(k, f0, f1, tr, fps, s[5] if len(s) > 5 else None)})
     return {"film": m.FILM, "fps": fps, "vo": m.VO, "samples": m.SAMPLES, "track": tr,
             "taps": sorted(taps(tr) + list(getattr(m, "TAPS", []))), "title": m.TITLE, "endcard": m.ENDCARD,
             "mix": getattr(m, "MIX", {}), "shots": shots}
