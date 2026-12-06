@@ -22,7 +22,7 @@
     "accent2Bright": "#e3a8da",
     "accent2Dim": "#822c79"
   },
-  "look": "cinematic",
+  "look": "clean",
   "audio": {
     "bpm": 80,
     "mix": "audio/mix/mix.wav",
