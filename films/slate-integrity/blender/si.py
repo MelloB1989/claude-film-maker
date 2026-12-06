@@ -38,6 +38,7 @@ def shot_for(name: str) -> dict:
 def build_follow(ctx, name: str) -> dict:
     """screen_a / screen_b: the camera path as exported, the layer playing frame for frame."""
     path = screenrig.read_camera(ROOT / "data" / "camera.json")
+    path = [e for e in path if ctx.f0 - 1 <= e["f"] <= ctx.f1]  # only this plate's frames: none is a card, so the rig builds the sharp screen shot
     layer = screenrig.find_layer(ROOT, ctx.film.out)
     hl = screenrig.read_highlights(ROOT / "data" / "overlays.json")
     out = screenrig.build_scene(ctx, path, ctx.f0, ctx.f1, layer=layer, points=screenrig.anchor_points(hl))
