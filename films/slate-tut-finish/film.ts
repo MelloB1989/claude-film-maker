@@ -8,7 +8,6 @@ import real from './data/shots.json';
 import { build } from './lib/tour';
 import { cuesFor } from './lib/cues';
 import { compositeShots } from './lib/composite';
-import { phrasesOf } from './lib/phrases';
 import { SCENES, RECAP } from './tour';
 
 const N = 7, TITLE = 'Finishing your exam';
@@ -38,7 +37,6 @@ export default defineFilm({
   fonts: { faces: [400, 500, 600, 700].map((w) => hanken(w, 'ui')).concat([600, 700, 800].map((w) => hanken(w, 'display'))), replace: ['ui', 'display'] },
   scenes: shots,
   sfx: { cues: sfxCues, transitions: {} },
-  overlays: [
-    { id: 'captions', scene: () => import('./scenes/captions'), params: { phrases: phrasesOf(vo.lines) } },
-  ],
+  // no burned-in captions: the narration ships as a caption file (export_srt.ts -> out/<id>/<id>.srt)
+  overlays: [],
 });
