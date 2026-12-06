@@ -35,6 +35,9 @@ def main(argv):
     mod.build(ctx)
     if shot.get("track"):
         print("track ->", export.track(film, shot["track"], scene.camera, f0, f1, shot=name))
+    for img in bpy.data.images:  # a single still (a screenshot on a prop tablet) goes inside the .blend; the screen layer (a movie or a sequence) stays beside it
+        if img.source == "FILE" and img.filepath and not img.packed_file and img.name != "Render Result":
+            img.pack()
     out = out or film.out / f"{name}.blend"  # next to the layer (out/<id>/screen*), so //screen... resolves on the farm
     out.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(out))

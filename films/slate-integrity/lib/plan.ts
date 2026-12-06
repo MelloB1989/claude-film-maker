@@ -90,7 +90,7 @@ export function shotWindow(d: ShotDir): [number, number] {
 // ---------------------------------------------------------------------------------------------------- screen layer
 export interface ScreenSeg {
   id: string; from: number; to: number; src: string | null;
-  hl: { box: Box; from: number; to: number }[]; taps: { t: number; at: XY }[];
+  hl: { box: Box; from: number; to: number; r?: number; ellipse?: boolean }[]; taps: { t: number; at: XY }[];
 }
 const SRC = {
   face: 'assets/shots/03-face-check-1206.png',
@@ -111,31 +111,31 @@ const PEN_BTN_C: XY = [PEN_BTN[0] + PEN_BTN[2] / 2, PEN_BTN[1] + PEN_BTN[3] / 2]
 function segs(): ScreenSeg[] {
   const rel = (s: { from: number }, t: number) => t - s.from;
   const out: ScreenSeg[] = [];
-  const add = (id: string, from: number, to: number, src: string | null, hl: { box: Box; from: number; to: number }[] = [], taps: { t: number; at: XY }[] = []) => {
+  const add = (id: string, from: number, to: number, src: string | null, hl: { box: Box; from: number; to: number; r?: number; ellipse?: boolean }[] = [], taps: { t: number; at: XY }[] = []) => {
     const s = { id, from, to, src, hl: [] as ScreenSeg['hl'], taps: [] as ScreenSeg['taps'] };
-    s.hl = hl.map((h) => ({ box: h.box, from: rel(s, h.from), to: rel(s, h.to) }));
+    s.hl = hl.map((h) => ({ ...h, from: rel(s, h.from), to: rel(s, h.to) }));
     s.taps = taps.map((x) => ({ t: rel(s, x.t), at: x.at }));
     out.push(s);
   };
   const faceStart = start('face'), proc = start('proctor');
   add('blank-open', 0, faceStart, null);
   add('face', faceStart, proc, SRC.face, [
-    { box: OVAL, from: at('face', '@Exactly'), to: at('face', '@Blink') },
-    { box: LOOK_BAR, from: at('face', '@Blink'), to: at('face', '@compares') },
-    { box: OVAL, from: at('face', '@compares'), to: proc },
+    { box: OVAL, ellipse: true, from: at('face', '@Exactly'), to: at('face', '@Blink') },
+    { box: LOOK_BAR, r: 20, from: at('face', '@Blink'), to: at('face', '@compares') },
+    { box: OVAL, ellipse: true, from: at('face', '@compares'), to: proc },
   ]);
   const leave = at('kiosk', '@Leave-0.15');
   add('write-1', proc, leave, SRC.write);
-  add('left', leave, end('kiosk'), SRC.left, [{ box: BANNER, from: at('kiosk', '@Leave+0.35'), to: end('kiosk') }]);
+  add('left', leave, end('kiosk'), SRC.left, [{ box: BANNER, r: 26, from: at('kiosk', '@Leave+0.35'), to: end('kiosk') }]);
   add('blank-pen', end('kiosk'), start('credits'), null); // pen, bluetooth, phones: their own plates
   const back = at('credits', '@back-0.35');
   add('write-2', start('credits'), back, SRC.write);
   const pr = start('penreport');
-  add('credit', back, pr, SRC.credit, [{ box: BANNER, from: at('credits', '@back+0.1'), to: pr }]);
+  add('credit', back, pr, SRC.credit, [{ box: BANNER, r: 26, from: at('credits', '@back+0.1'), to: pr }]);
   const tapMenu = at('penreport', '@writing+0.45');
   add('credit-2', pr, tapMenu + 0.35, SRC.credit, [], [{ t: tapMenu, at: MENU_BTN }]);
   const tapPen = at('penreport', '@working+0.35');
-  add('menu', tapMenu + 0.35, tapPen + 0.35, SRC.menu, [{ box: PEN_BTN, from: at('penreport', '@Tap'), to: tapPen + 0.3 }], [{ t: tapPen, at: PEN_BTN_C }]);
+  add('menu', tapMenu + 0.35, tapPen + 0.35, SRC.menu, [{ box: PEN_BTN, r: 28, from: at('penreport', '@Tap'), to: tapPen + 0.3 }], [{ t: tapPen, at: PEN_BTN_C }]);
   const comes = at('penreport', '@comes-0.1');
   add('pen-cover', tapPen + 0.35, comes, SRC.penCover);
   add('write-3', comes, end('why'), SRC.write);

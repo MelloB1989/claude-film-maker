@@ -55,11 +55,11 @@ def card_path(kind: str, f0: int, f1: int) -> list[dict]:
         x = i / max(n - 1, 1)
         if kind == "open":
             e = 1 - (1 - min(x / 0.9, 1.0)) ** 4
-            out.append({"f": f0 + i, "zoom": 0.74 + (SIDE["zoom"] - 0.74) * e, "focus": SIDE["focus"],
+            out.append({"f": f0 + i, "card": kind, "zoom": 0.74 + (SIDE["zoom"] - 0.74) * e, "focus": SIDE["focus"],
                         "orbit": 34.0 + (SIDE["orbit"] - 34.0) * e, "tilt": 7.0 + (SIDE["tilt"] - 7.0) * e})
         else:
             e = screenrig.smoothstep(x)
-            out.append({"f": f0 + i, "zoom": 0.80 + 0.03 * e, "focus": SIDE["focus"], "orbit": 5.0 - 2.0 * e, "tilt": 2.0 - 1.0 * e})
+            out.append({"f": f0 + i, "card": kind, "zoom": 0.80 + 0.03 * e, "focus": SIDE["focus"], "orbit": 5.0 - 2.0 * e, "tilt": 2.0 - 1.0 * e})
     return out
 
 
