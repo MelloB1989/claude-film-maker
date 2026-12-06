@@ -11,12 +11,18 @@ and the lens's circle of confusion at that depth (cam.json): the same softness t
 Then the sRGB curve of the Standard view, to 8-bit PNG."""
 import argparse
 import os
+
+# one thread per process: fast.sh runs J of them side by side, and the box is shared
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
+    os.environ.setdefault(_v, "1")
 import json
 import math
 from pathlib import Path
 
 import numpy as np
 import OpenImageIO as oiio
+
+oiio.attribute("threads", 1)
 
 LEVELS = [0.0, 0.35, 0.7, 1.4, 2.8, 5.6, 11.2, 22.4]  # Gaussian sigmas (screen px) of the screen's blur stack
 FP = float(__import__("os").environ.get("COMP_FP") or 0.22)  # the render filter's spread, as a share of a pixel (Cycles' 1 px Blackman-Harris, measured on the plates)
