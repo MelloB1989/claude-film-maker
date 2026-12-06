@@ -22,6 +22,7 @@ anim = {
   "layers": [{"src": name, "clean": name, "box": [x0, y0, x1, y1],
               "on": t, "off": t,          # shown on [on, off); a tap that makes something appear puts `on` at the tap
               "alpha": "diff" | "box",    # diff: only where src differs from clean (an object over the page); box: all
+              "thr": 40,                  # diff: the difference that is fully opaque (lower for a pale panel)
               "move":  [[ta, tb], ...],   # its top-left follows the stylus between ta and tb (a drag)
               "scale": [[ta, tb], ...],   # its bottom-right corner follows the stylus, the top-left fixed (a corner
                                           # square), uniformly, from the stylus's x
@@ -82,7 +83,7 @@ def _cut(L, scr):
         a = np.full(rgb.shape[:2], 255.0)
     else:
         d = np.abs(rgb - scr(L["clean"])[y0:y1, x0:x1]).max(axis=2)
-        a = np.clip(d / 40.0, 0, 1) * 255.0
+        a = np.clip(d / L.get("thr", 40.0), 0, 1) * 255.0
     return np.dstack([rgb, a]).astype(np.uint8)
 
 

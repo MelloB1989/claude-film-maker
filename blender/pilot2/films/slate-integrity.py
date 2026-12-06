@@ -4,7 +4,7 @@ the app, the time-credit banner, the Menu's "My pen isn't working" and its cover
 tablet to seat, earbuds near a seat, a phone that stands out, why, the booklet marked by number) are stills of real
 objects on the same oak desk. VO: the film's own takes (Nishant L01-L11, L14; Riya L12-L13), none re-voiced.
   python3 blender/pilot2/plan.py blender/pilot2/films/slate-integrity.py > plan.json"""
-from plan import AWAY, HOVER
+from plan import AWAY, HOVER, sample
 
 FILM = "slate-integrity"
 
@@ -18,10 +18,10 @@ SHOTS = [
     # L02: the face check (the 1 Dec screen, its header band painted out)
     ("s02-face", "teach", "face-check.png", 6.6, 16.8),
     # L03-L04: the camera's indicator in the exam bar, then the nib back on the page ("looking down to write is fine")
-    ("s03-proctor", "teach", "p3-01-pagebar.png", 16.8, 38.4),
+    ("s03-proctor", "teach", "p3-01-pagebar.png", 16.8, 38.4, {"anim": "write1"}),
     # L05: one app (the exam lock), then leaving it: "You left the exam ... recorded for your invigilator"
-    ("s04a-lock", "teach", "p3-01-pagebar.png", 38.4, 44.07),
-    ("s04b-left", "teach", "h-left.png", 44.07, 47.4),
+    ("s04a-lock", "teach", "p3-01-pagebar.png", 38.4, 44.07, {"anim": "part"}),
+    ("s04b-left", "teach", "h-left.png", 44.07, 47.4, {"anim": "left"}),
     # L06: pen -> tablet -> seat
     ("s05-pen", "desk", "p3-01-pagebar.png", 47.4, 59.9,
      {"tablet_at": [-0.07, 0.05], "tablet_rot": -6.0, "pen": [0.085, -0.075, 92.0],
@@ -38,11 +38,11 @@ SHOTS = [
       "props": [dict(TAG, at=[-0.02, -0.01], rot=3.0), {"type": "phone", "at": [0.11, 0.03], "rot": -14.0}],
       "cam": [0.03, -0.36, 0.33], "target": [0.05, 0.01, 0.0], "focus": [0.10, 0.03, 0.0], "lens": 55, "fstop": 4.0}),
     # L09: our tech fails, the time comes back: the banner
-    ("s08a-write", "teach", "p3-01-pagebar.png", 79.2, 84.7),
-    ("s08b-credit", "teach", "h-credit.png", 84.7, 91.05),
+    ("s08a-write", "teach", "p3-01-pagebar.png", 79.2, 84.7, {"anim": "write2"}),
+    ("s08b-credit", "teach", "h-credit.png", 84.7, 91.05, {"anim": "credit"}),
     # L10: Menu, "My pen isn't working", the cover (the exam and the time paused); "My pen works again"
-    ("s09a-menu", "teach", "h-menu.png", 91.05, 92.45),
-    ("s09b-cover", "teach", "h-pen-cover.png", 92.45, 97.3),
+    ("s09a-menu", "teach", "h-menu.png", 91.05, 92.45, {"anim": "menu"}),
+    ("s09b-cover", "teach", "h-pen-cover.png", 92.45, 97.3, {"anim": "cover"}),
     # L11: staring at the ceiling: the page idle, the stylus gone
     ("s10-idle", "teach", "p3-01-pagebar.png", 97.3, 102.4),
     # L12: why: the same desk, everything in its place
@@ -71,13 +71,20 @@ MIX = {"bed": [[0, 62.608696], [49.565217, 117.587]], "lift_from": 121.2}
 OVAL = (740, 820)
 CHIP = (1124, 52)  # the camera's indicator (its preview and dot) in the exam bar
 LOCK = (1012, 52)  # the exam lock
-PAGE = (1420, 800)  # the end of the last written line
 BANNER = (1745, 1404)  # right of a bottom banner's title
 MENU = (2480, 50)
 PEN_ITEM = (2425, 1204)  # "My pen isn't working": the button's right end, so the stylus leaves the label clear
 PAUSED = (1722, 800)  # right of "Your exam is paused until your pen works"
 WORKS = (1455, 1064)  # "My pen works again": its right end
 POINT = 0.004  # pointing: the nib just off the glass
+LINE_Y = 801  # the last written line's middle ("Current I = V / R = 12 / 6 = 2 A")
+# its ink, glyph group by glyph group (x0, x1); the first eleven written on L03, the last three ("= 2 A") on L09
+GLYPHS = [(302, 485), (513, 542), (579, 620), (652, 694), (734, 760), (803, 843), (880, 919), (961, 979), (994, 1028),
+          (1067, 1093), (1134, 1165), (1202, 1243), (1280, 1314), (1345, 1384)]
+WRITE1 = (22.0, GLYPHS[:11])  # (start, glyphs): the nib writes them left to right
+WRITE2 = (80.5, GLYPHS[11:])
+SPEED = 260.0  # px/s along a glyph group
+LIFT = 0.12  # s between groups, the nib just off the glass
 
 
 def track():
@@ -96,16 +103,31 @@ def track():
     # s02 "Exactly one face": over the oval, away on "Blink or turn"
     go(9.3, 10.1, *OVAL, 0.006)
     away(12.0, 12.9)
-    # s03 "the camera wakes up ... three seconds in every fifteen": the camera's indicator; then back on the page
+    def write(t, glyphs):
+        """The nib writes the glyph groups (their ink revealed under it, see the anim below); returns the end time."""
+        for x0, x1 in glyphs:
+            if k[-1][1] != x0:
+                k.append((t, x0, LINE_Y + 6, 0.0))
+            dur = (x1 - x0) / SPEED
+            k.extend([(t + dur * 0.5, (x0 + x1) / 2, LINE_Y - 6, 0.0), (t + dur, x1, LINE_Y + 3, 0.0),
+                      (t + dur + LIFT * 0.5, x1 + 8, LINE_Y, 0.002)])
+            t += dur + LIFT
+        k.append((t, *k[-1][1:3], 0.0))
+        return t
+
+    # s03 "the camera wakes up ... three seconds in every fifteen": the camera's indicator; then back on the page,
+    # writing the line's next words ("looking down to write is fine")
     go(17.6, 18.4, *CHIP, POINT)
-    go(21.3, 22.1, *PAGE, 0.0)
+    go(21.3, WRITE1[0], WRITE1[1][0][0], LINE_Y + 6, 0.0)
+    write(*WRITE1)
     # s04 "one app": the exam lock; at the cut, "Leave the app": the banner; away
     go(39.0, 39.8, *LOCK, POINT)
     go(44.2, 45.0, *BANNER, POINT)
     away(46.5, 47.35)
-    # s08 back on the page as the line starts; the banner on "you get that time back"
+    # s08 back on the page as the line starts, finishing it ("= 2 A"); the banner on "you get that time back"
     k.append((79.6, *AWAY))
-    go(79.6, 80.5, *PAGE, 0.0)
+    go(79.6, WRITE2[0], WRITE2[1][0][0], LINE_Y + 6, 0.0)
+    write(*WRITE2)
     go(84.55, 85.3, *BANNER, POINT)
     # s08-s09 "Pen stops writing?" Menu; "Tap, My pen isn't working"; the cover's "paused"; "My pen works again"
     k.append((89.9, *BANNER, POINT))
@@ -117,3 +139,52 @@ def track():
     # s10 "staring at the ceiling": nobody writing
     away(97.6, 98.6)
     return k
+
+
+# The animated screens (screen.py), every piece from the real screenshots, all on the one page (p3-01) so the page stays
+# the same from cut to cut: the last line erased and written again under the nib; the "You left the exam" and "17
+# seconds added" banners and the open Menu lifted from their screens onto it (h-left's top bar was captured with
+# the exam lock off: p3-01's own bar, in the normal state, is kept); the pen cover dropped over it.
+INK = [290, 745, 1400, 852]  # the last line's box
+BANNER_BOX = [769, 1333, 1791, 1595]  # a bottom banner and its shadow
+SCREENS = {
+    "blank4": {"img": "p3-01-pagebar.png", "fill": [[290, 745, 1400, 852, 1500]]},  # the ruled page, column x=1500
+    "part": {"img": "p3-01-pagebar.png", "fill": [[1183, 745, 1400, 852, 1500]]},  # up to "12 / 6"
+    "left": {"img": "part", "from": [BANNER_BOX + ["h-left.png"]]},
+    "credit": {"img": "p3-01-pagebar.png", "from": [BANNER_BOX + ["h-credit.png"]]},
+    "menu": {"img": "credit", "from": [[1800, 0, 2560, 1440, "h-menu.png"]]},  # the panel, its shadow, the button
+}
+
+
+def _reveal(t0, glyphs, src, clean):
+    """A layer showing src's ink of the line up to the nib, frame by frame from the stylus track."""
+    tr = [list(p) for p in track()]
+    fps = 30
+    n = round(sum((x1 - x0) / SPEED + LIFT for x0, x1 in glyphs) * fps) + 2
+    cuts, m = [], glyphs[0][0]
+    for i in range(n):
+        x, _, h = sample(tr, t0 + i / fps)
+        if h < 0.001:
+            m = max(m, round(x))
+        cuts.append(m)
+    cuts[-1] = INK[2]
+    return {"src": src, "clean": clean, "box": INK, "type": [t0, t0 + n / fps, cuts]}
+
+
+ANIM = {
+    "write1": {"screens": SCREENS, "base": [[16.8, "blank4"]],
+               "layers": [_reveal(*WRITE1, "part", "blank4")]},
+    "part": {"screens": SCREENS, "base": [[38.4, "part"]]},
+    "left": {"screens": SCREENS, "base": [[44.07, "left"]]},
+    "write2": {"screens": SCREENS, "base": [[79.2, "part"]], "layers": [_reveal(*WRITE2, "p3-01-pagebar.png", "part")]},
+    # the banner rises in (its panel only, tight, so no ruled line rides with its shadow), then the real screen
+    "credit": {"screens": SCREENS, "base": [[84.7, "p3-01-pagebar.png"], [85.15, "credit"]],
+               "layers": [{"src": "h-credit.png", "clean": "p3-01-pagebar.png", "box": [790, 1346, 1770, 1575],
+                           "thr": 8, "off": 85.15, "keys": [[84.75, 0, 260, 0], [85.15, 0, 0, 0]]}]},
+    "menu": {"screens": SCREENS, "base": [[91.05, "menu"]]},
+    "cover": {"screens": SCREENS, "base": [[92.45, "menu"]],
+              "layers": [{"src": "h-pen-cover.png", "box": [0, 0, 2560, 1600], "alpha": "box",
+                          "keys": [[92.45, 0, -1600, 0], [92.85, 0, 0, 0]]}]},
+}
+SHOTS = [s[:5] + ({**s[5], "anim": ANIM[s[5]["anim"]]},) if len(s) > 5 and isinstance(s[5].get("anim"), str) else s
+         for s in SHOTS]
