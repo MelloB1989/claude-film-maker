@@ -18,7 +18,7 @@ const RAILWORDS: [string, string][] = [['undo', 'undo'], ['redo', 'redo'], ['pen
 const railRings = RAILWORDS.map(([ctl, word], i) => S.ring(W1, ctl, `@${word}`, RAILWORDS[i + 1] ? `@${RAILWORDS[i + 1]![1]}` : undefined, 14));
 const railPen = RAILWORDS.map(([ctl, word]) => [`@${word}`, ...S.at(W1, ctl), true] as [string, number, number, boolean]);
 
-const SCENES: SceneDir[] = [
+export const SCENES: SceneDir[] = [
   { id: 'intro', sting: true },
   {
     id: 'pen', shots: [[0, W1]], view: view(1300, 900, 1.25),
@@ -90,4 +90,5 @@ const SCENES: SceneDir[] = [
   { id: 'end', end: { recap: ['Only the pen writes', 'Your palm can rest', 'Zoom with − and +'], at: ['@Remember', '@Your', '@Zoom'] } },
 ];
 
-export default defineFilm(buildFilm({ config, vo, n: 2, title: 'Writing', scenes: SCENES }));
+export const N = 2, TITLE = 'Writing';
+export default defineFilm(buildFilm({ config, vo, n: N, title: TITLE, scenes: SCENES }));
