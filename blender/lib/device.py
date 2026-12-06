@@ -247,9 +247,9 @@ def bezel_ink():
     mat = bpy.data.materials.new("tablet_bezel")
     nt, nodes, links = _nodes(mat)
     b = nodes.new("ShaderNodeBsdfPrincipled")
-    b.inputs["Base Color"].default_value = (0.0060, 0.0060, 0.0060, 1.0)  # #121212
-    b.inputs["Roughness"].default_value = 0.38  # satin: a faint broad sheen, not flat grey
-    b.inputs["Specular IOR Level"].default_value = 0.25
+    b.inputs["Base Color"].default_value = (0.0005, 0.0005, 0.0005, 1.0)  # with the studio's light on it, reads about #121212
+    b.inputs["Roughness"].default_value = 0.35  # satin: a faint broad sheen, not flat grey
+    b.inputs["Specular IOR Level"].default_value = 0.03
     out = nodes.new("ShaderNodeOutputMaterial")
     links.new(b.outputs["BSDF"], out.inputs["Surface"])
     return mat
