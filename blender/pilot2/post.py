@@ -119,7 +119,7 @@ def master():
         f"[2:v]format=rgba,fade=t=in:st={e['t0'] + 0.6}:d=1.0:alpha=1,setpts=PTS-STARTPTS[ec]",
         "[pic][ti]overlay=0:0:eof_action=pass[a]",
         f"[a][ec]overlay=0:0:enable='gte(t,{e['t0']})'[b]",
-        f"[b]fade=t=out:st={END - 1.0}:d=1.0,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v]",
+        f"[b]fade=t=out:st={END - 1.0}:d=1.0,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709[v]",
     ]
     cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
            "-f", "concat", "-safe", "0", "-i", str(lst),
