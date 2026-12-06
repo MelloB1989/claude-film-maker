@@ -9,7 +9,7 @@ import { ease, clamp, lerp } from '@engine/util';
 import { W, H } from '@engine/gl';
 import { PAL, rgba, ui } from '../lib/pal';
 
-interface Hl { box: [number, number, number, number]; from: number; to: number }
+interface Hl { box: [number, number, number, number]; pad?: [number, number, number, number]; from: number; to: number }
 interface Tap { t: number; at: [number, number] }
 interface Ink { text: string; at: [number, number]; size: number; from: number; to: number }
 
@@ -50,8 +50,9 @@ export default class Screen extends Scene2D {
     }
     const cur = this.p<Hl[]>('hl', []).find((h) => st >= h.from && st < h.to);
     if (cur) {
-      const pad = 14 * k, [bx, by, bw, bh] = cur.box;
-      const x0 = bx * k - pad, y0 = by * k - pad, w = bw * k + 2 * pad, h = bh * k + 2 * pad;
+      const [pl, pt, pr, pb] = (cur.pad ?? [8, 8, 8, 8]).map((q) => q * k) as [number, number, number, number];
+      const [bx, by, bw, bh] = cur.box;
+      const x0 = bx * k - pl, y0 = by * k - pt, w = bw * k + pl + pr, h = bh * k + pt + pb;
       const draw = clamp((st - cur.from) / 0.25), out = 1 - clamp((st - (cur.to - 0.15)) / 0.15);
       const r = Math.min(18 * k, w / 2, h / 2), perim = 2 * (w + h) - (8 - 2 * Math.PI) * r;
       c.save();

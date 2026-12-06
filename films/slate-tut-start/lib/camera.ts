@@ -2,7 +2,7 @@
 // (focus point in screen px, zoom 1 = the whole screen / tablet in frame). Used by the flat 2D look and by the camera
 // path exported for the 3D render. Rings are {at, w, h, r, from, to} in screen px (2560 x 1600), times in scene seconds.
 export type XY = [number, number];
-export interface RingIn { at: XY; w?: number; h?: number; r?: number; from?: number; to?: number }
+export interface RingIn { at: XY; w?: number; h?: number; cw?: number; ch?: number; r?: number; from?: number; to?: number; src?: string }
 export interface Ring extends RingIn { from: number; end: number }
 export interface Cam { cx: number; cy: number; z: number }
 
@@ -33,7 +33,8 @@ export function planCamera(rawRings: RingIn[], dur: number) {
   // one highlight at a time: each runs to its `to`, at least HOLD s, and stops where the next begins
   const rings: Ring[] = raw.map((r, i) => {
     const next = raw[i + 1];
-    const want = Math.max(r.to ?? dur, r.from + HOLD);
+    // an explicit short window (the app's screen changes at its end) is kept as it is
+    const want = r.to !== undefined && r.to - r.from < HOLD ? r.to : Math.max(r.to ?? dur, r.from + HOLD);
     return { ...r, end: Math.min(want, next ? next.from : dur, dur) };
   });
   const groups: Ring[][] = [];
