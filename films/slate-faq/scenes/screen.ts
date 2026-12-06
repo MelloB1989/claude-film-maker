@@ -16,7 +16,8 @@ export default class Screen extends Scene2D {
   private media = new Map<string, MediaSource>();
 
   override async init() {
-    for (const v of this.p<Visual[]>('visuals', [])) {
+    const nx = this.p<Visual | null>('next', null);
+    for (const v of [...this.p<Visual[]>('visuals', []), ...(nx ? [nx] : [])]) {
       if (v.kind === 'shot' && !this.media.has(v.src)) {
         this.media.set(v.src, await openSource(v.src, { id: this.ctx.id, start: this.ctx.start, loop: false }));
       }
@@ -37,6 +38,18 @@ export default class Screen extends Scene2D {
     const t = f.lt, dur = f.end - f.start;
     c.fillStyle = C.canvas;
     c.fillRect(0, 0, W, H);
+    const next = this.p<Visual | null>('next', null);
+    if (this.p<string>('kind', 'qa') === 'card' && next) {
+      // a chapter's card: the tablet shows the chapter's first screen, still
+      if (next.kind === 'shot') this.drawShot(c, { ...next, rings: [] }, t, 0, dur);
+      else {
+        c.save();
+        c.scale(W / 1920, W / 1920);
+        drawPlain(c, next, 10);
+        c.restore();
+      }
+      return;
+    }
     if (this.p<string>('kind', 'qa') !== 'qa') return;
     const vs = this.p<Visual[]>('visuals', []);
     vs.forEach((v, i) => {

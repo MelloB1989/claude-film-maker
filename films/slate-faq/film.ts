@@ -194,7 +194,8 @@ function shots(): ShotSpec[] {
   for (const q of QS) {
     if (q.chapter && q.chapter !== ch) {
       ch = q.chapter;
-      out.push(card(`c${ch}`, { card: 'chapter', num: ch, title: CHAPTERS[ch - 1] }, false, false));
+      // the screen layer shows the chapter's first question under the title card (the tablet is on screen there)
+      out.push(card(`c${ch}`, { card: 'chapter', num: ch, title: CHAPTERS[ch - 1], next: resolve(q.id, q.visuals)[0] }, false, false));
     }
     const ws = wordsOf(q.id);
     const span = vo.scenes.find((s) => s.id === q.id)!;
