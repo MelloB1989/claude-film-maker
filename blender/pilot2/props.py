@@ -1,7 +1,11 @@
 """Real objects for the desk beats (a shot of kind "desk"): a seat tag, an earbuds case, a phone face down, a paper
 booklet and a red marking pen, all on the pilot's oak desk (stage.py). Units are metres, the desk top is z = 0.
 Printed words are Hanken Grotesk text objects (the font is packed with the .blend), never a texture with a name on it.
-A prop is a dict from the film file: {"type": "tag", "at": [x, y], "rot": deg, ...}; see PROPS."""
+A prop is a dict from the film file: {"type": "tag", "at": [x, y], "rot": deg, ...}; see PROPS. A prop with
+"move": {"t": [t0, t1], "d": [dx, dy, dz], "rot": [rx, ry, rz], "lift": m} comes to rest at its place over [t0, t1]:
+it starts offset by d (metres, in the prop's own axes) and turned by rot (degrees about its own x, y, z), eased to
+nothing (smootherstep), with lift (m) added as an arc in between (a phone turned over, a tag set down). A roll:
+d across the barrel and rot about its axis, d = radius x angle."""
 import math
 from pathlib import Path
 
@@ -103,7 +107,44 @@ def redpen(p):
 PROPS = {"tag": tag, "earbuds": earbuds, "phone": phone, "booklet": booklet, "redpen": redpen}
 
 
-def add(props):
+def _move(p, obs, fps):
+    """The prop's objects under one pivot at its place, keyed frame by frame from its move to rest."""
+    from plan import ease
+    m = p["move"]
+    at, rot = p["at"], p.get("rot", 0.0)
+    piv = bpy.data.objects.new(p["type"] + "_move", None)
+    bpy.context.scene.collection.objects.link(piv)
+    piv.location = (at[0], at[1], 0.0)
+    piv.rotation_euler = (0.0, 0.0, math.radians(rot))
+    bpy.context.view_layer.update()
+    inv = piv.matrix_world.inverted()
+    for o in obs:
+        mw = o.matrix_world.copy()
+        o.parent = piv
+        o.matrix_parent_inverse = inv
+        o.matrix_world = mw
+    t0, t1 = m["t"]
+    d, r, lift = m.get("d", (0, 0, 0)), m.get("rot", (0, 0, 0)), m.get("lift", 0.0)
+    a = math.radians(rot)
+    for f in range(math.floor(t0 * fps) - 1, math.ceil(t1 * fps) + 2):
+        u = min(max((f / fps - t0) / (t1 - t0), 0.0), 1.0)
+        k = 1.0 - ease(u)
+        dx, dy = d[0] * k, d[1] * k
+        piv.location = (at[0] + dx * math.cos(a) - dy * math.sin(a), at[1] + dx * math.sin(a) + dy * math.cos(a),
+                        d[2] * k + lift * math.sin(math.pi * u))
+        piv.rotation_euler = (math.radians(r[0]) * k, math.radians(r[1]) * k, a + math.radians(r[2]) * k)
+        piv.keyframe_insert("location", frame=f)
+        piv.keyframe_insert("rotation_euler", frame=f)
+    ad = piv.animation_data
+    for fc in getattr(ad.action, "fcurves", []) if ad and ad.action else []:
+        for kp in fc.keyframe_points:
+            kp.interpolation = "LINEAR"
+
+
+def add(props, fps=30):
     _fonts.clear()  # a new shot starts from factory settings: the last shot's fonts are gone
     for p in props:
+        before = set(bpy.data.objects)
         PROPS[p["type"]](p)
+        if p.get("move"):
+            _move(p, [o for o in bpy.data.objects if o not in before and o.parent is None], fps)

@@ -9,7 +9,8 @@ Shot opts (the 6th SHOTS field), defaults are the pilot's:
   macro  tip [x_px, y_px] (the button the nib taps), focus [x_px, y_px] (the sharp label), touch (s),
          aim [dx, dy] (m) the camera's target from the tip
   desk   cam [x, y, z], target, focus (world m), lens, fstop, shift, tablet_at, tablet_rot, no_tablet, pen [x, y, heading]
-         (the stylus lying; none: hidden), props [{"type": "tag" | "earbuds" | "phone" | "booklet" | "redpen", "at", "rot"}]"""
+         (the stylus lying; none: hidden), props [{"type": "tag" | "earbuds" | "phone" | "booklet" | "redpen", "at", "rot",
+         "move"}] (props.py: a prop coming to rest)"""
 import json
 import argparse
 import math
@@ -103,7 +104,8 @@ def build(P, shot, src, samples=None):
             key_cam(cam, f)
         _smooth(cam)
     elif kind == "desk":
-        # a still of real objects on the desk (no screen moment): a locked camera, nothing moves, one frame held
+        # real objects on the desk (no screen moment): a locked camera; a prop may come to rest (its move), else one
+        # frame held
         import props
         if o.get("pen"):
             px, py, ph = o["pen"]
@@ -117,7 +119,7 @@ def build(P, shot, src, samples=None):
         for ob in bpy.data.objects:
             if ob.name.startswith("card"):
                 ob.location.x += 3.0
-        props.add(o.get("props", []))
+        props.add(o.get("props", []), fps)
         tgt = Vector(o.get("target", (0.0, 0.0, 0.0)))
         st.camera(Vector(o["cam"]), tgt, o.get("lens", 50), o.get("fstop", 4.0), Vector(o.get("focus", tgt)),
                   shift=tuple(o.get("shift", (0.0, 0.0))))

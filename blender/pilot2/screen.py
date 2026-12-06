@@ -29,7 +29,14 @@ anim = {
               "grow":  [[ta, tb, m]],     # drawn out from its top-left to the stylus, nine-slice: the m px border
                                           # (the stroke) keeps its width; from zero size at ta
               "type":  [ta, tb, [x, ...]],  # revealed left to right up to each x in turn, evenly over [ta, tb] (typing)
-              "keys":  [[t, dx, dy, deg], ...]}]}  # eased offsets and a turn about the box's centre (a finger's drag)
+              "keys":  [[t, dx, dy, deg], ...],  # eased offsets and a turn about the box's centre (a finger's drag)
+              "fade":  [[ta, tb, a0, a1], ...]}],  # its opacity eased from a0 to a1 over [ta, tb] (FadeIn/FadeOut)
+  "clock":  {"atlas": file, "cells": [[x0, x1] x5], "y": [y0, y1],  # the exam clock (H:MM:SS) set from digits cut
+             "start": [t, seconds], "jumps": [[t, seconds], ...],
+             "except": [screen, ...]}}  # bases that hide the clock (a cover)  # from real screenshots (atlas: row = place
+                                                                  # H M M S S, column = digit, cells of the same
+                                                                  # width); it counts down one per second from start,
+                                                                  # a jump adds (time credited) or takes off (away)
 Times are film seconds. A layer's moves add up: after a drag it stays where it was left."""
 import json
 import os
@@ -125,7 +132,15 @@ def _state(L, t, track, fps):
         n = len(cuts)
         i = int(np.floor((t - ta) / (tb - ta) * n)) if t >= ta else -1
         rx = x0 if i < 0 else cuts[min(i, n - 1)]
-    return (round(dx, 2), round(dy, 2), round(s, 4), round(deg, 3), round(w, 1), round(h, 1), rx)
+    op = 1.0
+    for ta, tb, a0, a1 in L.get("fade", []):
+        if t <= ta:
+            op = a0
+            break
+        op = a1 if t >= tb else a0 + (a1 - a0) * ease((t - ta) / (tb - ta))
+        if t < tb:
+            break
+    return (round(dx, 2), round(dy, 2), round(s, 4), round(deg, 3), round(w, 1), round(h, 1), rx, round(op, 3))
 
 
 def _nine(img, w, h, m):
@@ -146,7 +161,9 @@ def _nine(img, w, h, m):
 
 
 def _draw(canvas, L, cut, st):
-    dx, dy, s, deg, w, h, rx = st
+    dx, dy, s, deg, w, h, rx, op = st
+    if op <= 0.0:
+        return
     x0, y0, x1, y1 = L["box"]
     img = Image.fromarray(cut, "RGBA")
     if L.get("grow"):
@@ -156,6 +173,10 @@ def _draw(canvas, L, cut, st):
     if rx is not None:
         a = np.asarray(img).copy()
         a[:, max(0, int(rx - x0)):, 3] = 0
+        img = Image.fromarray(a, "RGBA")
+    if op < 1.0:
+        a = np.asarray(img).copy()
+        a[..., 3] = np.round(a[..., 3] * op).astype(np.uint8)
         img = Image.fromarray(a, "RGBA")
     if s != 1.0:
         img = img.resize((max(1, round(img.width * s)), max(1, round(img.height * s))), Image.LANCZOS)
@@ -169,6 +190,28 @@ def _draw(canvas, L, cut, st):
     if fx or fy:
         img = img.transform((img.width + 1, img.height + 1), Image.AFFINE, (1, 0, -fx, 0, 1, -fy), resample=Image.BILINEAR)
     canvas.alpha_composite(img, (int(np.floor(px)), int(np.floor(py))))
+
+
+def clock_secs(c, t):
+    t0, s0 = c["start"]
+    return s0 - int(np.floor(t - t0 + 1e-9)) + sum(d for tj, d in c.get("jumps", []) if t >= tj - 1e-9)
+
+
+def _clock(canvas, c, secs, src, cache):
+    if "atlas" not in cache:
+        cache["atlas"] = np.asarray(Image.open(Path(src) / c["atlas"]).convert("RGB"))
+    at = cache["atlas"]
+    y0, y1 = c["y"]
+    hh = y1 - y0
+    cw = at.shape[1] // 10
+    secs = max(0, secs)
+    txt = f"{secs // 3600}:{secs // 60 % 60:02d}:{secs % 60:02d}"
+    a = np.asarray(canvas).copy()
+    for row, ((x0, x1), i) in enumerate(zip(c["cells"], (0, 2, 3, 5, 6))):
+        d = int(txt[i])
+        cell = at[row * hh:(row + 1) * hh, d * cw:d * cw + (x1 - x0)]
+        a[y0:y1, x0:x1, :3] = cell
+    return Image.fromarray(a, "RGBA")
 
 
 def frames(P, shot, src, out):
@@ -185,7 +228,9 @@ def frames(P, shot, src, out):
         base = (base[-1] if base else an["base"][0])[1]
         live = [(i, L, _state(L, t, track, fps)) for i, L in enumerate(an.get("layers", []))
                 if L.get("on", -1e9) <= t + 1e-9 < L.get("off", 1e9)]
-        key = (base, tuple((i, st) for i, _, st in live))
+        ck = an.get("clock")
+        secs = clock_secs(ck, t) if ck and base not in ck.get("except", []) else None
+        key = (base, secs, tuple((i, st) for i, _, st in live))
         p = d / f"{f:04d}.png"
         if p.exists():
             p.unlink()
@@ -193,6 +238,8 @@ def frames(P, shot, src, out):
             os.link(prev_p, p)
             continue
         canvas = Image.fromarray(scr(base)).convert("RGBA")
+        if secs is not None:
+            canvas = _clock(canvas, ck, secs, src, cuts)
         for i, L, st in live:
             if i not in cuts:
                 cuts[i] = _cut(L, scr)

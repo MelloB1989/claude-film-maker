@@ -68,6 +68,12 @@ def anim_changes(opts, fps):
             ts += [L["keys"][0][0], L["keys"][-1][0]]
         if L.get("type"):
             ts += L["type"][:2]
+        for a, b, *_ in L.get("fade", []):
+            ts += [a, b]
+    ck = an.get("clock")
+    if ck:  # it ticks every second
+        t0 = ck["start"][0]
+        ts += [t0 + i for i in range(-600, 600)] + [j[0] for j in ck.get("jumps", [])]
     return sorted({round(t * fps) for t in ts})
 
 
@@ -77,7 +83,11 @@ def renders(kind, f0, f1, track, fps, opts=None):
     from the last still frame before the stylus first moves to its last moving frame, or its first frame alone if
     nothing moves; a desk still (nothing moves) its first frame only. assemble.sh holds the frames outside the span."""
     if kind == "desk":
-        return [[f0, f0 + 1]]
+        mv = [p["move"]["t"] for p in (opts or {}).get("props", []) if p.get("move")]
+        if not mv:
+            return [[f0, f0 + 1]]
+        a, b = min(m[0] for m in mv), max(m[1] for m in mv)
+        return [[max(f0, int(a * fps)), min(f1, int(b * fps) + 2)]]
     if kind != "teach":
         return [[f0, f1]]
     pos = [sample(track, f / fps) for f in range(f0, f1)]
