@@ -6,7 +6,7 @@ Every other step reads plan.json, not the film file. Pure Python (no bpy).
 A film file defines (see films/pilot.py for a full one):
   FILM      the film id ("slate-tut-tools"): names the farm jobs, the S3 prefix films/<FILM>/, the outputs
   VO        {line: start s}; the takes are vo/<line>.mp3 + .json (word timings)
-  SHOTS     [(id, kind, screen png, t0, t1[, opts])], kind open | teach | macro | end; opts per kind, see shots.py
+  SHOTS     [(id, kind, screen png, t0, t1[, opts])], kind open | teach | macro | end | desk; opts per kind, see shots.py
   SAMPLES   {kind: spp}
   track()   [(t, x_px, y_px, height_m)] the stylus over the teaching shots, eased between points
   TITLE     {"label": "SLATE · STUDENT GUIDE 7", "lines": ["Finishing", "your exam"]}
@@ -55,7 +55,10 @@ def taps(k):
 
 def renders(kind, f0, f1, track, fps):
     """[a, b) frame ranges to render. A moving camera renders every frame; a teaching shot (locked camera, one screen)
-    only its first frame and the frames where the stylus moves, each held run under GAP frames rendered too."""
+    only its first frame and the frames where the stylus moves, each held run under GAP frames rendered too; a desk still
+    (nothing moves) its first frame only."""
+    if kind == "desk":
+        return [[f0, f0 + 1]]
     if kind != "teach":
         return [[f0, f1]]
     pos = [sample(track, f / fps) for f in range(f0, f1)]

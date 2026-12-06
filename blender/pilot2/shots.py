@@ -6,7 +6,9 @@ ready to render here (`blender -b <shot>.blend -a`) or on the farm.
 Shot opts (the 6th SHOTS field), defaults are the pilot's:
   open   tablet_at, tablet_rot, pen [x, y, heading], cam [x, y, z], target [x, y, z], shift [x, y], slide (m)
   end    tablet_at, tablet_rot, pen [x, y, heading]
-  macro  tip [x_px, y_px] (the button the nib taps), focus [x_px, y_px] (the sharp label), touch (s)"""
+  macro  tip [x_px, y_px] (the button the nib taps), focus [x_px, y_px] (the sharp label), touch (s)
+  desk   cam [x, y, z], target, focus (world m), lens, fstop, shift, tablet_at, tablet_rot, no_tablet, pen [x, y, heading]
+         (the stylus lying; none: hidden), props [{"type": "tag" | "earbuds" | "phone" | "booklet" | "redpen", "at", "rot"}]"""
 import json
 import argparse
 import math
@@ -99,6 +101,25 @@ def build(P, shot, src, samples=None):
             aim(cam, Vector((0.0, -0.02 * z / 0.86, z)), Vector((0, 0, 0)))
             key_cam(cam, f)
         _smooth(cam)
+    elif kind == "desk":
+        # a still of real objects on the desk (no screen moment): a locked camera, nothing moves, one frame held
+        import props
+        if o.get("pen"):
+            px, py, ph = o["pen"]
+            lying(st, (px, py), ph)
+        else:
+            for ob in st.pen.children_recursive:
+                ob.hide_render = True
+        if o.get("no_tablet"):
+            for ob in st.dev.root.children_recursive:
+                ob.hide_render = True
+        for ob in bpy.data.objects:
+            if ob.name.startswith("card"):
+                ob.location.x += 0.6
+        props.add(o.get("props", []))
+        tgt = Vector(o.get("target", (0.0, 0.0, 0.0)))
+        st.camera(Vector(o["cam"]), tgt, o.get("lens", 50), o.get("fstop", 4.0), Vector(o.get("focus", tgt)),
+                  shift=tuple(o.get("shift", (0.0, 0.0))))
     elif kind == "macro":
         x, y = o.get("tip", (2490, 104))
         fx, fy = o.get("focus", (2360, 96))
