@@ -120,6 +120,20 @@ def anchor_points(highlights: list[dict], pad: float = HL_PAD) -> dict:
     return pts
 
 
+def quiet_frame(path: list[dict], highlights: list[dict], start: int, step: int, *, margin: float = 0.4) -> int:
+    """The film frame the opening / end card's tablet shows: `start` (the first or last frame of the screen shot), moved
+    by `step` (+1 / -1) into the screen shot until no highlight is on (or within `margin` s of) it, so the card shows the
+    UI plain: a highlight box is for the screen shot's story and must not outline a header on a beauty shot."""
+    by_f = {e["f"]: e for e in path}
+    f = start
+    while f in by_f and by_f[f].get("card") is None:
+        t = by_f[f]["t"]
+        if not any(h["from"] - margin <= t < h["to"] + margin for h in highlights):
+            return f
+        f += step
+    return start
+
+
 def beauty(kind: str, n: int) -> list[dict]:
     """The camera for an opening or an end card of `n` frames: dicts of zoom, focus, orbit, tilt, ending on the front view.
     'open': a slow reveal, the camera swinging in from the right and above to straight on, while it settles back.
@@ -242,11 +256,11 @@ def make_anchors(scene, dev, path: list[dict], f0: int, f1: int, points: dict) -
 
 def device_height(spec) -> float:
     """The height of the device's middle above the floor when it stands on its bottom edge with a hair of air."""
-    return spec.body_size[1] / 2 + 0.004
+    return spec.body_size[1] / 2 + 0.0015
 
 
 def build_scene(ctx, path: list[dict], f0: int, f1: int, *, layer, layer_f0: int = 0, hold: int | None = None,
-                points: dict | None = None, fstop: float = FSTOP, shadow: float = 0.45) -> dict:
+                points: dict | None = None, fstop: float = FSTOP, shadow: float = 0.55) -> dict:
     """The whole shot: studio, tablet with `layer` on its screen, the camera on `path`, the anchors. Returns the pieces."""
     from . import device, studio
 
@@ -320,7 +334,9 @@ def build_shot(ctx, kind: str, film_root: Path | None = None) -> dict:
     else:
         a, b = card_span(path, kind)
         n_a, n_b = card_span(path, None)
-        hold = n_a if kind == "open" else n_b - 1  # the card's frames show the UI's first (or last) state
+        # the card's frames show the UI's first (or last) state, from a moment with no highlight on it
+        hl = read_highlights(data_dir(film_root) / "overlays.json")
+        hold = quiet_frame(path, hl, n_a, 1) if kind == "open" else quiet_frame(path, hl, n_b - 1, -1)
         moves = beauty(kind, b - a)
         path = [{**e, **moves[i], "f": a + i} for i, e in enumerate(path[a - path[0]["f"]:b - path[0]["f"]])]
     f0, f1 = ctx.f0, ctx.f1
