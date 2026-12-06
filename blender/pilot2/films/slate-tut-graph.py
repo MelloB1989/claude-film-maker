@@ -20,9 +20,8 @@ SHOTS = [
     ("s01-open", "open", "g4-08-curve-drawn.png", 0.0, 5.4),
     ("s02-ruled", "teach", "paper-type-ruled.png", 5.4, 7.05),          # the paper button
     ("s03-picker", "teach", "g4-01-paper-picker-graph.png", 7.05, 9.05),  # Graph 5 mm
-    ("s04-rail", "teach", "g4-02-graph-rail.png", 9.05, 16.2),          # the Graph button, between Shapes and Select
-    ("s05-macro", "macro", "g4-02-graph-rail.png", 16.2, 17.9, {"tip": [2470, 1062], "focus": [2488, 1053], "touch": 17.4}),
-    ("s06-panel", "teach", "g4-03-graph-panel.png", 17.9, 21.45),       # Point, Axes, Line, Curve; taps Point
+    ("s04-rail", "teach", "g4-02-graph-rail.png", 9.05, 17.55),         # the Graph button, between Shapes and Select; tapped
+    ("s06-panel", "teach", "g4-03-graph-panel.png", 17.55, 21.45),       # Point, Axes, Line, Curve; taps Point
     ("s07-point", "teach", "g4-04-point.png", 21.45, 29.2),
     ("s08-panel", "teach", "g4-03-graph-panel.png", 29.2, 29.85),        # taps Axes
     ("s09-empty", "teach", "g4-02-graph-rail.png", 29.85, 30.75),
@@ -43,7 +42,6 @@ SHOTS = [
     ("s24-end", "end", "graph-curve-plotted.png", 74.2, 81.6),
 ]
 SAMPLES = {"open": 128, "teach": 32, "macro": 128, "end": 128}
-TAPS = [17.4]  # the macro's Graph button
 
 TITLE = {"label": "SLATE · STUDENT GUIDE 4", "lines": ["Graph", "paper"]}
 ENDCARD = {"label": "SLATE · STUDENT GUIDE 4", "heading": "Plot it yourself.",
@@ -51,7 +49,7 @@ ENDCARD = {"label": "SLATE · STUDENT GUIDE 4", "heading": "Plot it yourself.",
 MIX = {"drops": [[17.35, 18.1]], "lift_from": 74.2, "accent": [17.4]}
 
 PT = 0.004  # pointing: the nib just above the glass
-GRAPH_BTN = (2440, 1053)  # beside the rail's Graph button (between Shapes and Select)
+GRAPH_BTN = (2410, 1100)  # just below-left of the rail's Graph button, so the button stays in view
 X1, X2, X3, X4, X5, X6 = (521, 1148), (697, 947), (867, 836), (1093, 722), (1263, 722), (1499, 689)  # the crosses
 ORIGIN = (583, 1287)
 
@@ -72,11 +70,11 @@ def track():
     point(9.9, 1250, 800, 11.6)                                   # "your exam must offer it"
     # s04: the Graph button, Shapes, Select, back to Graph
     point(at("L03", 1.3), *GRAPH_BTN, at("L03", 2.7))
-    point(at("L03", 2.9), 2440, 952, at("L03", 3.3))
-    point(at("L03", 3.5), 2440, 1158, at("L03", 4.0))
+    point(at("L03", 2.9), 2410, 1000, at("L03", 3.3))
+    point(at("L03", 3.5), 2410, 1205, at("L03", 4.0))
     point(at("L03", 4.15), *GRAPH_BTN, 16.15)
-    # s05 is the macro's touch on the Graph button; the teaching pen lifts from it into the panel
-    k.extend([(16.2, 2470, 1062, HOVER), (17.9, 2470, 1062, 0.002), (18.2, 2470, 1062, HOVER)])
+    # the Graph button, tapped: its panel opens
+    tap(17.4, 2488, 1053, 0.35)
     # s06: each tool as it is named, then Point
     for x, w in ((1794, 0.68), (1970, 1.08), (2146, 1.50), (2322, 1.94)):
         point(at("L04", w - 0.05), x, 1200, at("L04", w + 0.18))
