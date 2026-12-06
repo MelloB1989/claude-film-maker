@@ -6,7 +6,11 @@ ready to render here (`blender -b <shot>.blend -a`) or on the farm.
 Shot opts (the 6th SHOTS field), defaults are the pilot's:
   open   tablet_at, tablet_rot, pen [x, y, heading], cam [x, y, z], target [x, y, z], shift [x, y], slide (m)
   end    tablet_at, tablet_rot, pen [x, y, heading]
-  macro  tip [x_px, y_px] (the button the nib taps), focus [x_px, y_px] (the sharp label), touch (s)"""
+  macro  tip [x_px, y_px] (the button the nib taps), focus [x_px, y_px] (the sharp label), touch (s),
+         aim [dx, dy] (m) the camera's target from the tip
+  desk   cam [x, y, z], target, focus (world m), lens, fstop, shift, tablet_at, tablet_rot, no_tablet, pen [x, y, heading]
+         (the stylus lying; none: hidden), props [{"type": "tag" | "earbuds" | "phone" | "booklet" | "redpen", "at", "rot",
+         "move"}] (props.py: a prop coming to rest)"""
 import json
 import argparse
 import math
@@ -99,11 +103,31 @@ def build(P, shot, src, samples=None):
             aim(cam, Vector((0.0, -0.02 * z / 0.86, z)), Vector((0, 0, 0)))
             key_cam(cam, f)
         _smooth(cam)
+    elif kind == "desk":
+        # real objects on the desk (no screen moment): a locked camera; a prop may come to rest (its move), else one
+        # frame held
+        import props
+        if o.get("pen"):
+            px, py, ph = o["pen"]
+            lying(st, (px, py), ph)
+        else:
+            for ob in st.pen.children_recursive:
+                ob.hide_render = True
+        if o.get("no_tablet"):
+            for ob in st.dev.root.children_recursive:
+                ob.hide_render = True
+        for ob in bpy.data.objects:
+            if ob.name.startswith("card"):
+                ob.location.x += 3.0
+        props.add(o.get("props", []), fps)
+        tgt = Vector(o.get("target", (0.0, 0.0, 0.0)))
+        st.camera(Vector(o["cam"]), tgt, o.get("lens", 50), o.get("fstop", 4.0), Vector(o.get("focus", tgt)),
+                  shift=tuple(o.get("shift", (0.0, 0.0))))
     elif kind == "macro":
         x, y = o.get("tip", (2490, 104))
         fx, fy = o.get("focus", (2360, 96))
         cam0 = st.px(x, y) + Vector((-0.035, -0.065, 0.068))
-        tgt = st.px(x, y) + Vector((-0.010, 0.004, 0.0))
+        tgt = st.px(x, y) + Vector((*o.get("aim", (-0.010, 0.004)), 0.0))
         # focus on the button's label, the nib a touch soft
         cam = st.camera(cam0, tgt, 100, 11.0, st.px(fx, fy))
         d = (st.px(x, y) - cam0).normalized()
@@ -188,4 +212,5 @@ def main():
         print("built", s["id"], s["f0"], s["f1"])
 
 
-main()
+if __name__ == "__main__":
+    main()
