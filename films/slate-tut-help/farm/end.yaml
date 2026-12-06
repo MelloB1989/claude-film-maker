@@ -1,0 +1,18 @@
+# slate-tut-help, tablet shot 'end' on the farm (docs/BLENDER-TABLET-FARM.md). Pack first:
+#   blender -b -P blender/farm_pack.py -- --film slate-tut-help --shot end      -> out/slate-tut-help/end.blend
+# then put end.blend and the screen layer (screen.mp4, 2560x1600) in s3://BUCKET/slate/farm/slate-tut-help/ beside each other.
+# The plates land in s3://BUCKET/slate/plates/slate-tut-help/end/ named by film frame (####); rename to out/<id>/plates/end/ (frame - 1895).
+id: slate-tut-help-end
+engine: blender
+frames: [1895, 2020]            # film frames [f0, f1): 125 frames
+chunk: 120
+privacy: public
+presenter: false
+output: {prefix: "s3://BUCKET/slate/plates/slate-tut-help/end/", ext: exr, pad: 4, fps: 30}
+blender:
+  version: "5.2.2"
+  device: OPTIX
+  file: "s3://BUCKET/slate/farm/slate-tut-help/end.blend"
+  assets: "s3://BUCKET/slate/farm/slate-tut-help/"
+  resolution: [2560, 1440]
+  samples: 128

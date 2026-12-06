@@ -1,6 +1,6 @@
 // Exports the screen layer's companions from the film's own timing (no browser): data/camera.json (the camera path, per
 // frame) and data/overlays.json (the highlights' boxes, labels and captions' phrases, for the compositor).
-//   bun ../films/slate-tut-<id>/export_cam.ts      (run from app/)
+//   VITE_LAYER=screen bun ../films/slate-tut-<id>/export_cam.ts      (run from app/; the screen form of the film carries the zoom data)
 // Camera: `focus` is the point of the screen (2560 x 1600 px) at the middle of the picture, `zoom` 1.0 = the whole tablet
 // in frame; the push-ins are the zooms the voice asks for (flat.ts camAt). `card` marks the opening / end card frames
 // (the screen layer is blank there).
