@@ -20,7 +20,7 @@ export const SCENES: SceneDir[] = [
     id: 'shapes', shots: [[0, '10-shapes-flyout-1206'], ['@Drag', 't-shape-drag'], ['@Pin', '10-shapes-flyout-1206']], view: { at: [1700, 900], zoom: 1.3 },
     pen: [['@Shapes-0.5', TB, RAIL.shapes, false], ['@Shapes', TB, RAIL.shapes, true], ['@Pin+0.4', 1238, 1072, true]],
     rings: [
-      { at: [1790, 1072], w: 1290, h: 190, from: '@Shapes', to: '@Drag' }, { at: mid(B['t-shape-drag'].boxes.badge), w: 270, h: 70, from: '@badge', to: '@Pin' },
+      { at: [TB, RAIL.shapes], r: 60, from: '@Shapes', to: '@Shapes+1.4' }, { at: [1790, 1072], w: 1290, h: 190, from: '@Shapes+1.4', to: '@Drag' }, { at: mid(B['t-shape-drag'].boxes.badge), w: 270, h: 70, from: '@badge', to: '@Pin' },
       { at: [1238, 1072], w: 190, h: 190, from: '@Pin' },
     ],
     labels: [{ at: [1790, 960], text: 'Shapes', from: '@Shapes', to: '@Drag' }, { at: mid(B['t-shape-drag'].boxes.badge), text: 'Size', from: '@badge', to: '@Pin', below: true }, { at: [1238, 960], text: 'Pin shape', from: '@Pin' }],
@@ -45,7 +45,7 @@ export const SCENES: SceneDir[] = [
   {
     id: 'ruler', shots: [[0, 't-ruler-only'], ['@Start', 't-ruler-line']], view: { at: [1700, 900], zoom: 1.35 },
     pen: [['@ruler-0.5', TB, RAIL.ruler, false], ['@ruler', TB, RAIL.ruler, true]],
-    rings: [{ at: [1675, 895], w: 880, h: 130, from: '@drag', to: '@Start' }, { at: mid(B['t-ruler-line'].boxes.line), w: 880, h: 130, from: '@Start', to: '@rules' }, { at: mid(B['t-ruler-line'].boxes.badge), w: 190, h: 70, from: '@rules' }],
+    rings: [{ at: [TB, RAIL.ruler], r: 60, from: '@ruler', to: '@drag' }, { at: [1675, 895], w: 880, h: 130, from: '@drag', to: '@Start' }, { at: mid(B['t-ruler-line'].boxes.line), w: 880, h: 130, from: '@Start', to: '@rules' }, { at: mid(B['t-ruler-line'].boxes.badge), w: 190, h: 70, from: '@rules' }],
     labels: [{ at: [1675, 740], text: 'Drag · Turn', from: '@drag', to: '@Start' }, { at: mid(B['t-ruler-line'].boxes.badge), text: 'Length', from: '@rules', below: true }],
   },
   {
