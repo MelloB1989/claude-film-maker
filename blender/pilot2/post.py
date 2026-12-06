@@ -130,6 +130,8 @@ def master():
            "-filter_complex", ";".join(fl), "-map", "[v]", "-map", "3:a",
            "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-profile:v", "high", "-tune", "film",
            "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv",
+           # x264 writes the input's sRGB transfer into the stream's VUI over -color_trc: set all three in the stream
+           "-bsf:v", "h264_metadata=colour_primaries=1:transfer_characteristics=1:matrix_coefficients=1",
            "-r", "30", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", "-t", str(END),
            str(D / f"{FILM}-master.mp4")]
     subprocess.run(cmd, check=True)
