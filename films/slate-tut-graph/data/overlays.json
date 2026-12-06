@@ -1,0 +1,391 @@
+{
+ "film": "slate-tut-graph",
+ "highlights_and_labels": [
+  {
+   "kind": "highlight",
+   "from": 6.875,
+   "to": 8.375,
+   "box": [
+    1513,
+    89,
+    114,
+    114
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Paper button",
+   "from": 6.875,
+   "to": 7.075
+  },
+  {
+   "kind": "highlight",
+   "from": 8.865,
+   "to": 12.195,
+   "box": [
+    1210,
+    271,
+    324,
+    486
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Graph 5 mm",
+   "from": 8.865,
+   "to": 12.195
+  },
+  {
+   "kind": "highlight",
+   "from": 12.705,
+   "to": 17.88,
+   "box": [
+    2425,
+    991,
+    126,
+    126
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Graph",
+   "from": 13.865,
+   "to": 17.88
+  },
+  {
+   "kind": "highlight",
+   "from": 18.79,
+   "to": 20.78,
+   "box": [
+    1683,
+    1011,
+    754,
+    214
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Point · Axes · Line · Curve",
+   "from": 18.79,
+   "to": 20.78
+  },
+  {
+   "kind": "highlight",
+   "from": 27.33,
+   "to": 28.86,
+   "box": [
+    621,
+    875,
+    150,
+    150
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Snaps to grid",
+   "from": 27.33,
+   "to": 28.86
+  },
+  {
+   "kind": "highlight",
+   "from": 30.795,
+   "to": 34.36,
+   "box": [
+    512,
+    1218,
+    144,
+    144
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Origin",
+   "from": 30.795,
+   "to": 34.36
+  },
+  {
+   "kind": "highlight",
+   "from": 34.36,
+   "to": 34.36,
+   "box": [
+    49,
+    1233,
+    2314,
+    114
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 34.36,
+   "to": 39.105,
+   "box": [
+    527,
+    253,
+    114,
+    1354
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 45.185,
+   "to": 46.945,
+   "box": [
+    475,
+    684,
+    664,
+    504
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Line: two points",
+   "from": 45.185,
+   "to": 46.945
+  },
+  {
+   "kind": "highlight",
+   "from": 48.51,
+   "to": 50.13,
+   "box": [
+    626,
+    608,
+    944,
+    424
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 50.13,
+   "to": 50.83,
+   "box": [
+    1545,
+    1460,
+    154,
+    104
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Done",
+   "from": 50.13,
+   "to": 50.83
+  },
+  {
+   "kind": "highlight",
+   "from": 50.83,
+   "to": 53.64,
+   "box": [
+    720,
+    1460,
+    364,
+    104
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "All points",
+   "from": 50.83,
+   "to": 53.64
+  },
+  {
+   "kind": "highlight",
+   "from": 54.85,
+   "to": 57.655,
+   "box": [
+    658,
+    1274,
+    684,
+    104
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "You write the numbers",
+   "from": 54.85,
+   "to": 57.655
+  },
+  {
+   "kind": "highlight",
+   "from": 58.6,
+   "to": 62.56,
+   "box": [
+    532,
+    684,
+    784,
+    644
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Ordinary ink",
+   "from": 58.6,
+   "to": 62.56
+  },
+  {
+   "kind": "highlight",
+   "from": 63.28,
+   "to": 69.665,
+   "box": [
+    1210,
+    272,
+    644,
+    484
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Graph paper",
+   "from": 63.28,
+   "to": 69.665
+  },
+  {
+   "kind": "highlight",
+   "from": 69.665,
+   "to": 72.12,
+   "box": [
+    2403,
+    240,
+    170,
+    1320
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "No Graph button",
+   "from": 69.665,
+   "to": 72.12
+  }
+ ],
+ "captions": [
+  {
+   "start": 3.2,
+   "end": 6.415,
+   "text": "Here is graph paper, and the tools that come with it."
+  },
+  {
+   "start": 6.825,
+   "end": 10.165000000000001,
+   "text": "Tap the paper button on the page bar and choose graph paper."
+  },
+  {
+   "start": 10.405,
+   "end": 12.085,
+   "text": "Your exam must offer it."
+  },
+  {
+   "start": 12.444999999999999,
+   "end": 17.725,
+   "text": "On graph paper, a Graph button appears between Shapes and Select in the tool rail."
+  },
+  {
+   "start": 18.13,
+   "end": 20.66,
+   "text": "It offers Point, Axes, Line and Curve."
+  },
+  {
+   "start": 21.029999999999998,
+   "end": 23.740000000000002,
+   "text": "Point: tap where the point goes."
+  },
+  {
+   "start": 24.035,
+   "end": 26.78,
+   "text": "It snaps to a grid crossing if one is close,"
+  },
+  {
+   "start": 26.925,
+   "end": 28.720000000000002,
+   "text": "and a small cross is drawn."
+  },
+  {
+   "start": 29.11,
+   "end": 31.875,
+   "text": "Axes: press where the origin goes,"
+  },
+  {
+   "start": 31.895,
+   "end": 33.964999999999996,
+   "text": "drag a little, and lift."
+  },
+  {
+   "start": 34.31,
+   "end": 38.565,
+   "text": "Slate draws x and y axes with arrows and ticks."
+  },
+  {
+   "start": 39.055,
+   "end": 40.525,
+   "text": "You write the numbers."
+  },
+  {
+   "start": 40.895,
+   "end": 44.64,
+   "text": "Line: tap one point, then another."
+  },
+  {
+   "start": 44.93,
+   "end": 46.8,
+   "text": "A straight line joins them."
+  },
+  {
+   "start": 47.195,
+   "end": 49.675,
+   "text": "Curve: tap your crosses in order,"
+  },
+  {
+   "start": 49.695,
+   "end": 52.42,
+   "text": "then Done. All points, left to right,"
+  },
+  {
+   "start": 52.440000000000005,
+   "end": 53.529999999999994,
+   "text": "picks them all."
+  },
+  {
+   "start": 53.89,
+   "end": 55.964999999999996,
+   "text": "Slate does not number the axes,"
+  },
+  {
+   "start": 55.985,
+   "end": 57.529999999999994,
+   "text": "or fit a line for you."
+  },
+  {
+   "start": 57.905,
+   "end": 59.699999999999996,
+   "text": "Everything is ordinary ink:"
+  },
+  {
+   "start": 59.95,
+   "end": 62.44,
+   "text": "undo, erase or select it."
+  },
+  {
+   "start": 62.81,
+   "end": 65.685,
+   "text": "Graph five millimetre, graph one millimetre,"
+  },
+  {
+   "start": 65.705,
+   "end": 69.59500000000001,
+   "text": "semi-log, log-log and dot grid have it."
+  },
+  {
+   "start": 69.61500000000001,
+   "end": 71.965,
+   "text": "Isometric and polar do not."
+  },
+  {
+   "start": 72.37,
+   "end": 75.025,
+   "text": "Remember: pick graph paper first."
+  },
+  {
+   "start": 75.045,
+   "end": 78.455,
+   "text": "Then Graph, and a tool. You write the numbers."
+  }
+ ]
+}
