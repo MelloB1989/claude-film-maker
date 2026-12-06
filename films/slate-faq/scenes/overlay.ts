@@ -1,11 +1,10 @@
 // The engine's overlays over the Blender plate (comp mode, film.ts): the question and the voice's captions in Hanken, in the
 // light palette, on bands of the ground colour above and below the tablet that fade in only while the camera is pushed in
-// (so the type never sits on the app's own content); the labels, each sitting on its tracked highlight box; the chapter's
+// (so the type never sits on the app's own content); the chapter's
 // title; the opening's and the end's lines. Transparent: it is a layer over the plate (a Stack layer).
 //
 // Params: mode 'qa' | 'chapter' | 'open' | 'end';  q, big, words;  num, title
 import { Scene2D, type Frame } from '@kit/scene2d';
-import { Track } from '@engine/track';
 import { filmUrl } from '@engine/config';
 import { W, H } from '@engine/gl';
 import { clamp, lerp } from '@engine/util';
@@ -13,29 +12,16 @@ import { C, fw } from './look';
 import { wrap } from './plain';
 
 interface Word { w: string; s: number; e: number }
-interface HL { kind: 'highlight'; from: number; to: number; box: number[] }
-interface LB { kind: 'label'; text: string; from: number; to: number }
 interface Cam { f: number; zoom: number }
 
 const TOP = 150, BOTTOM = 926, MARGIN = 120;
 
 export default class Overlay extends Scene2D {
-  private track: Track | null = null;
-  private hls: HL[] = [];
-  private labels: LB[] = [];
   private zoom: number[] = [];
   private cc: { s: number; e: number; text: string }[] | null = null;
 
   override async init() {
     if (this.p<string>('mode', 'qa') === 'qa') {
-      try {
-        this.track = await Track.load('screen');
-      } catch (e) {
-        console.warn('overlay: no track for the screen shot yet: labels are skipped', e);
-      }
-      const ov = (await (await fetch(filmUrl('data/overlays.json'))).json()) as { highlights_and_labels: (HL | LB)[] };
-      this.hls = ov.highlights_and_labels.filter((x): x is HL => x.kind === 'highlight');
-      this.labels = ov.highlights_and_labels.filter((x): x is LB => x.kind === 'label');
       const cam = (await (await fetch(filmUrl('data/camera.json'))).json()) as { frames: Cam[] };
       this.zoom = cam.frames.map((e) => e.zoom);
     }
