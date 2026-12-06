@@ -29,7 +29,7 @@ export function compositeShots(o: { n: number; title: string; recap: string[]; r
   };
   return [
     mk('open', 'open', { kind: 'open', n: o.n, title: o.title }),
-    mk('screen', null, { kind: 'screen', hl, labels }),
+    mk('screen', null, { kind: 'screen', hl: [], labels: [] }) // no on-screen labels (look decision): the box and the caption say it,
     mk('end', 'end', { kind: 'end', recap: o.recap, at: o.recap.map((_, i) => 1.0 + i * 0.55), next }),
   ];
 }
