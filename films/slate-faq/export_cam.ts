@@ -16,14 +16,24 @@ const dur = film.duration ?? vo.duration;
 type P = { kind: string; card?: string; num?: number; title?: string; q?: string; big?: string; visuals?: any[]; words?: { w: string; s: number; e: number }[] };
 const shots = film.scenes as { id: string; start: number; end: number; params: P }[];
 const n = Math.round(dur * fps);
-const frames: { f: number; t: number; scene: string; card: string | null; zoom: number; focus: [number, number] }[] = [];
+// the chapter pose: tablet small and low, the title above it (tune with the look stills)
+const CH = { zoom: 0.62, focusY: 120, orbit: -6, tilt: 3 };
+const frames: { f: number; t: number; scene: string; card: string | null; zoom: number; focus: [number, number]; chapter?: boolean; orbit?: number; tilt?: number }[] = [];
 const plans = new Map<string, ReturnType<typeof plan>>();
 for (let f = 0; f < n; f++) {
   const t = f / fps;
   const sh = shots.filter((x) => t >= x.start && t < x.end).at(-1) ?? shots.at(-1)!;
+  if (sh.params.kind === 'card' && sh.params.card !== 'chapter') {
+    frames.push({ f, t: +t.toFixed(4), scene: sh.id, card: sh.params.card === 'intro' ? 'open' : 'end', zoom: 1, focus: [1280, 800] });
+    continue;
+  }
   if (sh.params.kind === 'card') {
-    const card = sh.params.card === 'intro' ? 'open' : sh.params.card === 'outro' ? 'end' : 'chapter';
-    frames.push({ f, t: +t.toFixed(4), scene: sh.id, card, zoom: 1, focus: [1280, 800] });
+    // a chapter's card: the tablet (its screen blank) pulls back and settles low in the frame under the title, then returns to the
+    // front view for the next question. Part of the screen shot (card null), with the camera easing in and out over 0.5 s.
+    const lt = t - sh.start, sd = sh.end - sh.start;
+    const sm = (x: number) => { const k = Math.min(Math.max(x, 0), 1); return k * k * (3 - 2 * k); };
+    const b = sm(lt / 0.5) * (1 - sm((lt - (sd - 0.5)) / 0.5));
+    frames.push({ f, t: +t.toFixed(4), scene: sh.id, card: null, zoom: +(1 + (CH.zoom - 1) * b).toFixed(4), focus: [1280, +(800 + (CH.focusY - 800) * b).toFixed(1)], chapter: true, orbit: +(CH.orbit * b).toFixed(2), tilt: +(CH.tilt * b).toFixed(2) } as never);
     continue;
   }
   const lt = t - sh.start, sd = sh.end - sh.start;
