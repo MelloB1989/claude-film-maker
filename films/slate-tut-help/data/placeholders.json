@@ -66,10 +66,10 @@
       "state": "Writing screen with the Wi-Fi to the van dropped: the cover 'Reconnecting to the exam server' with 'Your answers are saved on this tablet. Your remaining time is paused until the connection returns...'",
       "boxes": {
         "card": [
-          700,
-          400,
-          1160,
-          700
+          760,
+          510,
+          1040,
+          579
         ]
       }
     },
@@ -78,10 +78,10 @@
       "state": "The invigilator pauses this tablet (or the room): the cover 'Your invigilator has paused your tablet' / 'The exam is paused in your room'.",
       "boxes": {
         "card": [
-          700,
-          400,
-          1160,
-          700
+          760,
+          510,
+          1040,
+          579
         ]
       }
     },

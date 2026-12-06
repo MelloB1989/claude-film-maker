@@ -3,8 +3,8 @@
  "h-menu": true,
  "h-pen-cover": true,
  "h-credit": true,
- "h-reconnect": false,
- "h-paused": false,
+ "h-reconnect": true,
+ "h-paused": true,
  "h-left": false,
  "h-fatal": false
 }
