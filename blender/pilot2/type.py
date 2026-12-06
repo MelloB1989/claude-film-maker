@@ -1,6 +1,8 @@
-"""The pilot's type over the text-free plates (hero, end); teach and macro carry none. Hanken Grotesk, flush left on a
+"""A film's type over the text-free plates (hero, end); teach and macro carry none. Hanken Grotesk, flush left on a
 128 px margin, warm off-white on the dark oak; the one accent is the sun's sand, never a second indigo.
-  uv run --with pillow python blender/pilot2/type.py <raw dir> <out dir>"""
+  uv run --with pillow python blender/pilot2/type.py --overlays <out dir> <plan.json>   title.png, endcard.png
+  uv run --with pillow python blender/pilot2/type.py <raw dir> <out dir>               the pilot's style frames"""
+import json
 import sys
 from pathlib import Path
 
@@ -25,32 +27,37 @@ def tracked(d, xy, text, f, fill, track=0.0):
         x += f.getlength(ch) + track * f.size
 
 
-def label(d, y):
+PILOT = {"title": {"label": "SLATE · STUDENT GUIDE 7", "lines": ["Finishing", "your exam"]},
+         "endcard": {"label": "SLATE · STUDENT GUIDE 7", "heading": "Handed in.",
+                     "items": ["Review, then Submit exam", "Note your receipt code", "Hand the tablet back"]}}
+
+
+def label(d, y, text="SLATE · STUDENT GUIDE 7"):
     d.rectangle((M, y - 44, M + 40, y - 41), fill=SAND)
-    tracked(d, (M, y), "SLATE · STUDENT GUIDE 7", font(600, 19), DIM, 0.16)
+    tracked(d, (M, y), text, font(600, 19), DIM, 0.16)
 
 
-def title(d):
-    label(d, 150)
-    tracked(d, (M - 4, 262), "Finishing", font(600, 92), INK, -0.015)
-    tracked(d, (M - 4, 358), "your exam", font(600, 92), INK, -0.015)
+def title(d, t=PILOT["title"]):
+    label(d, 150, t["label"])
+    for i, line in enumerate(t["lines"]):
+        tracked(d, (M - 4, 262 + 96 * i), line, font(600, 92), INK, -0.015)
 
 
-def endcard(d):
-    label(d, 190)
-    tracked(d, (M - 5, 318), "Handed in.", font(600, 104), INK, -0.02)
+def endcard(d, e=PILOT["endcard"]):
+    label(d, 190, e["label"])
+    tracked(d, (M - 5, 318), e["heading"], font(600, 104), INK, -0.02)
     y = 420
-    for n, line in enumerate(("Review, then Submit exam", "Note your receipt code", "Hand the tablet back"), 1):
+    for n, line in enumerate(e["items"], 1):
         tracked(d, (M, y), f"{n}", font(600, 30), SAND, 0)
         tracked(d, (M + 40, y), line, font(500, 30), INK, 0)
         y += 54
 
 
-def overlays(out):
+def overlays(out, p=PILOT):
     """The film's type as 1920x1080 RGBA layers, laid over the opener and end plates in the edit."""
     for name, draw in (("title", title), ("endcard", endcard)):
         im = Image.new("RGBA", (1920, 1080), (0, 0, 0, 0))
-        draw(ImageDraw.Draw(im))
+        draw(ImageDraw.Draw(im), p[name])
         im.save(out / f"{name}.png")
 
 
@@ -58,7 +65,7 @@ def main():
     if sys.argv[1] == "--overlays":
         out = Path(sys.argv[2])
         out.mkdir(parents=True, exist_ok=True)
-        overlays(out)
+        overlays(out, json.loads(Path(sys.argv[3]).read_text()) if len(sys.argv) > 3 else PILOT)
         print("ok")
         return
     raw, out = Path(sys.argv[1]), Path(sys.argv[2])

@@ -1,9 +1,12 @@
-"""The pilot's finish: the .srt from the VO takes, the mix (VO, music bed, pen foley) and the master (shots in order,
+"""A film's finish: the .srt from the VO takes, the mix (VO, music bed, pen foley) and the master (shots in order,
 the type layers, H.264 1920x1080 30 fps, AAC). Python 3 + ffmpeg only; runs where the work is (the build host).
-  python3 post.py srt  <dir>          -> <dir>/pilot.srt
+  python3 post.py srt  <dir>          -> <dir>/<film>.srt
   python3 post.py mix  <dir>          -> <dir>/mix.wav
-  python3 post.py master <dir>        -> <dir>/pilot-master.mp4  (needs pic/<shot>.mkv, title.png, endcard.png, mix.wav)
-<dir> holds plan.json, vo/<line>.mp3|json, music.wav, sfx/tap.wav, sfx/swish.wav."""
+  python3 post.py master <dir>        -> <dir>/<film>-master.mp4  (needs pic/<shot>.mkv, title.png, endcard.png, mix.wav)
+<dir> holds plan.json, vo/<line>.mp3|json, music.wav, sfx/tap.wav, sfx/swish.wav.
+plan.json's "mix" (all optional): bed [[a, b], ...] the music's sections in order, crossfaded 0.4 s (default: all of it);
+drops [[a, b]] the music down to 8 % (a beat's silence on a key tap); lift_from (s) the music up under the end card;
+accent [t] taps played loudest; swish [t] the page-lift swish."""
 import json
 import re
 import subprocess
@@ -13,6 +16,8 @@ from pathlib import Path
 D = Path(sys.argv[2])
 P = json.loads((D / "plan.json").read_text())
 END = P["shots"][-1]["t1"]
+FILM = P["film"]
+MX = P.get("mix", {})
 
 
 def ts(t):
@@ -44,7 +49,7 @@ def srt():
     for i, (a, b, text) in enumerate(cues, 1):
         nxt = cues[i][0] if i < len(cues) else END
         out.append(f"{i}\n{ts(a)} --> {ts(min(b + 0.6, nxt - 0.05))}\n{wrap(text)}\n")
-    (D / "pilot.srt").write_text("\n".join(out))
+    (D / f"{FILM}.srt").write_text("\n".join(out))
     print("srt", len(cues), "cues")
 
 
@@ -61,28 +66,39 @@ def mix():
     fl.append(f"{''.join(vo)}amix=inputs={len(vo)}:normalize=0,acompressor=threshold=0.12:ratio=2.5:attack=8:release=120,"
               f"volume=1.0,apad=whole_dur={END}[vo]")
     fl.append("[vo]asplit=2[vom][vosc]")
-    # the bed: 80 bpm, extended past its 79.1 s by repeating bars 13-16 (36-48 s), cut on the bar line
+    # the bed: its sections in order (a cut on the bar line extends it), crossfaded
     ins += ["-i", str(D / "music.wav")]
     m = k
     k += 1
-    fl.append(f"[{m}:a]aresample=48000,asplit=2[ma][mb]")
-    fl.append("[ma]atrim=0:48.2,asetpts=PTS-STARTPTS[m1]")
-    fl.append("[mb]atrim=36:79.109,asetpts=PTS-STARTPTS[m2]")
-    fl.append(f"[m1][m2]acrossfade=d=0.4:c1=tri:c2=tri,atrim=0:{END},afade=t=in:d=1.2,afade=t=out:st={END - 3.2}:d=3.2,"
-              # the Submit tap: the music drops out for one beat
-              "volume=0.08:enable='between(t,25.85,26.6)',volume=0.7:enable='gte(t,84.4)',volume=0.42[bed]")
+    bed = MX.get("bed") or [[0, 10000]]
+    fl.append(f"[{m}:a]aresample=48000,asplit={len(bed)}" + "".join(f"[ma{i}]" for i in range(len(bed))))
+    for i, (a, b) in enumerate(bed):
+        fl.append(f"[ma{i}]atrim={a}:{b},asetpts=PTS-STARTPTS[m{i}]")
+    cur = "[m0]"
+    for i in range(1, len(bed)):
+        fl.append(f"{cur}[m{i}]acrossfade=d=0.4:c1=tri:c2=tri[mx{i}]")
+        cur = f"[mx{i}]"
+    vol = "".join(f"volume=0.08:enable='between(t,{a},{b})'," for a, b in MX.get("drops", []))
+    if "lift_from" in MX:
+        vol += f"volume=0.7:enable='gte(t,{MX['lift_from']})',"
+    fl.append(f"{cur}apad,atrim=0:{END},afade=t=in:d=1.2,afade=t=out:st={END - 3.2}:d=3.2,{vol}volume=0.42[bed]")
     fl.append("[bed][vosc]sidechaincompress=threshold=0.025:ratio=5:attack=30:release=450:makeup=1[mus]")
     # foley: the nib on the glass; the Submit tap is the most present, the first landing the softest
     ins += ["-i", str(D / "sfx" / "tap.wav"), "-i", str(D / "sfx" / "swish.wav")]
     tp, sw = k, k + 1
+    sws = MX.get("swish", [])
     fl.append(f"[{tp}:a]aresample=48000,aformat=channel_layouts=stereo,asplit={len(taps)}" + "".join(f"[t{i}]" for i in range(len(taps))))
     fx = []
     for i, t in enumerate(taps):
-        g = 0.55 if abs(t - 25.9) < 0.01 else (0.16 if i == 0 else 0.26)
+        g = 0.55 if any(abs(t - x) < 0.01 for x in MX.get("accent", [])) else (0.16 if i == 0 else 0.26)
         fl.append(f"[t{i}]volume={g},adelay={int((t - 0.004) * 1000)}:all=1[tt{i}]")
         fx.append(f"[tt{i}]")
-    fl.append(f"[{sw}:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.10,adelay=12750:all=1[sw]")
-    fx.append("[sw]")
+    if sws:
+        fl.append(f"[{sw}:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.10,asplit={len(sws)}"
+                  + "".join(f"[s{i}]" for i in range(len(sws))))
+    for i, t in enumerate(sws):
+        fl.append(f"[s{i}]adelay={int(t * 1000)}:all=1[ss{i}]")
+        fx.append(f"[ss{i}]")
     fl.append(f"{''.join(fx)}amix=inputs={len(fx)}:normalize=0[fx]")
     fl.append(f"[vom][mus][fx]amix=inputs=3:normalize=0,atrim=0:{END},loudnorm=I=-16:TP=-1.5:LRA=9,aresample=48000[out]")
     cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", *ins, "-filter_complex", ";".join(fl), "-map", "[out]",
@@ -114,7 +130,7 @@ def master():
            "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-profile:v", "high", "-tune", "film",
            "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv",
            "-r", "30", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", "-t", str(END),
-           str(D / "pilot-master.mp4")]
+           str(D / f"{FILM}-master.mp4")]
     subprocess.run(cmd, check=True)
     print("master ok")
 

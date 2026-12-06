@@ -1,7 +1,13 @@
-"""Build the pilot's shots from plan.py, one packed .blend each (Blender frame numbers are film frames), ready to render
-here (`blender -b <shot>.blend -a`) or on the farm.
-  blender -b -P blender/pilot2/shots.py -- --src <screens> --out <dir> [--only s01-open,...] [--test FRAME] [--samples N]
---test renders that film frame of each shot to <out>/test/<shot>-<frame>.png instead of saving the .blend."""
+"""Build a film's shots from its plan.json (plan.py), one packed .blend each (Blender frame numbers are film frames),
+ready to render here (`blender -b <shot>.blend -a`) or on the farm.
+  blender -b -P blender/pilot2/shots.py -- --plan plan.json --src <screens> --out <dir> [--only s01-open,...]
+      [--test FRAME] [--samples N]
+--test renders that film frame of each shot to <out>/test/<shot>-<frame>.png instead of saving the .blend.
+Shot opts (the 6th SHOTS field), defaults are the pilot's:
+  open   tablet_at, tablet_rot, pen [x, y, heading], cam [x, y, z], target [x, y, z], shift [x, y], slide (m)
+  end    tablet_at, tablet_rot, pen [x, y, heading]
+  macro  tip [x_px, y_px] (the button the nib taps), focus [x_px, y_px] (the sharp label), touch (s)"""
+import json
 import argparse
 import math
 import sys
@@ -11,26 +17,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bpy  # noqa: E402
 from mathutils import Vector  # noqa: E402
 
-import plan as P  # noqa: E402
+from plan import ease, sample  # noqa: E402
 from stage import Stage, place  # noqa: E402
 
 R = 0.0044
 TEACH_POSE = dict(inplane=(0.88, 0.40), elev=50.0, roll=210.0)
-
-
-def ease(u):
-    u = min(max(u, 0.0), 1.0)
-    return u * u * u * (u * (6 * u - 15) + 10)
-
-
-def sample(track, t):
-    if t <= track[0][0]:
-        return track[0][1:]
-    for (ta, *a), (tb, *b) in zip(track, track[1:]):
-        if ta <= t <= tb:
-            u = ease((t - ta) / (tb - ta)) if tb > ta else 1.0
-            return tuple(x + (y - x) * u for x, y in zip(a, b))
-    return track[-1][1:]
 
 
 def held_at(st, x, y, h, inplane, elev, roll):
@@ -72,30 +63,33 @@ def linear(ob):
                 kp.interpolation = "LINEAR"
 
 
-def build(shot, src, samples=None):
-    kind, f0, f1 = shot["kind"], shot["f0"], shot["f1"]
+def build(P, shot, src, samples=None):
+    kind, f0, f1, o = shot["kind"], shot["f0"], shot["f1"], shot.get("opts", {})
     kw = {"open": dict(tablet_at=(-0.04, 0.05), tablet_rot=18.0), "end": dict(tablet_at=(0.13, 0.03), tablet_rot=-5.0)}.get(kind, {})
-    st = Stage(Path(src) / shot["screen"], samples=samples or P.SAMPLES[kind], **kw)
+    kw.update({k: o[k] for k in ("tablet_at", "tablet_rot") if k in o})
+    st = Stage(Path(src) / shot["screen"], samples=samples or P["samples"][kind], **kw)
     sc = st.scene
     sc.frame_start, sc.frame_end = f0, f1 - 1
-    fps = P.FPS
+    fps = P["fps"]
     if kind == "open":
         # the UI upright to the lens, so the screen reads; the stylus lies along the tablet's front edge
-        lying(st, (-0.095, -0.090), 18)
+        px, py, ph = o.get("pen", (-0.095, -0.090, 18))
+        lying(st, (px, py), ph)
         for ob in bpy.data.objects:
             if ob.name.startswith("card"):
                 ob.location.x += 0.6
-        tgt = Vector((-0.045, 0.025, 0.0))
-        c0 = Vector((0.13, -0.50, 0.40))
+        tgt = Vector(o.get("target", (-0.045, 0.025, 0.0)))
+        c0 = Vector(o.get("cam", (0.13, -0.50, 0.40)))
         # shifted so the tablet sits low and right, under the title
-        cam = st.camera(c0, tgt, 60, 4.0, st.px(1280, 800), shift=(-0.07, 0.07))
+        cam = st.camera(c0, tgt, 60, 4.0, st.px(1280, 800), shift=tuple(o.get("shift", (-0.07, 0.07))))
         # a slow 4 cm slide left to right: the sun's glint travels along the aluminium edge
-        for f, dx in ((f0, 0.0), (f1 - 1, 0.04)):
+        for f, dx in ((f0, 0.0), (f1 - 1, o.get("slide", 0.04))):
             aim(cam, c0 + Vector((dx, 0, 0)), tgt + Vector((dx * 0.5, 0, 0)))
             key_cam(cam, f)
         _smooth(cam)
     elif kind == "end":
-        lying(st, (0.29, -0.16), 97)
+        px, py, ph = o.get("pen", (0.29, -0.16, 97))
+        lying(st, (px, py), ph)
         for ob in bpy.data.objects:
             if ob.name.startswith("card"):
                 ob.location.x += 0.12
@@ -106,13 +100,14 @@ def build(shot, src, samples=None):
             key_cam(cam, f)
         _smooth(cam)
     elif kind == "macro":
-        x, y = 2490, 104
+        x, y = o.get("tip", (2490, 104))
+        fx, fy = o.get("focus", (2360, 96))
         cam0 = st.px(x, y) + Vector((-0.035, -0.065, 0.068))
         tgt = st.px(x, y) + Vector((-0.010, 0.004, 0.0))
         # focus on the button's label, the nib a touch soft
-        cam = st.camera(cam0, tgt, 100, 11.0, st.px(2360, 96))
+        cam = st.camera(cam0, tgt, 100, 11.0, st.px(fx, fy))
         d = (st.px(x, y) - cam0).normalized()
-        touch = 25.9
+        touch = o.get("touch", 25.9)
         for f in range(f0, f1):
             t = f / fps
             h = 0.008 * (1 - ease((t - (touch - 0.9)) / 0.9))
@@ -121,12 +116,12 @@ def build(shot, src, samples=None):
             u = (f - f0) / max(1, f1 - 1 - f0)
             cam.location = cam0 + d * 0.001 * ease(u)
             cam.keyframe_insert("location", frame=f)
-        cam.data.dof.focus_distance = (st.px(2360, 96) - cam0).length
+        cam.data.dof.focus_distance = (st.px(fx, fy) - cam0).length
     else:
         c = st.px(1280, 800)
         D = 0.162 * 1.08 * 16 / 9 * 85 / 36
         st.camera(c + Vector((0.0, -0.030, D)), c, 85, 8.0, c)
-        tr = P.track()
+        tr = P["track"]
         for f in range(f0, f1):
             x, y, h = sample(tr, f / fps)
             held_at(st, x, y, h, **TEACH_POSE)
@@ -146,6 +141,7 @@ def _smooth(cam):
 def main():
     argv = sys.argv[sys.argv.index("--") + 1:]
     ap = argparse.ArgumentParser()
+    ap.add_argument("--plan", required=True)
     ap.add_argument("--src", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--only", default="")
@@ -155,13 +151,14 @@ def main():
     a = ap.parse_args(argv)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    shots = P.plan()["shots"]
+    P = json.loads(Path(a.plan).read_text())
+    shots = P["shots"]
     if a.only:
         want = a.only.split(",")
         shots = [s for s in shots if s["id"] in want]
     for s in shots:
         bpy.ops.wm.read_factory_settings(use_empty=True)
-        st = build(s, a.src, a.samples)
+        st = build(P, s, a.src, a.samples)
         sc = st.scene
         sc.render.image_settings.file_format = "PNG"
         sc.render.image_settings.color_depth = "8"

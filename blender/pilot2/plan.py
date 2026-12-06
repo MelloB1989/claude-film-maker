@@ -1,97 +1,93 @@
-"""The pilot's timeline, in film seconds (30 fps): the VO cues, the shots (one .blend each: a screen state of the
-locked teaching camera, or a beauty shot), and the stylus's track over the teaching shots. Pure Python (no bpy):
-shots.py builds the scenes from it, mix.py and the .srt read the same numbers.
-  python blender/pilot2/plan.py > plan.json"""
+"""A film's plan.json from its film file (films/<film-id>.py): the VO cues, the shots, the stylus track, the taps, the
+type and the mix, plus each shot's render ranges (the frames where something changes: the rest are held in assembly).
+Every other step reads plan.json, not the film file. Pure Python (no bpy).
+  python3 blender/pilot2/plan.py blender/pilot2/films/<film-id>.py > plan.json
+
+A film file defines (see films/pilot.py for a full one):
+  FILM      the film id ("slate-tut-tools"): names the farm jobs, the S3 prefix films/<FILM>/, the outputs
+  VO        {line: start s}; the takes are vo/<line>.mp3 + .json (word timings)
+  SHOTS     [(id, kind, screen png, t0, t1[, opts])], kind open | teach | macro | end; opts per kind, see shots.py
+  SAMPLES   {kind: spp}
+  track()   [(t, x_px, y_px, height_m)] the stylus over the teaching shots, eased between points
+  TITLE     {"label": "SLATE · STUDENT GUIDE 7", "lines": ["Finishing", "your exam"]}
+  ENDCARD   {"label": ..., "heading": "Handed in.", "items": ["...", "...", "..."]}
+  MIX       optional, see post.py (bed edit, music drops, foley gains, swishes)
+  TAPS      optional extra tap times (s) outside the teaching track (a macro's touch)"""
+import importlib.util
 import json
+import sys
+from pathlib import Path
 
 FPS = 30
-
-# VO line -> start (s). Durations come from the takes (vo/<id>.json).
-VO = {"L01": 0.9, "L02a": 6.6, "L02b": 9.8, "L02c": 20.2, "L03": 28.1, "L04": 38.8, "L05": 45.1, "L06": 54.7,
-      "L07": 62.9, "L08": 71.8, "L09": 78.0}
-
-# (id, kind, screen, t0, t1). kind: open | teach | macro | end. Teaching shots share one locked camera: their cuts are
-# the app changing state under a still frame, with the stylus continuous across them.
-SHOTS = [
-    ("s01-open", "open", "review-flagged.png", 0.0, 6.4),
-    ("s02-review", "teach", "f-review-clean.png", 6.4, 9.6),
-    ("s03a-hold", "teach", "f-review-clean.png", 9.6, 12.8),
-    ("s03b-drag", "teach", "f-review-drag.png", 12.8, 17.5),
-    ("s03c-moved", "teach", "f-review-after-move.png", 17.5, 21.05),
-    ("s04a-sheet", "teach", "f-review-move-sheet.png", 21.05, 21.9),
-    ("s04b-undo", "teach", "f-review-after-move.png", 21.9, 24.8),
-    ("s05-macro", "macro", "review-flagged.png", 24.8, 27.8),
-    ("s06-confirm", "teach", "27-submit-confirm-1206.png", 27.8, 38.6),
-    ("s07-held", "teach", "f-held.png", 38.6, 44.9),
-    ("s08a-timeup", "teach", "f-timeup.png", 44.9, 50.4),
-    ("s08b-five", "teach", "f-banner.png", 50.4, 52.9),
-    ("s08c-one", "teach", "f-banner-1min.png", 52.9, 54.5),
-    ("s09-fail", "teach", "f-fail.png", 54.5, 62.6),
-    ("s10-receipt", "teach", "receipt-feedback-form.png", 62.6, 77.6),
-    ("s11-finish", "teach", "receipt-code.png", 77.6, 79.5),
-    ("s12-handback", "teach", "receipt-handback-confirm.png", 79.5, 84.4),
-    ("s13-end", "end", "receipt-code.png", 84.4, 90.4),
-]
-SAMPLES = {"open": 128, "teach": 64, "macro": 128, "end": 128}
-
 AWAY = (3900, 2300, 0.12)  # off frame to the lower right, where a right hand rests
 HOVER = 0.010
+GAP = 30  # held runs shorter than this (frames) are rendered anyway: a farm job's start costs more than a second of frames
 
 
-def track():
-    """The stylus over the teaching shots: [(t, x_px, y_px, height_m)], eased between points."""
-    k = [(6.4, *AWAY)]
-
-    def tap(t, x, y, before=0.3):
-        k.extend([(t - before, x, y, HOVER), (t, x, y, 0.0), (t + 0.15, x, y, 0.0), (t + 0.45, x, y, HOVER)])
-
-    def away(t0, t1):
-        k.extend([(t0, *k[-1][1:]), (t1, *AWAY)])
-
-    # 2: enters and rests in the margin beside the list, one soft tap as it lands
-    k += [(7.4, 2330, 900, 0.0), (9.9, 2330, 900, 0.0)]
-    # 3a: to Q1's page and holds it ("hold it until it lifts")
-    k += [(10.6, 440, 750, HOVER), (10.94, 440, 750, 0.0), (12.79, 440, 750, 0.0)]
-    # 3b: the cut lands on "drag": the nib on the lifted page over Q2, held through the bar, let go on "let go"
-    k += [(12.8, 695, 1368, 0.0), (17.4, 695, 1368, 0.0), (17.75, 695, 1368, HOVER)]
-    # 4: Move on page 2, pick question 3, then Undo in the header
-    k += [(20.2, 702, 1104, HOVER)]
-    tap(20.85, 702, 1104, 0.2)
-    k += [(21.4, 1196, 750, HOVER)]
-    tap(21.6, 1196, 750, 0.15)
-    k += [(22.5, 1416, 96, HOVER)]
-    tap(22.75, 1416, 96, 0.2)
-    away(23.4, 24.3)
-    # 6: rests beside the counts, lifts away before "you cannot change anything"
-    k += [(30.0, *AWAY), (30.8, 1330, 712, 0.004), (35.1, 1330, 712, 0.004), (36.0, *AWAY)]
-    # 9: Try again
-    k += [(58.6, *AWAY), (59.3, 378, 566, HOVER)]
-    tap(59.6, 378, 566, 0.25)
-    away(60.4, 61.3)
-    # 10: rests under the receipt code (never over it), away, then Skip
-    k += [(67.8, *AWAY), (68.5, 790, 1205, 0.003), (71.1, 790, 1205, 0.003), (72.0, *AWAY)]
-    k += [(76.2, *AWAY), (77.0, 2404, 130, HOVER)]
-    tap(77.3, 2404, 130, 0.25)
-    # 11-12: Finish and hand the tablet back, then Yes
-    k += [(78.95, 1280, 1474, HOVER)]
-    tap(79.25, 1280, 1474, 0.25)
-    k += [(81.1, 1388, 1474, HOVER)]
-    tap(81.4, 1388, 1474, 0.25)
-    away(82.0, 83.0)
-    return k
+def load(path):
+    spec = importlib.util.spec_from_file_location("film", path)
+    m = importlib.util.module_from_spec(spec)
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    spec.loader.exec_module(m)
+    return m
 
 
-def taps():
+def ease(u):
+    u = min(max(u, 0.0), 1.0)
+    return u * u * u * (u * (6 * u - 15) + 10)
+
+
+def sample(track, t):
+    """The stylus at t: (x_px, y_px, height), smootherstep between the track's points. shots.py uses the same."""
+    if t <= track[0][0]:
+        return tuple(track[0][1:])
+    for (ta, *a), (tb, *b) in zip(track, track[1:]):
+        if ta <= t <= tb:
+            u = ease((t - ta) / (tb - ta)) if tb > ta else 1.0
+            return tuple(x + (y - x) * u for x, y in zip(a, b))
+    return tuple(track[-1][1:])
+
+
+def taps(k):
     """Times the nib meets the glass (for the foley)."""
-    k = track()
-    return [round(t, 3) for (t, _, _, h), (tp, _, _, hp) in zip(k[1:], k[:-1]) if h == 0.0 and hp > 0.0 and t - tp > 0.01] + [25.9]
+    return [round(t, 3) for (t, _, _, h), (tp, _, _, hp) in zip(k[1:], k[:-1]) if h == 0.0 and hp > 0.0 and t - tp > 0.01]
 
 
-def plan():
-    return {"fps": FPS, "vo": VO, "samples": SAMPLES, "track": track(), "taps": taps(),
-            "shots": [{"id": i, "kind": k, "screen": s, "t0": a, "t1": b, "f0": round(a * FPS), "f1": round(b * FPS)}
-                      for i, k, s, a, b in SHOTS]}
+def renders(kind, f0, f1, track, fps):
+    """[a, b) frame ranges to render. A moving camera renders every frame; a teaching shot (locked camera, one screen)
+    only its first frame and the frames where the stylus moves, each held run under GAP frames rendered too."""
+    if kind != "teach":
+        return [[f0, f1]]
+    pos = [sample(track, f / fps) for f in range(f0, f1)]
+    moving = [i == 0 or any(abs(a - b) > 1e-7 for a, b in zip(pos[i], pos[i - 1])) for i in range(len(pos))]
+    runs = []
+    for i, m in enumerate(moving):
+        if m:
+            if runs and i - runs[-1][1] < GAP:
+                runs[-1][1] = i + 1
+            else:
+                runs.append([i, i + 1])
+    return [[f0 + a, f0 + b] for a, b in runs]
+
+
+def plan(m):
+    fps = getattr(m, "FPS", FPS)
+    tr = [list(p) for p in m.track()]
+    shots = []
+    for s in m.SHOTS:
+        i, k, scr, a, b = s[:5]
+        f0, f1 = round(a * fps), round(b * fps)
+        shots.append({"id": i, "kind": k, "screen": scr, "t0": a, "t1": b, "f0": f0, "f1": f1,
+                      "opts": s[5] if len(s) > 5 else {}, "render": renders(k, f0, f1, tr, fps)})
+    return {"film": m.FILM, "fps": fps, "vo": m.VO, "samples": m.SAMPLES, "track": tr,
+            "taps": sorted(taps(tr) + list(getattr(m, "TAPS", []))), "title": m.TITLE, "endcard": m.ENDCARD,
+            "mix": getattr(m, "MIX", {}), "shots": shots}
 
 
 if __name__ == "__main__":
-    print(json.dumps(plan(), indent=1))
+    p = plan(load(sys.argv[1]))
+    n = sum(s["f1"] - s["f0"] for s in p["shots"])
+    r = sum(b - a for s in p["shots"] for a, b in s["render"])
+    print(json.dumps(p, indent=1))
+    print(f"{p['film']}: {len(p['shots'])} shots, {n} frames ({n / p['fps']:.1f} s), {r} to render ({100 * r / n:.0f} %)",
+          file=sys.stderr)
