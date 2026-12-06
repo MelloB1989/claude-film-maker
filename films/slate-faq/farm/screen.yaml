@@ -16,4 +16,4 @@ blender:
   file: "s3://BUCKET/slate/farm/slate-faq/v2/screen.blend"
   assets: "s3://BUCKET/slate/farm/slate-faq/v2/assets/"
   resolution: [1920, 1080]
-  samples: 32
+  samples: 64
