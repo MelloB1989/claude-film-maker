@@ -20,6 +20,7 @@ const SHOT_W = 2560, SHOT_H = 1600;
 const SW = 1400, SH = 875, SX = (1920 - SW) / 2, SY = 48, BEZ = 18;
 const K0 = SW / SHOT_W;
 const WHOLE: Cam = { cx: SHOT_W / 2, cy: SHOT_H / 2, z: 1 };
+const STATIC = true;
 const MOVE = 0.7, BACK = 0.6, LEAD = 0.3, HOLD = 1.5;
 
 const box = (r: Ring) => ({ w: r.w ?? 2 * (r.r ?? 80), h: r.h ?? 2 * (r.r ?? 80) });
@@ -89,6 +90,7 @@ export default class Flat extends Scene2D {
   }
 
   private cam(st: number): Cam {
+    if (STATIC) return WHOLE; // no zooms or push-ins anywhere
     const ks = this.keys;
     let a = ks[0]!, b = ks[0]!;
     for (let i = 0; i < ks.length; i++) {
