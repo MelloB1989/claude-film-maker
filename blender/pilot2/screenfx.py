@@ -6,8 +6,8 @@ A film file names the shots (SCREENFX = {shot: before_png}) and the strokes (STR
 A pixel that differs between the two screens, inside a stroke's rows (y +- band), shows the "after" once the nib, on the
 glass, has passed its column; one outside every band shows the "after" throughout.
   python3 blender/pilot2/screenfx.py --film films/<id>.py --plan plan.json --src <screens> --out <dir> [--only s02-page]
-writes <dir>/<shot>/####.png (2560x1600, the film's frame numbers) for the frames where the screen changes, and lists
-the frame -> file holds in <dir>/<shot>/holds.json."""
+writes <dir>/<shot>/####.png (2560x1600) for every film frame of the shot, a frame where nothing changed a symlink to the
+last one: the screen sequence comp.py takes (fast.sh uses <film dir>/fx/<shot> when it is there)."""
 import argparse
 import json
 from pathlib import Path
@@ -77,13 +77,14 @@ def main():
         holds, last, prev = {}, None, None
         for f in range(shot["f0"], shot["f1"]):
             img = frame(before, after, d, per, strokes, track, f / fps, fps)
+            name = od / f"{f:04d}.png"
+            name.unlink(missing_ok=True)
             if prev is not None and np.array_equal(img, prev):
-                holds[f] = last
-                continue
-            last = f"{f:04d}.png"
-            Image.fromarray(img).save(od / last)
-            holds[f], prev = last, img
-        json.dump(holds, open(od / "holds.json", "w"))
+                name.symlink_to(last)
+            else:
+                last, prev = name.name, img
+                Image.fromarray(img).save(name)
+            holds[f] = last
         print(f"{sid}: {len(set(holds.values()))} screens over {len(holds)} frames")
 
 

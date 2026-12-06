@@ -12,7 +12,7 @@ FILM = "slate-tut-writing"
 # whose "Pen button: Move page" is the control it names. L15 is new (same voice and settings): the two navigations
 # students mix up, the page arrows ("Previous/Next page") and the question arrows ("Previous/Next question").
 VO = {"L01": 1.2, "L02": 5.8, "L03": 13.2, "L04": 18.8, "L05": 33.0, "L11": 39.2, "L06": 42.3, "L07": 45.8,
-      "L08": 54.2, "L09": 57.2, "L10": 65.4, "L12": 71.2, "L13": 75.0, "L15": 79.9, "L14": 91.5}
+      "L08": 54.2, "L09": 57.2, "L10": 65.4, "L12": 71.2, "L13": 75.0, "L15": 79.9, "L14": 91.6}  # L14 a second before the end card (the shared end move is 6 s)
 
 # (id, kind, screen, t0, t1[, opts]). Teaching shots share one locked camera: their cuts are the app changing state.
 SHOTS = [
@@ -30,8 +30,8 @@ SHOTS = [
     # the question arrow goes to question 3, page 1 of 1
     ("s11-pages", "teach", "p3-01-pagebar.png", 79.4, 84.7),
     ("s12-page2", "teach", "p3-10-q2-page2.png", 84.7, 89.1),
-    ("s13-question", "teach", "p3-13-next-question.png", 89.1, 91.0),
-    ("s14-end", "end", "p3-13-next-question.png", 91.0, 100.0),
+    ("s13-question", "teach", "p3-13-next-question.png", 89.1, 92.6),
+    ("s14-end", "end", "p3-13-next-question.png", 92.6, 98.6),
 ]
 SAMPLES = {"open": 128, "teach": 32, "macro": 128, "end": 128}
 
@@ -39,7 +39,7 @@ TITLE = {"label": "SLATE · STUDENT GUIDE 2", "lines": ["Writing"]}
 ENDCARD = {"label": "SLATE · STUDENT GUIDE 2", "heading": "Write.",
            "items": ["Only the pen writes", "Your palm can rest", "Zoom with minus and plus"]}
 # the film's own temp bed (film-temptrack cinematic, seed 1, 80 bpm, rendered to the film's length); up under the end card
-MIX = {"lift_from": 91.0, "bed": [[0, 78.0], [66.0, 88.4]]}  # the bed again from bar 23, so its own ending lands on 100 s
+MIX = {"lift_from": 92.6, "bed": [[0, 78.0], [66.0, 88.4]]}  # the bed again from bar 23, to cover the 98.6 s
 
 REST = 0.004  # the nib just off the glass, pointing
 # Examples in use: the screen under the stylus goes from a real "before" screen to the shot's own screen along the nib's
