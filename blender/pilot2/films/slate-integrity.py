@@ -84,6 +84,7 @@ GLYPHS = [(302, 485), (513, 542), (579, 620), (652, 694), (734, 760), (803, 843)
 WRITE1 = (22.0, GLYPHS[:11])  # (start, glyphs): the nib writes them left to right
 WRITE2 = (80.5, GLYPHS[11:])
 SPEED = 260.0  # px/s along a glyph group
+QUIET = [(WRITE1[0] + 0.05, WRITE1[0] + 6.0), (WRITE2[0] + 0.05, WRITE2[0] + 2.0)]  # one tap as the nib lands, not one per word
 LIFT = 0.12  # s between groups, the nib just off the glass
 
 

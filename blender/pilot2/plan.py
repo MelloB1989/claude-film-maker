@@ -12,7 +12,8 @@ A film file defines (see films/pilot.py for a full one):
   TITLE     {"label": "SLATE · STUDENT GUIDE 7", "lines": ["Finishing", "your exam"]}
   ENDCARD   {"label": ..., "heading": "Handed in.", "items": ["...", "...", "..."]}
   MIX       optional, see post.py (bed edit, music drops, foley gains, swishes)
-  TAPS      optional extra tap times (s) outside the teaching track (a macro's touch)"""
+  TAPS      optional extra tap times (s) outside the teaching track (a macro's touch)
+  QUIET     optional [(t0, t1)] spans with no tap foley (the nib writing: it meets the glass at every word)"""
 import importlib.util
 import json
 import sys
@@ -97,7 +98,8 @@ def plan(m):
         shots.append({"id": i, "kind": k, "screen": scr, "t0": a, "t1": b, "f0": f0, "f1": f1,
                       "opts": s[5] if len(s) > 5 else {}, "render": renders(k, f0, f1, tr, fps, s[5] if len(s) > 5 else None)})
     return {"film": m.FILM, "fps": fps, "vo": m.VO, "samples": m.SAMPLES, "track": tr,
-            "taps": sorted(taps(tr) + list(getattr(m, "TAPS", []))), "title": m.TITLE, "endcard": m.ENDCARD,
+            "taps": sorted(t for t in taps(tr) + list(getattr(m, "TAPS", []))
+                           if not any(a < t < b for a, b in getattr(m, "QUIET", []))), "title": m.TITLE, "endcard": m.ENDCARD,
             "mix": getattr(m, "MIX", {}), "shots": shots}
 
 
