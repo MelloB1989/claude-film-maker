@@ -166,9 +166,9 @@ export default class QA extends Scene2D {
       const lw = ln.words.length ? ln.words.at(-1)!.x + c.measureText(ln.words.at(-1)!.w).width : 0;
       for (const wd of ln.words) {
         const sp = words[wd.i]?.s ?? 0;
-        const a = ease.outCubic(clamp((t - Math.max(0.3, sp - 0.3)) / 0.75));
+        const a = ease.outCubic(clamp((t - Math.max(0.25, sp - 0.55)) / 0.6));
         if (a <= 0) continue;
-        const sc = lerp(1.7, 1, a), x = W / 2 - lw / 2 + wd.x + c.measureText(wd.w).width / 2, y = y0 + li * lh + (1 - a) * 50 + Math.sin(t * 0.8 + wd.i) * 4;
+        const sc = lerp(1.3, 1, a), x = W / 2 - lw / 2 + wd.x + c.measureText(wd.w).width / 2, y = y0 + li * lh + (1 - a) * 50 + Math.sin(t * 0.8 + wd.i) * 4;
         const ww = c.measureText(wd.w).width;
         c.save();
         c.translate(x, y);
