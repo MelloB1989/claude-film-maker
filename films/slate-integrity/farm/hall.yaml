@@ -1,0 +1,17 @@
+# Slate integrity, plate `hall` on the farm (docs/BLENDER-TABLET-FARM.md). Pack first:
+#   blender -b -P blender/farm_pack.py -- --film slate-integrity --shot hall --res 2560x1440   (-> out/slate-integrity/hall.blend)
+# then put the .blend and the screen layer (out/slate-integrity/screen.mov or screen/ PNG frames) in S3 as the paths below say.
+id: slate-integrity-hall
+engine: blender
+frames: [1640, 2163]            # film frames [f0, f1): Blender's frame numbers are film frames (data/overlays.json "plates")
+chunk: 120
+privacy: public              # FARM.md: private is the face rule (a presenter); none here. The bucket path below is the operator's: the .blend holds the app's private screenshots, so keep the bucket private
+presenter: false
+output: {prefix: "s3://BUCKET/farm/slate-integrity/hall/frames/", ext: exr, pad: 4, fps: 30}
+blender:
+  version: "5.2.2"
+  device: OPTIX
+  file: "s3://BUCKET/farm/slate-integrity/hall.blend"
+  assets: "s3://BUCKET/farm/slate-integrity/screen/"   # the layer, synced next to the .blend (the .blend says //screen/00000.png, or //screen.mov)
+  resolution: [2560, 1440]
+  samples: 128

@@ -1,27 +1,27 @@
 {
   "id": "slate-integrity",
-  "title": "Slate: so that nobody cheats",
+  "title": "Slate: So that nobody cheats",
   "format": "landscape",
   "fps": 30,
   "theme": {
     "extends": "midnight",
-    "bg": "#090C1C",
-    "bg2": "#121529",
-    "surface": "#161A2E",
-    "surface2": "#1B1F33",
-    "rule": "#272C44",
-    "ruleStrong": "#3b4163",
-    "fg": "#F7F8FA",
-    "fgDim": "#D2D5E0",
-    "fgFaint": "#8B8E9C",
-    "accent": "#8D9CF0",
-    "accentBright": "#AFBCFF",
-    "accentDim": "#2a3270",
-    "accent2": "#D184C6",
-    "accent2Bright": "#E3A6D8",
-    "accent2Dim": "#4a1d47"
+    "bg": "#F5F5F7",
+    "bg2": "#EDEDF0",
+    "surface": "#FFFFFF",
+    "surface2": "#F0F0F2",
+    "rule": "#D2D2D7",
+    "ruleStrong": "#86868B",
+    "fg": "#1D1D1F",
+    "fgDim": "#6E6E73",
+    "fgFaint": "#86868B",
+    "accent": "#1D1D1F",
+    "accentBright": "#1D1D1F",
+    "accentDim": "#6E6E73",
+    "accent2": "#1D1D1F",
+    "accent2Bright": "#1D1D1F",
+    "accent2Dim": "#6E6E73"
   },
-  "look": "clean",
+  "look": "film",
   "audio": {
     "bpm": 92,
     "mix": "audio/mix/mix.wav",
@@ -103,5 +103,20 @@
         "out": "HankenGrotesk-800.ttf"
       }
     ]
+  },
+  "post": {
+    "bloom": 0,
+    "halation": 0,
+    "ca": 0,
+    "grain": 0,
+    "vignette": 0,
+    "saturation": 1,
+    "contrast": 1,
+    "warmth": 0,
+    "tint": 0,
+    "lift": 0,
+    "scanlines": 0,
+    "letterbox": 0,
+    "flatTone": 1
   }
 }

@@ -1,0 +1,699 @@
+{
+ "film": "slate-integrity",
+ "highlights_and_labels": [
+  {
+   "kind": "highlight",
+   "box": [
+    467,
+    506,
+    538,
+    717
+   ],
+   "from": 8.95,
+   "to": 10.875
+  },
+  {
+   "kind": "highlight",
+   "box": [
+    1344,
+    659,
+    538,
+    122
+   ],
+   "from": 10.875,
+   "to": 13.161
+  },
+  {
+   "kind": "highlight",
+   "box": [
+    467,
+    506,
+    538,
+    717
+   ],
+   "from": 13.161,
+   "to": 15.245
+  },
+  {
+   "kind": "highlight",
+   "box": [
+    800,
+    1353,
+    960,
+    198
+   ],
+   "from": 41.084,
+   "to": 43.454
+  },
+  {
+   "kind": "highlight",
+   "box": [
+    800,
+    1353,
+    960,
+    198
+   ],
+   "from": 78.254,
+   "to": 81.294
+  },
+  {
+   "kind": "highlight",
+   "box": [
+    1984,
+    1126,
+    518,
+    103
+   ],
+   "from": 83.244,
+   "to": 85.251
+  }
+ ],
+ "text": [
+  {
+   "kind": "column",
+   "from": 0.3,
+   "to": 4.995,
+   "lines": [
+    {
+     "text": "Everything we do",
+     "at": 0.35,
+     "size": 92,
+     "weight": 700
+    },
+    {
+     "text": "so that nobody cheats.",
+     "at": 2.44,
+     "size": 92,
+     "weight": 700
+    }
+   ],
+   "size": 60,
+   "weight": 600
+  },
+  {
+   "kind": "column",
+   "from": 4.995,
+   "to": 6.025,
+   "lines": [
+    {
+     "text": "It’s a lot.",
+     "at": 5.13,
+     "size": 132,
+     "weight": 700
+    }
+   ],
+   "size": 60,
+   "weight": 600
+  },
+  {
+   "kind": "label",
+   "text": "Exactly one face",
+   "from": 8.95,
+   "to": 10.875
+  },
+  {
+   "kind": "label",
+   "text": "Blink or turn, when it asks",
+   "from": 10.875,
+   "to": 13.161
+  },
+  {
+   "kind": "label",
+   "text": "Compared with your registered photo",
+   "from": 13.161,
+   "to": 15.245
+  },
+  {
+   "kind": "column",
+   "from": 15.845,
+   "to": 19.29,
+   "lines": [
+    {
+     "text": "The camera wakes up",
+     "at": 16.503
+    },
+    {
+     "text": "for 3 seconds in every 15.",
+     "at": 17.465,
+     "weight": 700
+    }
+   ],
+   "size": 60,
+   "weight": 600
+  },
+  {
+   "kind": "column",
+   "from": 19.29,
+   "to": 22.59,
+   "lines": [
+    {
+     "text": "Or stays on,",
+     "at": 19.487
+    },
+    {
+     "text": "if the exam office says so.",
+     "at": 20.39,
+     "secondary": true
+    }
+   ],
+   "size": 60,
+   "weight": 600
+  },
+  {
+   "kind": "column",
+   "from": 22.59,
+   "to": 27.689999999999998,
+   "lines": [
+    {
+     "text": "It notices",
+     "at": 22.77,
+     "secondary": true
+    },
+    {
+     "text": "No face",
+     "at": 23.307,
+     "weight": 700
+    },
+    {
+     "text": "Two faces",
+     "at": 24.295,
+     "weight": 700
+    },
+    {
+     "text": "A head turned away",
+     "at": 25.768,
+     "weight": 700
+    }
+   ],
+   "size": 60,
+   "weight": 600
+  },
+  {
+   "kind": "column",
+   "from": 27.689999999999998,
+   "to": 31.046,
+   "lines": [
+    {
+     "text": "Looking down to write",
+     "at": 27.79
+    },
+    {
+     "text": "is fine.",
+     "at": 28.891,
+     "weight": 700
+    },
+    {
+     "text": "Encouraged, even.",
+     "at": 29.935,
+     "secondary": true
+    }
+   ],
+   "size": 60,
+   "weight": 600
+  },
+  {
+   "kind": "column",
+   "from": 31.195999999999998,
+   "to": 34.431,
+   "lines": [
+    {
+     "text": "It never stops",
+     "at": 31.497,
+     "size": 92,
+     "weight": 700
+    },
+    {
+     "text": "your exam.",
+     "at": 32.019,
+     "size": 92,
+     "weight": 700
+    },
+    {
+     "text": "It tells the invigilator.",
+     "at": 33.145,
+     "secondary": true
+    }
+   ],
+   "size": 60,
+   "weight": 600
+  },
+  {
+   "kind": "column",
+   "from": 34.431,
+   "to": 35.414,
+   "lines": [
+    {
+     "text": "Politely.",
+     "at": 34.531,
+     "size": 140,
+     "weight": 700
+    }
+   ],
+   "size": 60,
+   "weight": 600
+  },
+  {
+   "kind": "column",
+   "from": 36.419,
+   "to": 40.434000000000005,
+   "lines": [
+    {
+     "text": "One app.",
+     "at": 36.619,
+     "size": 92,
+     "weight": 700
+    },
+    {
+     "text": "Home screen",
+     "at": 38.036,
+     "strike": 38.486000000000004
+    },
+    {
+     "text": "Notifications",
+     "at": 38.767,
+     "strike": 39.217000000000006
+    },
+    {
+     "text": "Screenshots",
+     "at": 39.731,
+     "strike": 40.181000000000004
+    }
+   ],
+   "size": 60,
+   "weight": 600
+  },
+  {
+   "kind": "label",
+   "text": "Left the app? They know.",
+   "from": 40.734,
+   "to": 43.454
+  },
+  {
+   "kind": "column",
+   "from": 43.653999999999996,
+   "to": 47.812,
+   "lines": [
+    {
+     "text": "One pen,",
+     "at": 43.754,
+     "size": 92,
+     "weight": 700
+    },
+    {
+     "text": "one tablet,",
+     "at": 44.404,
+     "size": 92,
+     "weight": 700
+    },
+    {
+     "text": "one seat.",
+     "at": 46.238,
+     "size": 92,
+     "weight": 700
+    }
+   ],
+   "size": 60,
+   "weight": 600
+  },
+  {
+   "kind": "column",
+   "from": 47.812,
+   "to": 54.634,
+   "lines": [
+    {
+     "text": "A pen breaks,",
+     "at": 48.829
+    },
+    {
+     "text": "or wanders off.",
+     "at": 50.512
+    },
+    {
+     "text": "We know exactly",
+     "at": 52.637,
+     "weight": 700
+    },
+    {
+     "text": "whose seat it came from.",
+     "at": 53.206,
+     "weight": 700
+    }
+   ],
+   "size": 60,
+   "weight": 600
+  },
+  {
+   "kind": "tag",
+   "anchor": "pen",
+   "text": "Pen",
+   "from": 44.404,
+   "to": 54.634
+  },
+  {
+   "kind": "tag",
+   "anchor": "tablet",
+   "text": "Tablet",
+   "from": 44.904,
+   "to": 54.634
+  },
+  {
+   "kind": "tag",
+   "anchor": "seat",
+   "text": "Seat C4",
+   "from": 46.688,
+   "to": 54.634
+  },
+  {
+   "kind": "column",
+   "from": 55.643,
+   "to": 57.579,
+   "lines": [
+    {
+     "text": "The tablets also listen",
+     "at": 55.088
+    },
+    {
+     "text": "for Bluetooth.",
+     "at": 56.295,
+     "weight": 700
+    }
+   ],
+   "size": 60,
+   "weight": 600
+  },
+  {
+   "kind": "box",
+   "plate": "hall",
+   "anchors": [
+    "c4_tl",
+    "c4_tr",
+    "c4_bl",
+    "c4_br"
+   ],
+   "from": 57.679,
+   "to": 66.034,
+   "text": "Earbuds near seat C4"
+  },
+  {
+   "kind": "column",
+   "from": 54.833999999999996,
+   "to": 65.634,
+   "lines": [
+    {
+     "text": "The invigilator gets a note",
+     "at": 60.603
+    },
+    {
+     "text": "with the seat number.",
+     "at": 62.389,
+     "weight": 700
+    },
+    {
+     "text": "A pointer, not proof.",
+     "at": 64.119,
+     "secondary": true
+    }
+   ],
+   "size": 60,
+   "weight": 600
+  },
+  {
+   "kind": "column",
+   "from": 65.734,
+   "to": 69.82100000000001,
+   "lines": [
+    {
+     "text": "Nobody in the hall",
+     "at": 66.357
+    },
+    {
+     "text": "carries a phone.",
+     "at": 67.158,
+     "weight": 700
+    },
+    {
+     "text": "Not even invigilators.",
+     "at": 68.114,
+     "secondary": true
+    }
+   ],
+   "size": 60,
+   "weight": 600
+  },
+  {
+   "kind": "box",
+   "plate": "hall",
+   "anchors": [
+    "d2_tl",
+    "d2_tr",
+    "d2_bl",
+    "d2_br"
+   ],
+   "from": 69.921,
+   "to": 72.069,
+   "text": "Phone near seat D2"
+  },
+  {
+   "kind": "column",
+   "from": 72.569,
+   "to": 77.654,
+   "lines": [
+    {
+     "text": "When our tech fails:",
+     "at": 73.08,
+     "secondary": true
+    },
+    {
+     "text": "the app freezes,",
+     "at": 74.264,
+     "weight": 700
+    },
+    {
+     "text": "crashes,",
+     "at": 75.079,
+     "weight": 700
+    },
+    {
+     "text": "or you move to a spare tablet.",
+     "at": 76.412,
+     "weight": 700
+    }
+   ],
+   "size": 60,
+   "weight": 600
+  },
+  {
+   "kind": "label",
+   "text": "You get that time back",
+   "from": 77.854,
+   "to": 79.334
+  },
+  {
+   "kind": "label",
+   "text": "Automatically",
+   "from": 79.334,
+   "to": 80.214
+  },
+  {
+   "kind": "label",
+   "text": "No forms",
+   "from": 80.214,
+   "to": 81.294
+  },
+  {
+   "kind": "label",
+   "text": "The paper pauses",
+   "from": 86.20400000000001,
+   "to": 86.772
+  },
+  {
+   "kind": "label",
+   "text": "That time comes back too",
+   "from": 86.958,
+   "to": 88.424
+  },
+  {
+   "kind": "column",
+   "from": 90.024,
+   "to": 90.319,
+   "lines": [
+    {
+     "text": "For our failures,",
+     "at": 88.724,
+     "size": 92,
+     "weight": 700
+    },
+    {
+     "text": "that is.",
+     "at": 89.63,
+     "size": 92,
+     "weight": 700,
+     "secondary": true
+    }
+   ],
+   "size": 60,
+   "weight": 600
+  },
+  {
+   "kind": "column",
+   "from": 90.319,
+   "to": 92.909,
+   "lines": [
+    {
+     "text": "Staring at the ceiling",
+     "at": 90.419,
+     "size": 84,
+     "weight": 700
+    },
+    {
+     "text": "is all yours.",
+     "at": 91.429,
+     "size": 84,
+     "weight": 700
+    }
+   ],
+   "size": 60,
+   "weight": 600
+  },
+  {
+   "kind": "column",
+   "from": 93.009,
+   "to": 99.347,
+   "lines": [
+    {
+     "text": "So your marks",
+     "at": 94.427,
+     "size": 92,
+     "weight": 700
+    },
+    {
+     "text": "mean something.",
+     "at": 95.259,
+     "size": 92,
+     "weight": 700
+    },
+    {
+     "text": "Same exam.",
+     "at": 96.402,
+     "secondary": true
+    },
+    {
+     "text": "Same rules.",
+     "at": 97.574,
+     "secondary": true
+    },
+    {
+     "text": "For everyone.",
+     "at": 98.468,
+     "secondary": true
+    }
+   ],
+   "size": 60,
+   "weight": 600
+  },
+  {
+   "kind": "column",
+   "from": 99.44699999999999,
+   "to": 110.457,
+   "lines": [
+    {
+     "text": "Marked by a person.",
+     "at": 100.63,
+     "weight": 700
+    },
+    {
+     "text": "Who sees a booklet number,",
+     "at": 102.777
+    },
+    {
+     "text": "not your name.",
+     "at": 104.092,
+     "weight": 700
+    },
+    {
+     "text": "No favourites.",
+     "at": 105.82,
+     "secondary": true
+    },
+    {
+     "text": "No grudges.",
+     "at": 107.283,
+     "secondary": true
+    },
+    {
+     "text": "Just your answers.",
+     "at": 109.048,
+     "weight": 700
+    }
+   ],
+   "size": 60,
+   "weight": 600
+  },
+  {
+   "kind": "column",
+   "from": 110.557,
+   "to": 114.295,
+   "lines": [
+    {
+     "text": "So…",
+     "at": 110.757,
+     "size": 92,
+     "weight": 700
+    },
+    {
+     "text": "just write the exam.",
+     "at": 111.277,
+     "size": 96,
+     "weight": 700
+    }
+   ],
+   "size": 60,
+   "weight": 600
+  },
+  {
+   "kind": "column",
+   "from": 114.295,
+   "to": 117.587,
+   "lines": [
+    {
+     "text": "Slate",
+     "at": 114.49499999999999,
+     "size": 156,
+     "weight": 800
+    }
+   ],
+   "size": 60,
+   "weight": 600
+  }
+ ],
+ "plates": {
+  "open": [
+   0,
+   181
+  ],
+  "screen_a": [
+   181,
+   1304
+  ],
+  "pen": [
+   1304,
+   1640
+  ],
+  "hall": [
+   1640,
+   2163
+  ],
+  "screen_b": [
+   2163,
+   2981
+  ],
+  "booklet": [
+   2981,
+   3314
+  ],
+  "end": [
+   3314,
+   3528
+  ]
+ }
+}
