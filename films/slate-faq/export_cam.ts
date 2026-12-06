@@ -1,0 +1,77 @@
+// Exports the screen layer's companions from the film's own timing (no browser): data/camera.json (the camera path, per
+// frame) and data/overlays.json (the highlight boxes, labels, questions, chapter titles and caption phrases, for the
+// compositor). The camera is scenes/camera.ts, the same zoom timing the voice asks for.
+//   bun ../films/slate-faq/export_cam.ts      (run from app/)
+// Camera: `focus` is the point of the screen (2560 x 1600 px) at the middle of the picture, `zoom` 1.0 = the whole tablet in
+// frame. `card` marks the frames with no tablet: 'open' (the opening), 'end' (the end card), 'chapter' (a chapter's card).
+import { writeFileSync } from 'node:fs';
+import path from 'node:path';
+import film from './film';
+import vo from './data/vo.json';
+import { focusAt, plan, ringsOf, type Ring } from './scenes/camera';
+
+const here = path.dirname(new URL(import.meta.url).pathname);
+const fps = (film.fps ?? 30) as number;
+const dur = film.duration ?? vo.duration;
+type P = { kind: string; card?: string; num?: number; title?: string; q?: string; big?: string; visuals?: any[]; words?: { w: string; s: number; e: number }[] };
+const shots = film.scenes as { id: string; start: number; end: number; params: P }[];
+const n = Math.round(dur * fps);
+const frames: { f: number; t: number; scene: string; card: string | null; zoom: number; focus: [number, number] }[] = [];
+const plans = new Map<string, ReturnType<typeof plan>>();
+for (let f = 0; f < n; f++) {
+  const t = f / fps;
+  const sh = shots.filter((x) => t >= x.start && t < x.end).at(-1) ?? shots.at(-1)!;
+  if (sh.params.kind === 'card') {
+    const card = sh.params.card === 'intro' ? 'open' : sh.params.card === 'outro' ? 'end' : 'chapter';
+    frames.push({ f, t: +t.toFixed(4), scene: sh.id, card, zoom: 1, focus: [1280, 800] });
+    continue;
+  }
+  const lt = t - sh.start, sd = sh.end - sh.start;
+  const vs = sh.params.visuals ?? [];
+  let i = 0;
+  vs.forEach((v, k) => { if (lt >= (k === 0 ? 0 : v.at)) i = k; });
+  const v = vs[i];
+  const from = i === 0 ? 0 : v?.at ?? 0, to = i + 1 < vs.length ? vs[i + 1].at : sd;
+  const key = `${sh.id}:${i}`;
+  let kf = plans.get(key);
+  if (!kf) plans.set(key, (kf = plan(v?.kind === 'shot' ? ringsOf(v.rings as Ring[], from, to) : [], from, to)));
+  const c = focusAt(kf, lt);
+  frames.push({ f, t: +t.toFixed(4), scene: sh.id, card: null, zoom: +c.zoom.toFixed(4), focus: [+c.at[0].toFixed(1), +c.at[1].toFixed(1)] });
+}
+writeFileSync(path.join(here, 'data/camera.json'), JSON.stringify({ film: film.id, fps, width: 2560, height: 1600, frames }) + '\n');
+
+// overlays, times in film seconds
+const hl: unknown[] = [], questions: unknown[] = [], chapters: unknown[] = [], captions: { start: number; end: number; text: string }[] = [];
+for (const s of shots) {
+  const p = s.params;
+  if (p.kind === 'card') {
+    if (p.card === 'chapter') chapters.push({ from: s.start, to: s.end, num: p.num, title: p.title });
+    continue;
+  }
+  questions.push({ from: s.start, to: s.end, text: p.q, big: p.big || null });
+  const vs = p.visuals ?? [];
+  vs.forEach((v, i) => {
+    if (v.kind !== 'shot') return;
+    const from = i === 0 ? 0 : v.at, to = i + 1 < vs.length ? vs[i + 1].at : s.end - s.start;
+    for (const r of ringsOf(v.rings as Ring[], from, to)) {
+      const w = (r.w ?? (r.r ?? 60) * 2) + 16, h = (r.h ?? (r.r ?? 60) * 2) + 16;
+      hl.push({ kind: 'highlight', from: +(s.start + r.from).toFixed(3), to: +(s.start + r.to).toFixed(3), box: [+(r.at[0] - w / 2).toFixed(1), +(r.at[1] - h / 2).toFixed(1), w, h], tap: !!r.tap, tap_at: r.tap ? +(s.start + r.from + 0.5).toFixed(3) : null });
+    }
+    for (const l of v.labels ?? []) hl.push({ kind: 'label', text: l.text, from: +(s.start + (l.from ?? from)).toFixed(3), to: +(s.start + (l.to ?? to)).toFixed(3), at: l.at });
+  });
+  // captions: the voice's phrases, each at most two lines
+  let cur: { w: string; s: number; e: number }[] = [];
+  const flush = () => {
+    if (cur.length) captions.push({ start: +(s.start + cur[0]!.s - 0.05).toFixed(3), end: +(s.start + cur.at(-1)!.e + 0.3).toFixed(3), text: cur.map((w) => w.w).join(' ') });
+    cur = [];
+  };
+  for (const w of p.words ?? []) {
+    cur.push(w);
+    const len = cur.reduce((a, x) => a + x.w.length + 1, 0);
+    if ((/[.;?!:]$/.test(w.w) && cur.length >= 3) || (/,$/.test(w.w) && len > 70) || len > 120) flush();
+  }
+  flush();
+}
+captions.forEach((c, i) => { const nx = captions[i + 1]; if (nx) c.end = Math.min(c.end, nx.start - 0.02); });
+writeFileSync(path.join(here, 'data/overlays.json'), JSON.stringify({ film: film.id, highlights_and_labels: hl, questions, chapter_cards: chapters, captions }, null, 1) + '\n');
+console.log(`${film.id}: ${frames.length} frames, ${hl.length} highlight/label items, ${captions.length} captions`);

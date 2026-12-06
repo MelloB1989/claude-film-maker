@@ -6,9 +6,9 @@ import { Scene2D, type Frame } from '@kit/scene2d';
 import { openSource, type MediaSource } from '@kit/media/source';
 import { W, H } from '@engine/gl';
 import { clamp, lerp } from '@engine/util';
-import { C, roundRect } from '../../slate-faq/scenes/look';
-import { drawPlain, type PlainVisual } from '../../slate-faq/scenes/plain';
-import { SHOT_H, SHOT_W, ringsOf, type Ring } from '../../slate-faq/scenes/camera';
+import { C, roundRect } from './look';
+import { drawPlain, type PlainVisual } from './plain';
+import { SHOT_H, SHOT_W, ringsOf, type Ring } from './camera';
 
 type Visual = { at: number } & ({ kind: 'shot'; src: string; rings?: Ring[] } | PlainVisual);
 
@@ -18,7 +18,7 @@ export default class Screen extends Scene2D {
   override async init() {
     for (const v of this.p<Visual[]>('visuals', [])) {
       if (v.kind === 'shot' && !this.media.has(v.src)) {
-        this.media.set(v.src, await openSource(v.src.replace(/^assets/, '../slate-faq/assets'), { id: this.ctx.id, start: this.ctx.start, loop: false }));
+        this.media.set(v.src, await openSource(v.src, { id: this.ctx.id, start: this.ctx.start, loop: false }));
       }
     }
   }

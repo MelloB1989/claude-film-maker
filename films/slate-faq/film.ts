@@ -210,12 +210,17 @@ function shots(): ShotSpec[] {
   return out;
 }
 
+// VITE_LAYER=screen renders the screen layer alone (2560 x 1600: the screenshot states, 0.25 s crossfades, the highlight
+// boxes and the tap discs; no frame, background, captions, labels or camera; blank on the cards): a Blender tablet's screen.
+const SCREEN = import.meta.env.VITE_LAYER === 'screen';
+
 export default defineFilm({
   ...config,
+  ...(SCREEN ? { format: { width: 2560, height: 1600 } } : {}),
   fonts: {
     faces: [400, 500, 600, 700, 800].map((w) => ({ family: `Hanken-${w}`, url: `fonts/HankenGrotesk-${w}.ttf`, role: 'display', weight: w })),
     replace: ['display'],
   },
   post: { exposure: 1.0, vignette: 0, grain: 0, bloom: 0, halation: 0, ca: 0 },
-  scenes: shots(),
+  scenes: shots().map((s) => (SCREEN ? { ...s, scene: () => import('./scenes/screen') } : s)),
 });
