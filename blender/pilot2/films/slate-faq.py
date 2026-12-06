@@ -2,7 +2,7 @@
   python3 blender/pilot2/plan.py blender/pilot2/films/slate-faq.py > plan.json
 
 Each question is asked by a student (Nishant, new takes <q>Q) and answered by the narrator (Riya K. Rao, the film's own
-takes, unchanged), over one locked teaching shot per chapter: the app changes state under the still frame and the stylus
+takes, unchanged but q10, re-voiced as a10 to set the page arrows against the question arrows), over one locked teaching shot per chapter: the app changes state under the still frame and the stylus
 goes to each control the answer names. A chapter card (the chapter's title on the desk) opens each chapter. COMPACT: a
 chapter's .blend holds only its changing frames, so the film is a handful of farm jobs.
 
@@ -16,7 +16,7 @@ REST = 0.004
 
 # take lengths (s): the answers (narrator) and the questions (student)
 A = {"q01": 8.13, "q02": 10.26, "q03": 7.85, "q04": 9.01, "q05": 9.61, "q06": 7.66, "q07": 6.36, "q08": 2.79,
-     "q09": 7.48, "q10": 8.45, "q11": 8.22, "q12": 5.85, "q13": 5.62, "q14": 7.34, "q15": 5.53, "q16": 11.7,
+     "q09": 7.48, "q10": 18.95, "q11": 8.22, "q12": 5.85, "q13": 5.62, "q14": 7.34, "q15": 5.53, "q16": 11.7,
      "q17": 8.92, "q18": 8.41, "q19": 9.06, "q20": 9.01, "q21": 6.08, "q22": 10.59, "q23": 13.47, "q24": 9.75,
      "q25": 7.76, "q26": 6.97}
 Q = {"q01": 3.62, "q02": 2.14, "q03": 2.09, "q04": 2.28, "q05": 2.37, "q06": 2.09, "q07": 1.49, "q08": 2.23,
@@ -34,6 +34,14 @@ CHAPTER_VO = {"c1": 1.53, "c2": 1.53, "c3": 1.3, "c4": 1.49, "c5": 1.39, "c6": 1
 # Per answer: (screens [(s from the answer's start, png)], stylus steps). A screen at s < 0 shows from the question on.
 # Steps: ("tap", s, x, y) | ("point", s0, s1, x, y) | ("away", s). Times are from the answer's start (word times).
 FACE = "03-face-check-painted.png"
+# Examples in use (operator note 2), from the answer's start: the screen layer animated between two real screens.
+#   ("dots", s0, s1, before, after, [(s, x, y)]): each of after's marks (a cross) appears under the nib as it taps it
+#   ("carry", s0, s1, before, after, rect0, rect1): after's object (rect1) flies from rect0 to rect1 with the nib, then
+#     the screen is after; None = the bbox of before/after's difference
+# g4-04-blank.png is g4-04-point with its three crosses painted out from g4-03's same grid (comp/).
+EXAMPLES = {"q15": [("carry", 0.6, 1.3, "q-fig.png", "q-copied.png", None, None)],
+            "q17": [("dots", 5.6, 7.3, "g4-04-blank.png", "g4-04-point.png", [(5.9, 520, 1150), (6.5, 696, 949),
+                                                                              (7.1, 867, 835)])]}
 PLAN = {
     "q01": ([(-9, "h-save-pill.png"), (4.6, "h-restored.png")],
             [("point", 1.7, 3.6, 1620, 112), ("point", 5.6, 7.7, 860, 1525)]),
@@ -46,9 +54,15 @@ PLAN = {
     "q07": ([(-9, "tablet-info-lower.png")], [("point", 0.9, 2.5, 2000, 1400), ("away", 3.4)]),
     "q08": ([(-9, "06-writing-handwriting-1206.png")], []),
     "q09": ([(-9, "h-save-pill.png")], []),
-    "q10": ([(-9, "p3-01-pagebar.png"), (4.35, "p3-02-question-picker.png"), (6.05, "p3-01-pagebar.png")],
-            [("point", 0.3, 0.8, 848, 150), ("point", 1.0, 1.9, 947, 150), ("point", 2.6, 3.4, 656, 150),
-             ("tap", 4.2, 1200, 144), ("tap", 5.9, 1026, 814), ("point", 6.8, 7.9, 2053, 150), ("away", 8.4)]),
+    # q10 re-voiced (vo a10): the page arrows turn this answer's pages, the barred arrows change question (students
+    # mix them up): each pair, a page turn (Page 1 of 2 -> 2 of 2, back), a question change (Writing 2 -> 3, back)
+    "q10": ([(-9, "p3-01-pagebar.png"), (4.6, "nav-q2-page2.png"), (6.0, "p3-01-pagebar.png"), (9.3, "nav-q3-page1.png"),
+             (12.9, "p3-01-pagebar.png"), (13.9, "p3-02-question-picker.png"), (15.4, "p3-01-pagebar.png")],
+            [("point", 0.3, 1.6, 517, 146), ("point", 2.3, 3.9, 657, 146), ("tap", 4.6, 657, 146),
+             ("point", 4.9, 5.5, 516, 146), ("tap", 6.0, 378, 146), ("point", 6.9, 7.9, 952, 146),
+             ("point", 8.3, 8.8, 847, 146), ("tap", 9.3, 952, 146), ("point", 10.8, 12.4, 1210, 144),
+             ("tap", 12.9, 847, 146), ("tap", 13.9, 1210, 144), ("tap", 15.4, 1026, 814),
+             ("point", 17.0, 18.3, 2053, 146), ("away", 18.8)]),
     "q11": ([(-9, "p3-06-strike-dialog.png"), (0.75, "p3-07-struck-page.png")],
             [("tap", 0.6, 1813, 995), ("point", 1.5, 3.0, 1208, 1465), ("point", 5.2, 6.8, 1773, 150), ("away", 7.6)]),
     "q12": ([(-9, "06-writing-handwriting-1206.png")], [("point", 0.4, 3.0, 900, 760), ("away", 3.8)]),
@@ -64,10 +78,12 @@ PLAN = {
              ("point", 4.6, 5.4, 1840, 700), ("point", 5.7, 6.2, 712, 1140), ("point", 6.5, 7.0, 1275, 1140),
              ("point", 7.2, 8.0, 1557, 1140), ("point", 8.4, 9.3, 1840, 1140), ("point", 9.9, 11.2, 1571, 150),
              ("away", 11.6)]),
-    "q17": ([(-9, "shapes-flyout.png"), (2.6, "g4-03-graph-panel.png")],
+    # points go down under the nib, then the plotted curve
+    "q17": ([(-9, "shapes-flyout.png"), (2.6, "g4-03-graph-panel.png"), (5.4, "g4-04-blank.png"),
+             (7.6, "graph-curve-plotted.png")],
             [("point", 0.6, 1.1, 1795, 1069), ("point", 1.4, 2.2, 1619, 1069), ("point", 3.6, 4.6, 2488, 1053),
-             ("point", 5.4, 6.1, 1795, 1125), ("point", 6.4, 7.1, 1971, 1125), ("point", 7.3, 7.8, 2147, 1125),
-             ("point", 8.1, 8.8, 2323, 1125), ("away", 9.2)]),
+             ("tap", 5.3, 1795, 1125), ("tap", 5.9, 520, 1150), ("tap", 6.5, 696, 949), ("tap", 7.1, 867, 835),
+             ("point", 7.9, 8.8, 1092, 725), ("away", 9.2)]),
     "q18": ([(-9, "t-rail-limited.png")],
             [("point", 0.2, 0.5, 2488, 453), ("point", 0.7, 1.2, 2488, 560), ("point", 1.5, 2.9, 2488, 896),
              ("point", 3.8, 6.8, 2488, 1339), ("away", 8.0)]),
@@ -94,6 +110,7 @@ OPEN, CARD, END = 7.0, 2.3, 6.0
 GAP_QA, GAP_NEXT, LEAD = 0.35, 0.65, 0.5  # question -> answer; answer -> next question; cut -> first question
 
 VO = {"intro": 0.9}
+FX = []
 SHOTS = [("s01-open", "open", "q-fig.png", 0.0, OPEN)]
 _K = []  # the stylus track, built below with the shots
 _t = OPEN
@@ -109,6 +126,8 @@ for n, (cid, title, qs) in enumerate(CH, 1):
         a = _t + Q[q] + GAP_QA
         VO[q] = a
         screens, steps = PLAN[q]
+        for fx in EXAMPLES.get(q, []):
+            FX.append((fx[0], a + fx[1], a + fx[2], *fx[3:]))
         for s, png in screens:
             scr.append([max(a + s, _t - 0.25 if s < 0 else a + s), png])
         for st in steps:
