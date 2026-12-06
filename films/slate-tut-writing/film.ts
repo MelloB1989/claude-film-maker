@@ -22,7 +22,7 @@ const SCENES: SceneDir[] = [
   { id: 'intro', sting: true },
   {
     id: 'pen', shots: [[0, W1]], view: view(1300, 900, 1.25),
-    ink: { text: 'Q1. A stack is LIFO', at: [330, 700], size: 100, from: '@Only', to: '@never' },
+    ink: { text: 'Q2. Work done = F d', at: [330, 950], size: 100, from: '@Only', to: '@never' },
     rings: [S.ring(W1, 'pen', '@harder', undefined, 14)],
     labels: [S.label(W1, 'pen', 'Pen', '@harder')],
   },
