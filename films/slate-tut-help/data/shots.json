@@ -5,6 +5,6 @@
  "h-credit": true,
  "h-reconnect": true,
  "h-paused": true,
- "h-left": false,
+ "h-left": true,
  "h-fatal": false
 }

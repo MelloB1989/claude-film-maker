@@ -90,10 +90,10 @@
       "state": "On the writing screen, press Home briefly and return: the red banner 'You left the exam / You were away for N s. This has been recorded for your invigilator. Tap to close.'",
       "boxes": {
         "banner": [
-          700,
-          1250,
-          1200,
-          170
+          800,
+          1352,
+          960,
+          200
         ]
       }
     },
