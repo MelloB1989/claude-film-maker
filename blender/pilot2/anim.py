@@ -1,7 +1,7 @@
 """Screen animation from real before/after screenshots, pixel-true: a frame is the AFTER screen, except where a change
 has not been revealed yet, which shows the BEFORE screen. Nothing is drawn: every pixel is one of the two shots.
 
-A shot's "anim" opt (films/<id>.py) is {"before": "<png>", "events": [...]}; each event reveals the pixels that differ
+A shot's "reveal" opt (films/<id>.py) is {"before": "<png>", "events": [...]}; each event reveals the pixels that differ
 between the two shots inside its box:
   {"box": [x0, y0, x1, y1], "at": t}                                   all at once at film time t (a tap)
   {"box": [...], "t0": a, "t1": b, "from": [x, y], "to": [x, y]}       swept along from->to (a stroke drawn)
@@ -78,7 +78,7 @@ def main():
     src, out = Path(sys.argv[2]), Path(sys.argv[3])
     want = set(sys.argv[4:])
     for s in P["shots"]:
-        an = s.get("opts", {}).get("anim")
+        an = s.get("opts", {}).get("reveal")
         if not an or (want and s["id"] not in want):
             continue
         A = Anim(src / s["screen"], src / an["before"], an["events"])
