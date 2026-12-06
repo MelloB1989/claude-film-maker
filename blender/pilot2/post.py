@@ -3,7 +3,7 @@ the type layers, H.264 1920x1080 30 fps, AAC). Python 3 + ffmpeg only; runs wher
   python3 post.py srt  <dir>          -> <dir>/<film>.srt
   python3 post.py mix  <dir>          -> <dir>/mix.wav
   python3 post.py master <dir>        -> <dir>/<film>-master.mp4  (needs pic/<shot>.mkv, title.png, endcard.png, mix.wav)
-<dir> holds plan.json, vo/<line>.mp3|json, music.wav, sfx/tap.wav, sfx/swish.wav.
+<dir> holds plan.json, vo/<line>.mp3 (or .wav) + .json, music.wav, sfx/tap.wav, sfx/swish.wav.
 plan.json's "mix" (all optional): bed [[a, b], ...] the music's sections in order, crossfaded 0.4 s (default: all of it);
 drops [[a, b]] the music down to 8 % (a beat's silence on a key tap); lift_from (s) the music up under the end card;
 accent [t] taps played loudest; swish [t] the page-lift swish."""
@@ -59,7 +59,8 @@ def mix():
     k = 0
     vo = []
     for line, t0 in P["vo"].items():
-        ins += ["-i", str(D / "vo" / f"{line}.mp3")]
+        take = D / "vo" / f"{line}.mp3"
+        ins += ["-i", str(take if take.exists() else take.with_suffix(".wav"))]
         fl.append(f"[{k}:a]aresample=48000,pan=stereo|c0=c0|c1=c0,adelay={int(t0 * 1000)}:all=1[v{k}]")
         vo.append(f"[v{k}]")
         k += 1

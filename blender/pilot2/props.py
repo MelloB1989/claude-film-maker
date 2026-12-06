@@ -104,5 +104,6 @@ PROPS = {"tag": tag, "earbuds": earbuds, "phone": phone, "booklet": booklet, "re
 
 
 def add(props):
+    _fonts.clear()  # a new shot starts from factory settings: the last shot's fonts are gone
     for p in props:
         PROPS[p["type"]](p)

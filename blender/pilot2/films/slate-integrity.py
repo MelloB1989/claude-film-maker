@@ -61,7 +61,7 @@ SHOTS = [
 SAMPLES = {"open": 128, "teach": 32, "macro": 128, "end": 128, "desk": 128}
 
 TITLE = {"label": "SLATE · FOR STUDENTS", "lines": ["So that", "nobody cheats"]}
-ENDCARD = {"label": "SLATE · FOR STUDENTS", "heading": "Just write the exam.",
+ENDCARD = {"label": "SLATE · FOR STUDENTS", "heading": "Just write.",
            "items": ["Checks tell the invigilator, never stop you", "Our tech fails? You get the time back",
                      "Marked by booklet number, not name"]}
 # the film's own bed (92 bpm, 117.6 s), bars 20-24 played twice to reach the end card; up under the end card
