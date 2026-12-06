@@ -4,14 +4,14 @@
 id: slate-tut-pages-end
 engine: blender
 frames: [2282, 2603]
-chunk: 120
+chunk: 60
 privacy: public
 presenter: false
 output: {prefix: "s3://BUCKET/slate/plates/slate-tut-pages/end/", ext: exr, pad: 4, fps: 30}
 blender:
   version: "5.2.2"
   device: OPTIX
-  file: "s3://BUCKET/slate/inputs/slate-tut-pages/end.blend"
-  assets: "s3://BUCKET/slate/inputs/slate-tut-pages/screen/"
+  file: "s3://BUCKET/slate/farm/slate-tut-pages/end.blend"
+  assets: "s3://BUCKET/slate/farm/slate-tut-pages/screen/"
   resolution: [1920, 1080]
   samples: 128
