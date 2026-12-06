@@ -56,6 +56,9 @@ checks them: greys and white exact, the ground exactly #F5F5F7; run it after tou
 
 ## Notes
 
+- **The UI is tack sharp in screen shots.** The screen shot (`card` null) has no depth of field, no motion blur, a 1 px pixel
+  filter, and its camera is at most 3 degrees off the screen's normal whatever `orbit`/`tilt` the path asks for. DOF and angles
+  belong to the open/end beauty shots.
 - The opening and end shots show the UI's first and last state on the screen (the layer is blank on the cards), then
   reveal/settle on the front view (`screenrig.beauty`): open = a swing in from 34 degrees right and 7 up, settling to straight
   on; end = a drift onto the front view, then a hold.
