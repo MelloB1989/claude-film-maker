@@ -1,0 +1,478 @@
+{
+ "film": "slate-tut-questions",
+ "highlights_and_labels": [
+  {
+   "kind": "highlight",
+   "from": 7.42,
+   "to": 8.295,
+   "box": [
+    2425.5,
+    -4.5,
+    105,
+    105
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 8.295,
+   "to": 10.93,
+   "box": [
+    30,
+    150,
+    920,
+    1400
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 10.93,
+   "to": 13.88,
+   "box": [
+    30,
+    246,
+    2500,
+    300
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 16.39,
+   "to": 17.61,
+   "box": [
+    -5,
+    101,
+    340,
+    90
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Menu",
+   "from": 7.42,
+   "to": 8.295
+  },
+  {
+   "kind": "label",
+   "text": "Side",
+   "from": 8.295,
+   "to": 10.93
+  },
+  {
+   "kind": "label",
+   "text": "One Q",
+   "from": 10.93,
+   "to": 13.88
+  },
+  {
+   "kind": "label",
+   "text": "Question paper",
+   "from": 13.88,
+   "to": 17.61
+  },
+  {
+   "kind": "highlight",
+   "from": 19.21,
+   "to": 20.42,
+   "box": [
+    116,
+    520,
+    200,
+    70
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 24.57,
+   "to": 25.57,
+   "box": [
+    269,
+    520,
+    200,
+    70
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Marks",
+   "from": 19.21,
+   "to": 20.42
+  },
+  {
+   "kind": "label",
+   "text": "Answered",
+   "from": 24.57,
+   "to": 25.57
+  },
+  {
+   "kind": "highlight",
+   "from": 25.87,
+   "to": 29.01,
+   "box": [
+    35,
+    330,
+    900,
+    280
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Tap a question",
+   "from": 25.87,
+   "to": 29.01
+  },
+  {
+   "kind": "highlight",
+   "from": 32.735,
+   "to": 36.37,
+   "box": [
+    20,
+    50,
+    1000,
+    900
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Scroll to read",
+   "from": 34.18,
+   "to": 36.37
+  },
+  {
+   "kind": "highlight",
+   "from": 39.855,
+   "to": 42.015,
+   "box": [
+    60,
+    115,
+    360,
+    90
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 42.015,
+   "to": 44.225,
+   "box": [
+    600,
+    125,
+    270,
+    80
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Change question",
+   "from": 39.855,
+   "to": 42.015
+  },
+  {
+   "kind": "label",
+   "text": "Size",
+   "from": 42.015,
+   "to": 44.225
+  },
+  {
+   "kind": "highlight",
+   "from": 45.75,
+   "to": 49.04,
+   "box": [
+    150,
+    1224,
+    200,
+    90
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 49.04,
+   "to": 50.93,
+   "box": [
+    2365,
+    28,
+    140,
+    70
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Enlarge",
+   "from": 45.75,
+   "to": 49.04
+  },
+  {
+   "kind": "label",
+   "text": "Close",
+   "from": 49.04,
+   "to": 50.93
+  },
+  {
+   "kind": "highlight",
+   "from": 51.57,
+   "to": 53.645,
+   "box": [
+    356,
+    1224,
+    400,
+    90
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 55.215,
+   "to": 56.66,
+   "box": [
+    1299,
+    685.5,
+    840,
+    420
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 56.66,
+   "to": 59.184,
+   "box": [
+    2081,
+    1050,
+    90,
+    90
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 59.184,
+   "to": 60.55,
+   "box": [
+    2035,
+    600,
+    90,
+    90
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Copy to my answer",
+   "from": 51.57,
+   "to": 53.645
+  },
+  {
+   "kind": "label",
+   "text": "Move",
+   "from": 55.215,
+   "to": 56.66
+  },
+  {
+   "kind": "label",
+   "text": "Resize",
+   "from": 56.66,
+   "to": 59.184
+  },
+  {
+   "kind": "label",
+   "text": "Remove",
+   "from": 59.184,
+   "to": 60.55
+  },
+  {
+   "kind": "highlight",
+   "from": 61.395,
+   "to": 64.745,
+   "box": [
+    1075,
+    100,
+    270,
+    90
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 64.745,
+   "to": 65.96,
+   "box": [
+    720,
+    539,
+    1120,
+    520
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 65.96,
+   "to": 67.855,
+   "box": [
+    757,
+    895,
+    520,
+    100
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Question tag",
+   "from": 61.395,
+   "to": 64.745
+  },
+  {
+   "kind": "label",
+   "text": "Not marked",
+   "from": 65.96,
+   "to": 67.855
+  },
+  {
+   "kind": "highlight",
+   "from": 68.305,
+   "to": 70.98,
+   "box": [
+    1412.5,
+    92.5,
+    105,
+    105
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 72.285,
+   "to": 73.985,
+   "box": [
+    1799,
+    512,
+    260,
+    56
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Flag",
+   "from": 68.305,
+   "to": 70.98
+  },
+  {
+   "kind": "label",
+   "text": "Marked for review",
+   "from": 72.285,
+   "to": 73.985
+  }
+ ],
+ "captions": [
+  {
+   "start": 3.205,
+   "end": 5.96,
+   "text": "Here is everything you can do with the question paper."
+  },
+  {
+   "start": 6.3500000000000005,
+   "end": 8.1,
+   "text": "Choose a layout in the Menu."
+  },
+  {
+   "start": 8.245,
+   "end": 10.659,
+   "text": "Side shows the paper beside your page."
+  },
+  {
+   "start": 10.879999999999999,
+   "end": 13.4,
+   "text": "One Q shows one question above it."
+  },
+  {
+   "start": 13.83,
+   "end": 17.46,
+   "text": "Focus hides the paper until you tap Question paper."
+  },
+  {
+   "start": 17.86,
+   "end": 19.89,
+   "text": "Each question shows its marks."
+  },
+  {
+   "start": 20.37,
+   "end": 25.43,
+   "text": "Compulsory ones say so. Questions you have written on say Answered."
+  },
+  {
+   "start": 25.82,
+   "end": 28.815,
+   "text": "Tap a question on the paper to go to its answer page."
+  },
+  {
+   "start": 28.96,
+   "end": 31.235,
+   "text": "Slate starts one if there is none."
+  },
+  {
+   "start": 31.65,
+   "end": 33.775,
+   "text": "Long questions are never cut off."
+  },
+  {
+   "start": 34.13,
+   "end": 36.214999999999996,
+   "text": "Scroll the paper to read all of one."
+  },
+  {
+   "start": 36.620000000000005,
+   "end": 39.214999999999996,
+   "text": "Paper beside makes a small reading pane."
+  },
+  {
+   "start": 39.515,
+   "end": 41.415,
+   "text": "Its arrows change question,"
+  },
+  {
+   "start": 41.67,
+   "end": 44.095,
+   "text": "and plus and minus change the size."
+  },
+  {
+   "start": 44.475,
+   "end": 48.748999999999995,
+   "text": "Pictures: tap Enlarge to see one full screen and zoom in."
+  },
+  {
+   "start": 48.99,
+   "end": 50.75,
+   "text": "Tap Close when you are done."
+  },
+  {
+   "start": 51.18,
+   "end": 54.925,
+   "text": "Tap Copy to my answer and the picture lands on your page."
+  },
+  {
+   "start": 55.165000000000006,
+   "end": 58.485,
+   "text": "Drag it to move it, pull its corner to resize it,"
+  },
+  {
+   "start": 58.510000000000005,
+   "end": 60.425,
+   "text": "or tap the bin to remove it."
+  },
+  {
+   "start": 60.800000000000004,
+   "end": 63.794999999999995,
+   "text": "The question tag shows which question you are writing."
+  },
+  {
+   "start": 64.095,
+   "end": 65.615,
+   "text": "Tap it to choose another."
+  },
+  {
+   "start": 65.91,
+   "end": 67.715,
+   "text": "Rough work is not marked."
+  },
+  {
+   "start": 68.105,
+   "end": 70.445,
+   "text": "The flag marks a page to come back to."
+  },
+  {
+   "start": 70.93,
+   "end": 73.38499999999999,
+   "text": "Review lists it as Marked for review."
+  }
+ ]
+}
