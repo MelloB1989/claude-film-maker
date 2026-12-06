@@ -178,21 +178,32 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     scr_path = Path(a.screen)
     screens, plates = {}, {}
+    prev = None
     for f in range(fa, fb):
         pf = a.plate_start if a.still else a.plate_start + f - fa
         sp = scr_path / f"{f:04d}.png" if scr_path.is_dir() else scr_path
-        key = str(sp.resolve()) if not sp.is_symlink() else str(sp.resolve())
-        if key not in screens:
+        # the same screen file, the same stylus render (passes.py links a held one) and plate: the previous frame
+        js = Path(a.stylus) / "P" / f"{f:04d}.json" if a.stylus else None
+        box = json.loads(js.read_text())["box"] if js and js.exists() else None
+        ex = Path(a.stylus) / "P" / f"{f:04d}.exr"
+        key = (sp.stat().st_ino, pf, tuple(box) if box else None, ex.stat().st_ino if box else None)
+        o = out / f"{f:04d}.png"
+        if prev and prev[0] == key:
+            if o.exists():
+                o.unlink()
+            os.link(prev[1], o)
+            print("comp", f, "held", flush=True)
+            continue
+        sk = str(sp.resolve())
+        if sk not in screens:
             screens.clear()
-            screens[key] = Screen(sp)
-        S = screens[key]
+            screens[sk] = Screen(sp)
+        S = screens[sk]
         p = plate(a.plates, pf, S, plates)
         rgb = p.B.copy()
         m = p.mask
         rgb[m] += p.G[m] * S.sample(p.x[m], p.y[m], p.sigma[m])
         if a.stylus:
-            js = Path(a.stylus) / "P" / f"{f:04d}.json"
-            box = json.loads(js.read_text())["box"] if js.exists() else None
             if box:
                 x0, y0, x1, y1 = box
                 P = read(Path(a.stylus) / "P" / f"{f:04d}.exr")[..., :3]
@@ -207,7 +218,8 @@ def main():
                                        np.where(y0 > 0, yy - y0, 1e9), np.where(y1 < H, y1 - 1 - yy, 1e9)])
                 w = np.clip(d / e, 0, 1)[..., None]
                 rgb[y0:y1, x0:x1] = rgb[y0:y1, x0:x1] * (1 - w) + P * w
-        write_png(out / f"{f:04d}.png", rgb)
+        write_png(o, rgb)
+        prev = (key, o)
         print("comp", f, flush=True)
 
 
