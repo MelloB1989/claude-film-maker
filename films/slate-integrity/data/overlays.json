@@ -351,29 +351,6 @@
   },
   {
    "kind": "column",
-   "from": 54.833999999999996,
-   "to": 65.634,
-   "lines": [
-    {
-     "text": "The invigilator gets a note",
-     "at": 60.603
-    },
-    {
-     "text": "with the seat number.",
-     "at": 62.389,
-     "weight": 700
-    },
-    {
-     "text": "A pointer, not proof.",
-     "at": 64.119,
-     "secondary": true
-    }
-   ],
-   "size": 60,
-   "weight": 600
-  },
-  {
-   "kind": "column",
    "from": 65.734,
    "to": 69.82100000000001,
    "lines": [

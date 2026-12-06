@@ -242,7 +242,7 @@ export const TEXT: Item[] = [
   // the hall
   col(at('bluetooth', '@listen-0.2'), at('bluetooth', '@Earbuds-0.1'), [L('The tablets also listen', at('bluetooth', '@tablets'), {}), L('for Bluetooth.', at('bluetooth', '@Bluetooth'), { weight: 700 })]),
   { kind: 'box', plate: 'hall', anchors: ['c4_tl', 'c4_tr', 'c4_bl', 'c4_br'], from: at('bluetooth', '@Earbuds'), to: end('bluetooth') + 0.4, text: 'Earbuds near seat C4' },
-  col(at('bluetooth', '@The-0.1'), end('bluetooth'), [L('The invigilator gets a note', at('bluetooth', '@invigilator')), L('with the seat number.', at('bluetooth', '@with'), { weight: 700 }), L('A pointer, not proof.', at('bluetooth', '@pointer'), { secondary: true })]),
+  // (no column over the hall once the box is up: the box and its label are the picture; the caption carries the line)
   col(start('phones') + 0.1, at('phones', '@phone near-0.1'), [L('Nobody in the hall', at('phones', '@nobody')), L('carries a phone.', at('phones', '@carries'), { weight: 700 }), L('Not even invigilators.', at('phones', '@not'), { secondary: true })]),
   { kind: 'box', plate: 'hall', anchors: ['d2_tl', 'd2_tr', 'd2_bl', 'd2_br'], from: at('phones', '@phone near'), to: end('phones'), text: 'Phone near seat D2' },
   // credits

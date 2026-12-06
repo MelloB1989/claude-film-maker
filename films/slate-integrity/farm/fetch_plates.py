@@ -9,13 +9,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REPO = ROOT.parents[1]
 bucket, only = sys.argv[1], sys.argv[2:]
+src_of = dict(a.split('=') for a in only if '=' in a)  # a re-run job's folder: pen=pen2
+only = [a.split('=')[0] for a in only]
 plates = json.loads((ROOT / "data" / "overlays.json").read_text())["plates"]
 for name, (f0, f1) in plates.items():
     if only and name not in only:
         continue
     raw = REPO / "out" / "slate-integrity" / "farm-raw" / name
     raw.mkdir(parents=True, exist_ok=True)
-    subprocess.run(["aws", "s3", "sync", f"s3://{bucket}/slate/plates/slate-integrity/{name}/", str(raw), "--exclude", "*", "--include", "*.exr"], check=True)
+    subprocess.run(["aws", "s3", "sync", f"s3://{bucket}/slate/plates/slate-integrity/{src_of.get(name, name)}/", str(raw), "--exclude", "*", "--include", "*.exr"], check=True)
     out = REPO / "out" / "slate-integrity" / "plates" / name
     out.mkdir(parents=True, exist_ok=True)
     n = 0

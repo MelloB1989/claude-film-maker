@@ -1,12 +1,12 @@
 # Slate integrity, plate `booklet` on the farm (docs/BLENDER-TABLET-FARM.md). Pack first (see farm/README.md):
 #   blender -b -P blender/farm_pack.py -- --film slate-integrity --shot booklet --res 1920x1080   (-> out/slate-integrity/booklet.blend)
-id: slate-integrity-booklet
+id: slate-integrity-booklet2
 engine: blender
 frames: [2981, 3314]            # film frames [f0, f1): Blender's frame numbers are film frames (data/overlays.json "plates")
 chunk: 60
 privacy: public              # FARM.md: private is the face rule (a presenter); none here
 presenter: false
-output: {prefix: "s3://BUCKET/slate/plates/slate-integrity/booklet/", ext: exr, pad: 4, fps: 30}
+output: {prefix: "s3://BUCKET/slate/plates/slate-integrity/booklet2/", ext: exr, pad: 4, fps: 30}
 blender:
   version: "5.2.2"
   device: OPTIX

@@ -38,6 +38,9 @@ def main(argv):
     for img in bpy.data.images:  # a single still (a screenshot on a prop tablet) goes inside the .blend; the screen layer (a movie or a sequence) stays beside it
         if img.source == "FILE" and img.filepath and not img.packed_file and img.name != "Render Result":
             img.pack()
+    for f in bpy.data.fonts:  # a printed word (the booklet's cover, a seat tag) needs its font on the farm, which has no films/ folder
+        if f.filepath and f.filepath != "<builtin>" and not f.packed_file:
+            f.pack()
     out = out or film.out / f"{name}.blend"  # next to the layer (out/<id>/screen*), so //screen... resolves on the farm
     out.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(out))
