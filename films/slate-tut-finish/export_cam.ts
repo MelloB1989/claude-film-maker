@@ -35,7 +35,7 @@ for (const s of shots) {
   const base = s.start! - (s.params.offset as number);   // scene time 0 on the film's clock
   if (hl.has(base.toFixed(3))) continue;
   hl.set(base.toFixed(3), true);
-  for (const h of s.params.hl as { box: number[]; from: number; to: number }[]) labels.push({ kind: 'highlight', from: +(base + h.from).toFixed(3), to: +(base + h.to).toFixed(3), box: h.box });
+  for (const h of s.params.hl as { box: number[]; rect?: number[]; from: number; to: number }[]) labels.push({ kind: 'highlight', from: +(base + h.from).toFixed(3), to: +(base + h.to).toFixed(3), box: h.box, ...(h.rect ? { rect: h.rect } : {}) });
   for (const l of s.params.labels as { text: string; from: number; to: number }[]) labels.push({ kind: 'label', text: l.text, from: +(base + l.from).toFixed(3), to: +(base + l.to).toFixed(3) });
 }
 writeFileSync(path.join(here, 'data/overlays.json'), JSON.stringify({ film: film.id, highlights_and_labels: labels, captions: phrasesOf(vo.lines) }, null, 1) + '\n');

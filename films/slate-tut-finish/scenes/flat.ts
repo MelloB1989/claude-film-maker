@@ -9,7 +9,7 @@ import { F, font } from '@engine/type';
 import { P, L, K } from '../lib/palette';
 
 export interface Cam { t: number; s: number; at: [number, number] } // scene time, scale, focus in shot px
-export interface Hl { box: [number, number, number, number]; from: number; to: number }  // x, y, w, h in shot px
+export interface Hl { box: [number, number, number, number]; rect?: [number, number, number, number]; from: number; to: number }  // x, y, w, h in shot px
 export interface Lab { text: string; from: number; to: number; side?: 'left' | 'right'; y?: number }
 export interface Tap { t: number; at: [number, number] }
 
@@ -74,7 +74,9 @@ export default class Flat extends Scene2D {
     let hbox: [number, number, number, number] | null = null;
     if (cur) {
       const pad = 8, [bx, by, bw, bh] = cur.box;
-      const x0 = X(bx) - pad, y0 = Y(by) - pad, w = bw * K * cm.s + 2 * pad, h = bh * K * cm.s + 2 * pad;
+      const rc = cur.rect;
+      const x0 = rc ? X(rc[0]) : X(bx) - pad, y0 = rc ? Y(rc[1]) : Y(by) - pad;
+      const w = rc ? (rc[2] - rc[0]) * K * cm.s : bw * K * cm.s + 2 * pad, h = rc ? (rc[3] - rc[1]) * K * cm.s : bh * K * cm.s + 2 * pad;
       hbox = [x0, y0, w, h];
       const draw = clamp((st - cur.from) / 0.25), out = 1 - clamp((st - (cur.to - 0.15)) / 0.15);
       const r = Math.min(10, w / 2, h / 2), perim = 2 * (w + h) - (8 - 2 * Math.PI) * r;
