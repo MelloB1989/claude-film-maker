@@ -2,6 +2,7 @@
 the type layers, H.264 1920x1080 30 fps, AAC). Python 3 + ffmpeg only; runs where the work is (the build host).
   python3 post.py srt  <dir>          -> <dir>/<film>.srt
   python3 post.py mix  <dir>          -> <dir>/mix.wav
+  python3 post.py cards <dir>        -> <dir>/pic/<card>.mkv  (chapter cards: desk.png + card-<id>.png)
   python3 post.py master <dir>        -> <dir>/<film>-master.mp4  (needs pic/<shot>.mkv, title.png, endcard.png, mix.wav)
 <dir> holds plan.json, vo/<line>.mp3|json, music.wav, sfx/tap.wav, sfx/swish.wav.
 plan.json's "mix" (all optional): bed [[a, b], ...] the music's sections in order, crossfaded 0.4 s (default: all of it);
@@ -135,4 +136,23 @@ def master():
     print("master ok")
 
 
-{"srt": srt, "mix": mix, "master": master}[sys.argv[1]]()
+def cards():
+    """Each card shot's mezzanine pic/<id>.mkv: the desk still (desk.png, one plate of the end shot) with the card's
+    type (card-<id>.png, type.py) settling in and leaving before the cut, as lossless RGB for master."""
+    for s in P["shots"]:
+        if s["kind"] != "card":
+            continue
+        d = s["t1"] - s["t0"]
+        n = s["f1"] - s["f0"]
+        fl = (f"[1:v]format=rgba,fade=t=in:st=0.25:d=0.6:alpha=1,fade=t=out:st={d - 0.6}:d=0.45:alpha=1[t];"
+              "[0:v][t]overlay=0:0,format=rgb24[v]")
+        subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+                        "-loop", "1", "-framerate", "30", "-i", str(D / "desk.png"),
+                        "-loop", "1", "-framerate", "30", "-i", str(D / f"card-{s['id']}.png"),
+                        "-filter_complex", fl, "-map", "[v]", "-frames:v", str(n),
+                        "-c:v", "libx264rgb", "-crf", "0", "-preset", "veryfast", str(D / "pic" / f"{s['id']}.mkv")],
+                       check=True)
+        print("card", s["id"], n)
+
+
+{"srt": srt, "mix": mix, "master": master, "cards": cards}[sys.argv[1]]()

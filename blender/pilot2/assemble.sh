@@ -2,7 +2,8 @@
 # assemble.sh <dir> <shot...>: on the engine box, in a film's work dir (plan.json, qc.py, venv/). For each shot: its
 # plates from <dir>/plates/<shot> if this box rendered them, else the farm's s3://BUCKET/films/<film>/plates/<shot>/;
 # the held frames filled from the last rendered one (plan.json's render ranges); QC every frame (qc.py, contact sheet in
-# qc/); then a lossless RGB mezzanine pic/<shot>.mkv for the edit on the build host.
+# qc/); then a lossless RGB mezzanine pic/<shot>.mkv for the edit on the build host. A compact shot's plates are first
+# put back on their film frames (film/<shot>, hard links).
 set -e
 cd "$1"; shift
 F=$(python3 -c "import json;print(json.load(open('plan.json'))['film'])")
@@ -13,6 +14,23 @@ for s in "$@"; do
   n=$((f1-f0))
   have=$(find plates/$s -name '*.png' -size +1k 2>/dev/null | wc -l)
   if [ "$have" -ge "$need" ]; then d=plates/$s; else d=s3p/$s; aws s3 sync --only-show-errors $B/$s/ $d/; fi
+  # a compact shot (plan.json "frames"): plate f0+i is film frame frames[i], linked onto it in film/<shot>
+  if python3 -c "import json,sys;s=[x for x in json.load(open('plan.json'))['shots'] if x['id']=='$s'][0];sys.exit(0 if s.get('frames') else 1)"; then
+    python3 - "$d" "$s" <<'EOF'
+import json, os, sys
+d, sid = sys.argv[1], sys.argv[2]
+s = [x for x in json.load(open("plan.json"))["shots"] if x["id"] == sid][0]
+out = f"film/{sid}"
+os.makedirs(out, exist_ok=True)
+for f in os.listdir(out):
+    os.unlink(f"{out}/{f}")
+for i, f in enumerate(s["frames"]):
+    src = f"{d}/{s['f0'] + i:04d}.png"
+    if os.path.exists(src) and os.path.getsize(src) > 0:
+        os.link(src, f"{out}/{f:04d}.png")
+EOF
+    d=film/$s
+  fi
   # hold: every frame outside the render ranges is the last rendered frame before it (a hard link, no copy)
   python3 - "$d" "$f0" "$f1" <<'EOF'
 import os, sys

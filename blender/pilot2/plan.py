@@ -6,13 +6,20 @@ Every other step reads plan.json, not the film file. Pure Python (no bpy).
 A film file defines (see films/pilot.py for a full one):
   FILM      the film id ("slate-tut-tools"): names the farm jobs, the S3 prefix films/<FILM>/, the outputs
   VO        {line: start s}; the takes are vo/<line>.mp3 + .json (word timings)
-  SHOTS     [(id, kind, screen png, t0, t1[, opts])], kind open | teach | macro | end; opts per kind, see shots.py
+  SHOTS     [(id, kind, screen png, t0, t1[, opts])], kind open | teach | macro | end | card; opts per kind, see
+            shots.py. A card (a chapter title) renders nothing: post.py cards makes it from a desk still and
+            its type (opts {"title": ...}, type.py)
   SAMPLES   {kind: spp}
   track()   [(t, x_px, y_px, height_m)] the stylus over the teaching shots, eased between points
   TITLE     {"label": "SLATE · STUDENT GUIDE 7", "lines": ["Finishing", "your exam"]}
   ENDCARD   {"label": ..., "heading": "Handed in.", "items": ["...", "...", "..."]}
   MIX       optional, see post.py (bed edit, music drops, foley gains, swishes)
-  TAPS      optional extra tap times (s) outside the teaching track (a macro's touch)"""
+  TAPS      optional extra tap times (s) outside the teaching track (a macro's touch)
+  COMPACT   optional, True: each teaching shot's .blend holds only the frames where something changes, one after
+            another from the shot's f0 (plan.json "frames" names the film frame of each), so a shot is one farm job
+            however its changes are spread; assemble.sh puts each plate back on its film frame and holds the rest.
+A teaching shot's screen may be a list [[t, png], ...]: the screens it shows from film time t on (one .blend, the
+screen switched by a keyed selector), so one shot can carry the app through several states."""
 import importlib.util
 import json
 import sys
@@ -53,13 +60,28 @@ def taps(k):
     return [round(t, 3) for (t, _, _, h), (tp, _, _, hp) in zip(k[1:], k[:-1]) if h == 0.0 and hp > 0.0 and t - tp > 0.01]
 
 
-def renders(kind, f0, f1, track, fps):
-    """[a, b) frame ranges to render. A moving camera renders every frame; a teaching shot (locked camera, one screen)
-    only its first frame and the frames where the stylus moves, each held run under GAP frames rendered too."""
+def screen_at(screens, f):
+    """The index of the screen a shot shows on film frame f ([[frame, png], ...])."""
+    return max([i for i, (g, _) in enumerate(screens) if g <= f] or [0])
+
+
+def changes(f0, f1, track, fps, screens=None):
+    """Per frame of [f0, f1): True where the stylus moves or the screen changes (and on the first frame)."""
+    pos = [sample(track, f / fps) for f in range(f0, f1)]
+    scr = [screen_at(screens, f) for f in range(f0, f1)] if screens else [0] * len(pos)
+    return [i == 0 or scr[i] != scr[i - 1] or any(abs(a - b) > 1e-7 for a, b in zip(pos[i], pos[i - 1]))
+            for i in range(len(pos))]
+
+
+def renders(kind, f0, f1, track, fps, screens=None):
+    """[a, b) frame ranges to render. A moving camera renders every frame; a teaching shot (locked camera) only its
+    first frame and the frames where the stylus moves or the screen changes, each held run under GAP frames rendered
+    too."""
+    if kind == "card":
+        return []
     if kind != "teach":
         return [[f0, f1]]
-    pos = [sample(track, f / fps) for f in range(f0, f1)]
-    moving = [i == 0 or any(abs(a - b) > 1e-7 for a, b in zip(pos[i], pos[i - 1])) for i in range(len(pos))]
+    moving = changes(f0, f1, track, fps, screens)
     runs = []
     for i, m in enumerate(moving):
         if m:
@@ -73,12 +95,20 @@ def renders(kind, f0, f1, track, fps):
 def plan(m):
     fps = getattr(m, "FPS", FPS)
     tr = [list(p) for p in m.track()]
+    compact = getattr(m, "COMPACT", False)
     shots = []
     for s in m.SHOTS:
         i, k, scr, a, b = s[:5]
         f0, f1 = round(a * fps), round(b * fps)
-        shots.append({"id": i, "kind": k, "screen": scr, "t0": a, "t1": b, "f0": f0, "f1": f1,
-                      "opts": s[5] if len(s) > 5 else {}, "render": renders(k, f0, f1, tr, fps)})
+        screens = [[round(t * fps), png] for t, png in scr] if isinstance(scr, list) else None
+        sh = {"id": i, "kind": k, "screen": screens[0][1] if screens else scr, "t0": a, "t1": b, "f0": f0, "f1": f1,
+              "opts": s[5] if len(s) > 5 else {}, "render": renders(k, f0, f1, tr, fps, screens)}
+        if screens:
+            sh["screens"] = screens
+        if compact and k == "teach":
+            sh["frames"] = [f for f, c in zip(range(f0, f1), changes(f0, f1, tr, fps, screens)) if c]
+            sh["render"] = [[f0, f0 + len(sh["frames"])]]
+        shots.append(sh)
     return {"film": m.FILM, "fps": fps, "vo": m.VO, "samples": m.SAMPLES, "track": tr,
             "taps": sorted(taps(tr) + list(getattr(m, "TAPS", []))), "title": m.TITLE, "endcard": m.ENDCARD,
             "mix": getattr(m, "MIX", {}), "shots": shots}

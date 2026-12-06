@@ -18,7 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bpy  # noqa: E402
 from mathutils import Vector  # noqa: E402
 
-from plan import ease, sample  # noqa: E402
+from plan import ease, sample, screen_at  # noqa: E402
 from stage import Stage, place  # noqa: E402
 
 R = 0.0044
@@ -123,12 +123,62 @@ def build(P, shot, src, samples=None):
         D = 0.162 * 1.08 * 16 / 9 * 85 / 36
         st.camera(c + Vector((0.0, -0.030, D)), c, 85, 8.0, c)
         tr = P["track"]
-        for f in range(f0, f1):
+        # compact: blend frame f0 + i is film frame frames[i] (only the frames where something changes)
+        frames = shot.get("frames") or list(range(f0, f1))
+        if shot.get("frames"):
+            sc.frame_end = f0 + len(frames) - 1
+        sel = screens(st, shot, src) if shot.get("screens") else None
+        for i, f in enumerate(frames):
             x, y, h = sample(tr, f / fps)
             held_at(st, x, y, h, **TEACH_POSE)
-            key_pen(st, f)
+            key_pen(st, f0 + i)
+            if sel is not None:
+                sel.outputs[0].default_value = float(screen_at(shot["screens"], f))
+                sel.outputs[0].keyframe_insert("default_value", frame=f0 + i)
+        if sel is not None:
+            constant(sel.id_data)
     linear(st.pen)
     return st
+
+
+def screens(st, shot, src):
+    """Several screens on one .blend: an image node per screen after the first, mixed in by a keyed selector (a Value
+    node, constant between keys: screen i shows where the selector is i). Returns the selector node."""
+    nt = st.dev.screen_node.id_data
+    base = st.dev.screen_node
+    outs = [l.to_socket for l in base.outputs["Color"].links]
+    vec = base.inputs["Vector"].links[0].from_socket if base.inputs["Vector"].links else None
+    sel = nt.nodes.new("ShaderNodeValue")
+    cur = base.outputs["Color"]
+    for i, (_, png) in enumerate(shot["screens"][1:], 1):
+        img = bpy.data.images.load(str(Path(src) / png), check_existing=True)
+        img.colorspace_settings.name = base.image.colorspace_settings.name
+        img.alpha_mode = base.image.alpha_mode
+        tex = nt.nodes.new("ShaderNodeTexImage")
+        tex.image, tex.interpolation, tex.extension = img, base.interpolation, base.extension
+        if vec is not None:
+            nt.links.new(vec, tex.inputs["Vector"])
+        gt = nt.nodes.new("ShaderNodeMath")
+        gt.operation = "GREATER_THAN"
+        gt.inputs[1].default_value = i - 0.5
+        nt.links.new(sel.outputs[0], gt.inputs[0])
+        mix = nt.nodes.new("ShaderNodeMix")
+        mix.data_type = "RGBA"
+        nt.links.new(gt.outputs[0], mix.inputs["Factor"])
+        nt.links.new(cur, mix.inputs[6])
+        nt.links.new(tex.outputs["Color"], mix.inputs[7])
+        cur = mix.outputs[2]
+    for to in outs:
+        nt.links.new(cur, to)
+    return sel
+
+
+def constant(idb):
+    ad = idb.animation_data
+    if ad and ad.action:
+        for fc in getattr(ad.action, "fcurves", []):
+            for kp in fc.keyframe_points:
+                kp.interpolation = "CONSTANT"
 
 
 def _smooth(cam):
@@ -158,6 +208,8 @@ def main():
         want = a.only.split(",")
         shots = [s for s in shots if s["id"] in want]
     for s in shots:
+        if s["kind"] == "card":
+            continue
         bpy.ops.wm.read_factory_settings(use_empty=True)
         st = build(P, s, a.src, a.samples)
         sc = st.scene

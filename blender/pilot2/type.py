@@ -59,6 +59,20 @@ def overlays(out, p=PILOT):
         im = Image.new("RGBA", (1920, 1080), (0, 0, 0, 0))
         draw(ImageDraw.Draw(im), p[name])
         im.save(out / f"{name}.png")
+    for sh in p.get("shots", []):
+        if sh["kind"] == "card":
+            im = Image.new("RGBA", (1920, 1080), (0, 0, 0, 0))
+            card(ImageDraw.Draw(im), p["endcard"]["label"], sh["opts"])
+            im.save(out / f"card-{sh['id']}.png")
+
+
+def card(d, lab, o):
+    """A chapter card: the series label, a small sand chapter numeral, the chapter's title in the end card's heading."""
+    label(d, 190, lab)
+    if o.get("n"):
+        tracked(d, (M, 252), f"{o['n']:02d}", font(600, 30), SAND, 0.04)
+    for i, line in enumerate(o["title"] if isinstance(o["title"], list) else [o["title"]]):
+        tracked(d, (M - 5, 358 + 110 * i), line, font(600, 104), INK, -0.02)
 
 
 def main():
