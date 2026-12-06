@@ -36,16 +36,16 @@
       "state": "An exam whose rules set 'submit in the last N minutes': Review with Submit exam greyed and the line 'Submit opens at h:mm (the last N minutes).' under the title.",
       "boxes": {
         "line": [
-          60,
-          130,
-          1200,
-          70
+          48,
+          174,
+          675,
+          45
         ],
         "submit": [
-          2300,
-          40,
-          220,
-          100
+          2250,
+          70,
+          240,
+          110
         ]
       }
     },
@@ -54,16 +54,16 @@
       "state": "Writing screen at 5 minutes left: the 'Time check' banner ('5 minutes left. Finish your answer and check each answer's pages.') and the clock pill amber.",
       "boxes": {
         "banner": [
-          700,
-          1250,
-          1200,
-          150
+          800,
+          1352,
+          960,
+          200
         ],
         "clock": [
-          1900,
-          40,
-          300,
-          90
+          1197,
+          9,
+          280,
+          75
         ]
       }
     },

@@ -1,7 +1,7 @@
 {
  "f-review": true,
- "f-held": false,
- "f-banner": false,
+ "f-held": true,
+ "f-banner": true,
  "f-timeup": false,
  "f-fail": false,
  "f-writing": true
