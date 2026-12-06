@@ -1,0 +1,103 @@
+1
+00:00:03,205 --> 00:00:05,960
+Here is everything you can do with the
+question paper.
+
+2
+00:00:06,350 --> 00:00:08,100
+Choose a layout in the Menu.
+
+3
+00:00:08,245 --> 00:00:10,659
+Side shows the paper beside your page.
+
+4
+00:00:10,880 --> 00:00:13,400
+One Q shows one question above it.
+
+5
+00:00:13,830 --> 00:00:17,460
+Focus hides the paper until you tap
+Question paper.
+
+6
+00:00:17,860 --> 00:00:19,890
+Each question shows its marks.
+
+7
+00:00:20,370 --> 00:00:25,430
+Compulsory ones say so. Questions you have
+written on say Answered.
+
+8
+00:00:25,820 --> 00:00:28,815
+Tap a question on the paper to go to its
+answer page.
+
+9
+00:00:28,960 --> 00:00:31,235
+Slate starts one if there is none.
+
+10
+00:00:31,650 --> 00:00:33,775
+Long questions are never cut off.
+
+11
+00:00:34,130 --> 00:00:36,215
+Scroll the paper to read all of one.
+
+12
+00:00:36,620 --> 00:00:39,215
+Paper beside makes a small reading pane.
+
+13
+00:00:39,515 --> 00:00:41,415
+Its arrows change question,
+
+14
+00:00:41,670 --> 00:00:44,095
+and plus and minus change the size.
+
+15
+00:00:44,475 --> 00:00:48,749
+Pictures: tap Enlarge to see one full
+screen and zoom in.
+
+16
+00:00:48,990 --> 00:00:50,750
+Tap Close when you are done.
+
+17
+00:00:51,180 --> 00:00:54,925
+Tap Copy to my answer and the picture
+lands on your page.
+
+18
+00:00:55,165 --> 00:00:58,485
+Drag it to move it, pull its corner to
+resize it,
+
+19
+00:00:58,510 --> 00:01:00,425
+or tap the bin to remove it.
+
+20
+00:01:00,800 --> 00:01:03,795
+The question tag shows which question you
+are writing.
+
+21
+00:01:04,095 --> 00:01:05,615
+Tap it to choose another.
+
+22
+00:01:05,910 --> 00:01:07,715
+Rough work is not marked.
+
+23
+00:01:08,105 --> 00:01:10,445
+The flag marks a page to come back to.
+
+24
+00:01:10,930 --> 00:01:13,385
+Review lists it as Marked for review.
