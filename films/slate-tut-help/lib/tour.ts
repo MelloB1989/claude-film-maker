@@ -9,6 +9,7 @@ import type { ShotSpec } from '@engine/film';
 import type { Cam, Hl, Lab, Tap } from '../scenes/flat';
 import { K } from './palette';
 import { SERIES } from './series';
+import hlfix from '../data/hlfix.json';
 
 export type XY = [number, number];
 /** Seconds from the scene's start, or '@word' / '@two words' (+/- seconds: '@word+0.4'). */
@@ -110,6 +111,14 @@ export function build(o: {
       if (!nx || nx.from - 0.35 > z.hold + 0.9) cam.push({ t: Math.max(z.hold, ts + 0.7) + 0.6, s: 1, at: CENTRE });
     });
     const starts = d.shots.map(([t]) => timeIn(d.id, t));
+    // each highlight is sized to its control so it never crosses other UI text (data/hlfix.json: hlfix.py)
+    hl.forEach((h) => {
+      let ki = 0;
+      starts.forEach((s, j) => { if (s <= h.from + 1e-6) ki = j; });
+      const src = `assets/shots/${o.shotFile(d.shots[ki]![1])}.png`;
+      const fx = (hlfix as Record<string, number[]>)[`${src}|${h.box.map((v) => Math.round(v)).join(',')}`];
+      if (fx) h.rect = fx as Hl['rect'];
+    });
     d.shots.forEach(([, key], k) => {
       const start = k === 0 ? sceneStart : span.start + starts[k]!;
       const end = k + 1 < d.shots.length ? span.start + starts[k + 1]! : sceneEnd;

@@ -32,8 +32,9 @@ export default class Screen extends Scene2D {
     const k = W / 2560;
     const cur = hl.find((h) => st >= h.from && st < h.to);
     if (cur) {
-      const pad = 14 * k, [bx, by, bw, bh] = cur.box;
-      const x0 = bx * k - pad, y0 = by * k - pad, w = bw * k + 2 * pad, h = bh * k + 2 * pad;
+      const pad = 14 * k, [bx, by, bw, bh] = cur.box, rc = cur.rect;
+      const x0 = rc ? rc[0] * k : bx * k - pad, y0 = rc ? rc[1] * k : by * k - pad;
+      const w = rc ? (rc[2] - rc[0]) * k : bw * k + 2 * pad, h = rc ? (rc[3] - rc[1]) * k : bh * k + 2 * pad;
       const draw = clamp((st - cur.from) / 0.25), out = 1 - clamp((st - (cur.to - 0.15)) / 0.15);
       const r = Math.min(18 * k, w / 2, h / 2), perim = 2 * (w + h) - (8 - 2 * Math.PI) * r;
       c.save();
