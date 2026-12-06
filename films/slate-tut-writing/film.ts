@@ -67,7 +67,7 @@ const SCENES: SceneDir[] = [
     labels: [S.label(W1, 'zoompct', 'Zoom: tap the % to fit the page', '@percentage', '@Pinching', true)],
   },
   {
-    id: 'smooth', shots: [[0, 'w2-06-smooth-closeup']], view: view(900, 700, 1.9),
+    id: 'smooth', shots: [[0, 'w2-06-smooth-closeup']], view: view(900, 980, 1.9),
     rings: [S.ring('w2-06-smooth-closeup', 'ink', '@loops')],
     labels: [S.label('w2-06-smooth-closeup', 'ink', 'Always on · no setting', '@always', undefined, true)],
   },
@@ -77,7 +77,7 @@ const SCENES: SceneDir[] = [
     labels: [S.label(INK, 'penbutton', 'Pen button: Move page', '@move', undefined, true)],
   },
   {
-    id: 'straight', shots: [[0, 'w2-07-straighten']], view: view(1100, 820, 1.7),
+    id: 'straight', shots: [[0, 'w2-07-straighten']], view: view(900, 1250, 1.8),
     rings: [S.ring('w2-07-straighten', 'line', '@Hold')],
     labels: [S.label('w2-07-straighten', 'line', 'Hold still: it straightens', '@Hold', undefined, true)],
   },

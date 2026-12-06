@@ -1,819 +1,821 @@
 [
- {
-  "file": "w2-01-writing",
-  "title": "Writing page and tool rail",
-  "state": "Exam tablet (demo exam so every tool is on), Focus layout, a ruled page with two lines of handwriting in blue. Tool rail on the right, page bar above with the (-) 100% (+) zoom at its right end. Touch-as-pen must be OFF (else zoom is hidden).",
-  "orientation": "landscape",
-  "controls": [
-   {
-    "name": "undo",
-    "at": [
-     2488,
-     349
-    ],
-    "w": 110,
-    "h": 110
-   },
-   {
-    "name": "redo",
-    "at": [
-     2488,
-     453
-    ],
-    "w": 110,
-    "h": 110
-   },
-   {
-    "name": "pen",
-    "at": [
-     2488,
-     587
-    ],
-    "w": 110,
-    "h": 110
-   },
-   {
-    "name": "highlighter",
-    "at": [
-     2488,
-     691
-    ],
-    "w": 110,
-    "h": 110
-   },
-   {
-    "name": "eraser",
-    "at": [
-     2488,
-     795
-    ],
-    "w": 110,
-    "h": 110
-   },
-   {
-    "name": "ink",
-    "at": [
-     2488,
-     899
-    ],
-    "w": 110,
-    "h": 110
-   },
-   {
-    "name": "shapes",
-    "at": [
-     2488,
-     1002
-    ],
-    "w": 110,
-    "h": 110
-   },
-   {
-    "name": "select",
-    "at": [
-     2488,
-     1106
-    ],
-    "w": 110,
-    "h": 110
-   },
-   {
-    "name": "text",
-    "at": [
-     2488,
-     1210
-    ],
-    "w": 110,
-    "h": 110
-   },
-   {
-    "name": "ruler",
-    "at": [
-     2488,
-     1340
-    ],
-    "w": 110,
-    "h": 110
-   },
-   {
-    "name": "calculator",
-    "at": [
-     2488,
-     1444
-    ],
-    "w": 110,
-    "h": 110
-   },
-   {
-    "name": "zoomout",
-    "at": [
-     2277,
-     146
-    ],
-    "w": 100,
-    "h": 100
-   },
-   {
-    "name": "zoompct",
-    "at": [
-     2388,
-     146
-    ],
-    "w": 130,
-    "h": 100
-   },
-   {
-    "name": "zoomin",
-    "at": [
-     2496,
-     146
-    ],
-    "w": 100,
-    "h": 100
-   },
-   {
-    "name": "page",
-    "at": [
-     1210,
-     880
-    ],
-    "w": 2380,
-    "h": 1300
-   },
-   {
-    "name": "palmzone",
-    "at": [
-     1350,
-     1200
-    ],
-    "w": 500,
-    "h": 350
-   },
-   {
-    "name": "rail",
-    "at": [
-     2488,
-     900
-    ],
-    "w": 150,
-    "h": 1300
-   }
-  ],
-  "real": true
- },
- {
-  "file": "w2-02-ink-flyout",
-  "title": "Ink flyout",
-  "state": "Tap the ink button (pen chosen): the 'Ink' flyout open beside the rail with four colours (Blue selected, Black, Red, Green), then Fine / Medium / Bold widths, then the 'Pen button' choices (Move page, Eraser, Highlighter, Shape).",
-  "orientation": "landscape",
-  "controls": [
-   {
-    "name": "undo",
-    "at": [
-     2488,
-     349
-    ],
-    "w": 110,
-    "h": 110
-   },
-   {
-    "name": "redo",
-    "at": [
-     2488,
-     453
-    ],
-    "w": 110,
-    "h": 110
-   },
-   {
-    "name": "pen",
-    "at": [
-     2488,
-     587
-    ],
-    "w": 110,
-    "h": 110
-   },
-   {
-    "name": "highlighter",
-    "at": [
-     2488,
-     691
-    ],
-    "w": 110,
-    "h": 110
-   },
-   {
-    "name": "eraser",
-    "at": [
-     2488,
-     795
-    ],
-    "w": 110,
-    "h": 110
-   },
-   {
-    "name": "ink",
-    "at": [
-     2488,
-     899
-    ],
-    "w": 110,
-    "h": 110
-   },
-   {
-    "name": "shapes",
-    "at": [
-     2488,
-     1002
-    ],
-    "w": 110,
-    "h": 110
-   },
-   {
-    "name": "select",
-    "at": [
-     2488,
-     1106
-    ],
-    "w": 110,
-    "h": 110
-   },
-   {
-    "name": "text",
-    "at": [
-     2488,
-     1210
-    ],
-    "w": 110,
-    "h": 110
-   },
-   {
-    "name": "ruler",
-    "at": [
-     2488,
-     1340
-    ],
-    "w": 110,
-    "h": 110
-   },
-   {
-    "name": "calculator",
-    "at": [
-     2488,
-     1444
-    ],
-    "w": 110,
-    "h": 110
-   },
-   {
-    "name": "flyout",
-    "at": [
-     2035,
-     1045
-    ],
-    "w": 760,
-    "h": 340
-   },
-   {
-    "name": "colours",
-    "at": [
-     1860,
-     983
-    ],
-    "w": 400,
-    "h": 100
-   },
-   {
-    "name": "widths",
-    "at": [
-     2260,
-     983
-    ],
-    "w": 250,
-    "h": 100
-   },
-   {
-    "name": "penbutton",
-    "at": [
-     2000,
-     1144
-    ],
-    "w": 660,
-    "h": 110
-   }
-  ],
-  "real": true
- },
- {
-  "file": "w2-03-highlighter-flyout",
-  "title": "Highlighter colours",
-  "state": "Choose Highlighter, then tap the ink button: the flyout titled 'Highlighter' with Yellow (selected), Green, Pink, Blue. A yellow highlighter stroke across a line of handwriting on the page.",
-  "orientation": "landscape",
-  "controls": [
-   {
-    "name": "undo",
-    "at": [
-     2488,
-     349
-    ],
-    "w": 110,
-    "h": 110
-   },
-   {
-    "name": "redo",
-    "at": [
-     2488,
-     453
-    ],
-    "w": 110,
-    "h": 110
-   },
-   {
-    "name": "pen",
-    "at": [
-     2488,
-     587
-    ],
-    "w": 110,
-    "h": 110
-   },
-   {
-    "name": "highlighter",
-    "at": [
-     2488,
-     691
-    ],
-    "w": 110,
-    "h": 110
-   },
-   {
-    "name": "eraser",
-    "at": [
-     2488,
-     795
-    ],
-    "w": 110,
-    "h": 110
-   },
-   {
-    "name": "ink",
-    "at": [
-     2488,
-     899
-    ],
-    "w": 110,
-    "h": 110
-   },
-   {
-    "name": "shapes",
-    "at": [
-     2488,
-     1002
-    ],
-    "w": 110,
-    "h": 110
-   },
-   {
-    "name": "select",
-    "at": [
-     2488,
-     1106
-    ],
-    "w": 110,
-    "h": 110
-   },
-   {
-    "name": "text",
-    "at": [
-     2488,
-     1210
-    ],
-    "w": 110,
-    "h": 110
-   },
-   {
-    "name": "ruler",
-    "at": [
-     2488,
-     1340
-    ],
-    "w": 110,
-    "h": 110
-   },
-   {
-    "name": "calculator",
-    "at": [
-     2488,
-     1444
-    ],
-    "w": 110,
-    "h": 110
-   },
-   {
-    "name": "flyout",
-    "at": [
-     2052,
-     1045
-    ],
-    "w": 711,
-    "h": 340
-   },
-   {
-    "name": "colours",
-    "at": [
-     1910,
-     983
-    ],
-    "w": 400,
-    "h": 100
-   }
-  ],
-  "real": true
- },
- {
-  "file": "w2-04-eraser-flyout",
-  "title": "Eraser size flyout",
-  "state": "Choose Eraser, then tap the ink button (now a size dot): the flyout titled 'Eraser size' with Small, Medium (selected), Large. Handwriting on the page with a gap cut through one word.",
-  "orientation": "landscape",
-  "controls": [
-   {
-    "name": "undo",
-    "at": [
-     2488,
-     349
-    ],
-    "w": 110,
-    "h": 110
-   },
-   {
-    "name": "redo",
-    "at": [
-     2488,
-     453
-    ],
-    "w": 110,
-    "h": 110
-   },
-   {
-    "name": "pen",
-    "at": [
-     2488,
-     587
-    ],
-    "w": 110,
-    "h": 110
-   },
-   {
-    "name": "highlighter",
-    "at": [
-     2488,
-     691
-    ],
-    "w": 110,
-    "h": 110
-   },
-   {
-    "name": "eraser",
-    "at": [
-     2488,
-     795
-    ],
-    "w": 110,
-    "h": 110
-   },
-   {
-    "name": "ink",
-    "at": [
-     2488,
-     899
-    ],
-    "w": 110,
-    "h": 110
-   },
-   {
-    "name": "shapes",
-    "at": [
-     2488,
-     1002
-    ],
-    "w": 110,
-    "h": 110
-   },
-   {
-    "name": "select",
-    "at": [
-     2488,
-     1106
-    ],
-    "w": 110,
-    "h": 110
-   },
-   {
-    "name": "text",
-    "at": [
-     2488,
-     1210
-    ],
-    "w": 110,
-    "h": 110
-   },
-   {
-    "name": "ruler",
-    "at": [
-     2488,
-     1340
-    ],
-    "w": 110,
-    "h": 110
-   },
-   {
-    "name": "calculator",
-    "at": [
-     2488,
-     1444
-    ],
-    "w": 110,
-    "h": 110
-   },
-   {
-    "name": "flyout",
-    "at": [
-     2055,
-     1040
-    ],
-    "w": 730,
-    "h": 330
-   },
-   {
-    "name": "sizes",
-    "at": [
-     1860,
-     979
-    ],
-    "w": 300,
-    "h": 100
-   }
-  ],
-  "real": true
- },
- {
-  "file": "w2-05-zoomed",
-  "title": "Zoomed page",
-  "state": "Tap (+) twice: page zoomed to 150%, the page bar showing '(-) 150% (+)', handwriting enlarged. Pen not near the screen.",
-  "orientation": "landscape",
-  "controls": [
-   {
-    "name": "undo",
-    "at": [
-     2488,
-     349
-    ],
-    "w": 110,
-    "h": 110
-   },
-   {
-    "name": "redo",
-    "at": [
-     2488,
-     453
-    ],
-    "w": 110,
-    "h": 110
-   },
-   {
-    "name": "pen",
-    "at": [
-     2488,
-     587
-    ],
-    "w": 110,
-    "h": 110
-   },
-   {
-    "name": "highlighter",
-    "at": [
-     2488,
-     691
-    ],
-    "w": 110,
-    "h": 110
-   },
-   {
-    "name": "eraser",
-    "at": [
-     2488,
-     795
-    ],
-    "w": 110,
-    "h": 110
-   },
-   {
-    "name": "ink",
-    "at": [
-     2488,
-     899
-    ],
-    "w": 110,
-    "h": 110
-   },
-   {
-    "name": "shapes",
-    "at": [
-     2488,
-     1002
-    ],
-    "w": 110,
-    "h": 110
-   },
-   {
-    "name": "select",
-    "at": [
-     2488,
-     1106
-    ],
-    "w": 110,
-    "h": 110
-   },
-   {
-    "name": "text",
-    "at": [
-     2488,
-     1210
-    ],
-    "w": 110,
-    "h": 110
-   },
-   {
-    "name": "ruler",
-    "at": [
-     2488,
-     1340
-    ],
-    "w": 110,
-    "h": 110
-   },
-   {
-    "name": "calculator",
-    "at": [
-     2488,
-     1444
-    ],
-    "w": 110,
-    "h": 110
-   },
-   {
-    "name": "zoomout",
-    "at": [
-     2277,
-     146
-    ],
-    "w": 100,
-    "h": 100
-   },
-   {
-    "name": "zoompct",
-    "at": [
-     2388,
-     146
-    ],
-    "w": 130,
-    "h": 100
-   },
-   {
-    "name": "zoomin",
-    "at": [
-     2496,
-     146
-    ],
-    "w": 100,
-    "h": 100
-   },
-   {
-    "name": "page",
-    "at": [
-     1210,
-     880
-    ],
-    "w": 2380,
-    "h": 1300
-   }
-  ],
-  "real": true
- },
- {
-  "file": "w2-06-smooth-closeup",
-  "title": "Smooth handwriting close-up",
-  "state": "Write a line of cursive with loops (e.g. 'loop all the little lines') in blue, medium; then show the screen so the loops look round, not angular. Whole screen is fine; film.ts zooms into it.",
-  "orientation": "landscape",
-  "controls": [
-   {
-    "name": "page",
-    "at": [
-     1150,
-     900
-    ],
-    "w": 2100,
-    "h": 1100
-   },
-   {
-    "name": "ink",
-    "at": [
-     900,
-     700
-    ],
-    "w": 1100,
-    "h": 300
-   }
-  ]
- },
- {
-  "file": "w2-07-straighten",
-  "title": "Hold to straighten",
-  "state": "Draw a roughly straight line and keep the pen still at its end for a second: the line is now perfectly straight (and a second, uncorrected freehand line above it for comparison, if possible).",
-  "orientation": "landscape",
-  "controls": [
-   {
-    "name": "page",
-    "at": [
-     1150,
-     900
-    ],
-    "w": 2100,
-    "h": 1100
-   },
-   {
-    "name": "line",
-    "at": [
-     1100,
-     820
-    ],
-    "w": 1400,
-    "h": 160
-   }
-  ]
- },
- {
-  "file": "w2-08-menu-left-handed",
-  "title": "Menu: Left-handed",
-  "state": "Tap the Menu (three lines, top right): the menu open, with the Left-handed switch visible.",
-  "orientation": "landscape",
-  "controls": [
-   {
-    "name": "menu",
-    "at": [
-     2480,
-     46
-    ],
-    "w": 100,
-    "h": 100
-   },
-   {
-    "name": "panel",
-    "at": [
-     2245,
-     693
-    ],
-    "w": 557,
-    "h": 1133
-   },
-   {
-    "name": "lefty",
-    "at": [
-     2240,
-     810
-    ],
-    "w": 540,
-    "h": 90
-   }
-  ],
-  "real": true
- },
- {
-  "file": "w2-09-left-handed-on",
-  "title": "Tools on the left",
-  "state": "Left-handed switched on: the tool rail now on the LEFT edge of the page, the page bar and handwriting as before.",
-  "orientation": "landscape",
-  "controls": [
-   {
-    "name": "rail",
-    "at": [
-     72,
-     900
-    ],
-    "w": 150,
-    "h": 1300
-   },
-   {
-    "name": "page",
-    "at": [
-     1360,
-     880
-    ],
-    "w": 2300,
-    "h": 1300
-   }
-  ],
-  "real": true
- }
+  {
+    "file": "w2-01-writing",
+    "title": "Writing page and tool rail",
+    "state": "Exam tablet (demo exam so every tool is on), Focus layout, a ruled page with two lines of handwriting in blue. Tool rail on the right, page bar above with the (-) 100% (+) zoom at its right end. Touch-as-pen must be OFF (else zoom is hidden).",
+    "orientation": "landscape",
+    "controls": [
+      {
+        "name": "undo",
+        "at": [
+          2488,
+          349
+        ],
+        "w": 110,
+        "h": 110
+      },
+      {
+        "name": "redo",
+        "at": [
+          2488,
+          453
+        ],
+        "w": 110,
+        "h": 110
+      },
+      {
+        "name": "pen",
+        "at": [
+          2488,
+          587
+        ],
+        "w": 110,
+        "h": 110
+      },
+      {
+        "name": "highlighter",
+        "at": [
+          2488,
+          691
+        ],
+        "w": 110,
+        "h": 110
+      },
+      {
+        "name": "eraser",
+        "at": [
+          2488,
+          795
+        ],
+        "w": 110,
+        "h": 110
+      },
+      {
+        "name": "ink",
+        "at": [
+          2488,
+          899
+        ],
+        "w": 110,
+        "h": 110
+      },
+      {
+        "name": "shapes",
+        "at": [
+          2488,
+          1002
+        ],
+        "w": 110,
+        "h": 110
+      },
+      {
+        "name": "select",
+        "at": [
+          2488,
+          1106
+        ],
+        "w": 110,
+        "h": 110
+      },
+      {
+        "name": "text",
+        "at": [
+          2488,
+          1210
+        ],
+        "w": 110,
+        "h": 110
+      },
+      {
+        "name": "ruler",
+        "at": [
+          2488,
+          1340
+        ],
+        "w": 110,
+        "h": 110
+      },
+      {
+        "name": "calculator",
+        "at": [
+          2488,
+          1444
+        ],
+        "w": 110,
+        "h": 110
+      },
+      {
+        "name": "zoomout",
+        "at": [
+          2277,
+          146
+        ],
+        "w": 100,
+        "h": 100
+      },
+      {
+        "name": "zoompct",
+        "at": [
+          2388,
+          146
+        ],
+        "w": 130,
+        "h": 100
+      },
+      {
+        "name": "zoomin",
+        "at": [
+          2496,
+          146
+        ],
+        "w": 100,
+        "h": 100
+      },
+      {
+        "name": "page",
+        "at": [
+          1210,
+          880
+        ],
+        "w": 2380,
+        "h": 1300
+      },
+      {
+        "name": "palmzone",
+        "at": [
+          1350,
+          1200
+        ],
+        "w": 500,
+        "h": 350
+      },
+      {
+        "name": "rail",
+        "at": [
+          2488,
+          900
+        ],
+        "w": 150,
+        "h": 1300
+      }
+    ],
+    "real": true
+  },
+  {
+    "file": "w2-02-ink-flyout",
+    "title": "Ink flyout",
+    "state": "Tap the ink button (pen chosen): the 'Ink' flyout open beside the rail with four colours (Blue selected, Black, Red, Green), then Fine / Medium / Bold widths, then the 'Pen button' choices (Move page, Eraser, Highlighter, Shape).",
+    "orientation": "landscape",
+    "controls": [
+      {
+        "name": "undo",
+        "at": [
+          2488,
+          349
+        ],
+        "w": 110,
+        "h": 110
+      },
+      {
+        "name": "redo",
+        "at": [
+          2488,
+          453
+        ],
+        "w": 110,
+        "h": 110
+      },
+      {
+        "name": "pen",
+        "at": [
+          2488,
+          587
+        ],
+        "w": 110,
+        "h": 110
+      },
+      {
+        "name": "highlighter",
+        "at": [
+          2488,
+          691
+        ],
+        "w": 110,
+        "h": 110
+      },
+      {
+        "name": "eraser",
+        "at": [
+          2488,
+          795
+        ],
+        "w": 110,
+        "h": 110
+      },
+      {
+        "name": "ink",
+        "at": [
+          2488,
+          899
+        ],
+        "w": 110,
+        "h": 110
+      },
+      {
+        "name": "shapes",
+        "at": [
+          2488,
+          1002
+        ],
+        "w": 110,
+        "h": 110
+      },
+      {
+        "name": "select",
+        "at": [
+          2488,
+          1106
+        ],
+        "w": 110,
+        "h": 110
+      },
+      {
+        "name": "text",
+        "at": [
+          2488,
+          1210
+        ],
+        "w": 110,
+        "h": 110
+      },
+      {
+        "name": "ruler",
+        "at": [
+          2488,
+          1340
+        ],
+        "w": 110,
+        "h": 110
+      },
+      {
+        "name": "calculator",
+        "at": [
+          2488,
+          1444
+        ],
+        "w": 110,
+        "h": 110
+      },
+      {
+        "name": "flyout",
+        "at": [
+          2035,
+          1045
+        ],
+        "w": 760,
+        "h": 340
+      },
+      {
+        "name": "colours",
+        "at": [
+          1860,
+          983
+        ],
+        "w": 400,
+        "h": 100
+      },
+      {
+        "name": "widths",
+        "at": [
+          2260,
+          983
+        ],
+        "w": 250,
+        "h": 100
+      },
+      {
+        "name": "penbutton",
+        "at": [
+          2000,
+          1144
+        ],
+        "w": 660,
+        "h": 110
+      }
+    ],
+    "real": true
+  },
+  {
+    "file": "w2-03-highlighter-flyout",
+    "title": "Highlighter colours",
+    "state": "Choose Highlighter, then tap the ink button: the flyout titled 'Highlighter' with Yellow (selected), Green, Pink, Blue. A yellow highlighter stroke across a line of handwriting on the page.",
+    "orientation": "landscape",
+    "controls": [
+      {
+        "name": "undo",
+        "at": [
+          2488,
+          349
+        ],
+        "w": 110,
+        "h": 110
+      },
+      {
+        "name": "redo",
+        "at": [
+          2488,
+          453
+        ],
+        "w": 110,
+        "h": 110
+      },
+      {
+        "name": "pen",
+        "at": [
+          2488,
+          587
+        ],
+        "w": 110,
+        "h": 110
+      },
+      {
+        "name": "highlighter",
+        "at": [
+          2488,
+          691
+        ],
+        "w": 110,
+        "h": 110
+      },
+      {
+        "name": "eraser",
+        "at": [
+          2488,
+          795
+        ],
+        "w": 110,
+        "h": 110
+      },
+      {
+        "name": "ink",
+        "at": [
+          2488,
+          899
+        ],
+        "w": 110,
+        "h": 110
+      },
+      {
+        "name": "shapes",
+        "at": [
+          2488,
+          1002
+        ],
+        "w": 110,
+        "h": 110
+      },
+      {
+        "name": "select",
+        "at": [
+          2488,
+          1106
+        ],
+        "w": 110,
+        "h": 110
+      },
+      {
+        "name": "text",
+        "at": [
+          2488,
+          1210
+        ],
+        "w": 110,
+        "h": 110
+      },
+      {
+        "name": "ruler",
+        "at": [
+          2488,
+          1340
+        ],
+        "w": 110,
+        "h": 110
+      },
+      {
+        "name": "calculator",
+        "at": [
+          2488,
+          1444
+        ],
+        "w": 110,
+        "h": 110
+      },
+      {
+        "name": "flyout",
+        "at": [
+          2052,
+          1045
+        ],
+        "w": 711,
+        "h": 340
+      },
+      {
+        "name": "colours",
+        "at": [
+          1910,
+          983
+        ],
+        "w": 400,
+        "h": 100
+      }
+    ],
+    "real": true
+  },
+  {
+    "file": "w2-04-eraser-flyout",
+    "title": "Eraser size flyout",
+    "state": "Choose Eraser, then tap the ink button (now a size dot): the flyout titled 'Eraser size' with Small, Medium (selected), Large. Handwriting on the page with a gap cut through one word.",
+    "orientation": "landscape",
+    "controls": [
+      {
+        "name": "undo",
+        "at": [
+          2488,
+          349
+        ],
+        "w": 110,
+        "h": 110
+      },
+      {
+        "name": "redo",
+        "at": [
+          2488,
+          453
+        ],
+        "w": 110,
+        "h": 110
+      },
+      {
+        "name": "pen",
+        "at": [
+          2488,
+          587
+        ],
+        "w": 110,
+        "h": 110
+      },
+      {
+        "name": "highlighter",
+        "at": [
+          2488,
+          691
+        ],
+        "w": 110,
+        "h": 110
+      },
+      {
+        "name": "eraser",
+        "at": [
+          2488,
+          795
+        ],
+        "w": 110,
+        "h": 110
+      },
+      {
+        "name": "ink",
+        "at": [
+          2488,
+          899
+        ],
+        "w": 110,
+        "h": 110
+      },
+      {
+        "name": "shapes",
+        "at": [
+          2488,
+          1002
+        ],
+        "w": 110,
+        "h": 110
+      },
+      {
+        "name": "select",
+        "at": [
+          2488,
+          1106
+        ],
+        "w": 110,
+        "h": 110
+      },
+      {
+        "name": "text",
+        "at": [
+          2488,
+          1210
+        ],
+        "w": 110,
+        "h": 110
+      },
+      {
+        "name": "ruler",
+        "at": [
+          2488,
+          1340
+        ],
+        "w": 110,
+        "h": 110
+      },
+      {
+        "name": "calculator",
+        "at": [
+          2488,
+          1444
+        ],
+        "w": 110,
+        "h": 110
+      },
+      {
+        "name": "flyout",
+        "at": [
+          2055,
+          1040
+        ],
+        "w": 730,
+        "h": 330
+      },
+      {
+        "name": "sizes",
+        "at": [
+          1860,
+          979
+        ],
+        "w": 300,
+        "h": 100
+      }
+    ],
+    "real": true
+  },
+  {
+    "file": "w2-05-zoomed",
+    "title": "Zoomed page",
+    "state": "Tap (+) twice: page zoomed to 150%, the page bar showing '(-) 150% (+)', handwriting enlarged. Pen not near the screen.",
+    "orientation": "landscape",
+    "controls": [
+      {
+        "name": "undo",
+        "at": [
+          2488,
+          349
+        ],
+        "w": 110,
+        "h": 110
+      },
+      {
+        "name": "redo",
+        "at": [
+          2488,
+          453
+        ],
+        "w": 110,
+        "h": 110
+      },
+      {
+        "name": "pen",
+        "at": [
+          2488,
+          587
+        ],
+        "w": 110,
+        "h": 110
+      },
+      {
+        "name": "highlighter",
+        "at": [
+          2488,
+          691
+        ],
+        "w": 110,
+        "h": 110
+      },
+      {
+        "name": "eraser",
+        "at": [
+          2488,
+          795
+        ],
+        "w": 110,
+        "h": 110
+      },
+      {
+        "name": "ink",
+        "at": [
+          2488,
+          899
+        ],
+        "w": 110,
+        "h": 110
+      },
+      {
+        "name": "shapes",
+        "at": [
+          2488,
+          1002
+        ],
+        "w": 110,
+        "h": 110
+      },
+      {
+        "name": "select",
+        "at": [
+          2488,
+          1106
+        ],
+        "w": 110,
+        "h": 110
+      },
+      {
+        "name": "text",
+        "at": [
+          2488,
+          1210
+        ],
+        "w": 110,
+        "h": 110
+      },
+      {
+        "name": "ruler",
+        "at": [
+          2488,
+          1340
+        ],
+        "w": 110,
+        "h": 110
+      },
+      {
+        "name": "calculator",
+        "at": [
+          2488,
+          1444
+        ],
+        "w": 110,
+        "h": 110
+      },
+      {
+        "name": "zoomout",
+        "at": [
+          2277,
+          146
+        ],
+        "w": 100,
+        "h": 100
+      },
+      {
+        "name": "zoompct",
+        "at": [
+          2388,
+          146
+        ],
+        "w": 130,
+        "h": 100
+      },
+      {
+        "name": "zoomin",
+        "at": [
+          2496,
+          146
+        ],
+        "w": 100,
+        "h": 100
+      },
+      {
+        "name": "page",
+        "at": [
+          1210,
+          880
+        ],
+        "w": 2380,
+        "h": 1300
+      }
+    ],
+    "real": true
+  },
+  {
+    "file": "w2-06-smooth-closeup",
+    "title": "Smooth handwriting close-up",
+    "state": "Write a line of cursive with loops (e.g. 'loop all the little lines') in blue, medium; then show the screen so the loops look round, not angular. Whole screen is fine; film.ts zooms into it.",
+    "orientation": "landscape",
+    "controls": [
+      {
+        "name": "page",
+        "at": [
+          1200,
+          900
+        ],
+        "w": 2400,
+        "h": 1400
+      },
+      {
+        "name": "ink",
+        "at": [
+          748,
+          1104
+        ],
+        "w": 920,
+        "h": 150
+      }
+    ],
+    "real": true
+  },
+  {
+    "file": "w2-07-straighten",
+    "title": "Hold to straighten",
+    "state": "Draw a roughly straight line and keep the pen still at its end for a second: the line is now perfectly straight (and a second, uncorrected freehand line above it for comparison, if possible).",
+    "orientation": "landscape",
+    "controls": [
+      {
+        "name": "page",
+        "at": [
+          1200,
+          900
+        ],
+        "w": 2400,
+        "h": 1400
+      },
+      {
+        "name": "line",
+        "at": [
+          774,
+          1420
+        ],
+        "w": 980,
+        "h": 170
+      }
+    ],
+    "real": true
+  },
+  {
+    "file": "w2-08-menu-left-handed",
+    "title": "Menu: Left-handed",
+    "state": "Tap the Menu (three lines, top right): the menu open, with the Left-handed switch visible.",
+    "orientation": "landscape",
+    "controls": [
+      {
+        "name": "menu",
+        "at": [
+          2480,
+          46
+        ],
+        "w": 100,
+        "h": 100
+      },
+      {
+        "name": "panel",
+        "at": [
+          2245,
+          693
+        ],
+        "w": 557,
+        "h": 1133
+      },
+      {
+        "name": "lefty",
+        "at": [
+          2240,
+          810
+        ],
+        "w": 540,
+        "h": 90
+      }
+    ],
+    "real": true
+  },
+  {
+    "file": "w2-09-left-handed-on",
+    "title": "Tools on the left",
+    "state": "Left-handed switched on: the tool rail now on the LEFT edge of the page, the page bar and handwriting as before.",
+    "orientation": "landscape",
+    "controls": [
+      {
+        "name": "rail",
+        "at": [
+          72,
+          900
+        ],
+        "w": 150,
+        "h": 1300
+      },
+      {
+        "name": "page",
+        "at": [
+          1360,
+          880
+        ],
+        "w": 2300,
+        "h": 1300
+      }
+    ],
+    "real": true
+  }
 ]
