@@ -1,19 +1,19 @@
 # slate-faq, the 'open' shot on the farm (docs/BLENDER-TABLET-FARM.md). Pack first:
-#   blender -b -P blender/farm_pack.py -- --film slate-faq --shot open      (-> out/slate-faq/open.blend)
+#   blender -b -P blender/farm_pack.py -- --film slate-faq --shot open --res 1920x1080      (-> out/slate-faq/open.blend)
 # then put the .blend and the screen layer (out/slate-faq/screen.mp4 or its PNG frames) under the S3 paths below and:
 #   film-farm submit <farm> films/slate-faq/farm/open.yaml --workers N
 # Frames are film frames [0, 189) from data/camera.json (card runs: open 0-188, end 8192-8329, the rest the screen shot).
 id: slate-faq-open
 engine: blender
 frames: [0, 189]
-chunk: 120
+chunk: 50
 privacy: public
 presenter: false
 output: {prefix: "s3://BUCKET/slate/plates/slate-faq/open/", ext: exr, pad: 4, fps: 30}
 blender:
   version: "5.2.2"
   device: OPTIX
-  file: "s3://BUCKET/slate/farm-in/slate-faq/open.blend"
-  assets: "s3://BUCKET/slate/farm-in/slate-faq/open/"
+  file: "s3://BUCKET/slate/farm/slate-faq/open.blend"
+  assets: "s3://BUCKET/slate/farm/slate-faq/screen/"
   resolution: [1920, 1080]
   samples: 128
