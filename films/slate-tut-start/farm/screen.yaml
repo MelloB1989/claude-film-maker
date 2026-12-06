@@ -14,4 +14,4 @@ blender:
   file: "s3://BUCKET/slate/blend/slate-tut-start/screen.blend"            # packed by blender/farm_pack.py
   assets: "s3://BUCKET/slate/blend/slate-tut-start/layer/"            # the screen layer, beside the .blend (see README.md)
   resolution: [1920, 1080]
-  samples: 128
+  samples: 64                  # screen shot: static front-on UI, OIDN denoise (beauty shots stay at 128)
