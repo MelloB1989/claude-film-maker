@@ -1,7 +1,7 @@
 {
- "h-save-pill": false,
- "h-menu": false,
- "h-pen-cover": false,
+ "h-save-pill": true,
+ "h-menu": true,
+ "h-pen-cover": true,
  "h-credit": false,
  "h-reconnect": false,
  "h-paused": false,

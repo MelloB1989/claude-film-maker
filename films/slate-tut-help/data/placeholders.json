@@ -1,13 +1,113 @@
 {
   "orientation": "landscape 2560x1600 (the tablet held landscape, as in the exam)",
   "shots": {
-    "h-save-pill": { "title": "Saved on this tablet", "state": "Writing screen as shipped (one bar row at 1280 dp), with the 'Saved on this tablet' pill and its detail line visible in the exam bar; some writing on the page.", "boxes": { "pill": [1400, 20, 420, 110] } },
-    "h-menu": { "title": "Menu open with My pen isn't working", "state": "Writing screen, tap the Menu (hamburger) on the one-row bar: the menu open, its last item the large outline button 'My pen isn't working'.", "boxes": { "menu": [1800, 120, 700, 900], "pen": [1830, 880, 640, 100] } },
-    "h-pen-cover": { "title": "The pen report cover", "state": "From h-menu tap 'My pen isn't working': the full-screen cover 'Your pen isn't working', 'Your exam is paused until your pen works. Your time is paused too.', 'Touch the screen with your pen and your exam carries on.' and the 'My pen works again' button.", "boxes": { "card": [700, 400, 1160, 700], "button": [1000, 900, 560, 110] } },
-    "h-credit": { "title": "Technical time credit banner", "state": "Writing screen after a technical credit (needs a test van or the dev panel's delivery notify): the banner '2 minutes added for a technical problem / Your time has been given back. New end time h:mm. Tap to close.'", "boxes": { "banner": [700, 1250, 1200, 170] } },
-    "h-reconnect": { "title": "Reconnecting cover", "state": "Writing screen with the Wi-Fi to the van dropped: the cover 'Reconnecting to the exam server' with 'Your answers are saved on this tablet. Your remaining time is paused until the connection returns...'", "boxes": { "card": [700, 400, 1160, 700] } },
-    "h-paused": { "title": "Paused by the invigilator", "state": "The invigilator pauses this tablet (or the room): the cover 'Your invigilator has paused your tablet' / 'The exam is paused in your room'.", "boxes": { "card": [700, 400, 1160, 700] } },
-    "h-left": { "title": "You left the exam", "state": "On the writing screen, press Home briefly and return: the red banner 'You left the exam / You were away for N s. This has been recorded for your invigilator. Tap to close.'", "boxes": { "banner": [700, 1250, 1200, 170] } },
-    "h-fatal": { "title": "Please raise your hand", "state": "Needs a forced booklet write failure (dev tooling only): the full-screen card 'Please raise your hand / We couldn't save your last stroke. Call your invigilator now. Everything you wrote before it is safe on this tablet.' If it cannot be staged, say so: the film then shows this card drawn from the text.", "boxes": { "card": [700, 400, 1160, 700] } }
+    "h-save-pill": {
+      "title": "Saved on this tablet",
+      "state": "Writing screen as shipped (one bar row at 1280 dp), with the 'Saved on this tablet' pill and its detail line visible in the exam bar; some writing on the page.",
+      "boxes": {
+        "pill": [
+          1500,
+          10,
+          410,
+          80
+        ]
+      }
+    },
+    "h-menu": {
+      "title": "Menu open with My pen isn't working",
+      "state": "Writing screen, tap the Menu (hamburger) on the one-row bar: the menu open, its last item the large outline button 'My pen isn't working'.",
+      "boxes": {
+        "menu": [
+          1960,
+          105,
+          540,
+          1125
+        ],
+        "pen": [
+          1983,
+          1128,
+          520,
+          100
+        ]
+      }
+    },
+    "h-pen-cover": {
+      "title": "The pen report cover",
+      "state": "From h-menu tap 'My pen isn't working': the full-screen cover 'Your pen isn't working', 'Your exam is paused until your pen works. Your time is paused too.', 'Touch the screen with your pen and your exam carries on.' and the 'My pen works again' button.",
+      "boxes": {
+        "card": [
+          760,
+          426,
+          1040,
+          744
+        ],
+        "button": [
+          1080,
+          987,
+          402,
+          105
+        ]
+      }
+    },
+    "h-credit": {
+      "title": "Technical time credit banner",
+      "state": "Writing screen after a technical credit (needs a test van or the dev panel's delivery notify): the banner '2 minutes added for a technical problem / Your time has been given back. New end time h:mm. Tap to close.'",
+      "boxes": {
+        "banner": [
+          700,
+          1250,
+          1200,
+          170
+        ]
+      }
+    },
+    "h-reconnect": {
+      "title": "Reconnecting cover",
+      "state": "Writing screen with the Wi-Fi to the van dropped: the cover 'Reconnecting to the exam server' with 'Your answers are saved on this tablet. Your remaining time is paused until the connection returns...'",
+      "boxes": {
+        "card": [
+          700,
+          400,
+          1160,
+          700
+        ]
+      }
+    },
+    "h-paused": {
+      "title": "Paused by the invigilator",
+      "state": "The invigilator pauses this tablet (or the room): the cover 'Your invigilator has paused your tablet' / 'The exam is paused in your room'.",
+      "boxes": {
+        "card": [
+          700,
+          400,
+          1160,
+          700
+        ]
+      }
+    },
+    "h-left": {
+      "title": "You left the exam",
+      "state": "On the writing screen, press Home briefly and return: the red banner 'You left the exam / You were away for N s. This has been recorded for your invigilator. Tap to close.'",
+      "boxes": {
+        "banner": [
+          700,
+          1250,
+          1200,
+          170
+        ]
+      }
+    },
+    "h-fatal": {
+      "title": "Please raise your hand",
+      "state": "Needs a forced booklet write failure (dev tooling only): the full-screen card 'Please raise your hand / We couldn't save your last stroke. Call your invigilator now. Everything you wrote before it is safe on this tablet.' If it cannot be staged, say so: the film then shows this card drawn from the text.",
+      "boxes": {
+        "card": [
+          700,
+          400,
+          1160,
+          700
+        ]
+      }
+    }
   }
 }

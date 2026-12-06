@@ -17,15 +17,15 @@ export const SCENES: SceneDir[] = [
   { id: 'intro', shots: [[0, 'h-save-pill']], view: { at: [1280, 800], zoom: 1 }, rings: [ring('h-save-pill', 'pill', '@saved')], labels: [label('h-save-pill', 'pill', 'Saved on this tablet', '@saved', undefined, true)] },
   {
     id: 'pen', shots: [[0, 'h-menu']], view: { at: [2000, 600], zoom: 1.4 },
-    pen: [['@Menu-0.5', 2400, 700, false], ['@Menu', 2495, 95, true], ['@tap+0.2', mid(B['h-menu'].boxes.pen)[0], mid(B['h-menu'].boxes.pen)[1], true]],
-    rings: [{ at: [2495, 95], r: 80, from: '@Menu', to: '@tap' }, ring('h-menu', 'pen', '@tap')],
-    labels: [{ at: [2495, 190], text: 'Menu', from: '@Menu', to: '@tap', below: true }, label('h-menu', 'pen', "My pen isn't working", '@tap')],
+    pen: [['@Menu-0.5', 2400, 300, false], ['@Menu', 2478, 48, true], ['@tap+0.2', mid(B['h-menu'].boxes.pen)[0], mid(B['h-menu'].boxes.pen)[1], true]],
+    rings: [{ at: [2478, 48], r: 70, from: '@Menu', to: '@tap' }, ring('h-menu', 'pen', '@tap')],
+    labels: [{ at: [2478, 140], text: 'Menu', from: '@Menu', to: '@tap', below: true }, label('h-menu', 'pen', "My pen isn't working", '@tap')],
   },
   {
     id: 'back', shots: [[0, 'h-pen-cover']], view: { at: [1280, 800], zoom: 1.3 },
     pen: [['@Touch-0.5', 1700, 1100, false], ['@Touch+0.3', 1280, 650, true]],
-    rings: [{ at: [1280, 650], w: 900, h: 300, from: '@Touch', to: '@Or' }, ring('h-pen-cover', 'button', '@Or')],
-    labels: [{ at: [1280, 520], text: 'Touch with your pen', from: '@Touch', to: '@Or' }, label('h-pen-cover', 'button', 'My pen works again', '@Or', undefined, true)],
+    rings: [{ at: [1280, 800], w: 1040, h: 744, from: '@Touch', to: '@Or' }, ring('h-pen-cover', 'button', '@Or')],
+    labels: [{ at: [1280, 400], text: 'Touch with your pen', from: '@Touch', to: '@Or' }, label('h-pen-cover', 'button', 'My pen works again', '@Or', undefined, true)],
   },
   {
     id: 'credit', shots: [[0, 'h-credit']], view: { at: [1300, 1100], zoom: 1.4 },
