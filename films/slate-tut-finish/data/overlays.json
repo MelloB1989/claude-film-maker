@@ -1,0 +1,434 @@
+{
+ "film": "slate-tut-finish",
+ "highlights_and_labels": [
+  {
+   "kind": "highlight",
+   "from": 8.083,
+   "to": 11.763,
+   "box": [
+    2185,
+    -2,
+    250,
+    100
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 11.763,
+   "to": 13.728,
+   "box": [
+    200,
+    585,
+    2200,
+    480
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 13.728,
+   "to": 16.933,
+   "box": [
+    320,
+    1100,
+    360,
+    90
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 16.933,
+   "to": 18.738,
+   "box": [
+    1345,
+    45,
+    260,
+    100
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Review",
+   "from": 8.083,
+   "to": 11.763
+  },
+  {
+   "kind": "label",
+   "text": "Tap to open",
+   "from": 11.763,
+   "to": 13.728
+  },
+  {
+   "kind": "label",
+   "text": "Move",
+   "from": 13.728,
+   "to": 16.933
+  },
+  {
+   "kind": "label",
+   "text": "Undo page move",
+   "from": 16.933,
+   "to": 18.738
+  },
+  {
+   "kind": "highlight",
+   "from": 21.732,
+   "to": 26.313,
+   "box": [
+    820,
+    665,
+    920,
+    90
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 26.313,
+   "to": 29.333,
+   "box": [
+    1443,
+    915,
+    320,
+    110
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Not answered",
+   "from": 21.732,
+   "to": 26.313
+  },
+  {
+   "kind": "label",
+   "text": "Submit now",
+   "from": 26.313,
+   "to": 29.333
+  },
+  {
+   "kind": "highlight",
+   "from": 31.283,
+   "to": 32.029,
+   "box": [
+    2245,
+    70,
+    250,
+    110
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 32.029,
+   "to": 35.478,
+   "box": [
+    25.5,
+    161.5,
+    720,
+    70
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Greyed for now",
+   "from": 31.283,
+   "to": 32.029
+  },
+  {
+   "kind": "label",
+   "text": "Submit opens at…",
+   "from": 32.029,
+   "to": 35.478
+  },
+  {
+   "kind": "highlight",
+   "from": 37.76,
+   "to": 41.568,
+   "box": [
+    750,
+    519.5,
+    1060,
+    560
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 41.568,
+   "to": 44.726,
+   "box": [
+    780,
+    1347,
+    1000,
+    210
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Time is up",
+   "from": 37.76,
+   "to": 41.568
+  },
+  {
+   "kind": "label",
+   "text": "Time check",
+   "from": 41.568,
+   "to": 44.726
+  },
+  {
+   "kind": "highlight",
+   "from": 45.289,
+   "to": 49.388,
+   "box": [
+    257,
+    239,
+    980,
+    260
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 49.388,
+   "to": 52.646,
+   "box": [
+    258,
+    514,
+    240,
+    100
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Your answers are safe",
+   "from": 47.646,
+   "to": 49.388
+  },
+  {
+   "kind": "label",
+   "text": "Try again",
+   "from": 49.388,
+   "to": 52.646
+  },
+  {
+   "kind": "highlight",
+   "from": 54.006,
+   "to": 57.858,
+   "box": [
+    871,
+    668,
+    820,
+    740
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 57.858,
+   "to": 61.416,
+   "box": [
+    881,
+    1045,
+    800,
+    100
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Your receipt",
+   "from": 54.006,
+   "to": 57.858
+  },
+  {
+   "kind": "label",
+   "text": "Note the code",
+   "from": 57.858,
+   "to": 61.416
+  },
+  {
+   "kind": "highlight",
+   "from": 61.716,
+   "to": 65.796,
+   "box": [
+    1275,
+    100,
+    1250,
+    1400
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 65.796,
+   "to": 67.103,
+   "box": [
+    2244,
+    1387,
+    260,
+    100
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 67.103,
+   "to": 67.855,
+   "box": [
+    2303,
+    84,
+    200,
+    90
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Submit",
+   "from": 65.796,
+   "to": 67.103
+  },
+  {
+   "kind": "label",
+   "text": "Skip",
+   "from": 67.103,
+   "to": 67.855
+  },
+  {
+   "kind": "highlight",
+   "from": 69.235,
+   "to": 71.385,
+   "box": [
+    965,
+    1420,
+    620,
+    110
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 71.385,
+   "to": 74.929,
+   "box": [
+    1196,
+    1420,
+    380,
+    110
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Finish and hand back",
+   "from": 69.235,
+   "to": 71.385
+  },
+  {
+   "kind": "label",
+   "text": "Yes, hand it back",
+   "from": 71.385,
+   "to": 74.929
+  }
+ ],
+ "captions": [
+  {
+   "start": 3.1500000000000004,
+   "end": 5.137,
+   "text": "Here is how your exam ends,"
+  },
+  {
+   "start": 5.2700000000000005,
+   "end": 7.702999999999999,
+   "text": "from Review to handing back the tablet."
+  },
+  {
+   "start": 8.033,
+   "end": 11.146,
+   "text": "Tap Review to see every question with its pages."
+  },
+  {
+   "start": 11.713,
+   "end": 16.487000000000002,
+   "text": "Tap one to open it. Move sends a page to another answer,"
+  },
+  {
+   "start": 16.602999999999998,
+   "end": 18.658,
+   "text": "and Undo takes the move back."
+  },
+  {
+   "start": 18.988,
+   "end": 21.3,
+   "text": "Submit exam asks you to confirm."
+  },
+  {
+   "start": 21.532999999999998,
+   "end": 25.898,
+   "text": "It counts questions with no writing and pages marked for review."
+  },
+  {
+   "start": 26.262999999999998,
+   "end": 29.195,
+   "text": "After you submit, you cannot change anything."
+  },
+  {
+   "start": 29.583,
+   "end": 33.013999999999996,
+   "text": "In some exams Submit stays grey until the last minutes."
+  },
+  {
+   "start": 33.353,
+   "end": 35.348,
+   "text": "It then turns on by itself."
+  },
+  {
+   "start": 35.728,
+   "end": 40.684,
+   "text": "If time runs out, your paper locks and Slate hands it in about a minute later."
+  },
+  {
+   "start": 41.113,
+   "end": 44.596,
+   "text": "You get warnings at five minutes and one minute."
+  },
+  {
+   "start": 44.976000000000006,
+   "end": 46.623,
+   "text": "If it cannot hand in yet,"
+  },
+  {
+   "start": 46.656000000000006,
+   "end": 48.955999999999996,
+   "text": "your answers stay safe on the tablet."
+  },
+  {
+   "start": 49.338,
+   "end": 52.486,
+   "text": "Tap Try again, or call your invigilator."
+  },
+  {
+   "start": 52.896,
+   "end": 54.907,
+   "text": "Your receipt shows your exam,"
+  },
+  {
+   "start": 54.936,
+   "end": 58.406,
+   "text": "name, time, pages and receipt code."
+  },
+  {
+   "start": 58.426,
+   "end": 61.305,
+   "text": "Note the code down: it proves you handed in."
+  },
+  {
+   "start": 61.666000000000004,
+   "end": 65.441,
+   "text": "Quick feedback is optional and never affects your exam."
+  },
+  {
+   "start": 65.74600000000001,
+   "end": 67.74,
+   "text": "Tap Submit, or Skip."
+  },
+  {
+   "start": 68.105,
+   "end": 71.045,
+   "text": "Last, tap Finish and hand the tablet back,"
+  },
+  {
+   "start": 71.065,
+   "end": 74.329,
+   "text": "then confirm. Give the tablet to your invigilator."
+  }
+ ]
+}

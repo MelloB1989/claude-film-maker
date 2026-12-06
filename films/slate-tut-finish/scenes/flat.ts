@@ -55,7 +55,7 @@ export default class Flat extends Scene2D {
     // the tablet: a flat rounded rectangle, a very soft shadow
     const fx = S.x - L.bezel, fy = S.y - L.bezel, fw = S.w + 2 * L.bezel, fh = S.h + 2 * L.bezel;
     c.save();
-    c.shadowColor = 'rgba(18,21,41,0.10)';
+    c.shadowColor = 'rgba(29,29,31,0.10)';
     c.shadowBlur = 48; c.shadowOffsetY = 16;
     c.fillStyle = P.frame;
     c.beginPath(); c.roundRect(fx, fy, fw, fh, L.radius); c.fill();
@@ -80,7 +80,7 @@ export default class Flat extends Scene2D {
       const r = Math.min(10, w / 2, h / 2), perim = 2 * (w + h) - (8 - 2 * Math.PI) * r;
       c.save();
       c.globalAlpha = out;
-      c.strokeStyle = P.accent; c.lineWidth = 3; c.lineJoin = 'round';
+      c.strokeStyle = P.accent; c.lineWidth = 2; c.lineJoin = 'round';
       c.setLineDash([perim * draw, perim]);
       c.beginPath(); c.roundRect(x0, y0, w, h, r); c.stroke();
       c.restore();
