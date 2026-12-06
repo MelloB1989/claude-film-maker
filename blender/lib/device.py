@@ -20,6 +20,7 @@ Geometry is numpy (`rounded_rect`, `sweep`, tested without Blender); `build()` m
 from __future__ import annotations
 
 import math
+import re
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -338,7 +339,7 @@ def show(dev: Device, source, *, layer_f0: int = 0, hold: int | None = None) -> 
 
     p = Path(source)
     if p.is_dir():
-        files = sorted(x for x in p.iterdir() if x.suffix.lower() in (".png", ".exr", ".jpg", ".tif", ".tiff"))
+        files = sorted(x for x in p.iterdir() if x.suffix.lower() in (".png", ".exr", ".jpg", ".tif", ".tiff") and x.stem[-1:].isdigit())
         if not files:
             raise FileNotFoundError(f"no frames in {p}")
         p = files[0]
@@ -361,14 +362,17 @@ def show(dev: Device, source, *, layer_f0: int = 0, hold: int | None = None) -> 
     tex.image = img
     if kind != "FILE":
         u = tex.image_user
-        u.frame_start = int(layer_f0)  # picture #1 of the layer shows on film frame layer_f0
-        u.frame_offset = 0
+        # Blender shows file number (idx + frame_offset) of a sequence, idx = frame - frame_start + 1; a movie's frame idx. The
+        # layer's frame 0 must show on film frame layer_f0, so a sequence's offset is its first file's number - 1.
+        base = (int(re.search(r"(\d+)$", p.stem).group(1)) - 1) if kind == "SEQUENCE" else 0
+        u.frame_start = int(layer_f0)
+        u.frame_offset = base
         u.use_auto_refresh = True
         u.use_cyclic = False
         if kind == "MOVIE":
             n = img.frame_duration
         if hold is not None:
-            u.frame_duration, u.frame_offset = 1, int(hold)
+            u.frame_duration, u.frame_offset = 1, base + int(hold)
         else:
             u.frame_duration = max(n, 1)
     size = tuple(img.size)
