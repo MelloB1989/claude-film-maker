@@ -18,6 +18,7 @@ Samples: --samples, else plates 256 (once only) and the stylus the plan's teach 
 import argparse
 import json
 import math
+import os
 import sys
 from pathlib import Path
 
@@ -156,15 +157,25 @@ def stylus_box(st, sc, pad=40):
     return [x0, y0, x1, y1]
 
 
-def stylus(st, frames, out, samples):
+def stylus(st, frames, out, samples, pose=None):
+    """pose(f): the stylus's (x, y, height) at frame f; a frame where it equals the last rendered one's reuses that
+    render (hard links: the screen under the box is the shot's one still screen)."""
     sc = st.scene
     sc.cycles.samples = samples
     (out / "P").mkdir(parents=True, exist_ok=True)
     W, H = sc.render.resolution_x, sc.render.resolution_y
     sc.render.use_border = True
     sc.render.use_crop_to_border = True
-    n = 0
+    n, last = 0, None
     for f in frames:
+        if pose and last and pose(f) == last[0]:
+            for ext in ("exr", "json"):
+                src, dst = out / "P" / f"{last[1]:04d}.{ext}", out / "P" / f"{f:04d}.{ext}"
+                if src.exists():
+                    dst.unlink(missing_ok=True)
+                    os.link(src, dst)
+            continue
+        last = (pose(f), f) if pose else None
         sc.frame_set(f)
         bpy.context.view_layer.update()
         box = stylus_box(st, sc)
@@ -221,7 +232,9 @@ def main():
         frames = [f for f in frames if not (out / "UV" / f"{f:04d}.exr").exists()] if shot["kind"] != "teach" else frames
         plates(st, shot, frames, out, a.samples or 256)
     else:
-        stylus(st, list(range(fa, fb)), out, a.samples or P["samples"]["teach"])
+        from plan import sample
+        stylus(st, list(range(fa, fb)), out, a.samples or P["samples"]["teach"],
+               pose=lambda f: tuple(round(v, 6) for v in sample(P["track"], f / P["fps"])))
 
 
 main()
