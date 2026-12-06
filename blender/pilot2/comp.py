@@ -190,6 +190,9 @@ def main():
                 x0, y0, x1, y1 = box
                 P = read(Path(a.stylus) / "P" / f"{f:04d}.exr")[..., :3]
                 H, W = rgb.shape[:2]
+                # a box on the frame's edge can come back a pixel short from the border render: use what was rendered
+                y1, x1 = min(y1, H, y0 + P.shape[0]), min(x1, W, x0 + P.shape[1])
+                P = P[:y1 - y0, :x1 - x0]
                 yy, xx = np.mgrid[y0:y1, x0:x1]
                 e = a.feather
                 d = np.minimum.reduce([np.where(x0 > 0, xx - x0, 1e9), np.where(x1 < W, x1 - 1 - xx, 1e9),
