@@ -30,11 +30,12 @@ SCROLL = {"base": [[31.7, "long-question-top.png"], [35.05, "q-long.png"]],
                       "keys": [[0, 0, 1194, 0]], "move": [[34.35, 35.05]]},
                      {"src": "long-question-top.png", "box": [0, 0, 2560, 96], "alpha": "box", "on": 34.35,
                       "off": 35.05}]}
-# Copy to my answer: the figure, picked on the answer page, flies there from the question's figure
+# Copy to my answer: the copy flies onto the answer page from the question card's edge (beside the figure: over it, the copy,
+# 8 % larger, would double its lines), then lands picked (the dashed box, the corner square, the bin)
 CARRY = {"screens": {"bare": {"img": "q-copied.png", "fill": [[1298, 596, 2156, 1124, 1280]]}},
          "base": [[52.5, "bare"], [53.2, "q-copied.png"]],
-         "layers": [{"src": "q-copied.png", "clean": "bare", "box": [1298, 596, 2156, 1124], "on": 52.5, "off": 53.2,
-                     "keys": [[52.5, -1184, 84, 0], [53.2, 0, 0, 0]]}]}
+         "layers": [{"src": "q-copied.png", "clean": "bare", "box": [1330, 718, 2110, 1080], "on": 52.5, "off": 53.2,
+                     "keys": [[52.5, -430, 72, 0], [53.2, 0, 0, 0]]}]}
 
 SHOTS = [
     ("s01-open", "open", "q-fig.png", 0.0, 6.4),
