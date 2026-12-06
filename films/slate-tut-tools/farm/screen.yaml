@@ -15,4 +15,4 @@ blender:
   file: "s3://BUCKET/slate/farm/slate-tut-tools/screen.blend"
   assets: "s3://BUCKET/slate/farm/slate-tut-tools/"
   resolution: [1920, 1080]
-  samples: 128
+  samples: 64
