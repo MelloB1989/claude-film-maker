@@ -5,7 +5,7 @@
 id: slate-tut-tools-end
 engine: blender
 frames: [2540, 2665]            # film frames [f0, f1): 125 frames
-chunk: 120
+chunk: 60
 privacy: public
 presenter: false
 output: {prefix: "s3://BUCKET/slate/plates/slate-tut-tools/end/", ext: exr, pad: 4, fps: 30}
