@@ -1,5 +1,5 @@
 # slate-tut-writing: the 'screen' tablet shot on the farm (docs/BLENDER-TABLET-FARM.md). Frames [145, 2289) = film frames from data/camera.json.
-# Pack first: blender -b -P blender/farm_pack.py -- --film slate-tut-writing --shot screen  -> out/slate-tut-writing/screen.blend; upload it and the layer
+# Pack first (screen shot: --samples 64, no DOF or motion blur; open and end stay at 128): blender -b -P blender/farm_pack.py -- --film slate-tut-writing --shot screen --samples 64
 # (out/slate-tut-writing/screen.mov) to the inputs prefix below, the layer next to the .blend as `assets`.
 id: slate-tut-writing-screen
 engine: blender
@@ -14,4 +14,4 @@ blender:
   file: "s3://BUCKET/slate/farm/slate-tut-writing/screen.blend"
   assets: "s3://BUCKET/slate/farm/slate-tut-writing/screen/"
   resolution: [1920, 1080]
-  samples: 128
+  samples: 64
