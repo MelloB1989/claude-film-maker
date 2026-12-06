@@ -29,12 +29,12 @@ SHOTS = [
       "cam": [0.20, -0.46, 0.36], "target": [0.06, 0.0, 0.0], "focus": [0.10, -0.02, 0.0], "lens": 50, "fstop": 4.0}),
     # L07: earbuds that stay near one seat
     ("s06-earbuds", "desk", "p3-01-pagebar.png", 59.9, 71.9,
-     {"tablet_at": [-0.25, 0.08], "tablet_rot": -6.0,
+     {"tablet_at": [-0.42, 0.10], "tablet_rot": -6.0,
       "props": [dict(TAG, at=[0.0, 0.0], rot=-4.0), {"type": "earbuds", "at": [0.085, 0.035], "rot": 22.0}],
       "cam": [0.08, -0.36, 0.30], "target": [0.045, 0.02, 0.0], "focus": [0.06, 0.02, 0.0], "lens": 55, "fstop": 3.5}),
     # L08: nobody in the hall carries a phone, so one by your seat rather stands out
     ("s07-phone", "desk", "p3-01-pagebar.png", 71.9, 79.2,
-     {"tablet_at": [-0.26, 0.10], "tablet_rot": -6.0,
+     {"tablet_at": [-0.42, 0.12], "tablet_rot": -6.0,
       "props": [dict(TAG, at=[-0.02, -0.01], rot=3.0), {"type": "phone", "at": [0.11, 0.03], "rot": -14.0}],
       "cam": [0.03, -0.36, 0.33], "target": [0.05, 0.01, 0.0], "focus": [0.10, 0.03, 0.0], "lens": 55, "fstop": 4.0}),
     # L09: our tech fails, the time comes back: the banner
@@ -48,7 +48,7 @@ SHOTS = [
     # L12: why: the same desk, everything in its place
     ("s11-why", "desk", "p3-01-pagebar.png", 102.4, 109.6,
      {"tablet_at": [0.0, 0.03], "tablet_rot": 4.0, "pen": [0.150, -0.085, 96.0],
-      "props": [dict(TAG, at=[-0.165, -0.105], rot=-7.0)],
+      "props": [dict(TAG, at=[-0.115, -0.095], rot=-7.0)],
       "cam": [0.02, -0.50, 0.32], "target": [-0.01, 0.0, 0.0], "lens": 55, "fstop": 5.6}),
     # L13: marked by a person who sees a booklet number, not a name
     ("s12-booklet", "desk", "p3-01-pagebar.png", 109.6, 121.2,
