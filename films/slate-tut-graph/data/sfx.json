@@ -3,17 +3,6 @@
  "generated_by": "app/scripts/cues.ts (app/src/sfx/sheet.ts buildSheet)",
  "cues": [
   {
-   "id": "intro-switch.0001",
-   "sound": "swish_soft",
-   "t": 6.575,
-   "anchor": "cut:intro-switch",
-   "gain": -24,
-   "pan": 0,
-   "scene": "intro-switch",
-   "prompt": "a very soft airy swish, a gentle paper page slide, smooth, quiet, no music, no voice",
-   "duration": 0.8
-  },
-  {
    "id": "switch.0001",
    "sound": "ui_tick",
    "t": 6.875,
@@ -27,8 +16,8 @@
   {
    "id": "switch.0002",
    "sound": "pen_tap",
-   "t": 7.285,
-   "anchor": "switch:tap2",
+   "t": 6.875,
+   "anchor": "switch:tap3",
    "gain": -20,
    "pan": 0,
    "scene": "switch",
@@ -47,17 +36,6 @@
    "duration": 0.5
   },
   {
-   "id": "switch-appear.0001",
-   "sound": "swish_soft",
-   "t": 12.195,
-   "anchor": "cut:switch-appear",
-   "gain": -24,
-   "pan": 0,
-   "scene": "switch-appear",
-   "prompt": "a very soft airy swish, a gentle paper page slide, smooth, quiet, no music, no voice",
-   "duration": 0.8
-  },
-  {
    "id": "appear.0001",
    "sound": "ui_tick",
    "t": 12.705,
@@ -72,23 +50,12 @@
    "id": "appear.0002",
    "sound": "pen_tap",
    "t": 13.865,
-   "anchor": "appear:tap2",
+   "anchor": "appear:tap3",
    "gain": -20,
    "pan": 0,
    "scene": "appear",
    "prompt": "a stylus tip tapping once on a glass tablet screen, dry, close, subtle, no music, no voice",
    "duration": 0.5
-  },
-  {
-   "id": "appear-panel.0001",
-   "sound": "swish_soft",
-   "t": 17.88,
-   "anchor": "cut:appear-panel",
-   "gain": -24,
-   "pan": 0,
-   "scene": "appear-panel",
-   "prompt": "a very soft airy swish, a gentle paper page slide, smooth, quiet, no music, no voice",
-   "duration": 0.8
   },
   {
    "id": "panel.0001",
@@ -102,21 +69,10 @@
    "duration": 0.5
   },
   {
-   "id": "panel-point.0001",
-   "sound": "swish_soft",
-   "t": 20.78,
-   "anchor": "cut:panel-point",
-   "gain": -24,
-   "pan": 0,
-   "scene": "panel-point",
-   "prompt": "a very soft airy swish, a gentle paper page slide, smooth, quiet, no music, no voice",
-   "duration": 0.8
-  },
-  {
    "id": "point.0001",
    "sound": "pen_tap",
    "t": 22.115,
-   "anchor": "point:tap2",
+   "anchor": "point:tap3",
    "gain": -20,
    "pan": 0,
    "scene": "point",
@@ -133,17 +89,6 @@
    "scene": "point",
    "prompt": "one tiny soft clean interface tap, a dry wooden tick, close, no reverb, no music, no voice",
    "duration": 0.5
-  },
-  {
-   "id": "point-axes.0001",
-   "sound": "swish_soft",
-   "t": 28.86,
-   "anchor": "cut:point-axes",
-   "gain": -24,
-   "pan": 0,
-   "scene": "point-axes",
-   "prompt": "a very soft airy swish, a gentle paper page slide, smooth, quiet, no music, no voice",
-   "duration": 0.8
   },
   {
    "id": "axes.0001",
@@ -179,17 +124,6 @@
    "duration": 0.5
   },
   {
-   "id": "axes-line.0001",
-   "sound": "swish_soft",
-   "t": 40.645,
-   "anchor": "cut:axes-line",
-   "gain": -24,
-   "pan": 0,
-   "scene": "axes-line",
-   "prompt": "a very soft airy swish, a gentle paper page slide, smooth, quiet, no music, no voice",
-   "duration": 0.8
-  },
-  {
    "id": "line.0001",
    "sound": "ui_tick",
    "t": 45.185,
@@ -199,17 +133,6 @@
    "scene": "line",
    "prompt": "one tiny soft clean interface tap, a dry wooden tick, close, no reverb, no music, no voice",
    "duration": 0.5
-  },
-  {
-   "id": "line-curve.0001",
-   "sound": "swish_soft",
-   "t": 46.945,
-   "anchor": "cut:line-curve",
-   "gain": -24,
-   "pan": 0,
-   "scene": "line-curve",
-   "prompt": "a very soft airy swish, a gentle paper page slide, smooth, quiet, no music, no voice",
-   "duration": 0.8
   },
   {
    "id": "curve.0001",
@@ -237,7 +160,7 @@
    "id": "curve.0003",
    "sound": "pen_tap",
    "t": 50.13,
-   "anchor": "curve:tap2",
+   "anchor": "curve:tap3",
    "gain": -20,
    "pan": 0,
    "scene": "curve",
@@ -256,17 +179,6 @@
    "duration": 0.5
   },
   {
-   "id": "curve-what.0001",
-   "sound": "swish_soft",
-   "t": 53.64,
-   "anchor": "cut:curve-what",
-   "gain": -24,
-   "pan": 0,
-   "scene": "curve-what",
-   "prompt": "a very soft airy swish, a gentle paper page slide, smooth, quiet, no music, no voice",
-   "duration": 0.8
-  },
-  {
    "id": "what.0001",
    "sound": "ui_tick",
    "t": 54.85,
@@ -278,17 +190,6 @@
    "duration": 0.5
   },
   {
-   "id": "what-ink.0001",
-   "sound": "swish_soft",
-   "t": 57.655,
-   "anchor": "cut:what-ink",
-   "gain": -24,
-   "pan": 0,
-   "scene": "what-ink",
-   "prompt": "a very soft airy swish, a gentle paper page slide, smooth, quiet, no music, no voice",
-   "duration": 0.8
-  },
-  {
    "id": "ink.0001",
    "sound": "ui_tick",
    "t": 58.6,
@@ -298,17 +199,6 @@
    "scene": "ink",
    "prompt": "one tiny soft clean interface tap, a dry wooden tick, close, no reverb, no music, no voice",
    "duration": 0.5
-  },
-  {
-   "id": "ink-which.0001",
-   "sound": "swish_soft",
-   "t": 62.56,
-   "anchor": "cut:ink-which",
-   "gain": -24,
-   "pan": 0,
-   "scene": "ink-which",
-   "prompt": "a very soft airy swish, a gentle paper page slide, smooth, quiet, no music, no voice",
-   "duration": 0.8
   },
   {
    "id": "which.0001",
@@ -331,17 +221,6 @@
    "scene": "which",
    "prompt": "one tiny soft clean interface tap, a dry wooden tick, close, no reverb, no music, no voice",
    "duration": 0.5
-  },
-  {
-   "id": "which-2-end.0001",
-   "sound": "swish_soft",
-   "t": 72.12,
-   "anchor": "cut:which-2-end",
-   "gain": -24,
-   "pan": 0,
-   "scene": "which-2-end",
-   "prompt": "a very soft airy swish, a gentle paper page slide, smooth, quiet, no music, no voice",
-   "duration": 0.8
   },
   {
    "id": "end.0001",
