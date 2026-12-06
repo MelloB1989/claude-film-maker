@@ -33,5 +33,5 @@ blender -b -P blender/render.py -- --film slate-tut-start --shot screen --scan  
 ```
 
 Then the engine composites over `out/slate-tut-start/plates/<shot>/` with `Plate(shot, f0)` and `Track.load(shot)` (the track
-files from step 1; docs/PIPELINE-BLENDER.md): captions and the highlight labels (`films/slate-tut-start/data/overlays.json`)
-on `hl<i>_tl` / `hl<i>_br`, in the engine's `look: clean`. `films/slate-tut-start/blender/composite_proof.py` (a stand-in compositor) shows the layout.
+files from step 1; docs/PIPELINE-BLENDER.md): the plain captions in the bottom band (`films/slate-tut-start/data/overlays.json`, `captions` only; no on-screen labels) and the
+title and end cards, in the engine's `look: clean`. `films/slate-tut-start/blender/composite_proof.py` (a stand-in compositor) shows the layout.
