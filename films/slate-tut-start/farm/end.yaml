@@ -1,0 +1,17 @@
+# slate-tut-start, the end shot's plates on the film-farm (README.md here has the steps).
+#   film-farm submit <farm> films/slate-tut-start/farm/end.yaml --workers 2
+# Frames are film frames [2307, 2659) from data/camera.json's card runs; the farm names each frame by its film number.
+id: slate-tut-start-end
+engine: blender
+frames: [2307, 2659]
+chunk: 120
+privacy: public
+presenter: false
+output: {prefix: "s3://BUCKET/slate/plates/slate-tut-start/", ext: exr, pad: 4, fps: 30}
+blender:
+  version: "5.2.2"
+  device: OPTIX                # Cycles on the GPU
+  file: "s3://BUCKET/slate/blend/slate-tut-start/end.blend"            # packed by blender/farm_pack.py
+  assets: "s3://BUCKET/slate/blend/slate-tut-start/layer/"            # the screen layer, beside the .blend (see README.md)
+  resolution: [1920, 1080]
+  samples: 128
