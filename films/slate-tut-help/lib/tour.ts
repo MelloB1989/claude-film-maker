@@ -38,7 +38,10 @@ const MAX_HOLD = 4.5;
 export function build(o: {
   vo: VO; n: number; title: string; scenes: SceneDir[]; shotFile: (key: string) => string;
   recap: string[]; recapAt?: T[]; emphasis?: string[];
+  /** 'screen': the screen layer (scenes/screen.ts), blank on the cards; default: the plain product look (scenes/flat.ts). */
+  layer?: 'screen';
 }) {
+  const screen = o.layer === 'screen';
   const { vo } = o;
   /** Scene time (s from the scene's start) of a T. */
   function timeIn(sceneId: string, t: T): number {
@@ -59,7 +62,9 @@ export function build(o: {
   const endStart = voiceEnd + 0.9; // the last picture stays a moment after the last word
   const voiceStart = Math.min(...vo.lines.flatMap((l) => l.words.map((w) => w.start)));
   const stingEnd = Math.max(2.6, voiceStart - 0.3); // the opening card fills the lead-in
-  out.push({ id: 'open', scene: () => import('../scenes/card'), start: 0, end: stingEnd, params: { kind: 'open', n: o.n, title: o.title } });
+  out.push(screen
+    ? { id: 'open', scene: () => import('../scenes/screen'), start: 0, end: stingEnd, params: { blank: true } }
+    : { id: 'open', scene: () => import('../scenes/card'), start: 0, end: stingEnd, params: { kind: 'open', n: o.n, title: o.title } });
 
   for (const d of o.scenes) {
     const span = vo.scenes.find((s) => s.id === d.id);
@@ -110,7 +115,7 @@ export function build(o: {
       const end = k + 1 < d.shots.length ? span.start + starts[k + 1]! : sceneEnd;
       out.push({
         id: k ? `${d.id}-${k + 1}` : d.id,
-        scene: () => import('../scenes/flat'),
+        scene: screen ? () => import('../scenes/screen') : () => import('../scenes/flat'),
         start, end,
         transition: k ? { kind: 'xfade', pre: 0.125, post: 0.125 } : 'cut',
         params: { src: `assets/shots/${o.shotFile(key)}.png`, offset: k === 0 ? sceneStart - span.start : starts[k], cam, hl, labels, taps },
@@ -119,9 +124,11 @@ export function build(o: {
   }
   const tail = vo.duration - endStart;
   const next = SERIES.find((x) => x.n === o.n + 1) ?? null;
-  out.push({
-    id: 'end', scene: () => import('../scenes/card'), start: endStart, end: vo.duration,
-    params: { kind: 'end', n: o.n, recap: o.recap, next, at: o.recap.map((_, i) => 0.5 + i * Math.min(0.9, (tail - 2.4) / Math.max(1, o.recap.length))) },
-  });
+  out.push(screen
+    ? { id: 'end', scene: () => import('../scenes/screen'), start: endStart, end: vo.duration, params: { blank: true } }
+    : {
+      id: 'end', scene: () => import('../scenes/card'), start: endStart, end: vo.duration,
+      params: { kind: 'end', n: o.n, recap: o.recap, next, at: o.recap.map((_, i) => 0.5 + i * Math.min(0.9, (tail - 2.4) / Math.max(1, o.recap.length))) },
+    });
   return { shots: out, stingEnd, endStart };
 }

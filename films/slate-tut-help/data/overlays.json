@@ -1,0 +1,282 @@
+{
+ "film": "slate-tut-help",
+ "highlights_and_labels": [
+  {
+   "kind": "highlight",
+   "from": 6.973,
+   "to": 9.075,
+   "box": [
+    1500,
+    10,
+    410,
+    80
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Saved on this tablet",
+   "from": 6.973,
+   "to": 9.075
+  },
+  {
+   "kind": "highlight",
+   "from": 11.465,
+   "to": 12.103,
+   "box": [
+    2425.5,
+    -4.5,
+    105,
+    105
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 12.103,
+   "to": 16.603,
+   "box": [
+    1983,
+    1128,
+    520,
+    100
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Menu",
+   "from": 11.465,
+   "to": 12.103
+  },
+  {
+   "kind": "label",
+   "text": "My pen isn't working",
+   "from": 12.103,
+   "to": 16.603
+  },
+  {
+   "kind": "highlight",
+   "from": 17.625,
+   "to": 21.56,
+   "box": [
+    760,
+    428,
+    1040,
+    744
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 21.56,
+   "to": 23.375,
+   "box": [
+    1080,
+    987,
+    402,
+    105
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Touch with your pen",
+   "from": 17.625,
+   "to": 21.56
+  },
+  {
+   "kind": "label",
+   "text": "My pen works again",
+   "from": 21.56,
+   "to": 23.375
+  },
+  {
+   "kind": "highlight",
+   "from": 25.695,
+   "to": 30.195,
+   "box": [
+    800,
+    1350,
+    960,
+    200
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Time added back",
+   "from": 25.695,
+   "to": 30.195
+  },
+  {
+   "kind": "highlight",
+   "from": 33.574,
+   "to": 38.074,
+   "box": [
+    760,
+    510,
+    1040,
+    579
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Your time is paused",
+   "from": 38.569,
+   "to": 39.409
+  },
+  {
+   "kind": "highlight",
+   "from": 40.686,
+   "to": 44.939,
+   "box": [
+    760,
+    510,
+    1040,
+    579
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "You lose nothing",
+   "from": 41.847,
+   "to": 44.939
+  },
+  {
+   "kind": "highlight",
+   "from": 45.371,
+   "to": 49.871,
+   "box": [
+    800,
+    1352,
+    960,
+    200
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Recorded for your invigilator",
+   "from": 48.82,
+   "to": 50.674
+  },
+  {
+   "kind": "highlight",
+   "from": 56.724,
+   "to": 61.224,
+   "box": [
+    700,
+    400,
+    1160,
+    700
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Raise your hand",
+   "from": 54.289,
+   "to": 58.789
+  }
+ ],
+ "captions": [
+  {
+   "start": 3.21,
+   "end": 4.568,
+   "text": "If something goes wrong,"
+  },
+  {
+   "start": 4.601,
+   "end": 8.945,
+   "text": "stay calm. Everything you write is saved on the tablet as you go."
+  },
+  {
+   "start": 9.325,
+   "end": 10.964,
+   "text": "If your pen stops working,"
+  },
+  {
+   "start": 10.985,
+   "end": 14.563,
+   "text": "open the Menu and tap My pen isn't working."
+  },
+  {
+   "start": 14.854999999999999,
+   "end": 17.245,
+   "text": "Your exam and your time pause."
+  },
+  {
+   "start": 17.575,
+   "end": 20.944,
+   "text": "Touch the screen with your pen and your exam carries on."
+  },
+  {
+   "start": 21.509999999999998,
+   "end": 23.266000000000002,
+   "text": "Or tap My pen works again."
+  },
+  {
+   "start": 23.625,
+   "end": 26.552,
+   "text": "Time lost to a technical problem is added back,"
+  },
+  {
+   "start": 26.634999999999998,
+   "end": 30.419,
+   "text": "and a message tells you how much and your new end time."
+  },
+  {
+   "start": 30.804,
+   "end": 33.282,
+   "text": "If the connection to the exam server drops,"
+  },
+  {
+   "start": 33.389,
+   "end": 35.302,
+   "text": "a Reconnecting cover appears."
+  },
+  {
+   "start": 35.629000000000005,
+   "end": 39.284,
+   "text": "Your answers are saved, and your remaining time is paused."
+  },
+  {
+   "start": 39.659000000000006,
+   "end": 41.603,
+   "text": "If your invigilator pauses the exam,"
+  },
+  {
+   "start": 41.623000000000005,
+   "end": 44.794,
+   "text": "you lose nothing. The paused time is added back."
+  },
+  {
+   "start": 45.189,
+   "end": 48.236999999999995,
+   "text": "If you leave the app, you will see You left the exam."
+  },
+  {
+   "start": 48.474000000000004,
+   "end": 50.593999999999994,
+   "text": "It is recorded for your invigilator."
+  },
+  {
+   "start": 50.924,
+   "end": 52.864999999999995,
+   "text": "Slate has no call button."
+  },
+  {
+   "start": 53.274,
+   "end": 55.349,
+   "text": "To get help, raise your hand."
+  },
+  {
+   "start": 55.629000000000005,
+   "end": 58.065999999999995,
+   "text": "If you see Please raise your hand,"
+  },
+  {
+   "start": 58.159000000000006,
+   "end": 60.504,
+   "text": "call your invigilator at once."
+  },
+  {
+   "start": 60.679,
+   "end": 62.559,
+   "text": "Your earlier writing is safe."
+  }
+ ]
+}

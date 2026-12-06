@@ -1,12 +1,12 @@
 // The look of the series in one place: every colour of the films is here, so a change of palette is an edit of P.
 // Flat, front-on, nothing decorative: the app's own screens are the picture (README: "The clean product film").
 export const P = {
-  canvas: '#F7F8FA',    // the ground (the app's neutral-50)
-  ink: '#121529',       // text, the tablet's frame (neutral-900)
-  secondary: '#6A7282', // secondary text (neutral-600)
-  accent: '#1E027F',    // the one accent: highlights, labels, the tap (brand-800)
+  canvas: '#F5F5F7',    // the ground (light studio)
+  ink: '#1D1D1F',       // text and the highlight box
+  secondary: '#6E6E73', // secondary text
+  accent: '#1D1D1F',    // highlight box, labels, the tap: ink, no accent colour
   card: '#FFFFFF',      // a plain card, where a film needs one
-  frame: '#121529',     // the tablet's bezel
+  frame: '#1D1D1F',     // the flat tablet's bezel (only the plain fallback look draws one)
 } as const;
 
 /** Layout of the 1920x1080 frame: the tablet, the screen inside it, the caption band under it. */
