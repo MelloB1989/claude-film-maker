@@ -1,6 +1,6 @@
 # slate-tut-start, the end shot's plates on the film-farm (README.md here has the steps).
 #   film-farm submit <farm> films/slate-tut-start/farm/end.yaml --workers 2
-# Frames are film frames [2307, 2659) from data/camera.json's card runs; the farm names each frame by its film number.
+# Frames are film frames [2307, 2659) as submitted (the film is now 2660 frames, its end card [2308, 2660): the plates are the same, one film frame later; rename_plates.py maps them).
 id: slate-tut-start-end
 engine: blender
 frames: [2307, 2659]

@@ -1,9 +1,9 @@
 # slate-tut-start, the screen shot's plates on the film-farm (README.md here has the steps).
 #   film-farm submit <farm> films/slate-tut-start/farm/screen.yaml --workers 2
-# Frames are film frames [223, 2307) from data/camera.json's card runs; the farm names each frame by its film number.
+# Frames are film frames [223, 2308) from data/camera.json's card runs; the farm names each frame by its film number.
 id: slate-tut-start-screen
 engine: blender
-frames: [223, 2307]
+frames: [223, 2308]
 chunk: 120
 privacy: public
 presenter: false

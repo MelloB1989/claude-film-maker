@@ -1,7 +1,7 @@
 # slate-tut-start on the film-farm: plates, then the composite
 
-Three jobs (open [0,223), screen [223,2307), end [2307,2659)) with one output prefix: the frame ranges do not overlap, so
-`s3://BUCKET/slate/plates/slate-tut-start/` holds `0000.exr` ... `2658.exr`, named by film frame. 128 spp, 1920x1080,
+Three jobs (open [0,223), screen [223,2308), end [2308,2660) (end was rendered as [2307,2659), see rename_plates.py)) with one output prefix: the frame ranges do not overlap, so
+`s3://BUCKET/slate/plates/slate-tut-start/` holds `0000.exr` ... `2658.exr` (2659 files, 2660 film frames: end is one frame later), named by film frame. 128 spp, 1920x1080,
 Cycles, OPTIX, Blender 5.2.2. Replace `BUCKET` in the three yaml files.
 
 ## 1. Pack (any machine with Blender 5.2.2; the rig is on this branch)

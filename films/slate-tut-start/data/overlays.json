@@ -6,11 +6,19 @@
    "from": 8.475,
    "to": 12.77,
    "box": [
-    1463,
-    739,
-    914,
-    124
-   ]
+    1475,
+    751,
+    890,
+    100
+   ],
+   "pad": [
+    8,
+    8,
+    8,
+    8
+   ],
+   "src": "s1-01-signin",
+   "key": "s1-01-signin:1920,801"
   },
   {
    "kind": "label",
@@ -23,11 +31,19 @@
    "from": 12.77,
    "to": 15.095,
    "box": [
-    1463,
-    879,
-    914,
-    124
-   ]
+    1475,
+    891,
+    890,
+    100
+   ],
+   "pad": [
+    8,
+    8,
+    8,
+    8
+   ],
+   "src": "s1-01-signin",
+   "key": "s1-01-signin:1920,941"
   },
   {
    "kind": "label",
@@ -40,11 +56,19 @@
    "from": 15.095,
    "to": 17.325,
    "box": [
-    1459,
-    804,
-    918,
-    144
-   ]
+    1471,
+    816,
+    894,
+    120
+   ],
+   "pad": [
+    8,
+    8,
+    8,
+    8
+   ],
+   "src": "s1-02-signin-countdown",
+   "key": "s1-02-signin-countdown:1918,876"
   },
   {
    "kind": "label",
@@ -57,11 +81,19 @@
    "from": 18.895,
    "to": 21.15,
    "box": [
-    1459,
-    859,
-    918,
-    214
-   ]
+    1471,
+    871,
+    894,
+    190
+   ],
+   "pad": [
+    8,
+    8,
+    8,
+    8
+   ],
+   "src": "s1-03-roll-error",
+   "key": "s1-03-roll-error:1918,966"
   },
   {
    "kind": "label",
@@ -74,11 +106,19 @@
    "from": 22.71,
    "to": 26.76,
    "box": [
-    400,
-    520,
-    680,
-    680
-   ]
+    466,
+    506,
+    540,
+    716
+   ],
+   "pad": [
+    8,
+    0,
+    8,
+    8
+   ],
+   "src": "03-face-check",
+   "key": "03-face-check:736,864"
   },
   {
    "kind": "label",
@@ -89,17 +129,25 @@
   {
    "kind": "highlight",
    "from": 26.76,
-   "to": 28.26,
+   "to": 27.545,
    "box": [
-    428,
-    433,
-    624,
-    124
-   ]
+    1398,
+    649,
+    430,
+    70
+   ],
+   "pad": [
+    8,
+    8,
+    8,
+    8
+   ],
+   "src": "03-face-check",
+   "key": "03-face-check:1613,684"
   },
   {
    "kind": "label",
-   "text": "Face inside the oval",
+   "text": "What to fix",
    "from": 26.76,
    "to": 27.545
   },
@@ -108,11 +156,19 @@
    "from": 32.615,
    "to": 35.085,
    "box": [
-    1251,
-    627,
-    724,
-    114
-   ]
+    1263,
+    639,
+    700,
+    90
+   ],
+   "pad": [
+    8,
+    8,
+    8,
+    8
+   ],
+   "src": "s1-05-face-blink",
+   "key": "s1-05-face-blink:1613,684"
   },
   {
    "kind": "label",
@@ -125,11 +181,19 @@
    "from": 37.89,
    "to": 40.645,
    "box": [
-    951,
-    785,
-    1324,
-    94
-   ]
+    963,
+    797,
+    1300,
+    70
+   ],
+   "pad": [
+    8,
+    0,
+    8,
+    0
+   ],
+   "src": "s1-06-face-mismatch",
+   "key": "s1-06-face-mismatch:1613,832"
   },
   {
    "kind": "label",
@@ -142,11 +206,19 @@
    "from": 42.29,
    "to": 45.015,
    "box": [
-    1585,
-    1045,
-    430,
-    130
-   ]
+    1600,
+    1060,
+    400,
+    100
+   ],
+   "pad": [
+    8,
+    8,
+    8,
+    8
+   ],
+   "src": "s1-07-face-trouble",
+   "key": "s1-07-face-trouble:1800,1110"
   },
   {
    "kind": "label",
@@ -159,11 +231,19 @@
    "from": 46.27,
    "to": 48.67,
    "box": [
-    56,
-    300,
-    660,
-    400
-   ]
+    43,
+    152.5,
+    690,
+    925
+   ],
+   "pad": [
+    8,
+    8,
+    8,
+    8
+   ],
+   "src": "s1-08-lobby",
+   "key": "s1-08-lobby:388,615"
   },
   {
    "kind": "label",
@@ -176,11 +256,19 @@
    "from": 48.67,
    "to": 51.655,
    "box": [
-    144,
-    925,
-    484,
-    124
-   ]
+    156,
+    937,
+    460,
+    100
+   ],
+   "pad": [
+    8,
+    8,
+    8,
+    8
+   ],
+   "src": "s1-08-lobby",
+   "key": "s1-08-lobby:386,987"
   },
   {
    "kind": "label",
@@ -193,11 +281,19 @@
    "from": 54.38,
    "to": 56.16,
    "box": [
-    2170,
-    745,
-    324,
-    94
-   ]
+    2182,
+    757,
+    300,
+    70
+   ],
+   "pad": [
+    8,
+    8,
+    8,
+    8
+   ],
+   "src": "s1-09-pen-working",
+   "key": "s1-09-pen-working:2332,792"
   },
   {
    "kind": "label",
@@ -208,115 +304,171 @@
   {
    "kind": "highlight",
    "from": 58.19,
-   "to": 60.575,
+   "to": 60.58,
    "box": [
-    1849,
-    946,
-    644,
-    124
-   ]
+    1861,
+    958,
+    620,
+    100
+   ],
+   "pad": [
+    8,
+    8,
+    8,
+    8
+   ],
+   "src": "s1-09-pen-working",
+   "key": "s1-09-pen-working:2171,1008"
   },
   {
    "kind": "label",
    "text": "Left-handed",
    "from": 58.19,
-   "to": 60.575
+   "to": 60.58
   },
   {
    "kind": "highlight",
-   "from": 62.07,
-   "to": 62.675,
+   "from": 62.505,
+   "to": 62.845,
    "box": [
-    1843,
-    1018,
-    714,
-    108
-   ]
+    1855,
+    1030,
+    690,
+    84
+   ],
+   "pad": [
+    8,
+    6,
+    8,
+    0
+   ],
+   "src": "tablet-info-lower",
+   "key": "tablet-info-lower:2200,1072"
   },
   {
    "kind": "label",
    "text": "Exam server: Connected",
-   "from": 62.07,
-   "to": 62.675
+   "from": 62.505,
+   "to": 62.845
   },
   {
    "kind": "highlight",
-   "from": 62.675,
-   "to": 64.045,
+   "from": 62.845,
+   "to": 64.09,
    "box": [
-    1843,
-    1328,
-    714,
-    254
-   ]
+    1855,
+    1340,
+    690,
+    230
+   ],
+   "pad": [
+    8,
+    0,
+    8,
+    8
+   ],
+   "src": "tablet-info-lower",
+   "key": "tablet-info-lower:2200,1455"
   },
   {
    "kind": "label",
    "text": "Battery · Pen",
-   "from": 62.675,
-   "to": 64.045
+   "from": 62.845,
+   "to": 64.09
   },
   {
    "kind": "highlight",
-   "from": 67.635,
-   "to": 71.485,
+   "from": 67.68,
+   "to": 71.53,
    "box": [
-    1908,
-    216,
-    524,
-    144
-   ]
+    1920,
+    228,
+    500,
+    120
+   ],
+   "pad": [
+    8,
+    4,
+    8,
+    8
+   ],
+   "src": "s1-11-countdown",
+   "key": "s1-11-countdown:2170,288"
   },
   {
    "kind": "label",
    "text": "No Start button",
-   "from": 67.635,
-   "to": 71.485
+   "from": 67.68,
+   "to": 71.53
   },
   {
    "kind": "highlight",
-   "from": 71.485,
-   "to": 73.3,
+   "from": 71.53,
+   "to": 73.345,
    "box": [
-    1878,
-    433,
-    584,
-    124
-   ]
+    1890,
+    445,
+    560,
+    100
+   ],
+   "pad": [
+    8,
+    8,
+    8,
+    8
+   ],
+   "src": "s1-11-countdown",
+   "key": "s1-11-countdown:2170,495"
   },
   {
    "kind": "label",
    "text": "Practise with the tutorial",
-   "from": 71.485,
-   "to": 73.3
+   "from": 71.53,
+   "to": 73.345
   },
   {
    "kind": "highlight",
-   "from": 74.36,
-   "to": 76.1,
+   "from": 74.405,
+   "to": 76.145,
    "box": [
-    508,
-    224,
-    1544,
-    244
-   ]
+    520,
+    236,
+    1520,
+    220
+   ],
+   "pad": [
+    8,
+    8,
+    8,
+    8
+   ],
+   "src": "s1-12-late-banner",
+   "key": "s1-12-late-banner:1280,346"
   },
   {
    "kind": "label",
    "text": "Your time ends at …",
-   "from": 74.36,
-   "to": 76.1
+   "from": 74.405,
+   "to": 76.145
   },
   {
    "kind": "highlight",
-   "from": 76.1,
-   "to": 76.885,
+   "from": 76.145,
+   "to": 76.93,
    "box": [
-    1193,
-    -3,
-    284,
-    104
-   ]
+    1205,
+    9,
+    260,
+    80
+   ],
+   "pad": [
+    8,
+    8,
+    8,
+    8
+   ],
+   "src": "s1-12-late-banner",
+   "key": "s1-12-late-banner:1335,49"
   }
  ],
  "captions": [
@@ -446,53 +598,53 @@
    "text": "Left-handed moves the tools left."
   },
   {
-   "start": 60.825,
-   "end": 62.605,
-   "text": "Tablet info shows your Wi-Fi,"
+   "start": 60.830000000000005,
+   "end": 62.775,
+   "text": "Tablet info shows the exam server,"
   },
   {
-   "start": 62.625,
-   "end": 63.89,
+   "start": 62.795,
+   "end": 63.945,
    "text": "battery and pen."
   },
   {
-   "start": 64.295,
-   "end": 66.925,
+   "start": 64.34,
+   "end": 66.97,
    "text": "Then wait. Nobody taps Start."
   },
   {
-   "start": 67.145,
-   "end": 69.905,
+   "start": 67.19,
+   "end": 69.95,
    "text": "The paper opens on every tablet at once."
   },
   {
-   "start": 70.08500000000001,
-   "end": 73.145,
+   "start": 70.13000000000001,
+   "end": 73.19,
    "text": "Until then, you can practise with the tutorial."
   },
   {
-   "start": 73.55,
-   "end": 74.86500000000001,
+   "start": 73.595,
+   "end": 74.91000000000001,
    "text": "If your paper opens late,"
   },
   {
-   "start": 74.885,
-   "end": 76.75999999999999,
+   "start": 74.93,
+   "end": 76.80499999999999,
    "text": "the end time does not move."
   },
   {
-   "start": 77.135,
-   "end": 80.175,
+   "start": 77.18,
+   "end": 80.22,
    "text": "Remember: roll number, then face."
   },
   {
-   "start": 80.19500000000001,
-   "end": 82.66000000000001,
+   "start": 80.24000000000001,
+   "end": 82.70500000000001,
    "text": "Nobody taps Start. Anything wrong?"
   },
   {
-   "start": 82.68,
-   "end": 83.855,
+   "start": 82.72500000000001,
+   "end": 83.89999999999999,
    "text": "Raise your hand."
   }
  ]
