@@ -79,6 +79,8 @@ def plates(st, shot, frames, out, samples):
         (out / "cam" / f"{f:04d}.json").write_text(json.dumps(
             {"lens": cd.lens, "sensor": cd.sensor_width, "fstop": cd.dof.aperture_fstop if cd.dof.use_dof else None,
              "focus": cd.dof.focus_distance}))
+        if (out / "W" / f"{f:04d}.exr").exists() and (out / "B" / f"{f:04d}.exr").exists():
+            continue
         # B: the screen black
         em.inputs["Strength"].default_value = 0.0
         exr(sc, out / "B" / f"{f:04d}.exr")
@@ -192,6 +194,7 @@ def main():
     ap.add_argument("--frames", default="")
     ap.add_argument("--samples", type=int, default=None)
     ap.add_argument("--anim", default="")
+    ap.add_argument("--step", type=int, default=1)
     a = ap.parse_args(argv)
     P = json.loads(Path(a.plan).read_text())
     shot = next(s for s in P["shots"] if s["id"] == a.shot)
@@ -210,7 +213,12 @@ def main():
         fa, fb = shot["f0"], shot["f1"]
     out = Path(a.out)
     if a.what == "plates":
-        frames = [shot["f0"]] if shot["kind"] == "teach" else list(range(fa, fb))
+        # a slow camera move needs every --step'th frame only (comp.py blends the ones between); frames already
+        # rendered are kept
+        frames = [shot["f0"]] if shot["kind"] == "teach" else list(range(fa, fb, a.step))
+        if fb - 1 not in frames and shot["kind"] != "teach":
+            frames.append(fb - 1)
+        frames = [f for f in frames if not (out / "UV" / f"{f:04d}.exr").exists()] if shot["kind"] != "teach" else frames
         plates(st, shot, frames, out, a.samples or 256)
     else:
         stylus(st, list(range(fa, fb)), out, a.samples or P["samples"]["teach"])

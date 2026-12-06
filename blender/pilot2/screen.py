@@ -8,8 +8,12 @@ numpy; no bpy).
 
 anim = {
   "screens": {name: {"img": file or another screen's name,
-                     "fill":  [[x0, y0, x1, y1, col_x], ...],   # repeat column col_x of those rows across the box (the
-                                                                 # ruled page is the same at every x)
+                     "fill":  [[x0, y0, x1, y1, col_x(, "min"(, screen))], ...],  # repeat column col_x of those rows
+                                                                 # across the box (the ruled page is the same at every
+                                                                 # x); "min": only where darker (a horizontal stroke
+                                                                 # redrawn), the column taken from `screen` if named
+                     "rows":  [[x0, y0, x1, y1, row_y(, "min"(, screen))], ...],  # the same down the box (a vertical
+                                                                 # stroke)
                      "patch": [[x0, y0, x1, y1, sx, sy], ...],  # copy the box from (sx, sy) of the screen itself
                      "from":  [[x0, y0, x1, y1, name], ...],    # the box from another screen, in place
                      "ink":   [[x0, y0, x1, y1, [r, g, b], [r, g, b]], ...]}},  # recolour one ink to another (a
@@ -49,8 +53,14 @@ class Screens:
                 self.cache[name] = np.asarray(Image.open(self.src / name).convert("RGB")).copy()
             else:
                 a = self(d["img"]).copy()
-                for x0, y0, x1, y1, cx in d.get("fill", []):
-                    a[y0:y1, x0:x1] = a[y0:y1, cx:cx + 1]
+                for x0, y0, x1, y1, cx, *mode in d.get("fill", []):
+                    o = self(mode[1]) if len(mode) > 1 else a
+                    v = np.broadcast_to(o[y0:y1, cx:cx + 1], a[y0:y1, x0:x1].shape)
+                    a[y0:y1, x0:x1] = np.minimum(a[y0:y1, x0:x1], v) if mode[:1] == ["min"] else v
+                for x0, y0, x1, y1, ry, *mode in d.get("rows", []):
+                    o = self(mode[1]) if len(mode) > 1 else a
+                    v = np.broadcast_to(o[ry:ry + 1, x0:x1], a[y0:y1, x0:x1].shape)
+                    a[y0:y1, x0:x1] = np.minimum(a[y0:y1, x0:x1], v) if mode[:1] == ["min"] else v
                 for x0, y0, x1, y1, sx, sy in d.get("patch", []):
                     a[y0:y1, x0:x1] = a[sy:sy + y1 - y0, sx:sx + x1 - x0].copy()
                 for x0, y0, x1, y1, other in d.get("from", []):
