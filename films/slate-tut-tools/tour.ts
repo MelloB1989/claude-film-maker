@@ -29,7 +29,7 @@ export const SCENES: SceneDir[] = [
     id: 'select', shots: [[0, 'q-copied']], view: { at: [1700, 900], zoom: 1.5 },
     pen: [['@Select-0.5', TB, RAIL.select, false], ['@Select', TB, RAIL.select, true], ['@tap+0.4', 1719, 895, true], ['@Drag', 1719, 895, true], ['@Drag+1.2', 2127, 1095, true]],
     rings: [{ at: [TB, RAIL.select], r: 80, from: '@Select', to: '@tap' }, { at: [1719, 895], w: 840, h: 410, from: '@tap', to: '@corner' }, { at: [2127, 1095], r: 60, from: '@corner' }],
-    labels: [{ at: [TB, RAIL.select - 100], text: 'Select', from: '@Select', to: '@tap' }, { at: [1719, 640], text: 'Tap, or draw a loop', from: '@tap', to: '@corner' }, { at: [2127, 1180], text: 'Resize', from: '@corner', below: true }],
+    labels: [{ at: [TB, RAIL.select - 100], text: 'Select', from: '@Select', to: '@tap' }, { at: [1719, 640], text: 'Tap or draw loop', from: '@tap', to: '@corner' }, { at: [2127, 1180], text: 'Resize', from: '@corner', below: true }],
   },
   {
     id: 'bar', shots: [[0, 'q-copied']], view: { at: [1900, 1000], zoom: 1.6 },
@@ -46,12 +46,12 @@ export const SCENES: SceneDir[] = [
     id: 'ruler', shots: [[0, 't-ruler-only'], ['@Start', 't-ruler-line']], view: { at: [1700, 900], zoom: 1.35 },
     pen: [['@ruler-0.5', TB, RAIL.ruler, false], ['@ruler', TB, RAIL.ruler, true]],
     rings: [{ at: [1675, 895], w: 880, h: 130, from: '@drag', to: '@Start' }, { at: mid(B['t-ruler-line'].boxes.line), w: 880, h: 130, from: '@Start', to: '@rules' }, { at: mid(B['t-ruler-line'].boxes.badge), w: 190, h: 70, from: '@rules' }],
-    labels: [{ at: [1675, 740], text: 'One finger: move  ·  Two: turn', from: '@drag', to: '@Start' }, { at: mid(B['t-ruler-line'].boxes.badge), text: 'Length', from: '@rules', below: true }],
+    labels: [{ at: [1675, 740], text: 'Drag · Turn', from: '@drag', to: '@Start' }, { at: mid(B['t-ruler-line'].boxes.badge), text: 'Length', from: '@rules', below: true }],
   },
   {
     id: 'inst', shots: [[0, 't-instruments'], ['@protractor+0.2', 't-protractor']], view: { at: [1900, 1000], zoom: 1.3 },
     rings: [{ at: mid(B['t-instruments'].boxes.flyout), w: 740, h: 280, from: '@protractor-0.5', to: '@protractor+1.5' }, { at: mid(B['t-protractor'].boxes.protractor), w: 780, h: 410, from: '@shows' }],
-    labels: [{ at: mid(B['t-instruments'].boxes.flyout), text: 'Only if your exam adds them', from: '@protractor-0.5', to: '@protractor+1.5' }, { at: mid(B['t-protractor'].boxes.protractor), text: 'Protractor', from: '@shows', below: true }],
+    labels: [{ at: mid(B['t-instruments'].boxes.flyout), text: 'If your exam adds', from: '@protractor-0.5', to: '@protractor+1.5' }, { at: mid(B['t-protractor'].boxes.protractor), text: 'Protractor', from: '@shows', below: true }],
   },
   {
     id: 'calc', shots: [[0, '16-calculator-1206']], view: { at: [1950, 900], zoom: 1.35 },
