@@ -1,0 +1,16 @@
+# A tablet film's screen shot on the farm (docs/BLENDER-TABLET-FARM.md). Copy to films/<id>/farm/screen.yaml and set the
+# frames (the run of camera.json frames whose card is null), the S3 paths and the film's id.
+id: tablet-screen
+engine: blender
+frames: [223, 2307]
+chunk: 120
+privacy: public
+presenter: false
+output: {prefix: "s3://BUCKET/farm/tablet/screen/frames/", ext: exr, pad: 4, fps: 30}
+blender:
+  version: "5.2.2"
+  device: OPTIX
+  file: "s3://BUCKET/farm/tablet/screen.blend"
+  assets: "s3://BUCKET/farm/tablet/screen/"
+  resolution: [1920, 1080]
+  samples: 128
