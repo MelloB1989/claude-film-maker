@@ -28,10 +28,11 @@ import numpy as np
 # --------------------------------------------------------------------------------------------------- the numbers
 SCREEN_PX = (2560, 1600)  # the screen's pixels: a 16:10 panel
 SCREEN_M = (0.2400, 0.1500)  # its size, m (11.3 inch diagonal)
-BEZEL = 0.0085  # the border from the screen to the edge of the body, m: thin and the same on every side
+BEZEL = 0.0060  # the border from the screen to the edge of the body, m: thin and the same on every side
 THICK = 0.0062  # the body's depth, m
 CORNER = 0.0125  # the body's corner radius, m
 SCREEN_CORNER = 0.0040  # the screen's corner radius, m (the panel's own)
+CHAMFER = 0.0007  # the machined 45 degree chamfer round the glass, m (it catches the rim highlight)
 EDGE = 0.0009  # the radius of the rounded edge where the back and the glass meet the side, m
 GLASS = 0.0006  # the glass's thickness, m
 ALU = (0.80, 0.80, 0.82)  # the aluminium's colour (linear; a very light, neutral silver)
@@ -74,30 +75,41 @@ def fan(verts: np.ndarray, faces: list, ring0: int, N: int, depth: float, up: bo
     return verts, faces
 
 
-def body_profile(edge: float = EDGE, thick: float = THICK, n: int = 8) -> list:
-    """(inset, depth) from the back's flat to the front's flat: a quarter round at each edge and a straight side."""
+def body_profile(edge: float = EDGE, thick: float = THICK, n: int = 8, chamfer: float = CHAMFER) -> list:
+    """(inset, depth) from the back's flat up the side: a quarter round at the back edge and a straight side, to where the
+    front chamfer starts (`chamfer_profile`)."""
     t = np.linspace(0.0, math.pi / 2, n + 1)
     back = [(edge - edge * math.sin(a), edge - edge * math.cos(a)) for a in t]
-    front = [(edge - edge * math.cos(a), thick - edge + edge * math.sin(a)) for a in t]
-    return back + front
+    return back + [(0.0, thick - chamfer)]
+
+
+def chamfer_profile(thick: float = THICK, chamfer: float = CHAMFER) -> list:
+    """The front edge: a 45 degree chamfer from the side up to the front's flat (its own skin: a crisp crease)."""
+    return [(0.0, thick - chamfer), (chamfer, thick)]
 
 
 def body_mesh(spec: "Spec") -> tuple[np.ndarray, list]:
     """The aluminium body as (vertices (x, y, depth), faces): back at depth 0, glass seat at depth `thick`."""
     w, h = spec.body_size
     out = lambda d: rounded_rect(w - 2 * d, h - 2 * d, spec.corner - d, spec.seg)
-    verts, faces, _ = sweep(body_profile(spec.edge, spec.thick), out)
-    N = 4 * (spec.seg + 1)
-    last = len(verts) - N
-    verts, faces = fan(verts, faces, 0, N, 0.0, up=False)
-    verts, faces = fan(verts, faces, last, N, spec.thick, up=True)
+    verts, faces, _ = sweep(body_profile(spec.edge, spec.thick, chamfer=spec.chamfer), out)
+    verts, faces = fan(verts, faces, 0, 4 * (spec.seg + 1), 0.0, up=False)
     return verts, faces
+
+
+def chamfer_mesh(spec: "Spec") -> tuple[np.ndarray, list]:
+    """The front chamfer and the front's flat (the flat is under the glass and the bezel print)."""
+    w, h = spec.body_size
+    out = lambda d: rounded_rect(w - 2 * d, h - 2 * d, spec.corner - d, spec.seg)
+    verts, faces, _ = sweep(chamfer_profile(spec.thick, spec.chamfer), out)
+    N = 4 * (spec.seg + 1)
+    return fan(verts, faces, len(verts) - N, N, spec.thick, up=True)
 
 
 def glass_mesh(spec: "Spec") -> tuple[np.ndarray, list]:
     """The glass: one skin (the top and a rounded rim down to the side), set 0.1 mm inside the body's edge."""
     w, h = spec.body_size
-    inset = 0.0002
+    inset = spec.chamfer + 0.0001
     r, t0 = spec.edge * 0.8, spec.thick + 0.0005
     t = np.linspace(0.0, math.pi / 2, 7)
     prof = [(inset, t0)] + [(inset + r - r * math.cos(a), t0 + GLASS - r + r * math.sin(a)) for a in t]
@@ -128,7 +140,9 @@ class Spec:
     corner: float = CORNER
     screen_corner: float = SCREEN_CORNER
     edge: float = EDGE
+    chamfer: float = CHAMFER
     seg: int = 20  # points per corner arc
+    angle_boost: float = 1.4  # extra reflection at the beauty angles (x(1 + boost) from ~37 degrees off the normal; none front-on)
     coating: float = 0.6  # the glass's reflection, as a share of the plain Fresnel reflection of glass
     roughness: float = 0.30  # the aluminium's
     alu: tuple = ALU
@@ -213,15 +227,15 @@ def _nodes(mat):
     return nt, nt.nodes, nt.links
 
 
-def aluminium(spec: Spec):
+def aluminium(spec: Spec, polished: bool = False):
     import bpy
 
-    mat = bpy.data.materials.new("tablet_aluminium")
+    mat = bpy.data.materials.new("tablet_chamfer" if polished else "tablet_aluminium")
     nt, nodes, links = _nodes(mat)
     b = nodes.new("ShaderNodeBsdfPrincipled")
     b.inputs["Base Color"].default_value = (*spec.alu, 1.0)
     b.inputs["Metallic"].default_value = 1.0
-    b.inputs["Roughness"].default_value = spec.roughness
+    b.inputs["Roughness"].default_value = 0.16 if polished else spec.roughness
     out = nodes.new("ShaderNodeOutputMaterial")
     links.new(b.outputs["BSDF"], out.inputs["Surface"])
     return mat
@@ -233,9 +247,9 @@ def bezel_ink():
     mat = bpy.data.materials.new("tablet_bezel")
     nt, nodes, links = _nodes(mat)
     b = nodes.new("ShaderNodeBsdfPrincipled")
-    b.inputs["Base Color"].default_value = (0.003, 0.003, 0.004, 1.0)
-    b.inputs["Roughness"].default_value = 0.25
-    b.inputs["Specular IOR Level"].default_value = 0.0
+    b.inputs["Base Color"].default_value = (0.0005, 0.0005, 0.0005, 1.0)  # with the studio's light on it, reads about #121212
+    b.inputs["Roughness"].default_value = 0.35  # satin: a faint broad sheen, not flat grey
+    b.inputs["Specular IOR Level"].default_value = 0.03
     out = nodes.new("ShaderNodeOutputMaterial")
     links.new(b.outputs["BSDF"], out.inputs["Surface"])
     return mat
@@ -252,10 +266,34 @@ def glass_material(spec: Spec):
     gl.inputs["Roughness"].default_value = 0.03
     fr = nodes.new("ShaderNodeFresnel")
     fr.inputs["IOR"].default_value = 1.5
+    # the reflection a touch stronger as the view leaves the glass's normal: nothing within ~7 degrees (front-on and the
+    # frame's edges stay exact), full `boost` from ~37 degrees (the beauty angles)
+    geo = nodes.new("ShaderNodeNewGeometry")
+    dot = nodes.new("ShaderNodeVectorMath")
+    dot.operation = "DOT_PRODUCT"
+    links.new(geo.outputs["Incoming"], dot.inputs[0])
+    links.new(geo.outputs["Normal"], dot.inputs[1])
+    ab = nodes.new("ShaderNodeMath")
+    ab.operation = "ABSOLUTE"
+    links.new(dot.outputs["Value"], ab.inputs[0])
+    off = nodes.new("ShaderNodeMapRange")  # 1 - cos(theta): 0.03 .. 0.20 -> 0 .. 1 (smoothstep)
+    off.interpolation_type = "SMOOTHSTEP"
+    off.inputs["From Min"].default_value = 0.97
+    off.inputs["From Max"].default_value = 0.80
+    links.new(ab.outputs["Value"], off.inputs["Value"])
+    gain = nodes.new("ShaderNodeMath")
+    gain.operation = "MULTIPLY_ADD"
+    gain.inputs[1].default_value = spec.angle_boost
+    gain.inputs[2].default_value = 1.0
+    links.new(off.outputs["Result"], gain.inputs[0])
     sc = nodes.new("ShaderNodeMath")
     sc.operation = "MULTIPLY"
-    sc.inputs[1].default_value = spec.coating
     links.new(fr.outputs["Fac"], sc.inputs[0])
+    sc2 = nodes.new("ShaderNodeMath")
+    sc2.operation = "MULTIPLY"
+    sc2.inputs[1].default_value = spec.coating
+    links.new(gain.outputs["Value"], sc2.inputs[0])
+    links.new(sc2.outputs["Value"], sc.inputs[1])
     col = nodes.new("ShaderNodeCombineColor")
     for k in ("Red", "Green", "Blue"):
         links.new(sc.outputs["Value"], col.inputs[k])
@@ -308,10 +346,13 @@ def build(spec: Spec | None = None, *, name: str = "tablet", collection=None, li
 
     v, f = body_mesh(spec)
     body = add(_mesh(f"{name}_body", device_xyz(v, spec), f), aluminium(spec))
+    cv, cf = chamfer_mesh(spec)
+    add(_mesh(f"{name}_chamfer", device_xyz(cv, spec), cf), aluminium(spec, polished=True))
     # the axis map (x, b, depth) -> (x, -depth, b) keeps handedness, so the winding survives
     w, h = spec.body_size
     # the black print under the glass, a whisker inside the body's edge
-    pv, pf, _ = plane_mesh(w - 0.0010, h - 0.0010, spec.corner - 0.0005, spec.thick + 0.0001, spec.seg)
+    ins = 2 * (spec.chamfer + 0.0001)
+    pv, pf, _ = plane_mesh(w - ins, h - ins, spec.corner - ins / 2, spec.thick + 0.0001, spec.seg)
     bez = add(_mesh(f"{name}_bezel", device_xyz(pv, spec), pf, smooth=False), bezel_ink())
     sv, sf, suv = plane_mesh(*spec.screen_size, spec.screen_corner, spec.thick + 0.00025, spec.seg)
     scr_mat, tex = screen_material()
