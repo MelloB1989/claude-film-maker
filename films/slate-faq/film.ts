@@ -4,6 +4,8 @@
 // the right. Every time below is anchored to a word of the answer ('@eraser': when the voice says "eraser"), so a
 // re-cut voice re-times the picture. Screens are positions in the 2560 x 1600 screenshots (assets/shots/).
 import { defineFilm, type ShotSpec } from '@engine/film';
+import { Stack } from '@kit/stack';
+import { PlateShot } from '@kit/anime/plateshot';
 import vo from './data/vo.json';
 import config from './film.json';
 
@@ -214,6 +216,11 @@ function shots(): ShotSpec[] {
 // VITE_LAYER=screen renders the screen layer alone (2560 x 1600: the screenshot states, 0.25 s crossfades, the highlight
 // boxes and the tap discs; no frame, background, captions, labels or camera; blank on the cards): a Blender tablet's screen.
 const SCREEN = import.meta.env.VITE_LAYER === 'screen';
+// VITE_LAYER=comp: the composite: the Blender plates (out/slate-faq/plates/{open,screen,end}) with the engine's overlays over them
+// (scenes/overlay.ts: question, captions, labels on their tracked highlights, titles).
+const COMP = import.meta.env.VITE_LAYER === 'comp';
+// the plates' first film frames (data/camera.json: the card runs)
+const PLATE_F0: Record<string, number> = { open: 0, screen: 189, end: 8192 };
 
 export default defineFilm({
   ...config,
@@ -223,5 +230,18 @@ export default defineFilm({
     replace: ['display'],
   },
   post: { exposure: 1.0, vignette: 0, grain: 0, bloom: 0, halation: 0, ca: 0 },
-  scenes: shots().map((s) => (SCREEN ? { ...s, scene: () => import('./scenes/screen') } : s)),
+  scenes: shots().map((s): ShotSpec => {
+    if (SCREEN) return { ...s, scene: () => import('./scenes/screen') };
+    if (!COMP) return s;
+    const p = s.params as Obj;
+    const mode = p.kind === 'qa' ? 'qa' : p.card === 'intro' ? 'open' : p.card === 'outro' ? 'end' : 'chapter';
+    const shot = mode === 'open' ? 'open' : mode === 'end' ? 'end' : 'screen';
+    return {
+      ...s, scene: Stack,
+      params: { layers: [
+        { scene: PlateShot, params: { plate: shot, f0: PLATE_F0[shot], missing: 'slate', background: 'theme' } },
+        { scene: () => import('./scenes/overlay'), params: { ...p, mode } },
+      ] },
+    };
+  }),
 });
