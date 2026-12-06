@@ -159,7 +159,7 @@ export function buildFilm(o: {
   const endc = out.find((s) => s.id === o.scenes.find((d) => d.end)?.id);
   if (COMP) {
     // the composite: the Blender plates (blender/shots open, screen, end: the frames data/camera.json flags as card 'open',
-    // none, 'end') with the titles and the captions over them (no labels: the real screen, the push-in and one highlight box)
+    // none, 'end') with the titles over them (no labels, no burned-in captions: out/<film>/<film>.srt, export_srt.ts)
     const sting = out.find((s) => s.id === o.scenes.find((d) => d.sting)?.id)!;
     const t0 = sting.end, t1 = endc!.start, dur = vo.duration;
     const recapDir = o.scenes.find((d) => d.end)!;
@@ -171,7 +171,6 @@ export function buildFilm(o: {
       wordGuard: false,
       sfx: { cues, palette: 'data/sfx_palette.json', transitions: {} },
       overlays: [
-        { id: 'captions', scene: () => import('../scenes/caption'), end: t1, params: { size: 36, weight: 500, to: t1 } },
         {
           id: 'titles', scene: () => import('../scenes/titles'),
           params: { num: o.n, title: o.title, openEnd: t0, endStart: t1, recap: recapDir.end!.recap, at: recapDir.end!.at.map((t) => timeIn(recapDir.id, t) + t1), next: SERIES.find((s) => s.n === o.n + 1)?.title ?? null },
