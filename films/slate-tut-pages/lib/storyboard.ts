@@ -5,6 +5,11 @@
 // words (data/vo.json, film-edit), so a re-cut voice re-times the picture. Positions are the screenshot's pixels
 // (2560 x 1600).
 import { PAL } from './pal';
+import { planCamera } from './camera';
+
+// VITE_LAYER=screen renders the screen layer alone (2560 x 1600, no frame, background, captions or labels): a Blender
+// tablet's screen (scenes/screen.ts). Without it, the plain flat product look in the same palette.
+const SCREEN = (import.meta as unknown as { env?: { VITE_LAYER?: string } }).env?.VITE_LAYER === 'screen';
 import type { FilmSpec, ShotSpec } from '@engine/film';
 import type { Cue, SceneCues } from '../../../app/src/sfx/cue';
 
@@ -70,16 +75,20 @@ export function buildFilm(o: {
     const span = vo.scenes.find((s) => s.id === d.id);
     if (!span) throw new Error(`no scene '${d.id}' in data/vo.json`);
     if (d.sting) {
-      out.push({ id: d.id, scene: () => import('../scenes/card'), start: span.start, end: span.end, params: { num: o.n, title: o.title, background: PAL.canvas } });
+      out.push(SCREEN
+        ? { id: 'open', scene: () => import('../scenes/screen'), start: span.start, end: span.end, params: { blank: true } }
+        : { id: d.id, scene: () => import('../scenes/card'), start: span.start, end: span.end, params: { num: o.n, title: o.title, background: PAL.canvas } });
       first = false;
       continue;
     }
     if (d.end) {
       sounds(d.id, span.start, d.end.at.map((t, i) => ['chime_land', timeIn(d.id, t), `recap${i}`, -2 * i] as [string, number, string, number]));
-      out.push({
-        id: d.id, scene: () => import('../scenes/recap'), start: span.start, end: span.end,
-        params: { num: o.n, recap: d.end.recap, at: d.end.at.map((t) => timeIn(d.id, t)), background: PAL.canvas },
-      });
+      out.push(SCREEN
+        ? { id: 'end', scene: () => import('../scenes/screen'), start: span.start, end: span.end, params: { blank: true } }
+        : {
+          id: d.id, scene: () => import('../scenes/recap'), start: span.start, end: span.end,
+          params: { num: o.n, recap: d.end.recap, at: d.end.at.map((t) => timeIn(d.id, t)), background: PAL.canvas },
+        });
       continue;
     }
     const pen = (d.pen ?? []).map((k) => [timeIn(d.id, k[0]), ...k.slice(1)] as [number, number, number, boolean] | [number, 'rest']);
@@ -110,12 +119,24 @@ export function buildFilm(o: {
     shots.forEach(([, src], k) => {
       const start = span.start + starts[k]!;
       const end = k + 1 < shots.length ? span.start + starts[k + 1]! : span.end;
-      out.push({
+      const transition = k === 0 ? ('cut' as const) : { kind: 'xfade' as const, pre: 0.125, post: 0.125 };
+      if (SCREEN) {
+        const plan = planCamera(scene.rings as never, span.end - span.start);
+        const taps = pen.flatMap((q, j) => (q[1] !== 'rest' && q[3] && !(pen[j - 1] && pen[j - 1]![1] !== 'rest' && (pen[j - 1] as [number, number, number, boolean])[3]) ? [{ t: q[0], at: [q[1], q[2]] }] : []));
+        out.push({
+          id: k ? `${d.id}-${k + 1}` : d.id, scene: () => import('../scenes/screen'), start, end, transition,
+          params: {
+            src: `assets/shots/${src}.png`, offset: starts[k],
+            hl: plan.rings.map((r) => { const w = r.w ?? 2 * (r.r ?? 80), h = r.h ?? 2 * (r.r ?? 80); return { box: [r.at[0] - w / 2, r.at[1] - h / 2, w, h], from: r.from, to: r.end }; }),
+            taps, ink: scene.ink,
+          },
+        });
+      } else out.push({
         id: k ? `${d.id}-${k + 1}` : d.id,
         scene: () => import('../scenes/flat'),
         start, end,
         // a new scene is a hard cut; within a scene the app's screen changes with a 0.25 s cross-fade
-        transition: k === 0 ? 'cut' : { kind: 'xfade' as const, pre: 0.125, post: 0.125 },
+        transition,
         params: { src: `assets/shots/${src}.png`, offset: starts[k], dur: span.end - span.start, background: PAL.canvas, rings: scene.rings, labels: scene.labels, pen: scene.pen, ink: scene.ink },
       });
       first = false;
@@ -124,12 +145,13 @@ export function buildFilm(o: {
   const endc = out.find((s) => s.id === o.scenes.find((d) => d.end)?.id);
   return {
     ...(o.config as object),
+    ...(SCREEN ? { format: { width: 2560, height: 1600 } } : {}),
     scenes: out,
     // flat 2D: no bloom, haze, fringe, grain or vignette
     post: { bloom: 0, halation: 0, ca: 0, grain: 0, vignette: 0 },
     wordGuard: false,
     sfx: { cues, palette: 'data/sfx_palette.json', transitions: {} },
-    overlays: [{ id: 'captions', scene: () => import('../scenes/caption'), end: endc?.start, params: { size: 36, weight: 500, to: endc?.start } }],
+    overlays: SCREEN ? [] : [{ id: 'captions', scene: () => import('../scenes/caption'), end: endc?.start, params: { size: 36, weight: 500, to: endc?.start } }],
   } as unknown as FilmSpec;
 }
 

@@ -1,0 +1,438 @@
+{
+ "film": "slate-tut-pages",
+ "highlights_and_labels": [
+  {
+   "kind": "highlight",
+   "from": 8.575,
+   "to": 8.575,
+   "box": [
+    322,
+    94,
+    104,
+    104
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 8.575,
+   "to": 11.42,
+   "box": [
+    604,
+    94,
+    104,
+    104
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Previous · Next page",
+   "from": 8.575,
+   "to": 11.42
+  },
+  {
+   "kind": "highlight",
+   "from": 11.42,
+   "to": 14.95,
+   "box": [
+    394,
+    94,
+    244,
+    104
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Page 1 of 2",
+   "from": 11.42,
+   "to": 14.95
+  },
+  {
+   "kind": "highlight",
+   "from": 15.15,
+   "to": 19.18,
+   "box": [
+    1083,
+    89,
+    254,
+    114
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Question tag",
+   "from": 15.15,
+   "to": 19.18
+  },
+  {
+   "kind": "highlight",
+   "from": 20.59,
+   "to": 22.425,
+   "box": [
+    771,
+    884,
+    494,
+    124
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Rough work: not marked",
+   "from": 20.59,
+   "to": 22.425
+  },
+  {
+   "kind": "highlight",
+   "from": 22.875,
+   "to": 24.76,
+   "box": [
+    1409,
+    89,
+    114,
+    114
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Mark for review",
+   "from": 22.875,
+   "to": 24.76
+  },
+  {
+   "kind": "highlight",
+   "from": 25.06,
+   "to": 29.535,
+   "box": [
+    1893,
+    89,
+    274,
+    114
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Add page",
+   "from": 25.06,
+   "to": 29.535
+  },
+  {
+   "kind": "highlight",
+   "from": 31.815,
+   "to": 33.225,
+   "box": [
+    535,
+    271,
+    1354,
+    974
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 33.525,
+   "to": 35.795,
+   "box": [
+    1513,
+    89,
+    114,
+    114
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Paper for this page",
+   "from": 33.525,
+   "to": 35.795
+  },
+  {
+   "kind": "highlight",
+   "from": 37.725,
+   "to": 39.43,
+   "box": [
+    535,
+    271,
+    1354,
+    974
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 42.97,
+   "to": 45.32,
+   "box": [
+    535,
+    271,
+    1354,
+    974
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Exam decides papers",
+   "from": 42.97,
+   "to": 45.32
+  },
+  {
+   "kind": "highlight",
+   "from": 45.52,
+   "to": 59.245,
+   "box": [
+    535,
+    271,
+    1354,
+    974
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 59.675,
+   "to": 61.755,
+   "box": [
+    1623,
+    89,
+    294,
+    114
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Strike off page",
+   "from": 59.675,
+   "to": 61.755
+  },
+  {
+   "kind": "highlight",
+   "from": 61.755,
+   "to": 65.1,
+   "box": [
+    508,
+    476,
+    1544,
+    648
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 65.1,
+   "to": 66.925,
+   "box": [
+    804,
+    1396,
+    808,
+    184
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Struck off: not marked",
+   "from": 65.1,
+   "to": 66.925
+  },
+  {
+   "kind": "highlight",
+   "from": 67.125,
+   "to": 69.585,
+   "box": [
+    1627,
+    94,
+    294,
+    104
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "Restore page",
+   "from": 67.125,
+   "to": 69.585
+  },
+  {
+   "kind": "highlight",
+   "from": 70.645,
+   "to": 72.695,
+   "box": [
+    508,
+    478,
+    1544,
+    644
+   ]
+  },
+  {
+   "kind": "highlight",
+   "from": 75.32,
+   "to": 75.62,
+   "box": [
+    2432,
+    89,
+    124,
+    114
+   ]
+  },
+  {
+   "kind": "label",
+   "text": "More",
+   "from": 75.32,
+   "to": 75.62
+  },
+  {
+   "kind": "highlight",
+   "from": 75.62,
+   "to": 76.035,
+   "box": [
+    1598,
+    186,
+    944,
+    404
+   ]
+  }
+ ],
+ "captions": [
+  {
+   "start": 3.2,
+   "end": 5.305,
+   "text": "Here is everything about pages."
+  },
+  {
+   "start": 5.7,
+   "end": 7.895,
+   "text": "The page bar sits above your page."
+  },
+  {
+   "start": 8.245,
+   "end": 10.955,
+   "text": "Its arrows turn to the previous or next page."
+  },
+  {
+   "start": 11.37,
+   "end": 14.815000000000001,
+   "text": "Page 1 of 2 counts only this answer's pages."
+  },
+  {
+   "start": 15.2,
+   "end": 18.6,
+   "text": "The question tag shows which question this page answers."
+  },
+  {
+   "start": 18.93,
+   "end": 20.44,
+   "text": "Tap it to choose another."
+  },
+  {
+   "start": 20.54,
+   "end": 22.3,
+   "text": "Rough work is not marked."
+  },
+  {
+   "start": 22.675,
+   "end": 24.635,
+   "text": "The flag marks a page for review."
+  },
+  {
+   "start": 25.009999999999998,
+   "end": 28.195,
+   "text": "Add page puts a new page at the end of this answer."
+  },
+  {
+   "start": 28.689999999999998,
+   "end": 31.22,
+   "text": "If your exam offers more than two papers,"
+  },
+  {
+   "start": 31.24,
+   "end": 33.074999999999996,
+   "text": "the paper list opens."
+  },
+  {
+   "start": 33.475,
+   "end": 35.285,
+   "text": "Each page has its own paper."
+  },
+  {
+   "start": 35.545,
+   "end": 37.445,
+   "text": "Tap the paper button to change it."
+  },
+  {
+   "start": 37.675000000000004,
+   "end": 39.285,
+   "text": "Your writing stays put."
+  },
+  {
+   "start": 39.68,
+   "end": 42.41,
+   "text": "Your exam decides which papers you can pick."
+  },
+  {
+   "start": 42.660000000000004,
+   "end": 45.19,
+   "text": "Its first paper is used for new pages."
+  },
+  {
+   "start": 45.57,
+   "end": 48.87,
+   "text": "Ruled, blank, graph five millimetre,"
+  },
+  {
+   "start": 48.940000000000005,
+   "end": 51.709999999999994,
+   "text": "graph one millimetre, isometric,"
+  },
+  {
+   "start": 51.75,
+   "end": 54.58,
+   "text": "polar, semi-log, log-log,"
+  },
+  {
+   "start": 54.6,
+   "end": 56.805,
+   "text": "dot grid, drawing sheet."
+  },
+  {
+   "start": 56.825,
+   "end": 59.07,
+   "text": "Your exam may offer only some."
+  },
+  {
+   "start": 59.495000000000005,
+   "end": 62.294999999999995,
+   "text": "To drop a page, tap Strike off page."
+  },
+  {
+   "start": 62.475,
+   "end": 64.155,
+   "text": "Pages cannot be deleted."
+  },
+  {
+   "start": 64.175,
+   "end": 66.795,
+   "text": "A struck page is crossed out and not marked."
+  },
+  {
+   "start": 67.175,
+   "end": 68.725,
+   "text": "Your writing stays on it."
+  },
+  {
+   "start": 68.85000000000001,
+   "end": 71.06,
+   "text": "Tap Restore page until time is up,"
+  },
+  {
+   "start": 71.08,
+   "end": 72.565,
+   "text": "and it is marked again."
+  },
+  {
+   "start": 72.94500000000001,
+   "end": 75.89999999999999,
+   "text": "On a narrow bar, some buttons move into More."
+  },
+  {
+   "start": 76.285,
+   "end": 79.36999999999999,
+   "text": "Remember: every page has its own paper,"
+  },
+  {
+   "start": 79.435,
+   "end": 81.97,
+   "text": "and a struck page is never deleted."
+  }
+ ]
+}
