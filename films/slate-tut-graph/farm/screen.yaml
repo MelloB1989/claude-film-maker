@@ -1,5 +1,5 @@
 # slate-tut-graph: the 'screen' tablet shot on the farm (docs/BLENDER-TABLET-FARM.md). Frames [198, 2164) = film frames from data/camera.json.
-# Pack first: blender -b -P blender/farm_pack.py -- --film slate-tut-graph --shot screen  -> out/slate-tut-graph/screen.blend; upload it and the layer
+# Pack first (screen shot: --samples 64, no DOF or motion blur; open and end stay at 128): blender -b -P blender/farm_pack.py -- --film slate-tut-graph --shot screen --samples 64
 # (out/slate-tut-graph/screen.mov) to the inputs prefix below, the layer next to the .blend as `assets`.
 id: slate-tut-graph-screen
 engine: blender
@@ -14,4 +14,4 @@ blender:
   file: "s3://BUCKET/slate/farm/slate-tut-graph/screen.blend"
   assets: "s3://BUCKET/slate/farm/slate-tut-graph/screen/"
   resolution: [1920, 1080]
-  samples: 128
+  samples: 64
