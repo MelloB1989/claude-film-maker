@@ -5,7 +5,7 @@
 id: slate-tut-help-screen
 engine: blender
 frames: [89, 1895]            # film frames [f0, f1): 1806 frames
-chunk: 120
+chunk: 60
 privacy: public
 presenter: false
 output: {prefix: "s3://BUCKET/slate/plates/slate-tut-help/screen/", ext: exr, pad: 4, fps: 30}
