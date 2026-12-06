@@ -252,3 +252,68 @@ def build_scene(ctx, path: list[dict], f0: int, f1: int, *, layer, layer_f0: int
     cam = make_camera(scene, dev, path, f0, f1, fstop=fstop)
     names = make_anchors(scene, dev, path, f0, f1, points or {})
     return {"studio": st, "device": dev, "camera": cam, "anchors": names, "layer": info}
+
+
+# ------------------------------------------------------------------------------------------- the shots of a film
+KINDS = ("screen", "open", "end")
+
+
+def data_dir(film_root: Path) -> Path:
+    """films/<id>/data, or $TABLET_DATA (a folder with camera.json and overlays.json: for trying the rig on data that is not
+    the film's own)."""
+    import os
+
+    return Path(os.environ.get("TABLET_DATA") or film_root / "data")
+
+
+def find_layer(film_root: Path, out: Path, shot: str = "screen") -> Path:
+    """The screen layer: $SCREEN_LAYER, else `layer` in data/look/<shot>.json (relative to the repo or absolute), else the
+    first that exists of out/<id>/screen/ (PNG frames), screen.mov, screen.mp4, screen.webm, screen.png."""
+    import os
+
+    env = os.environ.get("SCREEN_LAYER")
+    if env:
+        return Path(env)
+    spec = film_root / "data" / "look" / f"{shot}.json"
+    if spec.exists():
+        v = json.loads(spec.read_text()).get("layer")
+        if v:
+            return Path(v)
+    for name in ("screen", "screen.mov", "screen.mp4", "screen.webm", "screen.png"):
+        if (out / name).exists():
+            return out / name
+    raise FileNotFoundError(f"no screen layer: set $SCREEN_LAYER, or put it at {out}/screen/ (PNG frames) or {out}/screen.mov")
+
+
+def shot_for(film_root: Path, kind: str) -> dict:
+    """SHOT for a film's `screen`, `open` or `end` shot: its frames from data/camera.json's `card` flags, and the tracked
+    points (the focus point, and for the screen shot each highlight's corners)."""
+    if kind not in KINDS:
+        raise ValueError(f"shot kind {kind!r}: one of {KINDS}")
+    path = read_camera(data_dir(film_root) / "camera.json")
+    f0, f1 = card_span(path, None if kind == "screen" else kind)
+    track = ["focus"]
+    look = [f0, (f0 + f1) // 2, f1 - 1]
+    if kind == "screen":
+        track += list(anchor_points(read_highlights(data_dir(film_root) / "overlays.json")))
+        z = max(range(f0, f1), key=lambda f: sample(path, f)["zoom"])
+        look = [f0, z, (f0 + f1) // 2, f1 - 1]
+    return {"frames": [f0, f1], "track": track, "look": sorted(set(look))}
+
+
+def build_shot(ctx, kind: str, film_root: Path | None = None) -> dict:
+    """build(ctx) of a film's `screen`, `open` or `end` shot (shots/*.py call this)."""
+    film_root = film_root or ctx.film.root
+    path = read_camera(data_dir(film_root) / "camera.json")
+    layer = find_layer(film_root, ctx.film.out)
+    points, hold = {}, None
+    if kind == "screen":
+        points = anchor_points(read_highlights(data_dir(film_root) / "overlays.json"))
+    else:
+        a, b = card_span(path, kind)
+        n_a, n_b = card_span(path, None)
+        hold = n_a if kind == "open" else n_b - 1  # the card's frames show the UI's first (or last) state
+        moves = beauty(kind, b - a)
+        path = [{**e, **moves[i], "f": a + i} for i, e in enumerate(path[a - path[0]["f"]:b - path[0]["f"]])]
+    f0, f1 = ctx.f0, ctx.f1
+    return build_scene(ctx, path, f0, f1, layer=layer, hold=hold, points=points)
