@@ -23,8 +23,7 @@ SHOTS = [
     ("s04-rail", "teach", "g4-02-graph-rail.png", 9.05, 17.55),         # the Graph button, between Shapes and Select; tapped
     ("s06-panel", "teach", "g4-03-graph-panel.png", 17.55, 21.45),       # Point, Axes, Line, Curve; taps Point
     ("s07-point", "teach", "g4-04-point.png", 21.45, 29.2, {"anim": {"before": "g4-02-graph-rail.png", "events": [
-        {"box": [494, 1124, 548, 1178], "at": 22.5}, {"box": [670, 923, 724, 977], "at": 24.5},
-        {"box": [841, 809, 894, 863], "at": 27.6}]}}),                 # each cross appears as it is tapped
+        {"box": [841, 809, 894, 863], "at": 22.8}]}}),                 # the new cross appears as it is tapped
     ("s08-panel", "teach", "g4-03-graph-panel.png", 29.2, 29.85),        # taps Axes
     ("s09-empty", "teach", "g4-02-graph-rail.png", 29.85, 30.75),
     ("s10-origin", "teach", "g4-05-origin-ring.png", 30.75, 33.85),     # pressed at the origin, drags, lifts
@@ -86,11 +85,10 @@ def track():
     for x, w in ((1794, 0.68), (1970, 1.08), (2146, 1.50), (2322, 1.94)):
         point(at("L04", w - 0.05), x, 1200, at("L04", w + 0.18))
     tap(21.3, 1794, 1145, 0.35)
-    # s07: a point at each tap: on "tap where the point goes", "snaps to a grid crossing", "a small cross"
-    tap(22.5, *X1, 0.35)
-    tap(24.5, *X2)
-    tap(27.6, *X3)
-    point(28.3, X3[0] + 40, X3[1] + 40, 28.9)
+    # s07: taps where a point goes (its cross appears); at a cross ("snaps"), at the first ("a small cross")
+    tap(at("L05", 1.6), *X3)
+    point(at("L05", 3.2), X2[0] + 40, X2[1] + 40, at("L05", 5.4))
+    point(at("L05", 6.2), X1[0] + 40, X1[1] + 40, 28.9)
     # s08: Axes in the panel; s09-10: pressed at the origin, a little drag, lifted on "lift"
     tap(29.7, 1970, 1145, 0.3, 0.3)
     k.extend([(30.55, *ORIGIN, HOVER), (30.75, *ORIGIN, 0.0), (at("L06", 2.9), *ORIGIN, 0.0),

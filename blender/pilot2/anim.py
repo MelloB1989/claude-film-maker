@@ -16,7 +16,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-THRESH = 24  # summed RGB difference that counts as a change (the shots are lossless PNGs of one app)
+THRESH = 3  # summed RGB difference that counts as a change (the shots are lossless PNGs of one app: edges count too)
 
 
 def load(p):
@@ -36,8 +36,8 @@ class Anim:
         diff = np.abs(self.a - self.b).sum(2) > THRESH
         # grow each changed pixel a little so antialiased edges travel with their stroke
         d = diff.copy()
-        for dy in (-1, 0, 1):
-            for dx in (-1, 0, 1):
+        for dy in (-2, -1, 0, 1, 2):
+            for dx in (-2, -1, 0, 1, 2):
                 d |= np.roll(np.roll(diff, dy, 0), dx, 1)
         self.events = []
         H, W = d.shape
