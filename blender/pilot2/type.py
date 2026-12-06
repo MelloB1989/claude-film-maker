@@ -30,7 +30,37 @@ def label(d, y):
     tracked(d, (M, y), "SLATE · STUDENT GUIDE 7", font(600, 19), DIM, 0.16)
 
 
+def title(d):
+    label(d, 150)
+    tracked(d, (M - 4, 262), "Finishing", font(600, 92), INK, -0.015)
+    tracked(d, (M - 4, 358), "your exam", font(600, 92), INK, -0.015)
+
+
+def endcard(d):
+    label(d, 190)
+    tracked(d, (M - 5, 318), "Handed in.", font(600, 104), INK, -0.02)
+    y = 420
+    for n, line in enumerate(("Review, then Submit exam", "Note your receipt code", "Hand the tablet back"), 1):
+        tracked(d, (M, y), f"{n}", font(600, 30), SAND, 0)
+        tracked(d, (M + 40, y), line, font(500, 30), INK, 0)
+        y += 54
+
+
+def overlays(out):
+    """The film's type as 1920x1080 RGBA layers, laid over the opener and end plates in the edit."""
+    for name, draw in (("title", title), ("endcard", endcard)):
+        im = Image.new("RGBA", (1920, 1080), (0, 0, 0, 0))
+        draw(ImageDraw.Draw(im))
+        im.save(out / f"{name}.png")
+
+
 def main():
+    if sys.argv[1] == "--overlays":
+        out = Path(sys.argv[2])
+        out.mkdir(parents=True, exist_ok=True)
+        overlays(out)
+        print("ok")
+        return
     raw, out = Path(sys.argv[1]), Path(sys.argv[2])
     out.mkdir(parents=True, exist_ok=True)
 

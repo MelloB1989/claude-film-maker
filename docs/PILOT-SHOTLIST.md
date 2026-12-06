@@ -24,7 +24,7 @@ real screenshot, nothing baked in. Subtitles ship as a .srt only.
 |---|----|-----------------|
 | L01* | Here's how your exam ends: review, submit, and hand the tablet back. | names the three beats the film follows |
 | L02a* | Review shows every question with its pages. | one idea per line |
-| L02b* | To move a page, hold it until it lifts, drag it onto another answer, and let go. A bar shows where it will land. | the drag was missing; this is what page-drag.tsx does (300 ms hold lifts it; the answer under it lights up; a bar marks the gap; let go elsewhere and nothing moves) |
+| L02b* | To move a page, hold it until it lifts, then drag it onto another answer. A bar shows where it will land. Let go, and it moves there. | the drag was missing; this is what page-drag.tsx does (300 ms hold lifts it; the answer under it lights up; a bar marks the gap; let go elsewhere and nothing moves) |
 | L02c* | Or tap Move and pick the answer. Undo takes a move back. | the Move sheet and Undo, as in review-answers.tsx / move-sheet.tsx |
 | L03 | Submit exam asks you to confirm. It counts questions with no writing and pages marked for review. After you submit, you cannot change anything. | kept |
 | L04 | In some exams Submit stays grey until the last minutes. It then turns on by itself. | kept |
@@ -65,3 +65,16 @@ Measured today: 1080p at 256 spp is ~11 s a frame (4 frames, 44 s with scene bui
   one frame repeated in the edit. About 25 s of stylus motion = 750 frames ≈ 40 min.
 - Beauty shots (1, 5, 13; 15 s = 450 frames) at 128 spp ≈ 45 min.
 - Total about 1.5 h of GPU, under the box's idle rule if queued as one job. The 15 s motion test is shots 3–5.
+
+## As rendered (operator notes of 6 Dec applied)
+
+The operator approved the look with four notes, all applied in `blender/pilot2/shots.py` (timeline: `plan.py`):
+1. Teaching shots frame the whole tablet (locked top-down, 85 mm f/8, tablet height x1.08), one camera for all of
+   them: the cuts are the app changing state under a still frame, the stylus continuous across them.
+2. Submit macro: focus on the "Submit exam" label (f/11, a higher camera), the nib a touch soft.
+3. Opener: the tablet turned so the UI is upright to the lens, f/4, shifted low-right under the title.
+4. The screen white is true #FFFFFF: Standard view transform, screen emission 1.06 behind the glass (measured 255).
+
+L02b was re-voiced again so the bar is said before "let go" (the order page-drag.tsx shows it). Timeline: 18 shots,
+2712 frames, 90.4 s; each shot is a packed .blend rendered on farm `pilot` (`farm/*.yaml`, made by `farmjobs.py`).
+Finish: `assemble.sh` (engine box: plates, `qc.py`, lossless mezzanine), `post.py` (build host: .srt, mix, master).
