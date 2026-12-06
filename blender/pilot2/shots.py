@@ -139,6 +139,16 @@ def _smooth(cam):
             kp.handle_left_type = kp.handle_right_type = "AUTO_CLAMPED"
 
 
+def _gpu(sc):
+    """A test render on this box's GPU (read_factory_settings drops the preferences; the farm sets OptiX itself)."""
+    p = bpy.context.preferences.addons["cycles"].preferences
+    p.compute_device_type = "OPTIX"
+    p.get_devices()
+    for d in p.devices:
+        d.use = d.type == "OPTIX"
+    sc.cycles.device = "GPU"
+
+
 def main():
     argv = sys.argv[sys.argv.index("--") + 1:]
     ap = argparse.ArgumentParser()
@@ -165,6 +175,7 @@ def main():
         sc.render.image_settings.color_depth = "8"
         sc.render.resolution_percentage = a.percent
         if a.test is not None:
+            _gpu(sc)
             f = min(max(a.test, s["f0"]), s["f1"] - 1)
             sc.frame_set(f)
             (out / "test").mkdir(exist_ok=True)
