@@ -3,7 +3,8 @@
 The tablet films (light studio, a real tablet in Blender, the app's screen on it) share one rig: `blender/lib/device.py`
 (the tablet), `blender/lib/studio.py` (cyclorama and lights), `blender/lib/screenrig.py` (camera, anchors, beauty shots),
 and three shot files you copy. Nothing in the rig names a film. You export three things; the rig renders the plate; the
-engine composites captions, labels and titles over it.
+engine composites the plain caption and the title cards over it. No on-screen labels: the look is the real screen, the push-in,
+one highlight box and the caption in the bottom band.
 
 ## What the film exports (the standard export, already in series B)
 
@@ -19,7 +20,7 @@ engine composites captions, labels and titles over it.
    viewer's right round the focus point, 0 = straight on) and `tilt` (degrees up). No gaps in `f`. The `card` flags give the
    shots their frames: the run of `open` frames is the opening shot, the run of `end` frames the end shot, the rest is the
    screen shot.
-3. **Timeline / overlays**: `films/<id>/data/overlays.json` (`highlights_and_labels` with times in film seconds, `captions`).
+3. **Timeline / overlays**: `films/<id>/data/overlays.json` (`captions` with times in film seconds; the `label` entries of `highlights_and_labels` are not used; the highlights are in the layer).
    Each highlight's box becomes two tracked points; times stay in the file for the compositor.
 
 The film's `film.json` needs `format` and `fps` as usual (landscape, 30). `data/vo.json` (or a timeline) must exist: render.py
@@ -40,10 +41,10 @@ to `screenrig` generally or discuss it. `--frames a-b,c` are film frames; `--res
 Tracked points (`films/<id>/data/track/<shot>.json`, in the film's px, from the top-left, written by render.py):
 - `focus` (every shot): the focus point on the glass;
 - screen shot: `hl<i>_tl` and `hl<i>_br`, the corners of the i-th highlight box of `overlays.json` as drawn (control box
-  + 14 px pad), for labels to sit on. Their `visible` flag says whether they are in frame.
+  + 14 px pad), kept for anything that must follow a box (nothing draws on them by default). Their `visible` flag says whether they are in frame.
 
 Composite in the engine as for any plate (docs/PIPELINE-BLENDER.md): `Plate` = `out/<id>/plates/<shot>/####.exr`, `Track` for
-the anchors, then your captions, labels and titles. The film's engine look must not touch the plate's colours: `look: clean`
+the anchors, then your captions and titles (no labels over the UI). The film's engine look must not touch the plate's colours: `look: clean`
 (or `film` with `flatTone`), no grain, vignette or bloom, so the ground stays #F5F5F7 and the UI exact.
 
 ## The look, fixed by the rig (do not restyle)
