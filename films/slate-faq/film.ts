@@ -114,7 +114,7 @@ const QS: Q[] = [
   ] },
   { id: 'q20', chapter: 5, q: 'Can I submit early?', visuals: [
     { at: 0, ...shot('26-review-1206', { views: [view(0, [1500, 760], 1.2)], rings: [ring([2370, 95], 310, 110, '@Tap', '@Submit', true)], labels: [label([2370, 170], 'Review', '@Tap', '@Submit', true)] }) },
-    { at: '@Submit', ...shot('f-submit-confirm', { views: [view(0, [1500, 900], 1.2)], rings: [ring([1603, 970], 320, 110, 0, '@Some')], labels: [label([1603, 880], 'Submit now', 0, '@Some')] }) },
+    { at: '@Submit', ...shot('f-submit-confirm', { views: [view(0, [1500, 900], 1.2)], rings: [ring([1603, 970], 320, 110, 0, '@Some', true)], labels: [label([1603, 880], 'Submit now', 0, '@Some')] }) },
     { at: '@Some', ...shot('f-held', { views: [view(0, [800, 300], 1.8)], rings: [ring([385, 195], 780, 56, 0.3)], labels: [label([385, 280], 'Submit opens late', 0.3, undefined, true)] }) },
   ] },
   { id: 'q21', chapter: 5, q: 'What happens after I submit?', visuals: [

@@ -842,8 +842,8 @@
     336,
     126
    ],
-   "tap": false,
-   "tap_at": null
+   "tap": true,
+   "tap_at": 196.95
   },
   {
    "kind": "label",
