@@ -42,7 +42,8 @@ for s in "$@"; do
       comp plates/$s $f0 $f1 --plates "$SHARED/end" --plate-start 2532 --screen "src/$screen" ;;
     teach)
       scr="src/$screen"; an=()
-      [ -d "fx/$s" ] && scr="fx/$s"  # screenfx.py: the screen revealed along the nib's path (a film's SCREENFX)
+      # screenfx.py: the screen revealed along the nib's path (a film's SCREENFX), under the stylus's render too
+      [ -d "fx/$s" ] && { scr="fx/$s"; an=(--anim "$D/fx"); }
       if [ "$anim" = 1 ]; then
         "$PYV" "$P2/screen.py" plan.json src anim $s > /dev/null
         scr="anim/$s"; an=(--anim "$D/anim")

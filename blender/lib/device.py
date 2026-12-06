@@ -393,6 +393,7 @@ def show(dev: Device, source, *, layer_f0: int = 0, hold: int | None = None) -> 
     if not p.exists():
         raise FileNotFoundError(f"the screen layer {p} does not exist")
     img = bpy.data.images.load(str(p), check_existing=False)
+    size0 = tuple(img.size)  # a sequence reports 0x0 until a frame is drawn: its first file's size
     img.source = kind if kind != "FILE" else "FILE"
     img.colorspace_settings.name = "sRGB"
     try:
@@ -416,7 +417,7 @@ def show(dev: Device, source, *, layer_f0: int = 0, hold: int | None = None) -> 
             u.frame_duration, u.frame_offset = 1, base + int(hold)
         else:
             u.frame_duration = max(n, 1)
-    size = tuple(img.size)
+    size = tuple(img.size) if kind != "SEQUENCE" else size0
     if size != tuple(dev.spec.screen_px):
         raise ValueError(f"the screen layer is {size[0]}x{size[1]}, the screen is exactly {dev.spec.screen_px[0]}x"
                          f"{dev.spec.screen_px[1]} px: render the layer at that size")

@@ -214,7 +214,7 @@ def main():
     sc = st.scene
     gpu(sc)
     sc.render.use_overwrite = True
-    if a.anim and shot.get("opts", {}).get("anim"):
+    if a.anim and (shot.get("opts", {}).get("anim") or (Path(a.anim) / shot["id"]).is_dir()):
         from lib.device import show
         show(st.dev, Path(a.anim) / shot["id"], layer_f0=shot["f0"])
         st._screen_exact()
