@@ -32,8 +32,8 @@ type Visual = { at: number } & (
 );
 
 const SHOT_W = 2560, SHOT_H = 1600;
-// the screen: 1200 x 750, centred, under the question; the frame round it is an 18 px bezel
-const SX = (W - 1200) / 2, SY = 165, SW = 1200, SH = 750, BEZ = 18;
+// the screen: 1280 x 800, centred, under the question; the frame round it is an 18 px bezel
+const SX = (W - 1280) / 2, SY = 148, SW = 1280, SH = 800, BEZ = 18;
 const MARGIN = 120;
 
 /** Wrap `text` to `maxW` px in the context's current font. */
@@ -193,12 +193,12 @@ export default class QA extends Scene2D {
       c.font = fw(600, size);
     }
     c.fillStyle = C.ink;
-    c.fillText(q, MARGIN, 108);
+    c.fillText(q, MARGIN, 100);
     const big = this.p<string>('big', '');
     if (big) {
-      c.font = fw(600, 130);
+      c.font = fw(600, 120);
       c.fillStyle = C.ink;
-      c.fillText(big, 36, SY + SH / 2 + 40);
+      c.fillText(big, 28, SY + SH / 2 + 40);
     }
   }
 
@@ -292,7 +292,7 @@ export default class QA extends Scene2D {
         c.save();
         c.globalAlpha *= a;
         c.font = fw(500, 32);
-        const ls = wrap(c, l.text, 290);
+        const ls = wrap(c, l.text, 262);
         c.fillStyle = C.accent;
         c.textAlign = left ? 'right' : 'left';
         const tx = left ? SX - BEZ - 22 : SX + SW + BEZ + 22;
@@ -425,7 +425,7 @@ export default class QA extends Scene2D {
     c.textAlign = 'center';
     c.font = fw(500, 36);
     const lines = wrap(c, k.text, 1560);
-    const y0 = 1000 - ((lines.length - 1) * 46) / 2;
+    const y0 = 1018 - ((lines.length - 1) * 46) / 2;
     lines.forEach((ln, n) => c.fillText(ln, W / 2, y0 + n * 46));
     c.restore();
   }
