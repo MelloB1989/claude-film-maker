@@ -34,7 +34,7 @@ interface VOData {
 
 export const WHOLE: View = { at: [1280, 800], zoom: 1 };
 /** A cross-fade, kept within a quarter of the incoming shot's window (the engine's rule). */
-const xfade = (len: number) => ({ kind: 'xfade' as const, pre: Math.min(0.25, 0.24 * len), post: Math.min(0.25, 0.24 * len) });
+const xfade = (len: number) => ({ kind: 'xfade' as const, pre: Math.min(0.2, 0.24 * len), post: Math.min(0.2, 0.24 * len) });
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 
 export function buildFilm(o: {
