@@ -5,11 +5,17 @@
 // words (data/vo.json, film-edit), so a re-cut voice re-times the picture. Positions are the screenshot's pixels
 // (2560 x 1600).
 import { PAL } from './pal';
+import { SERIES } from './series';
 import { planCamera } from './camera';
+import { PlateShot } from '@kit/anime/plateshot';
 
 // VITE_LAYER=screen renders the screen layer alone (2560 x 1600, no frame, background, captions or labels): a Blender
 // tablet's screen (scenes/screen.ts). Without it, the plain flat product look in the same palette.
-const SCREEN = (import.meta as unknown as { env?: { VITE_LAYER?: string } }).env?.VITE_LAYER === 'screen';
+const LAYER = (import.meta as unknown as { env?: { VITE_LAYER?: string } }).env?.VITE_LAYER;
+const SCREEN = LAYER === 'screen';
+// default: the composite (the Blender plates of the open, screen and end shots, with titles, labels and captions as overlays);
+// VITE_LAYER=flat: the flat 2D fallback look
+const COMP = LAYER !== 'screen' && LAYER !== 'flat';
 import type { FilmSpec, ShotSpec } from '@engine/film';
 import type { Cue, SceneCues } from '../../../app/src/sfx/cue';
 
@@ -31,6 +37,7 @@ export interface SceneDir {
   palm?: { at: XY; from: T };
 }
 interface VOData {
+  duration: number;
   scenes: { id: string; start: number; end: number }[];
   lines: { scene: string; words: { w: string; start: number; end: number }[] }[];
 }
@@ -143,6 +150,29 @@ export function buildFilm(o: {
     });
   }
   const endc = out.find((s) => s.id === o.scenes.find((d) => d.end)?.id);
+  if (COMP) {
+    // the composite: the Blender plates (blender/shots open, screen, end: the frames data/camera.json flags as card 'open',
+    // none, 'end') with the titles, the labels (anchored to the tracked highlight corners) and the captions over them
+    const sting = out.find((s) => s.id === o.scenes.find((d) => d.sting)?.id)!;
+    const t0 = sting.end, t1 = endc!.start, dur = vo.duration;
+    const recapDir = o.scenes.find((d) => d.end)!;
+    const plate = (id: string, start: number, end: number) => ({ id, scene: PlateShot, start, end, params: { background: PAL.canvas } });
+    return {
+      ...(o.config as object),
+      scenes: [plate('open', 0, t0), plate('screen', t0, t1), plate('end', t1, dur)],
+      post: { bloom: 0, halation: 0, ca: 0, grain: 0, vignette: 0 },
+      wordGuard: false,
+      sfx: { cues, palette: 'data/sfx_palette.json', transitions: {} },
+      overlays: [
+        { id: 'captions', scene: () => import('../scenes/caption'), end: t1, params: { size: 36, weight: 500, to: t1 } },
+        { id: 'labels', scene: () => import('../scenes/labels'), start: t0, end: t1 },
+        {
+          id: 'titles', scene: () => import('../scenes/titles'),
+          params: { num: o.n, title: o.title, openEnd: t0, endStart: t1, recap: recapDir.end!.recap, at: recapDir.end!.at.map((t) => timeIn(recapDir.id, t) + t1), next: SERIES.find((s) => s.n === o.n + 1)?.title ?? null },
+        },
+      ],
+    } as unknown as FilmSpec;
+  }
   return {
     ...(o.config as object),
     ...(SCREEN ? { format: { width: 2560, height: 1600 } } : {}),
