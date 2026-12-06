@@ -417,6 +417,11 @@ def show(dev: Device, source, *, layer_f0: int = 0, hold: int | None = None) -> 
         else:
             u.frame_duration = max(n, 1)
     size = tuple(img.size)
+    if size == (0, 0) and kind == "SEQUENCE":
+        # a sequence reports no size until a frame is read: take it from the first file
+        first = bpy.data.images.load(str(p), check_existing=False)
+        size = tuple(first.size)
+        bpy.data.images.remove(first)
     if size != tuple(dev.spec.screen_px):
         raise ValueError(f"the screen layer is {size[0]}x{size[1]}, the screen is exactly {dev.spec.screen_px[0]}x"
                          f"{dev.spec.screen_px[1]} px: render the layer at that size")
