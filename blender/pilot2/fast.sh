@@ -19,7 +19,7 @@ J=${J:-6}
 MACRO_SPP=${MACRO_SPP:-64}
 P2=$(cd "$(dirname "$0")" && pwd)
 cd "$D"
-info() { python3 -c "import json;p=json.load(open('plan.json'));s=[x for x in p['shots'] if x['id']=='$1'][0];r=s['render'];print(s['kind'],s['f0'],s['f1'],r[0][0],r[-1][1],s['screen'],1 if s.get('opts',{}).get('anim') else 0)"; }
+info() { python3 -c "import json;p=json.load(open('plan.json'));s=[x for x in p['shots'] if x['id']=='$1'][0];r=s['render'];o=s.get('opts',{});print(s['kind'],s['f0'],s['f1'],r[0][0],r[-1][1],s['screen'],1 if o.get('anim') else 2 if o.get('reveal') else 0)"; }
 comp() {  # comp <out> <frames a> <b> <comp.py args...>: the frames split over J processes
   local out=$1 a=$2 b=$3; shift 3
   local n=$(( (b - a + J - 1) / J )) c e
@@ -45,6 +45,9 @@ for s in "$@"; do
       if [ "$anim" = 1 ]; then
         "$PYV" "$P2/screen.py" plan.json src anim $s > /dev/null
         scr="anim/$s"; an=(--anim "$D/anim")
+      elif [ "$anim" = 2 ]; then  # a 'reveal' shot (anim.py): its screen sequence; the stylus's glow from the still screen
+        "$PYV" "$P2/anim.py" plan.json src anim --all $s > /dev/null
+        scr="anim/$s"
       fi
       ~/render-slot.sh "$BL" -b -P "$P2/passes.py" -- --plan plan.json --src src --shot $s --out "fast/$s" \
         --what stylus --frames $ra:$rb "${an[@]}" 2>&1 | grep -E "Traceback|rror:" || true

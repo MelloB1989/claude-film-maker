@@ -7,8 +7,10 @@ between the two shots inside its box:
   {"box": [...], "t0": a, "t1": b, "from": [x, y], "to": [x, y]}       swept along from->to (a stroke drawn)
   {"box": [...], "t0": a, "t1": b, "from": [x, y], "radial": true}     grown out from a point (axes from the origin)
 Pixels outside every box are the AFTER screen's from the first frame.
-  python3 anim.py <plan.json> <screens dir> <out dir> [shot...]   -> <out>/<shot>/NNNN.png (2560x1600, film frames)
-                                                                      and <out>/<shot>/changes.json (frames that differ)"""
+  python3 anim.py <plan.json> <screens dir> <out dir> [--all] [shot...]   -> <out>/<shot>/NNNN.png (2560x1600, film
+      frames; with --all every frame of the shot, repeats as hard links, as comp.py's --screen <dir> wants) and
+      <out>/<shot>/changes.json (frames that differ)"""
+import os
 import json
 import sys
 from pathlib import Path
@@ -76,7 +78,9 @@ class Anim:
 def main():
     P = json.loads(Path(sys.argv[1]).read_text())
     src, out = Path(sys.argv[2]), Path(sys.argv[3])
-    want = set(sys.argv[4:])
+    rest = sys.argv[4:]
+    every = "--all" in rest
+    want = set(x for x in rest if x != "--all")
     for s in P["shots"]:
         an = s.get("opts", {}).get("reveal")
         if not an or (want and s["id"] not in want):
@@ -87,9 +91,17 @@ def main():
         prev, changes = None, []
         for f in range(s["f0"], s["f1"]):
             img, hide = A.frame(f / P["fps"])
+            p = d / f"{f:04d}.png"
             if prev is None or not np.array_equal(hide, prev):
                 changes.append(f)
-                Image.fromarray(img).save(d / f"{f:04d}.png")
+                if p.exists():
+                    p.unlink()
+                Image.fromarray(img).save(p)
+                last = p
+            elif every:
+                if p.exists():
+                    p.unlink()
+                os.link(last, p)
             prev = hide
         (d / "changes.json").write_text(json.dumps(changes))
         print(s["id"], len(changes), "distinct frames")
