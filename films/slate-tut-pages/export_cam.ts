@@ -9,6 +9,7 @@ import path from 'node:path';
 import vo from './data/vo.json';
 import { planCamera, boxOf, type RingIn } from './lib/camera';
 import { phrasesOf } from './lib/phrases';
+import HLPAD from './data/hlpad.json';
 
 // the exporter reads the flat build's shots (rings, labels, camera), not the composite's plates
 process.env.VITE_LAYER = 'flat';
@@ -44,9 +45,10 @@ for (const s of shots) {
   if (seen.has(base)) continue;
   seen.add(base);
   for (const r of p.rings) {
-    const { w, h } = boxOf(r);
-    items.push({ kind: 'highlight', from: +(base + r.from).toFixed(3), to: +(base + r.end).toFixed(3), box: [+(r.at[0] - w / 2).toFixed(1), +(r.at[1] - h / 2).toFixed(1), w, h] });
-    const l = (s.params.labels ?? []).find((q) => Math.abs(q.at[0] - r.at[0]) < 2 && Math.abs(q.at[1] - r.at[1]) <= h / 2 + 40 && (q.from ?? 0) < r.end && (q.to ?? 1e9) > r.from);
+    const { w: rw, h: rh } = boxOf(r), w = (r as any).cw ?? rw, h = (r as any).ch ?? rh;
+    const src = (r as any).src as string | undefined, key = `${src}:${Math.round(r.at[0])},${Math.round(r.at[1])}`;
+    items.push({ kind: 'highlight', from: +(base + r.from).toFixed(3), to: +(base + r.end).toFixed(3), box: [+(r.at[0] - w / 2).toFixed(1), +(r.at[1] - h / 2).toFixed(1), w, h], pad: (HLPAD as Record<string, number[]>)[key] ?? [8, 8, 8, 8], src, key });
+    const l = (s.params.labels ?? []).find((q) => Math.abs(q.at[0] - r.at[0]) < 2 && Math.abs(q.at[1] - r.at[1]) <= rh / 2 + 40 && (q.from ?? 0) < r.end && (q.to ?? 1e9) > r.from);
     if (l) items.push({ kind: 'label', text: l.text, from: +(base + Math.max(l.from ?? 0, r.from)).toFixed(3), to: +(base + Math.min(l.to ?? r.end, r.end)).toFixed(3) });
   }
 }

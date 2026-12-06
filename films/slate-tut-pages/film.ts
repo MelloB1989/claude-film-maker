@@ -18,7 +18,7 @@ export const SCENES: SceneDir[] = [
   {
     id: 'bar', shots: [[0, BAR]], view: BARVIEW,
     pen: [[0, 'rest'], ['@arrows-0.5', ...S.at(BAR, 'next'), false], ['@arrows', ...S.at(BAR, 'next'), true], ['@Page 1+0.2', ...S.at(BAR, 'pageof'), false], ['@Page 1+1.0', 'rest']],
-    rings: [S.ring(BAR, 'prev', '@arrows', '@Page 1'), S.ring(BAR, 'next', '@arrows', '@Page 1'), S.ring(BAR, 'pageof', '@Page 1')],
+    rings: [S.ring(BAR, 'prev', '@arrows', '@arrows+1.0'), S.ring(BAR, 'next', '@arrows+1.0', '@Page 1'), S.ring(BAR, 'pageof', '@Page 1')],
     labels: [S.label(BAR, 'next', 'Previous · Next page', '@arrows', '@Page 1', true), S.label(BAR, 'pageof', 'Page 1 of 2', '@Page 1', undefined, true)],
   },
   {
