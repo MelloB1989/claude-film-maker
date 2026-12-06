@@ -17,7 +17,7 @@ type P = { kind: string; card?: string; num?: number; title?: string; q?: string
 const shots = film.scenes as { id: string; start: number; end: number; params: P }[];
 const n = Math.round(dur * fps);
 // the chapter pose: tablet small and low, the title above it (tune with the look stills)
-const CH = { zoom: 0.62, focusY: 120, orbit: -6, tilt: 3 };
+const CH = { zoom: 0.62, focusY: 120, orbit: -3, tilt: 2 };
 const frames: { f: number; t: number; scene: string; card: string | null; zoom: number; focus: [number, number]; chapter?: boolean; orbit?: number; tilt?: number }[] = [];
 const plans = new Map<string, ReturnType<typeof plan>>();
 for (let f = 0; f < n; f++) {
