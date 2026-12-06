@@ -29,7 +29,7 @@ const SCENES: SceneDir[] = [
   },
   {
     id: 'flag', shots: [[0, BAR], ['@marks', 'p3-03-flag-on']], view: BARVIEW,
-    pen: [[0, 'rest'], ['@flag-0.5', ...S.at(BAR, 'flag'), false], ['@marks-0.3', ...S.at(BAR, 'flag'), true], ['@marks-0.3+0.8', 'rest']],
+    pen: [[0, 'rest'], ['@flag-0.5', ...S.at(BAR, 'flag'), false], ['@marks-0.3', ...S.at(BAR, 'flag'), true], ['@marks+0.5', 'rest']],
     rings: [S.ring(BAR, 'flag', '@flag')],
     labels: [S.label(BAR, 'flag', 'Mark for review', '@flag', undefined, true)],
   },
