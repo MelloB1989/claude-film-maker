@@ -57,9 +57,9 @@ const SCENES: SceneDir[] = [
     labels: [S.label('s1-09-pen-working', 'working', 'Pen working', '@Pen working+0.2', '@palm'), S.label('s1-09-pen-working', 'lefty', 'Left-handed: tools on the left', '@Left-handed', undefined, true)],
   },
   {
-    id: 'info', shots: [[0, 's1-10-tablet-info']], view: view(2000, 800, 1.3),
-    rings: [S.ring('s1-10-tablet-info', 'wifi', '@Wi-Fi'), S.ring('s1-10-tablet-info', 'power', '@battery')],
-    labels: [S.label('s1-10-tablet-info', 'wifi', 'Wi-Fi', '@Wi-Fi', '@battery'), S.label('s1-10-tablet-info', 'power', 'Battery · Pen', '@battery', undefined, true)],
+    id: 'info', shots: [[0, 'tablet-info-lower']], view: view(2000, 800, 1.3),
+    rings: [S.ring('tablet-info-lower', 'server', '@Wi-Fi', '@battery'), S.ring('tablet-info-lower', 'power', '@battery')],
+    labels: [S.label('tablet-info-lower', 'server', 'Exam server: Connected', '@Wi-Fi', '@battery'), S.label('tablet-info-lower', 'power', 'Battery · Pen', '@battery', undefined, true)],
   },
   {
     id: 'wait', shots: [[0, 's1-11-countdown']], view: LOBBY_RIGHT,
