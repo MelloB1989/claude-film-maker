@@ -13,7 +13,7 @@ const BAR = 'p3-01-pagebar';
 const view = (x: number, y: number, zoom: number) => ({ at: [x, y] as [number, number], zoom });
 const BARVIEW = view(1350, 400, 1.25), SHEETVIEW = view(1250, 620, 1.4);
 
-const SCENES: SceneDir[] = [
+export const SCENES: SceneDir[] = [
   { id: 'intro', sting: true },
   {
     id: 'bar', shots: [[0, BAR]], view: BARVIEW,
@@ -68,4 +68,5 @@ const SCENES: SceneDir[] = [
   { id: 'end', end: { recap: ['Every page has its own paper', 'A struck page is never deleted', 'Your exam decides which papers'], at: ['@every', '@struck', '@never+0.8'] } },
 ];
 
-export default defineFilm(buildFilm({ config, vo, n: 3, title: 'Pages', scenes: SCENES }));
+export const N = 3, TITLE = 'Pages';
+export default defineFilm(buildFilm({ config, vo, n: N, title: TITLE, scenes: SCENES }));

@@ -1,0 +1,35 @@
+{
+  "id": "slate-tut-pages-screen",
+  "title": "Slate guide 3: Pages (screen layer)",
+  "format": {
+    "width": 2560,
+    "height": 1600
+  },
+  "fps": 30,
+  "theme": {
+    "extends": "midnight",
+    "bg": "#F7F8FA",
+    "bg2": "#F0F1F5",
+    "surface": "#FFFFFF",
+    "surface2": "#F0F1F5",
+    "rule": "#D2D5E0",
+    "ruleStrong": "#B4B8C1",
+    "fg": "#121529",
+    "fgDim": "#6A7282",
+    "fgFaint": "#8B8E9C",
+    "accent": "#1E027F",
+    "accentBright": "#1E027F",
+    "accentDim": "#E7ECFF",
+    "accent2": "#D184C6",
+    "accent2Bright": "#E3A6D8",
+    "accent2Dim": "#4a1d47"
+  },
+  "look": "film",
+  "post": {
+    "bloom": 0,
+    "halation": 0,
+    "ca": 0,
+    "grain": 0,
+    "vignette": 0
+  }
+}
