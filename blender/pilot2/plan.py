@@ -1,5 +1,5 @@
 """A film's plan.json from its film file (films/<film-id>.py): the VO cues, the shots, the stylus track, the taps, the
-type and the mix, plus each shot's render ranges (the frames where something changes: the rest are held in assembly).
+type and the mix, plus each shot's render span (from the first to the last frame where something changes: the rest are held in assembly).
 Every other step reads plan.json, not the film file. Pure Python (no bpy).
   python3 blender/pilot2/plan.py blender/pilot2/films/<film-id>.py > plan.json
 
@@ -21,7 +21,6 @@ from pathlib import Path
 FPS = 30
 AWAY = (3900, 2300, 0.12)  # off frame to the lower right, where a right hand rests
 HOVER = 0.010
-GAP = 30  # held runs shorter than this (frames) are rendered anyway: a farm job's start costs more than a second of frames
 
 
 def load(path):
@@ -54,20 +53,17 @@ def taps(k):
 
 
 def renders(kind, f0, f1, track, fps):
-    """[a, b) frame ranges to render. A moving camera renders every frame; a teaching shot (locked camera, one screen)
-    only its first frame and the frames where the stylus moves, each held run under GAP frames rendered too."""
+    """[a, b) frame ranges to render: one span per shot, so one farm job (a farm claim costs far more than a few held
+    frames inside the span). A moving camera renders every frame; a teaching shot (locked camera, one screen) renders
+    from the last still frame before the stylus first moves to its last moving frame, or its first frame alone if
+    nothing moves. assemble.sh holds the frames outside the span."""
     if kind != "teach":
         return [[f0, f1]]
     pos = [sample(track, f / fps) for f in range(f0, f1)]
-    moving = [i == 0 or any(abs(a - b) > 1e-7 for a, b in zip(pos[i], pos[i - 1])) for i in range(len(pos))]
-    runs = []
-    for i, m in enumerate(moving):
-        if m:
-            if runs and i - runs[-1][1] < GAP:
-                runs[-1][1] = i + 1
-            else:
-                runs.append([i, i + 1])
-    return [[f0 + a, f0 + b] for a, b in runs]
+    moving = [i for i in range(1, len(pos)) if any(abs(a - b) > 1e-7 for a, b in zip(pos[i], pos[i - 1]))]
+    if not moving:
+        return [[f0, f0 + 1]]
+    return [[f0 + moving[0] - 1, f0 + moving[-1] + 1]]
 
 
 def plan(m):

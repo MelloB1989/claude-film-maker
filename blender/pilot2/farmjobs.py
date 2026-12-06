@@ -1,5 +1,5 @@
-"""Write a film's farm 'pilot' job files from its plan.json: one per render range of each shot (a shot's held frames are
-not rendered; assemble.sh holds them), the shot's packed .blend at s3://BUCKET/films/<film>/farm/<shot>.blend (screens
+"""Write a film's farm 'pilot' job files from its plan.json: one per shot, its render span in one chunk of up to 400
+frames (a shot's held frames outside the span are not rendered; assemble.sh holds them), the shot's packed .blend at s3://BUCKET/films/<film>/farm/<shot>.blend (screens
 packed inside, so no assets), plates to s3://BUCKET/films/<film>/plates/<shot>/ named by film frame.
   python3 blender/pilot2/farmjobs.py <plan.json> <out dir> [kinds] [--half]
 --half: only the second half of each shot's range, job id <film>-<shot>-b (the engine box renders the first half)."""
@@ -26,7 +26,7 @@ for s in P["shots"]:
 id: {jid}
 engine: blender
 frames: [{a}, {b}]
-chunk: 200
+chunk: 400
 privacy: public
 presenter: false
 output: {{prefix: "s3://BUCKET/films/{F}/plates/{s['id']}/", ext: png, pad: 4, fps: {P['fps']}}}

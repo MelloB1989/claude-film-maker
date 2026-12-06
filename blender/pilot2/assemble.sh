@@ -1,7 +1,7 @@
 #!/bin/bash
 # assemble.sh <dir> <shot...>: on the engine box, in a film's work dir (plan.json, qc.py, venv/). For each shot: its
 # plates from <dir>/plates/<shot> if this box rendered them, else the farm's s3://BUCKET/films/<film>/plates/<shot>/;
-# the held frames filled from the last rendered one (plan.json's render ranges); QC every frame (qc.py, contact sheet in
+# the held frames filled from the nearest rendered one (plan.json's render span); QC every frame (qc.py, contact sheet in
 # qc/); then a lossless RGB mezzanine pic/<shot>.mkv for the edit on the build host.
 set -e
 cd "$1"; shift
@@ -13,16 +13,19 @@ for s in "$@"; do
   n=$((f1-f0))
   have=$(find plates/$s -name '*.png' -size +1k 2>/dev/null | wc -l)
   if [ "$have" -ge "$need" ]; then d=plates/$s; else d=s3p/$s; aws s3 sync --only-show-errors $B/$s/ $d/; fi
-  # hold: every frame outside the render ranges is the last rendered frame before it (a hard link, no copy)
+  # hold: every frame outside the render span is the nearest rendered frame (the last one before it, or for the frames
+  # before the span its first frame), as a hard link
   python3 - "$d" "$f0" "$f1" <<'EOF'
 import os, sys
 d, f0, f1 = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
-last = None
+have = lambda p: os.path.exists(p) and os.path.getsize(p) > 0
+first = next(f"{d}/{f:04d}.png" for f in range(f0, f1) if have(f"{d}/{f:04d}.png"))
+last = first
 for f in range(f0, f1):
     p = f"{d}/{f:04d}.png"
-    if os.path.exists(p) and os.path.getsize(p) > 0:
+    if have(p):
         last = p
-    elif last:
+    else:
         os.link(last, p)
 EOF
   venv/bin/python qc.py $d $f0 $f1 $kind qc/$s.jpg
