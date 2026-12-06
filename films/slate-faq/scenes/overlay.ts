@@ -87,26 +87,7 @@ export default class Overlay extends Scene2D {
       c.fillText(big, W - MARGIN, 120);
       c.textAlign = 'left';
     }
-    // labels on their tracked highlight boxes
-    if (!this.track) return;
-    for (const l of this.labels) {
-      const al = Math.min(clamp((f.t - l.from) / 0.25), clamp((l.to - f.t) / 0.25));
-      if (al <= 0) continue;
-      let hi = this.hls.findIndex((h) => l.from >= h.from - 0.05 && l.from < h.to + 0.05);
-      if (hi < 0) hi = this.hls.findIndex((h) => h.from >= l.from - 0.05);
-      if (hi < 0) continue;
-      const tl = this.track.at(`hl${hi}_tl`, f.t), br = this.track.at(`hl${hi}_br`, f.t);
-      if (tl.visible < 0.5) continue;
-      c.save();
-      c.globalAlpha = al * tl.visible;
-      c.font = fw(500, 30);
-      c.fillStyle = C.ink;
-      const w = c.measureText(l.text).width;
-      const above = tl.y > TOP + 60;
-      const x = clamp(tl.x, 24, W - w - 24), y = above ? tl.y - 16 : br.y + 40;
-      c.fillText(l.text, x, y);
-      c.restore();
-    }
+    // (no on-screen labels: the real screen, the push-in, one highlight box and the caption say it)
   }
 
   private drawOpen(c: CanvasRenderingContext2D) {
