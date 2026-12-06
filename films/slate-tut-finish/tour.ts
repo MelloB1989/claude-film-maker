@@ -12,10 +12,10 @@ const mid = (b: number[]): [number, number] => [b[0]! + b[2]! / 2, b[1]! + b[3]!
 export const SCENES: SceneDir[] = [
   { id: 'intro', shots: [[0, 'f-review']], view: { at: [1280, 800], zoom: 1 } },
   {
-    id: 'review', shots: [[0, 'f-review']], view: { at: [1280, 700], zoom: 1.25 },
-    pen: [['@Tap-0.5', 2000, 600, false], ['@Tap+0.1', 2412, 90, true], ['@Move-0.4', 560, 800, false], ['@Move', mid(B['f-review'].boxes.move)[0], mid(B['f-review'].boxes.move)[1], true]],
-    rings: [{ at: [2412, 90], w: 220, h: 100, from: '@Tap', to: '@Tap one' }, { at: mid(B['f-review'].boxes.row), w: 2200, h: 480, from: '@Tap one', to: '@Move' }, { at: mid(B['f-review'].boxes.move), w: 360, h: 90, from: '@Move', to: '@Undo' }, { at: mid(B['f-review'].boxes.undoredo), w: 260, h: 100, from: '@Undo' }],
-    labels: [{ at: [2412, 160], text: 'Review', from: '@Tap', to: '@Tap one', below: true }, { at: mid(B['f-review'].boxes.row), text: 'Tap a question to open it', from: '@Tap one', to: '@Move' }, { at: mid(B['f-review'].boxes.move), text: 'Move', from: '@Move', to: '@Undo', below: true }, { at: mid(B['f-review'].boxes.undoredo), text: 'Undo page move', from: '@Undo', below: true }],
+    id: 'review', shots: [[0, 'f-writing'], ['@Tap one', 'f-review']], view: { at: [1280, 700], zoom: 1.25 },
+    pen: [['@Tap-0.5', 2000, 400, false], ['@Tap+0.1', 2310, 48, true], ['@Move-0.4', 560, 1000, false], ['@Move', mid(B['f-review'].boxes.move)[0], mid(B['f-review'].boxes.move)[1], true]],
+    rings: [{ at: [2310, 48], w: 250, h: 100, from: '@Tap', to: '@Tap one' }, { at: mid(B['f-review'].boxes.row), w: 2200, h: 480, from: '@Tap one', to: '@Move' }, { at: mid(B['f-review'].boxes.move), w: 360, h: 90, from: '@Move', to: '@Undo' }, { at: mid(B['f-review'].boxes.undoredo), w: 260, h: 100, from: '@Undo' }],
+    labels: [{ at: [2310, 130], text: 'Review', from: '@Tap', to: '@Tap one', below: true }, { at: mid(B['f-review'].boxes.row), text: 'Tap a question to open it', from: '@Tap one', to: '@Move' }, { at: mid(B['f-review'].boxes.move), text: 'Move', from: '@Move', to: '@Undo', below: true }, { at: mid(B['f-review'].boxes.undoredo), text: 'Undo page move', from: '@Undo', below: true }],
   },
   {
     id: 'confirm', shots: [[0, '27-submit-confirm']], view: { at: [1280, 800], zoom: 1.5 },
