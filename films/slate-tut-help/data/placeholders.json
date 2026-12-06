@@ -54,10 +54,10 @@
       "state": "Writing screen after a technical credit (needs a test van or the dev panel's delivery notify): the banner '2 minutes added for a technical problem / Your time has been given back. New end time h:mm. Tap to close.'",
       "boxes": {
         "banner": [
-          700,
-          1250,
-          1200,
-          170
+          800,
+          1350,
+          960,
+          200
         ]
       }
     },

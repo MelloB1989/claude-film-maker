@@ -2,7 +2,7 @@
  "h-save-pill": true,
  "h-menu": true,
  "h-pen-cover": true,
- "h-credit": false,
+ "h-credit": true,
  "h-reconnect": false,
  "h-paused": false,
  "h-left": false,
