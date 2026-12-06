@@ -33,6 +33,16 @@ def wrap(text, n=42):
     return " ".join(words[:best]) + "\n" + " ".join(words[best:])
 
 
+def split(ws, n=84):
+    """A sentence too long for two caption lines, cut at the comma or colon nearest its middle (again if need be)."""
+    text = " ".join(x["w"] for x in ws)
+    cuts = [i for i, x in enumerate(ws[:-1], 1) if re.search(r"[,:;]$", x["w"])]
+    if len(text) <= n or not cuts:
+        return [ws]
+    i = min(cuts, key=lambda i: abs(len(" ".join(x["w"] for x in ws[:i])) - len(text) / 2))
+    return split(ws[:i], n) + split(ws[i:], n)
+
+
 def srt():
     """One cue per sentence (two lines at most), timed by the take's own word timings."""
     cues = []
@@ -42,8 +52,8 @@ def srt():
         for w in words:
             cur.append(w)
             if re.search(r"[.?!]$", w["w"]) or w is words[-1]:
-                text = " ".join(x["w"] for x in cur)
-                cues.append((t0 + cur[0]["start"], t0 + cur[-1]["end"], text))
+                for part in split(cur):
+                    cues.append((t0 + part[0]["start"], t0 + part[-1]["end"], " ".join(x["w"] for x in part)))
                 cur = []
     out = []
     for i, (a, b, text) in enumerate(cues, 1):
