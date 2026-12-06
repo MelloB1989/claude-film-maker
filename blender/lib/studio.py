@@ -55,7 +55,7 @@ def _cyclo_object(name, prof, half_width, coll):
 
 
 def ground_material(*, shadow: float = 0.30, reach: float = 0.14, ambient: float = 0.8, glossy: float = 0.04,
-                    cast=(0.55, 0.13, 0.126, 0.012, 0.03, 0.02)):
+                    cast=(0.34, 0.075, 0.122, 0.010, 0.025, 0.012)):
     """The cyclorama's material (see the module doc). `shadow` is the darkest the contact shadow gets (0.30: the
     ground loses 30 % under the device's edge). `cast` = (strength, blur, half width, half depth, x offset, y offset): the
     soft shadow the tablet casts on the floor, a blurred footprint (a rounded box on the floor, offset away from the key
