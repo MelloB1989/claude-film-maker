@@ -20,13 +20,13 @@ const view = (t: T, at: XY, zoom: number) => ({ t, at, zoom });
 const ring = (at: XY, w: number, h: number, from: T, to?: T) => ({ at, w, h, from, to });
 const label = (at: XY, text: string, from: T, to?: T, below = false) => ({ at, text, from, to, below });
 
-interface Q { id: string; chapter?: number; q: string; visuals: ({ at: T } & Obj)[] }
+interface Q { big?: string; id: string; chapter?: number; q: string; visuals: ({ at: T } & Obj)[] }
 
 const CHAPTERS = ['If something goes wrong', 'Writing and pages', 'Reading the question', 'Drawing and tools', 'Time and handing in', 'Rules and your camera'];
 
 const QS: Q[] = [
-  { id: 'q01', chapter: 1, q: 'My tablet froze or restarted. Are my answers lost?', visuals: [
-    { at: 0, ...shot('06-writing-handwriting', { views: [view(0, [1700, 330], 2)], rings: [ring([1722, 49], 330, 90, 0.6)], labels: [label([1722, 140], 'Saved as you write', 0.8, undefined, true)] }) },
+  { id: 'q01', chapter: 1, q: 'My tablet froze or restarted. Are my answers lost?', big: 'No.', visuals: [
+    { at: 0, ...shot('h-save-pill', { views: [view(0, [1700, 330], 2)], rings: [ring([1700, 48], 440, 100, 0.6)], labels: [label([1700, 140], 'Saved, backed up just now', 0.8, undefined, true)] }) },
     { at: '@Open', kind: 'notice', title: 'Restored — nothing was lost', icon: 'check', body: 'Your exam reopened exactly where you left it.' },
   ] },
   { id: 'q02', chapter: 1, q: 'Do I lose time when my tablet has a problem?', visuals: [
@@ -40,7 +40,8 @@ const QS: Q[] = [
     { at: '@If', kind: 'notice', title: 'Reconnecting to the exam server', icon: 'wifi', body: 'Your answers are saved on this tablet. Your remaining time is paused until the connection returns, so you lose nothing. Please stay seated.' },
   ] },
   { id: 'q05', chapter: 1, q: 'My pen stopped writing, its battery died, or I lost it.', visuals: [
-    { at: 0, kind: 'notice', title: "Your pen isn't working", icon: 'pen', body: 'Your exam is paused until your pen works. Your time is paused too.', body2: 'Touch the screen with your pen and your exam carries on.', button: 'My pen works again' },
+    { at: 0, ...shot('h-menu', { views: [view(0, [2150, 900], 1.8)], rings: [ring([2245, 1177], 520, 120, 0.8)], labels: [label([2245, 1100], "My pen isn't working", 0.8)] }) },
+    { at: '@your time', ...shot('pen-cover', { views: [view(0, [1280, 800], 1.5)], rings: [ring([1280, 820], 380, 110, 0.4, '@If')], labels: [label([1280, 740], 'My pen works again', 0.4, '@If')] }) },
     { at: '@If', kind: 'notice', title: 'Pen dead or lost?', icon: 'hand', body: 'Raise your hand; the invigilator will help.' },
   ] },
   { id: 'q06', chapter: 1, q: 'The face check does not recognise me.', visuals: [
@@ -59,7 +60,7 @@ const QS: Q[] = [
     { at: '@Your invigilator', kind: 'notice', title: 'Your exam is open on another tablet', icon: 'info', body: 'You can continue it on this tablet. Your invigilator confirms the move, and everything you wrote comes with it.' },
   ] },
   { id: 'q10', chapter: 2, q: 'How do I move between questions and pages?', visuals: [
-    { at: 0, ...shot('05-writing-empty', {
+    { at: 0, ...shot('w2-01-writing', {
       views: [view(0, [900, 300], 2)],
       rings: [ring([1180, BAR], 640, 100, '@Previous', '@Tap'), ring([520, BAR], 340, 100, '@page', '@Tap')],
       labels: [label([1180, BAR + 60], 'Previous · Next question', '@Previous', '@Tap', true), label([520, BAR + 60], 'Pages', '@page', '@Tap', true)] }) },
@@ -71,12 +72,11 @@ const QS: Q[] = [
     { at: '@Pages', ...shot('22-struck-page', { views: [view(0, [2000, 300], 1.7)], rings: [ring([2202, BAR], 330, 100, '@Restore')], labels: [label([2202, BAR + 60], 'Restore page', '@Restore', undefined, true)] }) },
   ] },
   { id: 'q12', chapter: 2, q: 'Can I write with my finger? Can my palm rest on the screen?', visuals: [
-    { at: 0, ...shot('05-writing-empty', { views: [view(0, [1150, 820], 1.25)], rings: [ring([1350, 1150], 760, 460, '@palm')], labels: [label([1350, 960], 'Your palm can rest here', '@palm', '@Move')] }) },
+    { at: 0, ...shot('w2-01-writing', { views: [view(0, [1150, 820], 1.25)], rings: [ring([1350, 1150], 760, 460, '@palm')], labels: [label([1350, 960], 'Your palm can rest here', '@palm', '@Move')] }) },
     { at: '@Move', kind: 'notice', title: 'Move the page', icon: 'info', body: "Use two fingers, or hold the pen's button and drag." },
   ] },
   { id: 'q13', chapter: 2, q: 'My handwriting looks bad on the screen.', visuals: [
-    { at: 0, ...shot('06-writing-handwriting', { views: [view(0, [900, 720], 1.6)] }) },
-    { at: '@Tap', kind: 'chips', heading: 'Zoom the page', items: ['+  Zoom in', '−  Zoom out'], note: 'From 100% to 300%.' },
+    { at: 0, ...shot('w2-01-writing', { views: [view(0, [2200, 200], 2.4)], rings: [ring([2380, 146], 330, 90, '@Tap')], labels: [label([2380, 220], 'Zoom (+)', '@Tap', undefined, true)] }) },
   ] },
   { id: 'q14', chapter: 3, q: 'The question is long, or has a figure. How do I read all of it?', visuals: [
     { at: 0, ...shot('17-question-paper', { views: [view(0, [1280, 800], 1)], rings: [ring([192, BAR], 380, 100, '@Open', '@Tap')], labels: [label([300, BAR + 60], 'Question paper', '@Open', '@Tap', true)] }) },
@@ -93,13 +93,13 @@ const QS: Q[] = [
     { at: '@On', kind: 'chips', heading: 'Graph tools, on graph paper', items: ['Point', 'Axes', 'Line', 'Curve'] },
   ] },
   { id: 'q18', chapter: 4, q: 'Do I get a calculator, a ruler, an eraser, undo?', visuals: [
-    { at: 0, ...shot('09-undo-redo', { views: [view(0, [1800, 950], 1.4)], rings: [ring([TB, 405], 170, 270, 0.5, '@eraser')], labels: [label([TB, 250], 'Undo · Redo', 0.5, '@eraser')] }) },
-    { at: '@eraser', ...shot('08-eraser', { views: [view(0, [1800, 950], 1.4)], rings: [ring([TB, 790], 160, 160, 0, '@ruler')], labels: [label([TB, 690], 'Eraser', 0, '@ruler')] }) },
+    { at: 0, ...shot('w2-01-writing', { views: [view(0, [1800, 950], 1.4)], rings: [ring([TB, 405], 170, 270, 0.5, '@eraser')], labels: [label([TB, 250], 'Undo · Redo', 0.5, '@eraser')] }) },
+    { at: '@eraser', ...shot('w2-04-eraser-flyout', { views: [view(0, [1800, 950], 1.4)], rings: [ring([TB, 790], 160, 160, 0, '@ruler')], labels: [label([TB, 690], 'Eraser', 0, '@ruler')] }) },
     { at: '@ruler', ...shot('15-ruler-on-page', { views: [view(0, [1600, 850], 1.25)], rings: [ring([1208, 896], 1880, 240, 0, '@calculator')], labels: [label([1208, 760], 'Ruler · Protractor', 0, '@calculator')] }) },
     { at: '@calculator', ...shot('16-calculator', { views: [view(0, [1600, 850], 1.25)], rings: [ring([2068, 888], 980, 1390, 0)], labels: [label([1500, 520], 'Calculator', 0)] }) },
   ] },
   { id: 'q19', chapter: 5, q: 'How much time is left? What happens at zero?', visuals: [
-    { at: 0, ...shot('27-submit-confirm', { views: [view(0, [1750, 190], 2.4)], rings: [ring([1747, 96], 280, 90, 0.6)], labels: [label([1747, 170], 'Countdown', 0.6, undefined, true)] }) },
+    { at: 0, ...shot('w2-01-writing', { views: [view(0, [1340, 190], 2.4)], rings: [ring([1340, 48], 310, 100, 0.6)], labels: [label([1340, 130], 'Countdown', 0.6, undefined, true)] }) },
     { at: '@amber', kind: 'notice', title: 'Time check', icon: 'clock', body: "5 minutes left. Finish your answer and check each answer's pages." },
     { at: '@red', kind: 'notice', title: 'Time check', icon: 'clock', body: '1 minute left. Your exam will be submitted automatically.' },
     { at: '@zero', kind: 'notice', title: 'Time is up: your paper is being submitted', icon: 'clock', body: 'Your answers are saved. Please keep the tablet on the desk.' },
@@ -126,7 +126,8 @@ const QS: Q[] = [
     { at: 0, kind: 'facts', heading: 'The camera checks, in short bursts', items: ['Your face is in view', 'No one else is in the picture', 'It records no sound'], note: 'Your invigilator reviews any alert.' },
   ] },
   { id: 'q25', chapter: 6, q: 'Can I leave the exam app or take a screenshot?', visuals: [
-    { at: 0, kind: 'facts', heading: 'Exam lock', items: ['Locked to the exam app until you submit', 'Screenshots and recording are blocked', 'Leaving the app is recorded and reported'] },
+    { at: 0, ...shot('exam-lock-card', { views: [view(0, [700, 1150], 1.7)], rings: [ring([388, 1328], 700, 470, 0.8)], labels: [label([388, 1090], 'Exam lock', 0.8, '@leaving')] }) },
+    { at: '@leaving', kind: 'facts', heading: 'Exam lock', items: ['Locked to the exam app until you submit', 'Screenshots and recording are blocked', 'Leaving the app is recorded and reported'] },
   ] },
   { id: 'q26', chapter: 6, q: 'Who marks my paper? Will they know it is me?', visuals: [
     { at: 0, kind: 'facts', heading: 'Your script', items: ['Marked by a person', 'They see a booklet number', 'They do not see your name'] },
