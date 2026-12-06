@@ -5,7 +5,7 @@
 id: slate-tut-questions-end
 engine: blender
 frames: [2220, 2345]            # film frames [f0, f1): 125 frames
-chunk: 120
+chunk: 60
 privacy: public
 presenter: false
 output: {prefix: "s3://BUCKET/slate/plates/slate-tut-questions/end/", ext: exr, pad: 4, fps: 30}
