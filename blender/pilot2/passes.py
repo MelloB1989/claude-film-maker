@@ -233,8 +233,10 @@ def main():
         plates(st, shot, frames, out, a.samples or 256)
     else:
         from plan import sample
+        # reuse only where the screen under the box never changes (an animated screen changes under a still nib)
+        still = not (a.anim and shot.get("opts", {}).get("anim"))
         stylus(st, list(range(fa, fb)), out, a.samples or P["samples"]["teach"],
-               pose=lambda f: tuple(round(v, 6) for v in sample(P["track"], f / P["fps"])))
+               pose=(lambda f: tuple(round(v, 6) for v in sample(P["track"], f / P["fps"]))) if still else None)
 
 
 main()
