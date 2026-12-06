@@ -1,5 +1,5 @@
 # Slate integrity, plate `booklet` on the farm (docs/BLENDER-TABLET-FARM.md). Pack first:
-#   blender -b -P blender/farm_pack.py -- --film slate-integrity --shot booklet --res 2560x1440   (-> out/slate-integrity/booklet.blend)
+#   blender -b -P blender/farm_pack.py -- --film slate-integrity --shot booklet --res 1920x1080   (-> out/slate-integrity/booklet.blend)
 # then put the .blend and the screen layer (out/slate-integrity/screen.mov or screen/ PNG frames) in S3 as the paths below say.
 id: slate-integrity-booklet
 engine: blender
@@ -13,5 +13,5 @@ blender:
   device: OPTIX
   file: "s3://BUCKET/farm/slate-integrity/booklet.blend"
   assets: "s3://BUCKET/farm/slate-integrity/screen/"   # the layer, synced next to the .blend (the .blend says //screen/00000.png, or //screen.mov)
-  resolution: [2560, 1440]
+  resolution: [1920, 1080]
   samples: 128

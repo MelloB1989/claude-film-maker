@@ -106,24 +106,6 @@
    "weight": 600
   },
   {
-   "kind": "label",
-   "text": "Exactly one face",
-   "from": 8.95,
-   "to": 10.875
-  },
-  {
-   "kind": "label",
-   "text": "Blink or turn, when it asks",
-   "from": 10.875,
-   "to": 13.161
-  },
-  {
-   "kind": "label",
-   "text": "Compared with your registered photo",
-   "from": 13.161,
-   "to": 15.245
-  },
-  {
    "kind": "column",
    "from": 15.845,
    "to": 19.29,
@@ -283,12 +265,6 @@
    "weight": 600
   },
   {
-   "kind": "label",
-   "text": "Left the app? They know.",
-   "from": 40.734,
-   "to": 43.454
-  },
-  {
    "kind": "column",
    "from": 43.653999999999996,
    "to": 47.812,
@@ -341,27 +317,6 @@
    ],
    "size": 60,
    "weight": 600
-  },
-  {
-   "kind": "tag",
-   "anchor": "pen",
-   "text": "Pen",
-   "from": 44.404,
-   "to": 54.634
-  },
-  {
-   "kind": "tag",
-   "anchor": "tablet",
-   "text": "Tablet",
-   "from": 44.904,
-   "to": 54.634
-  },
-  {
-   "kind": "tag",
-   "anchor": "seat",
-   "text": "Seat C4",
-   "from": 46.688,
-   "to": 54.634
   },
   {
    "kind": "column",
@@ -481,36 +436,6 @@
    ],
    "size": 60,
    "weight": 600
-  },
-  {
-   "kind": "label",
-   "text": "You get that time back",
-   "from": 77.854,
-   "to": 79.334
-  },
-  {
-   "kind": "label",
-   "text": "Automatically",
-   "from": 79.334,
-   "to": 80.214
-  },
-  {
-   "kind": "label",
-   "text": "No forms",
-   "from": 80.214,
-   "to": 81.294
-  },
-  {
-   "kind": "label",
-   "text": "The paper pauses",
-   "from": 86.20400000000001,
-   "to": 86.772
-  },
-  {
-   "kind": "label",
-   "text": "That time comes back too",
-   "from": 86.958,
-   "to": 88.424
   },
   {
    "kind": "column",

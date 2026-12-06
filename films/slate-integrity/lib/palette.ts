@@ -9,7 +9,7 @@ export const P = {
 /** The 1920x1080 frame: the left column of type beside a tablet that sits to its right, the label band above, captions below. */
 export const L = {
   W: 1920, H: 1080,
-  col: { x: 112, cy: 500, w: 740 },   // the type column (left aligned), its block centred on cy
+  col: { x: 112, cy: 500, w: 690 },   // the type column (left aligned), its block centred on cy
   labelY: 58,                         // the label band: one plain line above the tablet
   captionY: 1006,                     // the caption band: one plain line (two at most) below it
 } as const;

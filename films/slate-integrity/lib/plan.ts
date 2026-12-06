@@ -150,7 +150,7 @@ export const HIGHLIGHTS = SCREENS.flatMap((s) => s.hl.map((h) => ({ kind: 'highl
 // ----------------------------------------------------------------------------------------------------- the camera
 export interface Pose { zoom: number; focus: XY; orbit: number; tilt: number }
 /** The tablet to the right, the type column to its left; and the tablet square on. Zoom 1 = the whole tablet in frame. */
-export const SIDE: Pose = { zoom: 0.78, focus: [110, 800], orbit: 12, tilt: 3 };
+export const SIDE: Pose = { zoom: 0.78, focus: [110, 800], orbit: 3, tilt: 1 };
 export const CTR: Pose = { zoom: 1.0, focus: [1280, 800], orbit: 0, tilt: 0 };
 const pose = (zoom: number, x: number, y: number, orbit = 0, tilt = 0): Pose => ({ zoom, focus: [x, y], orbit, tilt });
 
@@ -167,8 +167,8 @@ export const KEYS: [number, Pose][] = [
   // proctor, politely, kiosk: the tablet to the right of the type; at "Leave" it comes square on, close
   [start('proctor') + 0.0, pose(1.15, 1000, 820)],
   [start('proctor') + 1.8, SIDE],
-  [end('proctor') - 0.5, pose(0.80, 110, 800, 9, 2)],
-  [at('kiosk', '@Leave-0.5'), pose(0.80, 110, 800, 9, 2)],
+  [end('proctor') - 0.5, pose(0.80, 110, 800, 3, 1)],
+  [at('kiosk', '@Leave-0.5'), pose(0.80, 110, 800, 3, 1)],
   [at('kiosk', '@Leave+0.7'), pose(1.15, 1280, 1000)],
   // credits: the tablet beside the list of failures; on "back", close on the banner
   [start('credits'), SIDE],
@@ -184,7 +184,7 @@ export const KEYS: [number, Pose][] = [
   // ceiling, why: back beside the type
   [start('ceiling'), CTR],
   [start('ceiling') + 1.6, SIDE],
-  [end('why'), pose(0.80, 110, 800, 9, 2)],
+  [end('why'), pose(0.80, 110, 800, 3, 1)],
 ];
 
 const ease = (x: number) => { const c = Math.min(Math.max(x, 0), 1); return c * c * (3 - 2 * c); };
@@ -214,14 +214,13 @@ const col = (from: number, to: number, lines: Line[], size = 60, weight = 600): 
 const L = (text: string, at: number, o: Partial<Line> = {}): Line => ({ text, at, ...o });
 const BIG = { size: 92, weight: 700 };
 
+// Look decision (review, 6 Dec): no labels over the UI and no tags: the real screen, the push-in, one 2 px box, the caption.
+// The 'label' and 'tag' kinds stay supported by scenes/overlay.ts but the plan uses none.
 export const TEXT: Item[] = [
   // open
   col(0.3, at('open', "@It's-0.12"), [L('Everything we do', 0.35, BIG), L('so that nobody cheats.', at('open', '@so'), BIG)]),
   col(at('open', "@It's-0.12"), end('open'), [L('It’s a lot.', at('open', '@lot-0.25'), { size: 132, weight: 700 })]),
   // face (labels above the tablet)
-  { kind: 'label', text: 'Exactly one face', from: at('face', '@Exactly'), to: at('face', '@Blink') },
-  { kind: 'label', text: 'Blink or turn, when it asks', from: at('face', '@Blink'), to: at('face', '@compares') },
-  { kind: 'label', text: 'Compared with your registered photo', from: at('face', '@compares'), to: end('face') },
   // proctor
   col(at('proctor', '@During+0.3'), at('proctor', '@or'), [L('The camera wakes up', at('proctor', '@camera')), L('for 3 seconds in every 15.', at('proctor', '@three'), { weight: 700 })]),
   col(at('proctor', '@or'), at('proctor', '@It-0.05'), [L('Or stays on,', at('proctor', '@stays')), L('if the exam office says so.', at('proctor', '@if'), { secondary: true })]),
@@ -237,13 +236,9 @@ export const TEXT: Item[] = [
     L('Notifications', at('kiosk', '@notifications'), { strike: at('kiosk', '@notifications+0.45') }),
     L('Screenshots', at('kiosk', '@screenshots'), { strike: at('kiosk', '@screenshots+0.45') }),
   ]),
-  { kind: 'label', text: 'Left the app? They know.', from: at('kiosk', '@Leave'), to: end('kiosk') },
   // pen: tags ride the plate
   col(at('pen', '@Every-0.1'), at('pen', '@So-0.1'), [L('One pen,', at('pen', '@Every'), BIG), L('one tablet,', at('pen', '@paired'), BIG), L('one seat.', at('pen', '@seat-0.85'), BIG)]),
   col(at('pen', '@So-0.1'), end('pen'), [L('A pen breaks,', at('pen', '@accidentally')), L('or wanders off.', at('pen', '@wanders')), L('We know exactly', at('pen', '@exactly'), { weight: 700 }), L('whose seat it came from.', at('pen', '@whose'), { weight: 700 })]),
-  { kind: 'tag', anchor: 'pen', text: 'Pen', from: at('pen', '@paired'), to: end('pen') },
-  { kind: 'tag', anchor: 'tablet', text: 'Tablet', from: at('pen', '@paired+0.5'), to: end('pen') },
-  { kind: 'tag', anchor: 'seat', text: 'Seat C4', from: at('pen', '@seat-0.4'), to: end('pen') },
   // the hall
   col(at('bluetooth', '@listen-0.2'), at('bluetooth', '@Earbuds-0.1'), [L('The tablets also listen', at('bluetooth', '@tablets'), {}), L('for Bluetooth.', at('bluetooth', '@Bluetooth'), { weight: 700 })]),
   { kind: 'box', plate: 'hall', anchors: ['c4_tl', 'c4_tr', 'c4_bl', 'c4_br'], from: at('bluetooth', '@Earbuds'), to: end('bluetooth') + 0.4, text: 'Earbuds near seat C4' },
@@ -252,12 +247,7 @@ export const TEXT: Item[] = [
   { kind: 'box', plate: 'hall', anchors: ['d2_tl', 'd2_tr', 'd2_bl', 'd2_br'], from: at('phones', '@phone near'), to: end('phones'), text: 'Phone near seat D2' },
   // credits
   col(start('credits') + 0.5, at('credits', '@back-0.5'), [L('When our tech fails:', at('credits', '@tech'), { secondary: true }), L('the app freezes,', at('credits', '@freezes'), { weight: 700 }), L('crashes,', at('credits', '@crashes'), { weight: 700 }), L('or you move to a spare tablet.', at('credits', '@spare'), { weight: 700 })]),
-  { kind: 'label', text: 'You get that time back', from: at('credits', '@back-0.3'), to: at('credits', '@Automatically') },
-  { kind: 'label', text: 'Automatically', from: at('credits', '@Automatically'), to: at('credits', '@No') },
-  { kind: 'label', text: 'No forms', from: at('credits', '@No'), to: end('credits') },
   // penreport (zoomed in on the real controls: type only at the ends)
-  { kind: 'label', text: 'The paper pauses', from: at('penreport', '@The+0.4'), to: at('penreport', '@and') },
-  { kind: 'label', text: 'That time comes back too', from: at('penreport', '@that'), to: end('penreport') },
   // ceiling, why
   col(start('ceiling') + 1.6, at('ceiling', '@Staring-0.1'), [L('For our failures,', at('ceiling', '@For'), BIG), L('that is.', at('ceiling', '@that'), { ...BIG, secondary: true })]),
   col(at('ceiling', '@Staring-0.1'), end('ceiling'), [L('Staring at the ceiling', at('ceiling', '@Staring'), { size: 84, weight: 700 }), L('is all yours.', at('ceiling', '@all'), { size: 84, weight: 700 })]),

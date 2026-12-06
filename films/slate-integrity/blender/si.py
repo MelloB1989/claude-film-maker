@@ -14,7 +14,7 @@ HOLD_OPEN = 10  # the opening shows the face check's first state: this many fram
 HOLD_END = 12   # the end shows the writing screen, as it stood this many frames before the booklet scene
 
 # the pose the open and end shots settle on (lib/plan.ts SIDE): the tablet to the right of the type column
-SIDE = {"zoom": 0.78, "focus": (110.0, 800.0), "orbit": 12.0, "tilt": 3.0}
+SIDE = {"zoom": 0.78, "focus": (110.0, 800.0), "orbit": 3.0, "tilt": 1.0}
 
 
 def plates() -> dict:
@@ -40,7 +40,9 @@ def build_follow(ctx, name: str) -> dict:
     path = screenrig.read_camera(ROOT / "data" / "camera.json")
     layer = screenrig.find_layer(ROOT, ctx.film.out)
     hl = screenrig.read_highlights(ROOT / "data" / "overlays.json")
-    return screenrig.build_scene(ctx, path, ctx.f0, ctx.f1, layer=layer, points=screenrig.anchor_points(hl))
+    out = screenrig.build_scene(ctx, path, ctx.f0, ctx.f1, layer=layer, points=screenrig.anchor_points(hl))
+    out["camera"].data.dof.use_dof = False  # review rule: the UI is tack sharp in every screen shot (no DOF; at most 3 degrees off axis)
+    return out
 
 
 def card_path(kind: str, f0: int, f1: int) -> list[dict]:
@@ -56,7 +58,7 @@ def card_path(kind: str, f0: int, f1: int) -> list[dict]:
                         "orbit": 34.0 + (SIDE["orbit"] - 34.0) * e, "tilt": 7.0 + (SIDE["tilt"] - 7.0) * e})
         else:
             e = screenrig.smoothstep(x)
-            out.append({"f": f0 + i, "zoom": 0.80 + 0.03 * e, "focus": SIDE["focus"], "orbit": 9.0 - 7.0 * e, "tilt": 2.0 - 1.0 * e})
+            out.append({"f": f0 + i, "zoom": 0.80 + 0.03 * e, "focus": SIDE["focus"], "orbit": 5.0 - 2.0 * e, "tilt": 2.0 - 1.0 * e})
     return out
 
 
