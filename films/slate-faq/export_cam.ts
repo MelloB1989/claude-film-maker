@@ -55,12 +55,53 @@ for (let f = 0; f < n; f++) {
 }
 writeFileSync(path.join(here, process.env.CAM_OUT ? 'camera.json' : 'data/camera.json'), JSON.stringify({ film: film.id, fps, width: 2560, height: 1600, frames }) + '\n');
 
+
+/** YouTube captions: data/<film>.srt (UTF-8), cues of at most 2 lines of 42 characters, timed by the voice's phrases. */
+function writeSrt() {
+  const ts = (t: number) => {
+    const ms = Math.round(t * 1000), h = Math.floor(ms / 3600000), m = Math.floor((ms % 3600000) / 60000), sec = Math.floor((ms % 60000) / 1000);
+    return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')},${String(ms % 1000).padStart(3, '0')}`;
+  };
+  const wrap2 = (text: string) => {
+    const ws = text.split(/\s+/);
+    let best: string[] | null = null;
+    for (let k = 0; k <= ws.length; k++) {
+      const a = ws.slice(0, k).join(' '), b = ws.slice(k).join(' ');
+      if (a.length > 42 || b.length > 42) continue;
+      const cand = b ? [a, b] : [a];
+      if (!best || (cand.length === 1) || (best.length === 2 && Math.abs(a.length - b.length) < Math.abs(best[0]!.length - best[1]!.length))) best = cand.length === 1 && best?.length === 2 ? best : cand;
+      if (cand.length === 1) break;
+    }
+    return best ?? [text.slice(0, 42), text.slice(42, 84)];
+  };
+  let n = 0;
+  const out: string[] = [];
+  for (const c of captions) {
+    out.push(String(++n), `${ts(c.start)} --> ${ts(Math.max(c.end, c.start + 0.8))}`, ...wrap2(c.text), '');
+  }
+  writeFileSync(path.join(here, process.env.CAM_OUT ? `${film.id}.srt` : `data/${film.id}.srt`), out.join('\n'));
+}
+
 // overlays, times in film seconds
 const hl: unknown[] = [], questions: unknown[] = [], chapters: unknown[] = [], captions: { start: number; end: number; text: string }[] = [];
+const phrases = (start: number, words: { w: string; s: number; e: number }[]) => {
+  let cur: { w: string; s: number; e: number }[] = [];
+  const flush = () => {
+    if (cur.length) captions.push({ start: +(start + cur[0]!.s - 0.05).toFixed(3), end: +(start + cur.at(-1)!.e + 0.3).toFixed(3), text: cur.map((w) => w.w).join(' ') });
+    cur = [];
+  };
+  for (const w of words) {
+    cur.push(w);
+    const len = cur.reduce((a, x) => a + x.w.length + 1, 0);
+    if ((/[.;?!:]$/.test(w.w) && len >= 28) || (/,$/.test(w.w) && len >= 48) || len >= 76) flush();
+  }
+  flush();
+};
 for (const s of shots) {
   const p = s.params;
   if (p.kind === 'card') {
     if (p.card === 'chapter') chapters.push({ from: s.start, to: s.end, num: p.num, title: p.title });
+    phrases(s.start, p.words ?? []);
     continue;
   }
   questions.push({ from: s.start, to: s.end, text: p.q, big: p.big || null });
@@ -83,10 +124,11 @@ for (const s of shots) {
   for (const w of p.words ?? []) {
     cur.push(w);
     const len = cur.reduce((a, x) => a + x.w.length + 1, 0);
-    if ((/[.;?!:]$/.test(w.w) && cur.length >= 3) || (/,$/.test(w.w) && len > 70) || len > 120) flush();
+    if ((/[.;?!:]$/.test(w.w) && len >= 28) || (/,$/.test(w.w) && len >= 48) || len >= 76) flush();
   }
   flush();
 }
 captions.forEach((c, i) => { const nx = captions[i + 1]; if (nx) c.end = Math.min(c.end, nx.start - 0.02); });
+writeSrt();
 writeFileSync(path.join(here, process.env.CAM_OUT ? 'overlays.json' : 'data/overlays.json'), JSON.stringify({ film: film.id, highlights_and_labels: hl, questions, chapter_cards: chapters, captions }, null, 1) + '\n');
 console.log(`${film.id}: ${frames.length} frames, ${hl.length} highlight/label items, ${captions.length} captions`);

@@ -1238,6 +1238,21 @@
  ],
  "captions": [
   {
+   "start": 0.59,
+   "end": 3.89,
+   "text": "Questions students ask about writing an exam on Slate,"
+  },
+  {
+   "start": 3.91,
+   "end": 5.94,
+   "text": "answered in a sentence or two."
+  },
+  {
+   "start": 7.43,
+   "end": 8.935,
+   "text": "If something goes wrong."
+  },
+  {
    "start": 10.415,
    "end": 14.235,
    "text": "No. Every stroke is saved on the tablet as you write."
@@ -1249,28 +1264,23 @@
   },
   {
    "start": 20.03,
-   "end": 27.46,
-   "text": "No. Time lost to a lost connection, a frozen screen or a crash is given back automatically."
+   "end": 26.34,
+   "text": "No. Time lost to a lost connection, a frozen screen or a crash is given back"
   },
   {
-   "start": 28.03,
+   "start": 26.36,
    "end": 30.26,
-   "text": "A banner shows your new end time."
+   "text": "automatically. A banner shows your new end time."
   },
   {
    "start": 31.75,
-   "end": 33.415,
-   "text": "Open the exam app again."
+   "end": 36.695,
+   "text": "Open the exam app again. If it will not open, or the screen stays frozen,"
   },
   {
-   "start": 33.505,
-   "end": 37.79,
-   "text": "If it will not open, or the screen stays frozen, raise your hand;"
-  },
-  {
-   "start": 37.81,
+   "start": 36.76,
    "end": 39.555,
-   "text": "the invigilator will help."
+   "text": "raise your hand; the invigilator will help."
   },
   {
    "start": 41.04,
@@ -1294,18 +1304,13 @@
   },
   {
    "start": 54.53,
-   "end": 56.06,
-   "text": "your time is given back."
+   "end": 57.94,
+   "text": "your time is given back. If the pen is dead or lost,"
   },
   {
-   "start": 56.19,
-   "end": 59.1,
-   "text": "If the pen is dead or lost, raise your hand;"
-  },
-  {
-   "start": 59.25,
+   "start": 57.96,
    "end": 61,
-   "text": "the invigilator will help."
+   "text": "raise your hand; the invigilator will help."
   },
   {
    "start": 62.455,
@@ -1334,23 +1339,23 @@
   },
   {
    "start": 79.35,
-   "end": 80.45,
-   "text": "Raise your hand;"
-  },
-  {
-   "start": 80.5,
    "end": 82.13,
-   "text": "the invigilator will help."
+   "text": "Raise your hand; the invigilator will help."
   },
   {
    "start": 83.605,
-   "end": 84.755,
-   "text": "Raise your hand."
+   "end": 88.715,
+   "text": "Raise your hand. Your invigilator can move your exam to another tablet,"
   },
   {
-   "start": 85.22,
+   "start": 88.89,
    "end": 91.035,
-   "text": "Your invigilator can move your exam to another tablet, with your answers and your time."
+   "text": "with your answers and your time."
+  },
+  {
+   "start": 92.535,
+   "end": 94.005,
+   "text": "Writing and pages."
   },
   {
    "start": 95.515,
@@ -1369,13 +1374,8 @@
   },
   {
    "start": 108.915,
-   "end": 110.57,
-   "text": "Pages are never deleted:"
-  },
-  {
-   "start": 110.59,
    "end": 113.51,
-   "text": "Restore page brings it back until time is up."
+   "text": "Pages are never deleted: Restore page brings it back until time is up."
   },
   {
    "start": 114.975,
@@ -1398,14 +1398,24 @@
    "text": "Tap plus to zoom in and write larger."
   },
   {
+   "start": 129.37,
+   "end": 130.675,
+   "text": "Reading the question."
+  },
+  {
    "start": 132.17,
    "end": 134.265,
    "text": "Open Question paper and scroll."
   },
   {
    "start": 134.45,
+   "end": 138.76,
+   "text": "Tap Enlarge on a figure, or use Paper beside to keep the question next to your"
+  },
+  {
+   "start": 138.78,
    "end": 139.465,
-   "text": "Tap Enlarge on a figure, or use Paper beside to keep the question next to your page."
+   "text": "page."
   },
   {
    "start": 140.96,
@@ -1418,14 +1428,19 @@
    "text": "Then drag it into place, and Undo removes it."
   },
   {
-   "start": 150.895,
-   "end": 152.61,
-   "text": "It depends on your exam:"
+   "start": 147.885,
+   "end": 149.375,
+   "text": "Drawing and tools."
   },
   {
-   "start": 152.695,
+   "start": 150.895,
+   "end": 156.43,
+   "text": "It depends on your exam: ruled, blank, graph, isometric,"
+  },
+  {
+   "start": 156.5,
    "end": 160.27,
-   "text": "ruled, blank, graph, isometric, polar, log, dot grid or a drawing sheet."
+   "text": "polar, log, dot grid or a drawing sheet."
   },
   {
    "start": 160.62,
@@ -1439,8 +1454,13 @@
   },
   {
    "start": 166.525,
+   "end": 171.155,
+   "text": "On graph paper, the graph tools add points, axes,"
+  },
+  {
+   "start": 171.175,
    "end": 172.855,
-   "text": "On graph paper, the graph tools add points, axes, lines and curves."
+   "text": "lines and curves."
   },
   {
    "start": 174.32,
@@ -1451,6 +1471,11 @@
    "start": 177.985,
    "end": 182.694,
    "text": "The ruler, protractor and calculator appear only if your exam allows them."
+  },
+  {
+   "start": 184.205,
+   "end": 185.595,
+   "text": "Time and handing in."
   },
   {
    "start": 187.1,
@@ -1484,8 +1509,13 @@
   },
   {
    "start": 209.9,
+   "end": 213.08499999999998,
+   "text": "Tap Finish and hand the tablet back, then tap Yes,"
+  },
+  {
+   "start": 213.105,
    "end": 214.12,
-   "text": "Tap Finish and hand the tablet back, then tap Yes, hand it back."
+   "text": "hand it back."
   },
   {
    "start": 215.57,
@@ -1508,19 +1538,24 @@
    "text": "the invigilator will help."
   },
   {
+   "start": 227.625,
+   "end": 228.965,
+   "text": "Rules and your camera."
+  },
+  {
    "start": 230.47,
-   "end": 232.18,
-   "text": "Leave them all outside:"
+   "end": 236.45,
+   "text": "Leave them all outside: phones, earbuds and smartwatches are not allowed in"
   },
   {
-   "start": 232.395,
-   "end": 237.2,
-   "text": "phones, earbuds and smartwatches are not allowed in the hall."
+   "start": 236.47,
+   "end": 242.04,
+   "text": "the hall. The tablets also listen for earbuds and phones near your seat,"
   },
   {
-   "start": 237.6,
+   "start": 242.25,
    "end": 243.92,
-   "text": "The tablets also listen for earbuds and phones near your seat, and tell the invigilator."
+   "text": "and tell the invigilator."
   },
   {
    "start": 245.44,
@@ -1534,18 +1569,28 @@
   },
   {
    "start": 256.615,
+   "end": 261.075,
+   "text": "No. The tablet is locked to the exam app, screenshots are blocked,"
+  },
+  {
+   "start": 261.175,
    "end": 264.295,
-   "text": "No. The tablet is locked to the exam app, screenshots are blocked, and leaving the app is recorded for your invigilator."
+   "text": "and leaving the app is recorded for your invigilator."
   },
   {
    "start": 265.815,
-   "end": 270.305,
-   "text": "Your script is marked by a person who sees a booklet number, not your name."
+   "end": 269.005,
+   "text": "Your script is marked by a person who sees a booklet number,"
   },
   {
-   "start": 270.505,
+   "start": 269.18,
    "end": 272.705,
-   "text": "No favourites, no grudges."
+   "text": "not your name. No favourites, no grudges."
+  },
+  {
+   "start": 274.215,
+   "end": 276.295,
+   "text": "That is Slate. All the best."
   }
  ]
 }

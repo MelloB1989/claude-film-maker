@@ -35,7 +35,7 @@ export default class Overlay extends Scene2D {
     else if (mode === 'end') this.drawEnd(c, f.lt);
     else if (mode === 'chapter') this.drawChapter(c);
     else this.drawQA(c, f);
-    if (mode !== 'chapter') this.drawCaptions(c, f.lt, mode === 'qa' ? this.band(f) : 0);
+    // (no burned-in captions: the voice's phrases ship as data/slate-faq.srt)
   }
 
   /** 0..1: how far the camera is pushed in at this frame (the bands of ground colour fade in with it). */
@@ -55,8 +55,9 @@ export default class Overlay extends Scene2D {
   }
 
   private drawQA(c: CanvasRenderingContext2D, f: Frame) {
-    const a = this.band(f);
-    this.bands(c, a);
+    const a = 1 - this.band(f);
+    c.save();
+    c.globalAlpha = a;
     const q = this.p<string>('q', '');
     let size = 56;
     c.font = fw(600, size);
@@ -73,6 +74,7 @@ export default class Overlay extends Scene2D {
       c.fillText(big, W - MARGIN, 120);
       c.textAlign = 'left';
     }
+    c.restore();
     // (no on-screen labels: the real screen, the push-in, one highlight box and the caption say it)
   }
 

@@ -1,0 +1,354 @@
+1
+00:00:00,590 --> 00:00:03,890
+Questions students ask about
+writing an exam on Slate,
+
+2
+00:00:03,910 --> 00:00:05,940
+answered in a
+sentence or two.
+
+3
+00:00:07,430 --> 00:00:08,935
+If something
+goes wrong.
+
+4
+00:00:10,415 --> 00:00:14,235
+No. Every stroke is saved
+on the tablet as you write.
+
+5
+00:00:14,565 --> 00:00:18,575
+Open the app again and you
+return to the page you were on.
+
+6
+00:00:20,030 --> 00:00:26,340
+No. Time lost to a lost connection, a
+frozen screen or a crash is given back
+
+7
+00:00:26,360 --> 00:00:30,260
+automatically. A banner
+shows your new end time.
+
+8
+00:00:31,750 --> 00:00:36,695
+Open the exam app again. If it will
+not open, or the screen stays frozen,
+
+9
+00:00:36,760 --> 00:00:39,555
+raise your hand; the
+invigilator will help.
+
+10
+00:00:41,040 --> 00:00:44,810
+Keep writing: answers are
+saved on the tablet first.
+
+11
+00:00:45,130 --> 00:00:48,430
+If a cover says
+Reconnecting, stay seated;
+
+12
+00:00:48,450 --> 00:00:49,970
+your time
+is paused.
+
+13
+00:00:51,445 --> 00:00:54,480
+Tap My pen isn't
+working in the menu;
+
+14
+00:00:54,530 --> 00:00:57,940
+your time is given back.
+If the pen is dead or lost,
+
+15
+00:00:57,960 --> 00:01:01,000
+raise your hand; the
+invigilator will help.
+
+16
+00:01:02,455 --> 00:01:05,940
+Follow the hints for light
+and distance, and try again.
+
+17
+00:01:06,130 --> 00:01:10,080
+After a few tries your invigilator
+is asked to confirm it is you.
+
+18
+00:01:11,585 --> 00:01:13,600
+Tablet info shows
+your battery.
+
+19
+00:01:13,905 --> 00:01:16,140
+If it is low,
+raise your hand;
+
+20
+00:01:16,225 --> 00:01:17,880
+the invigilator
+will help.
+
+21
+00:01:19,350 --> 00:01:22,130
+Raise your hand; the
+invigilator will help.
+
+22
+00:01:23,605 --> 00:01:28,715
+Raise your hand. Your invigilator
+can move your exam to another tablet,
+
+23
+00:01:28,890 --> 00:01:31,035
+with your answers
+and your time.
+
+24
+00:01:32,535 --> 00:01:34,005
+Writing
+and pages.
+
+25
+00:01:35,515 --> 00:01:39,160
+Use Previous and Next
+question, and the page arrows.
+
+26
+00:01:39,245 --> 00:01:43,920
+Tap Writing to tag a page with its
+question, and Add page for more room.
+
+27
+00:01:45,380 --> 00:01:48,730
+Strike off page crosses it
+out, and it is not marked.
+
+28
+00:01:48,915 --> 00:01:53,510
+Pages are never deleted: Restore
+page brings it back until time is up.
+
+29
+00:01:54,975 --> 00:01:58,570
+Only the pen writes, so your
+palm can rest on the screen.
+
+30
+00:01:58,850 --> 00:02:00,790
+Move the page
+with two fingers.
+
+31
+00:02:02,265 --> 00:02:04,730
+Slate redraws your
+strokes smoothly.
+
+32
+00:02:05,075 --> 00:02:07,890
+Tap plus to zoom in
+and write larger.
+
+33
+00:02:09,370 --> 00:02:10,675
+Reading the
+question.
+
+34
+00:02:12,170 --> 00:02:14,265
+Open Question
+paper and scroll.
+
+35
+00:02:14,450 --> 00:02:18,760
+Tap Enlarge on a figure, or use Paper
+beside to keep the question next to your
+
+36
+00:02:18,780 --> 00:02:19,580
+
+page.
+
+37
+00:02:20,960 --> 00:02:23,355
+Tap Copy to my answer
+under the figure.
+
+38
+00:02:23,710 --> 00:02:26,415
+Then drag it into place,
+and Undo removes it.
+
+39
+00:02:27,885 --> 00:02:29,375
+Drawing
+and tools.
+
+40
+00:02:30,895 --> 00:02:36,430
+It depends on your exam:
+ruled, blank, graph, isometric,
+
+41
+00:02:36,500 --> 00:02:40,270
+polar, log, dot grid
+or a drawing sheet.
+
+42
+00:02:40,620 --> 00:02:42,510
+Tap the paper
+button to choose.
+
+43
+00:02:43,990 --> 00:02:46,275
+Use Shapes for
+boxes and arrows.
+
+44
+00:02:46,525 --> 00:02:51,155
+On graph paper, the graph
+tools add points, axes,
+
+45
+00:02:51,175 --> 00:02:52,855
+lines and
+curves.
+
+46
+00:02:54,320 --> 00:02:57,695
+Undo, redo and the
+eraser are always there.
+
+47
+00:02:57,985 --> 00:03:02,694
+The ruler, protractor and calculator
+appear only if your exam allows them.
+
+48
+00:03:04,205 --> 00:03:05,595
+Time and
+handing in.
+
+49
+00:03:07,100 --> 00:03:08,755
+The countdown
+is at the top.
+
+50
+00:03:08,785 --> 00:03:12,295
+It turns amber at five
+minutes and red at one.
+
+51
+00:03:12,625 --> 00:03:16,135
+At zero, your paper locks
+and is handed in for you.
+
+52
+00:03:17,600 --> 00:03:22,555
+Yes. Tap Review, check your
+answers, then Submit now.
+
+53
+00:03:22,815 --> 00:03:26,595
+Some exams open Submit
+only in the last minutes.
+
+54
+00:03:28,110 --> 00:03:29,780
+You get a receipt
+with a code.
+
+55
+00:03:29,900 --> 00:03:33,085
+Tap Finish and hand the
+tablet back, then tap Yes,
+
+56
+00:03:33,105 --> 00:03:34,120
+hand it
+back.
+
+57
+00:03:35,570 --> 00:03:40,000
+After you submit, answers cannot
+be changed, so read the box:
+
+58
+00:03:40,120 --> 00:03:42,180
+Keep writing,
+or Submit now.
+
+59
+00:03:42,305 --> 00:03:44,400
+If it happens,
+raise your hand;
+
+60
+00:03:44,505 --> 00:03:46,140
+the invigilator
+will help.
+
+61
+00:03:47,625 --> 00:03:48,965
+Rules and
+your camera.
+
+62
+00:03:50,470 --> 00:03:56,450
+Leave them all outside: phones, earbuds
+and smartwatches are not allowed in
+
+63
+00:03:56,470 --> 00:04:02,040
+the hall. The tablets also listen for
+earbuds and phones near your seat,
+
+64
+00:04:02,250 --> 00:04:03,920
+and tell the
+invigilator.
+
+65
+00:04:05,440 --> 00:04:10,160
+It checks in short bursts that your
+face is in view and you are alone.
+
+66
+00:04:10,365 --> 00:04:15,140
+It records no sound, and your
+invigilator reviews any alert.
+
+67
+00:04:16,615 --> 00:04:21,075
+No. The tablet is locked to the
+exam app, screenshots are blocked,
+
+68
+00:04:21,175 --> 00:04:24,295
+and leaving the app is
+recorded for your invigilator.
+
+69
+00:04:25,815 --> 00:04:29,005
+Your script is marked by a
+person who sees a booklet number,
+
+70
+00:04:29,180 --> 00:04:32,705
+not your name. No
+favourites, no grudges.
+
+71
+00:04:34,215 --> 00:04:36,295
+That is Slate.
+All the best.
