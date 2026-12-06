@@ -115,7 +115,7 @@ def build(P, shot, src, samples=None):
                 ob.hide_render = True
         for ob in bpy.data.objects:
             if ob.name.startswith("card"):
-                ob.location.x += 0.6
+                ob.location.x += 3.0
         props.add(o.get("props", []))
         tgt = Vector(o.get("target", (0.0, 0.0, 0.0)))
         st.camera(Vector(o["cam"]), tgt, o.get("lens", 50), o.get("fstop", 4.0), Vector(o.get("focus", tgt)),

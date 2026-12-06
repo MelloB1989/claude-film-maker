@@ -31,7 +31,7 @@ SHOTS = [
     ("s06-earbuds", "desk", "p3-01-pagebar.png", 59.9, 71.9,
      {"tablet_at": [-0.25, 0.08], "tablet_rot": -6.0,
       "props": [dict(TAG, at=[0.0, 0.0], rot=-4.0), {"type": "earbuds", "at": [0.085, 0.035], "rot": 22.0}],
-      "cam": [0.07, -0.30, 0.24], "target": [0.04, 0.015, 0.0], "focus": [0.06, 0.02, 0.0], "lens": 65, "fstop": 3.2}),
+      "cam": [0.08, -0.36, 0.30], "target": [0.045, 0.02, 0.0], "focus": [0.06, 0.02, 0.0], "lens": 55, "fstop": 3.5}),
     # L08: nobody in the hall carries a phone, so one by your seat rather stands out
     ("s07-phone", "desk", "p3-01-pagebar.png", 71.9, 79.2,
      {"tablet_at": [-0.26, 0.10], "tablet_rot": -6.0,
@@ -47,9 +47,9 @@ SHOTS = [
     ("s10-idle", "teach", "p3-01-pagebar.png", 97.3, 102.4),
     # L12: why: the same desk, everything in its place
     ("s11-why", "desk", "p3-01-pagebar.png", 102.4, 109.6,
-     {"tablet_at": [0.0, 0.03], "tablet_rot": 4.0, "pen": [0.165, -0.08, 96.0],
-      "props": [dict(TAG, at=[-0.20, -0.06], rot=-7.0)],
-      "cam": [0.02, -0.56, 0.34], "target": [0.0, 0.02, 0.0], "lens": 45, "fstop": 5.6}),
+     {"tablet_at": [0.0, 0.03], "tablet_rot": 4.0, "pen": [0.150, -0.085, 96.0],
+      "props": [dict(TAG, at=[-0.165, -0.105], rot=-7.0)],
+      "cam": [0.02, -0.50, 0.32], "target": [-0.01, 0.0, 0.0], "lens": 55, "fstop": 5.6}),
     # L13: marked by a person who sees a booklet number, not a name
     ("s12-booklet", "desk", "p3-01-pagebar.png", 109.6, 121.2,
      {"no_tablet": True,
@@ -74,9 +74,9 @@ LOCK = (1012, 52)  # the exam lock
 PAGE = (1420, 800)  # the end of the last written line
 BANNER = (1745, 1404)  # right of a bottom banner's title
 MENU = (2480, 50)
-PEN_ITEM = (2242, 1178)  # "My pen isn't working"
+PEN_ITEM = (2425, 1204)  # "My pen isn't working": the button's right end, so the stylus leaves the label clear
 PAUSED = (1722, 800)  # right of "Your exam is paused until your pen works"
-WORKS = (1280, 1040)  # "My pen works again"
+WORKS = (1455, 1064)  # "My pen works again": its right end
 POINT = 0.004  # pointing: the nib just off the glass
 
 
@@ -96,9 +96,9 @@ def track():
     # s02 "Exactly one face": over the oval, away on "Blink or turn"
     go(9.3, 10.1, *OVAL, 0.006)
     away(12.0, 12.9)
-    # s03 "the camera wakes up": to the camera's indicator, held through what it notices; then onto the page
+    # s03 "the camera wakes up ... three seconds in every fifteen": the camera's indicator; then back on the page
     go(17.6, 18.4, *CHIP, POINT)
-    go(29.2, 29.95, *PAGE, 0.0)
+    go(21.3, 22.1, *PAGE, 0.0)
     # s04 "one app": the exam lock; at the cut, "Leave the app": the banner; away
     go(39.0, 39.8, *LOCK, POINT)
     go(44.2, 45.0, *BANNER, POINT)

@@ -70,7 +70,7 @@ def phone(p):
 def booklet(p):
     """A paper answer booklet, A4 210 x 297 mm, a few sheets thick: 'Booklet 12' printed on its cover, no name box."""
     at, rot, text = p["at"], p.get("rot", 0.0), p.get("text", "Booklet 12")
-    paper, _, _ = principled("booklet_paper", "#EFEBE3", 0.85)
+    paper, _, _ = principled("booklet_paper", "#E4DFD5", 0.85)
     edge, _, _ = principled("booklet_edge", "#E2DCD0", 0.9)
     ink, _, _ = principled("booklet_ink", "#1D1D1F", 0.55)
     rule, _, _ = principled("booklet_rule", "#8C8378", 0.6)
