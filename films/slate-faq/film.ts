@@ -30,7 +30,7 @@ const QS: Q[] = [
     { at: '@Open', kind: 'notice', title: 'Restored — nothing was lost', icon: 'check', body: 'Your exam reopened exactly where you left it.' },
   ] },
   { id: 'q02', chapter: 1, q: 'Do I lose time when my tablet has a problem?', visuals: [
-    { at: 0, kind: 'notice', title: '3 minutes added for a technical problem', icon: 'clock', body: 'Your time has been given back. New end time 11:42. Tap to close.', example: true },
+    { at: 0, ...shot('h-credit', { views: [view(0, [1280, 1150], 1.9)], rings: [ring([1283, 1453], 980, 210, '@A banner')], labels: [label([1283, 1340], 'Your new end time', '@A banner')] }) },
   ] },
   { id: 'q03', chapter: 1, q: 'The app closed or crashed.', visuals: [
     { at: 0, kind: 'steps', items: ['Open the exam app again.', 'It will not open, or the screen stays frozen? Raise your hand; the invigilator will help.'] },
@@ -60,23 +60,24 @@ const QS: Q[] = [
     { at: '@Your invigilator', kind: 'notice', title: 'Your exam is open on another tablet', icon: 'info', body: 'You can continue it on this tablet. Your invigilator confirms the move, and everything you wrote comes with it.' },
   ] },
   { id: 'q10', chapter: 2, q: 'How do I move between questions and pages?', visuals: [
-    { at: 0, ...shot('w2-01-writing', {
+    { at: 0, ...shot('p3-01-pagebar', {
       views: [view(0, [900, 300], 2)],
-      rings: [ring([1180, BAR], 640, 100, '@Previous', '@Tap'), ring([520, BAR], 340, 100, '@page', '@Tap')],
-      labels: [label([1180, BAR + 60], 'Previous · Next question', '@Previous', '@Tap', true), label([520, BAR + 60], 'Pages', '@page', '@Tap', true)] }) },
-    { at: '@Tap', ...shot('19-question-picker', { views: [view(0, [1500, 560], 1.35)], rings: [ring([1617, BAR], 380, 110, 0, '@Add page')], labels: [label([1617, BAR + 60], 'Writing: tag the page', 0, '@Add page', true)] }) },
-    { at: '@Add page', ...shot('20-add-page', { views: [view(0, [2000, 300], 2)], rings: [ring([2438, BAR], 300, 100, 0)], labels: [label([2438, BAR + 60], 'Add page', 0, undefined, true)] }) },
+      rings: [ring([900, BAR], 280, 100, '@Previous', '@Tap'), ring([517, BAR], 340, 100, '@page', '@Tap')],
+      labels: [label([900, BAR + 60], 'Previous · Next question', '@Previous', '@Tap', true), label([517, BAR + 60], 'Pages', '@page', '@Tap', true)] }) },
+    { at: '@Tap', ...shot('p3-02-question-picker', { views: [view(0, [1280, 700], 1.35)], rings: [ring([1280, 800], 1180, 540, 0.3, '@Add page')], labels: [label([1280, 520], 'Choose a question', 0.3, '@Add page')] }) },
+    { at: '@Add page', ...shot('20-add-page-1206', { views: [view(0, [2000, 300], 2)], rings: [ring([2030, BAR], 300, 100, 0)], labels: [label([2030, BAR + 60], 'Add page', 0, undefined, true)] }) },
   ] },
   { id: 'q11', chapter: 2, q: 'Can I strike out a page?', visuals: [
     { at: 0, ...shot('21-strike-dialog', { views: [view(0, [1500, 760], 1.3)], rings: [ring([1818, 998], 330, 110, 0.8, '@Pages')], labels: [label([1818, 900], 'Strike off page', 0.8, '@Pages')] }) },
-    { at: '@Pages', ...shot('22-struck-page', { views: [view(0, [2000, 300], 1.7)], rings: [ring([2202, BAR], 330, 100, '@Restore')], labels: [label([2202, BAR + 60], 'Restore page', '@Restore', undefined, true)] }) },
+    { at: '@Pages', ...shot('p3-07-struck-page', { views: [view(0, [1771, 300], 1.8)], rings: [ring([1771, BAR], 300, 100, '@Restore')], labels: [label([1771, BAR + 60], 'Restore page', '@Restore', undefined, true)] }) },
   ] },
   { id: 'q12', chapter: 2, q: 'Can I write with my finger? Can my palm rest on the screen?', visuals: [
     { at: 0, ...shot('w2-01-writing', { views: [view(0, [1150, 820], 1.25)], rings: [ring([1350, 1150], 760, 460, '@palm')], labels: [label([1350, 960], 'Your palm can rest here', '@palm', '@Move')] }) },
     { at: '@Move', kind: 'notice', title: 'Move the page', icon: 'info', body: "Use two fingers, or hold the pen's button and drag." },
   ] },
   { id: 'q13', chapter: 2, q: 'My handwriting looks bad on the screen.', visuals: [
-    { at: 0, ...shot('w2-01-writing', { views: [view(0, [2200, 200], 2.4)], rings: [ring([2380, 146], 330, 90, '@Tap')], labels: [label([2380, 220], 'Zoom (+)', '@Tap', undefined, true)] }) },
+    { at: 0, ...shot('w2-06-smooth-closeup', { views: [view(0, [900, 1000], 1.6)] }) },
+    { at: '@Tap', ...shot('w2-01-writing', { views: [view(0, [2200, 200], 2.4)], rings: [ring([2380, 146], 330, 90, '@Tap')], labels: [label([2380, 220], 'Zoom (+)', '@Tap', undefined, true)] }) },
   ] },
   { id: 'q14', chapter: 3, q: 'The question is long, or has a figure. How do I read all of it?', visuals: [
     { at: 0, ...shot('17-question-paper', { views: [view(0, [1280, 800], 1)], rings: [ring([192, BAR], 380, 100, '@Open', '@Tap')], labels: [label([300, BAR + 60], 'Question paper', '@Open', '@Tap', true)] }) },
@@ -86,11 +87,13 @@ const QS: Q[] = [
     { at: 0, kind: 'steps', items: ['Under the figure, tap “Copy to my answer”.', 'Drag it into place, or resize it with Select.', 'Undo removes it.'] },
   ] },
   { id: 'q16', chapter: 4, q: 'Which paper can I write on?', visuals: [
-    { at: 0, kind: 'chips', heading: 'Paper for this page', items: ['Ruled', 'Blank', 'Graph 5 mm', 'Graph 1 mm', 'Isometric', 'Polar', 'Semi-log', 'Log-log', 'Dot grid', 'Drawing sheet'], note: 'Your exam decides which are offered.' },
+    { at: 0, ...shot('paper-picker', { views: [view(0, [1280, 700], 1.5)], rings: [ring([1280, 520], 1300, 470, '@It depends', '@Tap')], labels: [label([1280, 270], 'Paper for this page', '@It depends', '@Tap')] }) },
+    { at: '@Tap', ...shot('p3-01-pagebar', { views: [view(0, [1569, 300], 2.2)], rings: [ring([1569, BAR], 110, 100, 0)], labels: [label([1569, BAR + 60], 'Paper', 0, undefined, true)] }) },
   ] },
   { id: 'q17', chapter: 4, q: 'How do I draw a diagram or a graph?', visuals: [
     { at: 0, ...shot('10-shapes-flyout', { views: [view(0, [1800, 950], 1.4)], rings: [ring([1772, 1070], 1290, 190, 0.8)], labels: [label([1772, 960], 'Shapes', 0.8)] }) },
-    { at: '@On', kind: 'chips', heading: 'Graph tools, on graph paper', items: ['Point', 'Axes', 'Line', 'Curve'] },
+    { at: '@On', ...shot('g4-03-graph-panel', { views: [view(0, [1900, 1000], 1.5)], rings: [ring([2057, 1120], 780, 220, 0)], labels: [label([2057, 1000], 'Graph tools', 0)] }) },
+    { at: '@lines', ...shot('g4-08-curve-drawn', { views: [view(0, [1500, 1000], 1.1)] }) },
   ] },
   { id: 'q18', chapter: 4, q: 'Do I get a calculator, a ruler, an eraser, undo?', visuals: [
     { at: 0, ...shot('w2-01-writing', { views: [view(0, [1800, 950], 1.4)], rings: [ring([TB, 405], 170, 270, 0.5, '@eraser')], labels: [label([TB, 250], 'Undo · Redo', 0.5, '@eraser')] }) },
