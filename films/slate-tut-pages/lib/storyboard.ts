@@ -4,9 +4,7 @@
 // to a word of the voice ('@eraser': when the voice says "eraser", '@two words+0.4'), read from the voice's measured
 // words (data/vo.json, film-edit), so a re-cut voice re-times the picture. Positions are the screenshot's pixels
 // (2560 x 1600).
-import { Captions } from '@kit/overlays';
-import { Hero3D } from '@kit/3d';
-import { Stack } from '@kit/stack';
+import { PAL } from './pal';
 import type { FilmSpec, ShotSpec } from '@engine/film';
 import type { Cue, SceneCues } from '../../../app/src/sfx/cue';
 
@@ -66,32 +64,21 @@ export function buildFilm(o: {
   const sounds = (id: string, start: number, items: [string, number, string, number?][]) => {
     cues[id] = () => items.map(([sound, t, anchor, gain]) => ({ sound, t: start + t, anchor: `${id}:${anchor}`, ...(gain ? { gain } : {}) }) as Cue);
   };
-  let prevView: View = { ...WHOLE, zoom: 0.94 };
   let prevPen: [number, number, number, boolean] | [number, 'rest'] = [0, 'rest'];
   let first = true;
   for (const d of o.scenes) {
     const span = vo.scenes.find((s) => s.id === d.id);
     if (!span) throw new Error(`no scene '${d.id}' in data/vo.json`);
     if (d.sting) {
-      out.push({
-        id: d.id, scene: Stack, start: span.start, end: span.end,
-        params: { layers: [
-          { scene: () => import('../scenes/night') },
-          { scene: Hero3D, params: { text: 'Slate', size: 250, reveal: 'rise', camera: 'push', exit: 'none', background: 'none', glow: 3 } },
-          { scene: () => import('../scenes/sting'), params: { num: o.n, title: o.title } },
-        ] },
-      });
+      out.push({ id: d.id, scene: () => import('../scenes/card'), start: span.start, end: span.end, params: { num: o.n, title: o.title, background: PAL.canvas } });
       first = false;
       continue;
     }
     if (d.end) {
       sounds(d.id, span.start, d.end.at.map((t, i) => ['chime_land', timeIn(d.id, t), `recap${i}`, -2 * i] as [string, number, string, number]));
       out.push({
-        id: d.id, scene: Stack, start: span.start, end: span.end, transition: xfade(span.end - span.start),
-        params: { layers: [
-          { scene: () => import('../scenes/night') },
-          { scene: () => import('../scenes/endcard'), params: { num: o.n, recap: d.end.recap, at: d.end.at.map((t) => timeIn(d.id, t)) } },
-        ] },
+        id: d.id, scene: () => import('../scenes/recap'), start: span.start, end: span.end,
+        params: { num: o.n, recap: d.end.recap, at: d.end.at.map((t) => timeIn(d.id, t)), background: PAL.canvas },
       });
       continue;
     }
@@ -99,16 +86,12 @@ export function buildFilm(o: {
     // the pen goes on from where the last scene left it
     pen.unshift(prevPen[1] === 'rest' ? [0, 'rest'] : [0, prevPen[1], prevPen[2] as number, false]);
     prevPen = pen.at(-1)!;
-    const view = d.view ?? WHOLE;
     const scene = {
-      view: { from: prevView, to: view, viewDur: 1.3 },
       pen,
       rings: (d.rings ?? []).map((r) => resolve(d.id, r)),
       labels: (d.labels ?? []).map((l) => resolve(d.id, l)),
       ink: d.ink && resolve(d.id, d.ink),
-      palm: d.palm && resolve(d.id, d.palm),
     };
-    prevView = view;
     const shots = d.shots ?? [];
     {
       // a tick as each ring lights, a tap where the pen touches down, the pen's scratch while it writes
@@ -129,35 +112,24 @@ export function buildFilm(o: {
       const end = k + 1 < shots.length ? span.start + starts[k + 1]! : span.end;
       out.push({
         id: k ? `${d.id}-${k + 1}` : d.id,
-        scene: () => import('@kit/stack'),
+        scene: () => import('../scenes/flat'),
         start, end,
-        // a new scene cross-fades in (between the voice's lines); within a scene the app's screen simply changes
-        transition: first ? undefined : k === 0 ? xfade(end - start) : 'cut',
-        params: {
-          layers: [
-            { scene: () => import('../scenes/night') },
-            { scene: () => import('../scenes/tablet3d'), params: { src: `assets/shots/${src}.png`, offset: starts[k], ...scene } },
-          ],
-        },
+        // a new scene is a hard cut; within a scene the app's screen changes with a 0.25 s cross-fade
+        transition: k === 0 ? 'cut' : { kind: 'xfade' as const, pre: 0.125, post: 0.125 },
+        params: { src: `assets/shots/${src}.png`, offset: starts[k], dur: span.end - span.start, background: PAL.canvas, rings: scene.rings, labels: scene.labels, pen: scene.pen, ink: scene.ink },
       });
       first = false;
     });
   }
-  // the chrome (series label and dots) over the tablet scenes: from the end of the sting to the start of the end card
-  const sting = out.find((s) => s.id === o.scenes.find((d) => d.sting)?.id);
   const endc = out.find((s) => s.id === o.scenes.find((d) => d.end)?.id);
   return {
     ...(o.config as object),
     scenes: out,
-    sfx: { cues, palette: 'data/sfx_palette.json', transitions: { xfade: 'swish_soft' } },
-    overlays: [
-      { id: 'chrome', scene: () => import('../scenes/chrome'), params: { num: o.n, title: o.title, from: sting?.end ?? 0, to: endc?.start ?? 1e9 } },
-      {
-        // large, plain captions for a tablet with its sound off: whole phrases, each word lit as it is spoken
-        id: 'captions', scene: Captions, end: endc?.start,
-        params: { style: 'karaoke', pill: false, maxWords: 12, maxChars: 56, size: 50, weight: 700, box: true, dim: 0.55, position: 'bottom', hold: 0.5 },
-      },
-    ],
+    // flat 2D: no bloom, haze, fringe, grain or vignette
+    post: { bloom: 0, halation: 0, ca: 0, grain: 0, vignette: 0 },
+    wordGuard: false,
+    sfx: { cues, palette: 'data/sfx_palette.json', transitions: {} },
+    overlays: [{ id: 'captions', scene: () => import('../scenes/caption'), end: endc?.start, params: { size: 36, weight: 500, to: endc?.start } }],
   } as unknown as FilmSpec;
 }
 

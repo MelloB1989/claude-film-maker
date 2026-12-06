@@ -19,7 +19,7 @@ const SCENES: SceneDir[] = [
     id: 'bar', shots: [[0, BAR]], view: BARVIEW,
     pen: [[0, 'rest'], ['@arrows-0.5', ...S.at(BAR, 'next'), false], ['@arrows', ...S.at(BAR, 'next'), true], ['@Page 1+0.2', ...S.at(BAR, 'pageof'), false], ['@Page 1+1.0', 'rest']],
     rings: [S.ring(BAR, 'prev', '@arrows', '@Page 1'), S.ring(BAR, 'next', '@arrows', '@Page 1'), S.ring(BAR, 'pageof', '@Page 1')],
-    labels: [S.label(BAR, 'next', 'Previous · Next page', '@arrows', '@Page 1', true), S.label(BAR, 'pageof', 'Page 1 of 2: this answer only', '@Page 1', undefined, true)],
+    labels: [S.label(BAR, 'next', 'Previous · Next page', '@arrows', '@Page 1', true), S.label(BAR, 'pageof', 'Page 1 of 2', '@Page 1', undefined, true)],
   },
   {
     id: 'tag', shots: [[0, BAR], ['@Tap+0.2', 'p3-02-question-picker']], view: SHEETVIEW,
@@ -45,7 +45,7 @@ const SCENES: SceneDir[] = [
     rings: [S.ring(BAR, 'paper', 0.3, '@Tap+0.2'), S.ring('p3-05-paper-list-all', 'sheet', '@Your')],
     labels: [S.label(BAR, 'paper', 'Paper for this page', 0.3, '@Tap+0.2', true)],
   },
-  { id: 'exam', shots: [[0, 'p3-05-paper-list-all']], view: view(1210, 720, 1.45), rings: [S.ring('p3-05-paper-list-all', 'sheet', '@first')], labels: [S.label('p3-05-paper-list-all', 'sheet', 'The exam decides the papers', '@decides')] },
+  { id: 'exam', shots: [[0, 'p3-05-paper-list-all']], view: view(1210, 720, 1.45), rings: [S.ring('p3-05-paper-list-all', 'sheet', '@first')], labels: [S.label('p3-05-paper-list-all', 'sheet', 'Exam decides papers', '@decides')] },
   { id: 'types', shots: [[0, 'p3-05-paper-list-all']], view: view(1210, 720, 1.45), rings: [S.ring('p3-05-paper-list-all', 'sheet', 0.2)] },
   {
     id: 'strike', shots: [[0, BAR], ['@Strike', 'p3-06-strike-dialog'], ['@crossed', 'p3-07-struck-page']], view: view(1280, 800, 1.0),
