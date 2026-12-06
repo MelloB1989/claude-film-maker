@@ -14,11 +14,11 @@ VO = {"L01": 1.2, "L02": 5.8, "L03": 13.2, "L04": 18.8, "L05": 33.0, "L11": 39.2
 
 # (id, kind, screen, t0, t1[, opts]). Teaching shots share one locked camera: their cuts are the app changing state.
 SHOTS = [
-    ("s01-open", "open", "w2-01-writing.png", 0.0, 5.4),
+    ("s01-open", "open", "w2-01-writing-blank.png", 0.0, 5.4),
     ("s02-page", "teach", "w2-01-writing.png", 5.4, 33.75),
     ("s03-ink", "teach", "w2-02-ink-flyout.png", 33.75, 42.9),
-    ("s04-hl", "teach", "w2-03-highlighter-flyout.png", 42.9, 46.4),
-    ("s05-erase", "teach", "w2-04-eraser-flyout.png", 46.4, 58.9),
+    ("s04-hl", "teach", "w2-03-highlighter-flyout.png", 42.9, 46.6),
+    ("s05-erase", "teach", "w2-04-eraser-flyout.png", 46.6, 58.9),
     ("s06-zoom", "teach", "w2-05-zoomed.png", 58.9, 61.6),
     ("s07-smooth", "teach", "w2-06-smooth-closeup.png", 61.6, 70.9),
     ("s08-straight", "teach", "w2-07-straighten.png", 70.9, 76.55),
@@ -35,6 +35,19 @@ ENDCARD = {"label": "SLATE · STUDENT GUIDE 2", "heading": "Write.",
 MIX = {"lift_from": 79.4}
 
 REST = 0.004  # the nib just off the glass, pointing
+# Examples in use: the screen under the stylus goes from a real "before" screen to the shot's own screen along the nib's
+# path. (t0, t1, x0, x1, y, band, shot): the nib on the glass from x0 to x1 at y; a pixel that differs between the two
+# screens shows the "after" once the nib has passed its column within y +- band. Nothing drawn: both screens are real.
+STROKES = [
+    (6.1, 8.3, 298, 1419, 484, 60, "s02-page"),      # the pen writes line 1 ("only the pen writes")
+    (9.05, 9.9, 296, 748, 590, 45, "s02-page"),     # line 2
+    (10.6, 12.5, 298, 1330, 699, 45, "s02-page"),    # line 3
+    (45.25, 45.75, 1447, 318, 482, 30, "s04-hl"),    # the highlighter back across line 1 (right to left)
+    (47.3, 48.2, 540, 1005, 697, 35, "s05-erase"),   # the eraser through "1200 x 3.75": the 1 and the 75 go  # the eraser through "1200 x 3.75": the 1 and the 75 go
+]
+SCREENFX = {"s02-page": "w2-01-writing-blank.png", "s04-hl": "w2-02-ink-flyout.png",
+            "s05-erase": "w2-03-highlighter-flyout.png"}  # shot -> its "before" screen (same bench session)
+
 RAIL = 2488  # the tool rail's x (right-handed), and its buttons' y
 UNDO, REDO, PEN, HL, ERASER, INK, SHAPES, SELECT, TEXT, INSTR, CALC = 349, 456, 584, 691, 792, 896, 1003, 1104, 1208, 1339, 1443
 
@@ -60,9 +73,21 @@ def track():
         hold(t0)
         k.append((t1, *AWAY))
 
-    # 2: "only the pen writes": the nib under the first line of writing; off for the palm line
-    rest(6.6, 9.4, 760, 790, travel=0.9)
-    away(9.6, 10.6)
+    def stroke(t0, t1, x0, x1, y, travel=0.5):
+        """The nib down at x0, across to x1 on the glass (a key every ~150 px, a little up and down like a hand), up."""
+        hold(t0 - 0.2 - travel)
+        k.extend([(t0 - 0.2, x0, y, HOVER), (t0, x0, y, 0.0)])
+        n = max(2, round(abs(x1 - x0) / 150))
+        k.extend((t0 + (t1 - t0) * i / n, x0 + (x1 - x0) * i / n, y + (6 if i % 2 else -6) * (i < n), 0.0)
+                 for i in range(1, n + 1))
+        k.append((t1 + 0.15, x1, y, HOVER))
+
+    st = {round(a[0], 2): a for a in STROKES}
+
+    # 2: "only the pen writes": the pen writes the page's three lines; off for the palm line
+    for t in (6.1, 9.05, 10.6):
+        stroke(*st[t][:5], travel=0.9 if t == 6.1 else 0.4)
+    away(12.7, 13.5)
     # the rail, top to bottom, each tool as it is named (L04 at 18.8)
     t0 = 18.8
     names = [(2.12, UNDO), (3.08, REDO), (4.08, PEN), (4.82, HL), (5.90, ERASER), (6.98, INK), (7.74, SHAPES),
@@ -78,11 +103,12 @@ def track():
     rest(39.9, 41.6, 1744, 1180)
     # 4: the highlighter ("highlighter"): its flyout; yellow, green, pink, blue
     tap(42.7, RAIL, HL, 0.3, travel=0.6)
-    for t, x in ((43.4, 1757), (43.85, 1861), (44.3, 1965), (44.7, 2069)):
-        rest(t, t + 0.2, x, 1012, travel=0.3)
-    # 5: the eraser ("eraser"): the gap it cut ("only what you touch"); three sizes; then undo and redo; minus, plus
-    tap(46.2, RAIL, ERASER, 0.3, travel=0.6)
-    rest(47.2, 48.2, 975, 735)
+    for t, x, d in ((43.4, 1757, 0.2), (43.85, 1861, 0.2), (44.3, 1965, 0.2), (44.7, 2069, 0.1)):
+        rest(t, t + d, x, 1012, travel=0.3)
+    stroke(*st[45.25][:5], travel=0.25)  # and across line 1: it turns yellow
+    # 5: the eraser ("eraser"): rubs through a line ("only what you touch"); three sizes; then undo and redo; minus, plus
+    tap(46.55, RAIL, ERASER, 0.15, travel=0.45)
+    stroke(*st[47.3][:5], travel=0.1)
     for t, x in ((48.75, 1757), (49.05, 1861), (49.35, 1965)):
         rest(t, t + 0.15, x, 1012, travel=0.25)
     away(50.0, 51.0)
