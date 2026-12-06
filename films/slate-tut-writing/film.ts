@@ -63,7 +63,7 @@ export const SCENES: SceneDir[] = [
   {
     id: 'zoom', shots: [[0, W1], ['@minus', 'w2-05-zoomed']], view: view(2000, 320, 1.6),
     pen: [[0, 'rest'], ['@minus-0.4', ...S.at(W1, 'zoomout'), false], ['@minus', ...S.at(W1, 'zoomout'), true], ['@percentage', ...S.at(W1, 'zoompct'), true], ['@percentage+0.8', 'rest']],
-    rings: [S.ring(W1, 'zoomout', '@minus', '@percentage'), S.ring(W1, 'zoomin', '@minus', '@percentage'), S.ring(W1, 'zoompct', '@percentage', '@Pinching')],
+    rings: [S.ring(W1, 'zoomout', '@minus', '@plus'), S.ring(W1, 'zoomin', '@plus', '@percentage'), S.ring(W1, 'zoompct', '@percentage', '@Pinching')],
     labels: [S.label(W1, 'zoompct', 'Tap % to fit', '@percentage', '@Pinching', true)],
   },
   {
