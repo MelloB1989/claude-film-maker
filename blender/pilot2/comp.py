@@ -205,6 +205,9 @@ def main():
                 x0, y0, x1, y1 = box
                 P = read(Path(a.stylus) / "P" / f"{f:04d}.exr")[..., :3]
                 H, W = rgb.shape[:2]
+                # Cycles' border can round to a pixel more or less than the box: the render's own size wins
+                y1, x1 = min(H, y0 + P.shape[0]), min(W, x0 + P.shape[1])
+                P = P[:y1 - y0, :x1 - x0]
                 yy, xx = np.mgrid[y0:y1, x0:x1]
                 e = a.feather
                 d = np.minimum.reduce([np.where(x0 > 0, xx - x0, 1e9), np.where(x1 < W, x1 - 1 - xx, 1e9),
