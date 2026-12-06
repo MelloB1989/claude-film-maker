@@ -1,0 +1,115 @@
+1
+00:00:03,230 --> 00:00:05,648
+Your exam decides which tools you get.
+
+2
+00:00:05,925 --> 00:00:07,645
+If one is missing from the bar,
+
+3
+00:00:07,755 --> 00:00:09,653
+your exam does not allow it.
+
+4
+00:00:09,983 --> 00:00:13,348
+Shapes has Line, Arrow, Rectangle,
+
+5
+00:00:13,368 --> 00:00:15,906
+Ellipse, Triangle and Table.
+
+6
+00:00:16,358 --> 00:00:20,155
+Drag corner to corner, and a badge shows
+the size.
+
+7
+00:00:20,453 --> 00:00:22,256
+Pin shape keeps the tool on.
+
+8
+00:00:22,586 --> 00:00:25,966
+Select: tap your writing or a shape,
+
+9
+00:00:25,986 --> 00:00:27,859
+or draw a loop right round it.
+
+10
+00:00:28,261 --> 00:00:31,818
+Drag to move it, or a corner square to
+resize.
+
+11
+00:00:32,223 --> 00:00:35,366
+Copy, Cut, Paste and Delete are in the bar
+below.
+
+12
+00:00:35,588 --> 00:00:37,978
+Undo brings back anything you delete.
+
+13
+00:00:38,308 --> 00:00:40,249
+Text, if your exam allows it:
+
+14
+00:00:40,368 --> 00:00:43,315
+tap the page and type. The bar sets size,
+
+15
+00:00:43,335 --> 00:00:46,564
+bold and italic. Tap Done to close the
+box.
+
+16
+00:00:46,973 --> 00:00:49,711
+The ruler: drag it with one finger,
+
+17
+00:00:49,888 --> 00:00:53,705
+turn it with two. Start a pen line along
+its edge,
+
+18
+00:00:53,728 --> 00:00:55,191
+and it rules straight.
+
+19
+00:00:55,521 --> 00:00:57,659
+Some exams add a protractor,
+
+20
+00:00:57,692 --> 00:01:03,034
+set square or compass. The protractor
+shows the angle as you write near it.
+
+21
+00:01:03,486 --> 00:01:06,455
+The calculator, if your exam allows it:
+
+22
+00:01:06,711 --> 00:01:09,651
+tap to open it, drag its top bar to move
+it,
+
+23
+00:01:09,671 --> 00:01:11,447
+and tap Close when done.
+
+24
+00:01:11,842 --> 00:01:14,286
+The scientific one has SHIFT,
+
+25
+00:01:14,462 --> 00:01:19,447
+DEG and RAD, a history, and MODE for
+matrices,
+
+26
+00:01:19,467 --> 00:01:21,543
+equations and statistics.
+
+27
+00:01:21,977 --> 00:01:24,062
+It never writes onto your page.
