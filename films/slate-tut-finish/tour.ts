@@ -15,7 +15,7 @@ export const SCENES: SceneDir[] = [
     id: 'review', shots: [[0, 'f-writing'], ['@Tap one', 'f-review']], view: { at: [1280, 700], zoom: 1.25 },
     pen: [['@Tap-0.5', 2000, 400, false], ['@Tap+0.1', 2310, 48, true], ['@Move-0.4', 560, 1000, false], ['@Move', mid(B['f-review'].boxes.move)[0], mid(B['f-review'].boxes.move)[1], true]],
     rings: [{ at: [2310, 48], w: 250, h: 100, from: '@Tap', to: '@Tap one' }, { at: mid(B['f-review'].boxes.row), w: 2200, h: 480, from: '@Tap one', to: '@Move' }, { at: mid(B['f-review'].boxes.move), w: 360, h: 90, from: '@Move', to: '@Undo' }, { at: mid(B['f-review'].boxes.undoredo), w: 260, h: 100, from: '@Undo' }],
-    labels: [{ at: [2310, 130], text: 'Review', from: '@Tap', to: '@Tap one', below: true }, { at: mid(B['f-review'].boxes.row), text: 'Tap a question to open it', from: '@Tap one', to: '@Move' }, { at: mid(B['f-review'].boxes.move), text: 'Move', from: '@Move', to: '@Undo', below: true }, { at: mid(B['f-review'].boxes.undoredo), text: 'Undo page move', from: '@Undo', below: true }],
+    labels: [{ at: [2310, 130], text: 'Review', from: '@Tap', to: '@Tap one', below: true }, { at: mid(B['f-review'].boxes.row), text: 'Tap to open', from: '@Tap one', to: '@Move' }, { at: mid(B['f-review'].boxes.move), text: 'Move', from: '@Move', to: '@Undo', below: true }, { at: mid(B['f-review'].boxes.undoredo), text: 'Undo page move', from: '@Undo', below: true }],
   },
   {
     id: 'confirm', shots: [[0, '27-submit-confirm-1206']], view: { at: [1280, 800], zoom: 1.5 },
@@ -52,7 +52,7 @@ export const SCENES: SceneDir[] = [
     id: 'handback', shots: [[0, '28c-receipt-after-feedback'], ['@confirm', '29a-handback-confirm-1206']], view: { at: [1280, 1100], zoom: 1.4 },
     pen: [['@Finish-0.6', 1100, 1300, false], ['@Finish', 1275, 1475, true], ['@confirm+0.6', 1386, 1475, true]],
     rings: [{ at: [1275, 1475], w: 620, h: 110, from: '@Finish', to: '@confirm' }, { at: [1386, 1475], w: 380, h: 110, from: '@confirm' }],
-    labels: [{ at: [1275, 1380], text: 'Finish and hand the tablet back', from: '@Finish', to: '@confirm' }, { at: [1386, 1380], text: 'Yes, hand it back', from: '@confirm' }],
+    labels: [{ at: [1275, 1380], text: 'Finish and hand back', from: '@Finish', to: '@confirm' }, { at: [1386, 1380], text: 'Yes, hand it back', from: '@confirm' }],
   },
 ];
 
