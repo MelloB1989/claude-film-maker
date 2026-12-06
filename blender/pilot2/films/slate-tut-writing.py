@@ -2,15 +2,17 @@
 shots, the type and the mix. A film file for plan.py (see films/pilot.py).
   python3 blender/pilot2/plan.py blender/pilot2/films/slate-tut-writing.py > plan.json
 Screens: shots-1206 (slate-native shots/tutorial-1206), w2-*: the bench session's own order (ink, highlighter, eraser,
-zoom, smooth line, straightened line), then the menu and Left-handed (another session's page)."""
+zoom, smooth line, straightened line), then the menu and Left-handed (another session's page); p3-01/p3-10/p3-13: the page
+arrow and the question arrow (shots-1206 @ 308b956)."""
 from plan import AWAY, HOVER
 
 FILM = "slate-tut-writing"
 
 # VO line -> start (s). The film's takes, all kept; L11 (the pen's side button) moved to sit under the ink flyout,
-# whose "Pen button: Move page" is the control it names.
+# whose "Pen button: Move page" is the control it names. L15 is new (same voice and settings): the two navigations
+# students mix up, the page arrows ("Previous/Next page") and the question arrows ("Previous/Next question").
 VO = {"L01": 1.2, "L02": 5.8, "L03": 13.2, "L04": 18.8, "L05": 33.0, "L11": 39.2, "L06": 42.3, "L07": 45.8,
-      "L08": 54.2, "L09": 57.2, "L10": 65.4, "L12": 71.2, "L13": 75.0, "L14": 79.9}
+      "L08": 54.2, "L09": 57.2, "L10": 65.4, "L12": 71.2, "L13": 75.0, "L15": 79.9, "L14": 91.5}
 
 # (id, kind, screen, t0, t1[, opts]). Teaching shots share one locked camera: their cuts are the app changing state.
 SHOTS = [
@@ -24,7 +26,12 @@ SHOTS = [
     ("s08-straight", "teach", "w2-07-straighten.png", 70.9, 76.55),
     ("s09-menu", "teach", "w2-08-menu-left-handed.png", 76.55, 77.6),
     ("s10-left", "teach", "w2-09-left-handed-on.png", 77.6, 79.4),
-    ("s11-end", "end", "w2-09-left-handed-on.png", 79.4, 88.4),
+    # page vs question arrows (p3-*: another bench session, a different exam): the page arrow turns Q2 to page 2 of 2,
+    # the question arrow goes to question 3, page 1 of 1
+    ("s11-pages", "teach", "p3-01-pagebar.png", 79.4, 84.7),
+    ("s12-page2", "teach", "p3-10-q2-page2.png", 84.7, 89.1),
+    ("s13-question", "teach", "p3-13-next-question.png", 89.1, 91.0),
+    ("s14-end", "end", "p3-13-next-question.png", 91.0, 100.0),
 ]
 SAMPLES = {"open": 128, "teach": 32, "macro": 128, "end": 128}
 
@@ -32,7 +39,7 @@ TITLE = {"label": "SLATE · STUDENT GUIDE 2", "lines": ["Writing"]}
 ENDCARD = {"label": "SLATE · STUDENT GUIDE 2", "heading": "Write.",
            "items": ["Only the pen writes", "Your palm can rest", "Zoom with minus and plus"]}
 # the film's own temp bed (film-temptrack cinematic, seed 1, 80 bpm, rendered to the film's length); up under the end card
-MIX = {"lift_from": 79.4}
+MIX = {"lift_from": 91.0, "bed": [[0, 78.0], [66.0, 88.4]]}  # the bed again from bar 23, so its own ending lands on 100 s
 
 REST = 0.004  # the nib just off the glass, pointing
 # Examples in use: the screen under the stylus goes from a real "before" screen to the shot's own screen along the nib's
@@ -48,6 +55,8 @@ STROKES = [
 SCREENFX = {"s02-page": "w2-01-writing-blank.png", "s04-hl": "w2-02-ink-flyout.png",
             "s05-erase": "w2-03-highlighter-flyout.png"}  # shot -> its "before" screen (same bench session)
 
+BAR, BELOW = 146, 215  # the page bar's row (p3-*), and just under it, where the nib leaves the counter and tag readable
+PCOUNT, NEXTPAGE, QPAIR, NEXTQ, QTAG = 515, 657, 900, 953, 1210  # "Page n of m", Next page, the question pair, Next question, the tag
 RAIL = 2488  # the tool rail's x (right-handed), and its buttons' y
 UNDO, REDO, PEN, HL, ERASER, INK, SHAPES, SELECT, TEXT, INSTR, CALC = 349, 456, 584, 691, 792, 896, 1003, 1104, 1208, 1339, 1443
 
@@ -131,4 +140,15 @@ def track():
     tap(76.3, 2480, 45, 0.3, travel=0.9)
     tap(77.35, 2432, 813, 0.25, travel=0.4)
     away(77.9, 78.9)
+    # 11-13: "two kinds of arrows": under the page pair, then the question pair; "the page arrows turn the pages":
+    # Next page, then under "Page 2 of 2"; "the question arrows ... next question": Next question, then under the tag
+    rest(80.5, 80.95, PCOUNT, BELOW, travel=0.9)
+    rest(81.25, 81.7, QPAIR, BELOW, travel=0.3)
+    rest(83.45, 83.95, NEXTPAGE, BELOW, travel=0.5)
+    tap(84.6, NEXTPAGE, BAR, 0.3, travel=0.3)
+    rest(85.35, 86.3, PCOUNT, BELOW, travel=0.3)
+    rest(86.95, 87.6, QPAIR, BELOW, travel=0.4)
+    tap(89.0, NEXTQ, BAR, 0.3, travel=0.3)
+    rest(89.75, 90.2, QTAG, BELOW, travel=0.3)
+    away(90.25, 90.95)
     return k
