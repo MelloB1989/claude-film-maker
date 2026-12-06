@@ -74,3 +74,11 @@ the shot renders anyway.
 The spec is documented at the top of `screen.py`; `films/slate-tut-tools.py` (DRAW, SELECT, COPY, TEXT, RULER) has
 five worked examples. Check a spec in 2D before rendering: `python3 screen.py plan.json src out <shot>`, and look at
 the frames.
+
+Screen animation additions (Guide 7 v2):
+- `from` takes an optional source offset, for the same list scrolled elsewhere.
+- `ink` takes a page colour and a new one, to move a label onto a tinted card.
+- `swap` replaces one flat colour; `undim` takes a scrim's dimming off.
+- Layers take `fade` ([[ta, tb, a0, a1]]), `opacity`, `shadow` ([blur, alpha, dx, dy], drawn only outside a
+  see-through layer) and `clip` (a list scrolling under a fixed header).
+- fast.sh `STAGE=gpu|comp` queues every stylus render before any composite.
