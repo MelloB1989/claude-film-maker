@@ -13,7 +13,7 @@ const RAIL = { shapes: 998, select: 1105, text: 1210, ruler: 1340, calc: 1445 };
 export const SCENES: SceneDir[] = [
   {
     id: 'intro', shots: [[0, '17-question-paper-1206'], ['@If', 't-rail-limited']], view: { at: [1700, 900], zoom: 1.25 },
-    rings: [{ at: [TB, 1300], w: 150, h: 380, from: '@bar', to: '@your' }, { at: mid(B['t-rail-limited'].boxes.rail), w: 160, h: 1100, from: '@your' }],
+    rings: [{ at: [TB, 1300], w: 150, h: 380, from: '@bar', to: '@your' }, { at: mid(B['t-rail-limited'].boxes.rail), w: 120, h: 1010, from: '@your' }],
     labels: [{ at: [TB, 1160], text: 'Text · Ruler · Calculator', from: '@bar', to: '@your' }, { at: mid(B['t-rail-limited'].boxes.rail), text: 'Not allowed: not shown', from: '@your' }],
   },
   {

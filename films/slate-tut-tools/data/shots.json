@@ -1,5 +1,5 @@
 {
- "t-rail-limited": false,
+ "t-rail-limited": true,
  "t-shape-drag": true,
  "t-table-picker": true,
  "t-instruments": true,

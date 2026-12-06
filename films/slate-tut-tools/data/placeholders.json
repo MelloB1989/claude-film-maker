@@ -6,10 +6,10 @@
       "state": "An exam whose rules.tools has calculator off, text off and instruments [ruler] only: the rail shows Undo, Redo, Pen, Highlighter, Eraser, ink, Shapes, Select and one Ruler button, no Text and no Calculator.",
       "boxes": {
         "rail": [
-          2400,
-          280,
-          160,
-          1100
+          2440,
+          405,
+          100,
+          990
         ]
       }
     },
