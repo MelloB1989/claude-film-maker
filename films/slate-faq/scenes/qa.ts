@@ -92,9 +92,9 @@ export default class QA extends Scene2D {
   private geo() {
     const flip = !!this.p<boolean>('flip', false);
     const big = this.p<Visual[]>('visuals', []).some((v) => v.kind === 'shot');
-    const colW = big ? 500 : 640;
+    const colW = big ? 480 : 640;
     const L = flip ? W - 80 - colW : big ? 70 : 90;
-    const pw = big ? 1270 : 1040;
+    const pw = big ? 1200 : 1040;
     const pcx = flip ? (big ? 60 + pw / 2 : 70 + pw / 2) : W - (big ? 60 : 70) - pw / 2;
     return { flip, big, colW, L, pw, pcx, yes: this.p<string>('big', '') };
   }
@@ -141,8 +141,8 @@ export default class QA extends Scene2D {
     c.save();
     c.font = fw(800, 640);
     c.lineWidth = 3;
-    c.strokeStyle = `rgba(${rgb},${0.28 * na})`;
-    c.fillStyle = `rgba(${rgb},${0.07 * na})`;
+    c.strokeStyle = `rgba(${rgb},${0.14 * na})`;
+    c.fillStyle = `rgba(${rgb},${0.035 * na})`;
     const nx = W / 2 + 90 - t * 26 + (1 - na) * 160, ny = H * 0.76;
     c.fillText(String(num).padStart(2, '0'), nx, ny);
     c.strokeText(String(num).padStart(2, '0'), nx, ny);
