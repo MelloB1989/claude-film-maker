@@ -15,10 +15,10 @@ VO = {"L01": 0.9, "L02": 6.4, "L03": 16.4, "L04": 20.6, "L05": 30.8, "L06": 34.3
 # (id, kind, screen, t0, t1[, opts]). Teaching shots share one locked camera: their cuts are the app changing state.
 SHOTS = [
     ("s01-open", "open", "s1-01-signin.png", 0.0, 6.0),
-    ("s02-signin", "teach", "s1-01-signin.png", 6.0, 11.2),
+    ("s02-signin", "teach", "s1-01-signin.png", 6.0, 11.2, {"anim": "signin"}),
     ("s03-opens", "teach", "s1-02-signin-countdown.png", 11.2, 16.1),
     ("s04-roll", "teach", "s1-03-roll-error.png", 16.1, 20.2),
-    ("s05-face", "teach", "face-check-clean.png", 20.2, 44.8),
+    ("s05-face", "teach", "face-check.png", 20.2, 44.8, {"anim": "face"}),
     ("s06-lobby", "teach", "s1-08-lobby.png", 44.8, 60.75),
     ("s07-info", "teach", "tablet-info-lower.png", 60.75, 65.9),
     ("s08-wait", "teach", "s1-11-countdown.png", 65.9, 76.3),
@@ -34,6 +34,27 @@ ENDCARD = {"label": "SLATE · STUDENT GUIDE 1", "heading": "Ready.",
 MIX = {"lift_from": 80.4}
 
 REST = 0.004  # the nib just off the glass, pointing
+
+# v2: the thing happening as the voice says it (screen.py), every piece from the real screens. Derived screens:
+#   films/slate-tut-start-screens.py (signin-empty, signin-typed) and films/slate-integrity-screens.py (the face
+#   check's states, on face-check.png = face-check-clean.png, the cleaned 1 Dec face check)
+FIELD = [1477, 756, 2367, 848]  # the roll field's inside
+TYPED = [1520, 1538, 1557, 1576, 1592]  # "S0001", the right edge of each character
+BAR = [1340, 754, 1888, 780]  # the face check's progress bar
+ANIM = {
+    # "roll number": the field tapped, S0001 typed a character at a time (the placeholder goes with the first)
+    "signin": {"base": [[6.0, "s1-01-signin.png"], [7.75, "signin-empty.png"]],
+               "layers": [{"src": "signin-typed.png", "clean": "signin-empty.png", "box": FIELD, "alpha": "diff",
+                           "on": 7.75, "type": [7.75, 8.95, TYPED]}]},
+    # L04: looking; "hold still for a second": the oval green, the bar filling (HOLD_MS 1 s); "the photo is taken":
+    # Taking your photo; "by itself": the tick. L05 "blink slowly": the liveness prompt comes before the photo, then the
+    # photo and the tick again; L06 "looks again": back to looking
+    "face": {"base": [[20.2, "face-check.png"], [26.75, "face-hold.png"], [28.7, "face-photo.png"],
+                      [29.55, "face-done.png"], [31.75, "face-blink.png"], [33.7, "face-photo.png"],
+                      [34.5, "face-done.png"], [38.0, "face-check.png"]],
+             "layers": [{"src": "face-hold-full.png", "clean": "face-hold.png", "box": BAR, "on": 26.75, "off": 28.7,
+                         "type": [26.9, 27.9, [BAR[0] + round((BAR[2] - BAR[0]) * (i + 1) / 30) for i in range(30)]]}]},
+}
 
 
 def track():
@@ -95,3 +116,7 @@ def track():
     rest(78.1, 79.6, 1420, 1478)
     away(79.7, 80.4)
     return k
+
+
+SHOTS = [x[:5] + ({**x[5], "anim": ANIM[x[5]["anim"]]},) if len(x) > 5 and isinstance(x[5].get("anim"), str) else x
+         for x in SHOTS]
