@@ -52,6 +52,11 @@ def taps(k):
     return [round(t, 3) for (t, _, _, h), (tp, _, _, hp) in zip(k[1:], k[:-1]) if h == 0.0 and hp > 0.0 and t - tp > 0.01]
 
 
+def screen_at(screens, f):
+    """The index of the screen a shot shows on film frame f ([[frame, png], ...]) (shots.py's keyed selector)."""
+    return max([i for i, (g, _) in enumerate(screens) if g <= f] or [0])
+
+
 def anim_changes(opts, fps):
     """Film frames where a shot's animated screen (screen.py) changes by itself: base switches, layers on and off, keyed
     moves, typing. A layer that follows the stylus changes only while the stylus moves, which renders() counts already."""

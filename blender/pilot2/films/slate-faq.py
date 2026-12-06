@@ -34,14 +34,19 @@ CHAPTER_VO = {"c1": 1.53, "c2": 1.53, "c3": 1.3, "c4": 1.49, "c5": 1.39, "c6": 1
 # Per answer: (screens [(s from the answer's start, png)], stylus steps). A screen at s < 0 shows from the question on.
 # Steps: ("tap", s, x, y) | ("point", s0, s1, x, y) | ("away", s). Times are from the answer's start (word times).
 FACE = "03-face-check-painted.png"
-# Examples in use (operator note 2), from the answer's start: the screen layer animated between two real screens.
-#   ("dots", s0, s1, before, after, [(s, x, y)]): each of after's marks (a cross) appears under the nib as it taps it
-#   ("carry", s0, s1, before, after, rect0, rect1): after's object (rect1) flies from rect0 to rect1 with the nib, then
-#     the screen is after; None = the bbox of before/after's difference
-# g4-04-blank.png is g4-04-point with its three crosses painted out from g4-03's same grid (comp/).
-EXAMPLES = {"q15": [("carry", 0.6, 1.3, "q-fig.png", "q-copied.png", None, None)],
-            "q17": [("dots", 5.6, 7.3, "g4-04-blank.png", "g4-04-point.png", [(5.9, 520, 1150), (6.5, 696, 949),
-                                                                              (7.1, 867, 835)])]}
+# Examples in use (operator note 2), from the answer's start: screen.py layers over the answer's screens (the fast
+# method), every pixel from the real screenshots.
+#   q15 Copy to my answer: the copy flies onto the answer page from the question card's edge, then lands picked
+#   q17 the graph: each cross appears under the nib as it taps, then the plotted curve. g4-04-blank.png is g4-04-point
+#       with its three crosses painted out from g4-03's same grid (navcomp.py).
+EX_SCREENS = {"bare": {"img": "q-copied.png", "fill": [[1298, 596, 2156, 1124, 1280]]}}
+EXAMPLES = {
+    "q15": ([(0.75, "bare"), (1.45, "q-copied.png")],
+            [{"src": "q-copied.png", "clean": "bare", "box": [1330, 718, 2110, 1080], "on": 0.75, "off": 1.45,
+              "keys": [[0.75, -430, 72, 0], [1.45, 0, 0, 0]]}]),
+    "q17": ([], [{"src": "g4-04-point.png", "clean": "g4-04-blank.png", "box": b, "on": t, "off": 7.6}
+                 for t, b in [(5.9, [490, 1120, 552, 1182]), (6.5, [666, 919, 728, 981]), (7.1, [837, 805, 898, 867])]]),
+}
 PLAN = {
     "q01": ([(-9, "h-save-pill.png"), (4.6, "h-restored.png")],
             [("point", 1.7, 3.6, 1620, 112), ("point", 5.6, 7.7, 860, 1525)]),
@@ -106,11 +111,10 @@ PLAN = {
     "q26": ([(-9, "06-writing-handwriting-1206.png")], []),
 }
 
-OPEN, CARD, END = 7.0, 2.3, 6.0
+OPEN, CARD, END = 6.4, 2.3, 6.0  # the shared opener is 6.4 s, the end card 6.0 s
 GAP_QA, GAP_NEXT, LEAD = 0.35, 0.65, 0.5  # question -> answer; answer -> next question; cut -> first question
 
 VO = {"intro": 0.9}
-FX = []
 SHOTS = [("s01-open", "open", "q-fig.png", 0.0, OPEN)]
 _K = []  # the stylus track, built below with the shots
 _t = OPEN
@@ -118,7 +122,7 @@ for n, (cid, title, qs) in enumerate(CH, 1):
     SHOTS.append((f"{cid}-card", "card", None, _t, _t + CARD, {"title": title, "n": n}))
     VO[cid] = _t + 0.45
     _t += CARD
-    t0, scr = _t, []
+    t0, scr, layers = _t, [], []
     _t += LEAD
     _K.append((t0, *AWAY))
     for q in qs:
@@ -126,10 +130,14 @@ for n, (cid, title, qs) in enumerate(CH, 1):
         a = _t + Q[q] + GAP_QA
         VO[q] = a
         screens, steps = PLAN[q]
-        for fx in EXAMPLES.get(q, []):
-            FX.append((fx[0], a + fx[1], a + fx[2], *fx[3:]))
-        for s, png in screens:
+        ex_base, ex_layers = EXAMPLES.get(q, ([], []))
+        for s, png in sorted(screens + ex_base):
             scr.append([max(a + s, _t - 0.25 if s < 0 else a + s), png])
+        for L in ex_layers:
+            L = dict(L, on=a + L["on"], off=a + L["off"])
+            if "keys" in L:
+                L["keys"] = [[a + k[0], *k[1:]] for k in L["keys"]]
+            layers.append(L)
         for st in steps:
             if st[0] == "tap":
                 _K.append(("tap", a + st[1], st[2], st[3]))
@@ -139,7 +147,8 @@ for n, (cid, title, qs) in enumerate(CH, 1):
                 _K.append(("away", a + st[1]))
         _t = a + A[q] + GAP_NEXT
     scr[0][0] = t0
-    SHOTS.append((f"{cid}-qa", "teach", [tuple(x) for x in scr], t0, _t))
+    SHOTS.append((f"{cid}-qa", "teach", scr[0][1], t0, _t,
+                  {"anim": {"screens": EX_SCREENS, "base": [[round(t, 3), png] for t, png in scr], "layers": layers}}))
 SHOTS.append(("s99-end", "end", "q-fig.png", _t, _t + END))
 VO["outro"] = _t + 0.6
 
