@@ -22,15 +22,22 @@ SHOTS = [
     ("s03-picker", "teach", "g4-01-paper-picker-graph.png", 7.05, 9.05),  # Graph 5 mm
     ("s04-rail", "teach", "g4-02-graph-rail.png", 9.05, 17.55),         # the Graph button, between Shapes and Select; tapped
     ("s06-panel", "teach", "g4-03-graph-panel.png", 17.55, 21.45),       # Point, Axes, Line, Curve; taps Point
-    ("s07-point", "teach", "g4-04-point.png", 21.45, 29.2),
+    ("s07-point", "teach", "g4-04-point.png", 21.45, 29.2, {"anim": {"before": "g4-02-graph-rail.png", "events": [
+        {"box": [494, 1124, 548, 1178], "at": 22.5}, {"box": [670, 923, 724, 977], "at": 24.5},
+        {"box": [841, 809, 894, 863], "at": 27.6}]}}),                 # each cross appears as it is tapped
     ("s08-panel", "teach", "g4-03-graph-panel.png", 29.2, 29.85),        # taps Axes
     ("s09-empty", "teach", "g4-02-graph-rail.png", 29.85, 30.75),
     ("s10-origin", "teach", "g4-05-origin-ring.png", 30.75, 33.85),     # pressed at the origin, drags, lifts
-    ("s11-axes", "teach", "g4-05-axes-drawn.png", 33.85, 41.3),
-    ("s12-crosses", "teach", "g4-04-point.png", 41.3, 44.65),           # Line: one point, then another
-    ("s13-line", "teach", "g4-06-line.png", 44.65, 50.35),               # Curve: three crosses in order
-    ("s14-chosen", "teach", "g4-07-curve.png", 50.35, 51.3),            # Done
-    ("s15-plotted", "teach", "graph-curve-plotted.png", 51.3, 54.8),
+    ("s11-axes", "teach", "g4-05-axes-drawn.png", 33.85, 41.3, {"anim": {"before": "g4-05-origin-ring.png", "events": [
+        {"box": [40, 335, 2380, 1600], "t0": 33.85, "t1": 34.55, "from": [583, 1287], "radial": True},
+        {"box": [40, 220, 2380, 335], "at": 34.55}]}}),  # axes grow; the hint and the arrow tip go as they finish
+    ("s12-line", "teach", "g4-06-line.png", 41.3, 48.3, {"anim": {"before": "g4-04-point.png", "events": [
+        {"box": [495, 690, 1120, 1180], "t0": 44.5, "t1": 44.85, "from": [521, 1148], "to": [1093, 722]}]}}),  # drawn on the 2nd tap
+    ("s13-curve", "teach", "g4-07-curve.png", 48.3, 51.3, {"anim": {"before": "g4-06-line.png", "events": [
+        {"box": [667, 920, 726, 979], "at": 48.85}, {"box": [1235, 693, 1294, 752], "at": 49.55},
+        {"box": [1471, 661, 1530, 720], "at": 50.2}, {"box": [688, 1446, 1728, 1598], "at": 50.2}]}}),  # rings tap by tap
+    ("s15-plotted", "teach", "graph-curve-plotted.png", 51.3, 54.8, {"anim": {"before": "g4-07-curve.png", "events": [
+        {"box": [667, 661, 1530, 979], "t0": 51.3, "t1": 52.1, "from": [677, 820], "to": [1520, 820]}]}}),  # the curve sweeps in
     ("s16-drawn", "teach", "g4-08-curve-drawn.png", 54.8, 64.3),        # no numbers, no fit; ordinary ink
     ("s17-g5", "teach", "paper-type-graph-5mm.png", 64.3, 66.0),        # each paper as it is named, the nib at the rail
     ("s18-g1", "teach", "paper-type-graph-1mm.png", 66.0, 67.45),
@@ -79,10 +86,11 @@ def track():
     for x, w in ((1794, 0.68), (1970, 1.08), (2146, 1.50), (2322, 1.94)):
         point(at("L04", w - 0.05), x, 1200, at("L04", w + 0.18))
     tap(21.3, 1794, 1145, 0.35)
-    # s07: taps where a point goes; at a cross ("snaps"), at the first ("a small cross")
-    tap(at("L05", 1.6), *X3)
-    point(at("L05", 3.2), X2[0] + 40, X2[1] + 40, at("L05", 5.4))
-    point(at("L05", 6.2), X1[0] + 40, X1[1] + 40, 28.9)
+    # s07: a point at each tap: on "tap where the point goes", "snaps to a grid crossing", "a small cross"
+    tap(22.5, *X1, 0.35)
+    tap(24.5, *X2)
+    tap(27.6, *X3)
+    point(28.3, X3[0] + 40, X3[1] + 40, 28.9)
     # s08: Axes in the panel; s09-10: pressed at the origin, a little drag, lifted on "lift"
     tap(29.7, 1970, 1145, 0.3, 0.3)
     k.extend([(30.55, *ORIGIN, HOVER), (30.75, *ORIGIN, 0.0), (at("L06", 2.9), *ORIGIN, 0.0),
