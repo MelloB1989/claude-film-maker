@@ -1,0 +1,14 @@
+# pilot2 's03a-hold' (teach, f-review-clean.png): film frames [288, 384). Built by shots.py.
+id: pilot-s03a-hold
+engine: blender
+frames: [288, 384]
+chunk: 200
+privacy: public
+presenter: false
+output: {prefix: "s3://BUCKET/pilot/plates/s03a-hold/", ext: png, pad: 4, fps: 30}
+blender:
+  version: "5.2.2"
+  device: OPTIX
+  file: "s3://BUCKET/pilot/farm/s03a-hold.blend"
+  resolution: [1920, 1080]
+  samples: 64

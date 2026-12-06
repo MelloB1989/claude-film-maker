@@ -1,0 +1,14 @@
+# pilot2 's09-fail' (teach, f-fail.png): film frames [1635, 1878). Built by shots.py.
+id: pilot-s09-fail
+engine: blender
+frames: [1635, 1878]
+chunk: 200
+privacy: public
+presenter: false
+output: {prefix: "s3://BUCKET/pilot/plates/s09-fail/", ext: png, pad: 4, fps: 30}
+blender:
+  version: "5.2.2"
+  device: OPTIX
+  file: "s3://BUCKET/pilot/farm/s09-fail.blend"
+  resolution: [1920, 1080]
+  samples: 64

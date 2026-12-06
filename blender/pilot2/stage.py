@@ -214,7 +214,9 @@ class Stage:
         sc.cycles.caustics_reflective = sc.cycles.caustics_refractive = False
         # Khronos PBR Neutral: sRGB colours below ~0.8 come out exactly as drawn (the UI), and only the sun's highlights roll off
         vs = sc.view_settings
-        vs.view_transform, vs.look, vs.exposure = "Khronos PBR Neutral", "None", 0.0
+        import os
+        vs.view_transform, vs.look = os.environ.get("VIEW") or "Standard", "None"
+        vs.exposure = float(os.environ.get("EXPO") or 0.0)
         sc.display_settings.display_device = "sRGB"
         self.spec = device.Spec()
         self.dev = device.build(self.spec, lift=self.spec.thick / 2 + 0.0002)
@@ -231,7 +233,9 @@ class Stage:
         """The screen at emission 1: under PBR Neutral the UI's colours stay as drawn (the white rolls off a whisker)."""
         mat = self.dev.screen.data.materials[0]
         em = next(n for n in mat.node_tree.nodes if n.type == "EMISSION")
-        em.inputs["Strength"].default_value = 1.0
+        import os
+        # under Standard the UI's white reaches #FFFFFF through the glass; the strength undoes any scene exposure
+        em.inputs["Strength"].default_value = float(os.environ.get("EMIT") or 1.06) / 2 ** float(os.environ.get("EXPO") or 0.0)
 
     def room(self):
         oakm = oak()

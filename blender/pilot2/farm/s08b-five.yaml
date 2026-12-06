@@ -1,0 +1,14 @@
+# pilot2 's08b-five' (teach, f-banner.png): film frames [1512, 1587). Built by shots.py.
+id: pilot-s08b-five
+engine: blender
+frames: [1512, 1587]
+chunk: 200
+privacy: public
+presenter: false
+output: {prefix: "s3://BUCKET/pilot/plates/s08b-five/", ext: png, pad: 4, fps: 30}
+blender:
+  version: "5.2.2"
+  device: OPTIX
+  file: "s3://BUCKET/pilot/farm/s08b-five.blend"
+  resolution: [1920, 1080]
+  samples: 64

@@ -1,0 +1,14 @@
+# pilot2 's03c-moved' (teach, f-review-after-move.png): film frames [525, 632). Built by shots.py.
+id: pilot-s03c-moved
+engine: blender
+frames: [525, 632]
+chunk: 200
+privacy: public
+presenter: false
+output: {prefix: "s3://BUCKET/pilot/plates/s03c-moved/", ext: png, pad: 4, fps: 30}
+blender:
+  version: "5.2.2"
+  device: OPTIX
+  file: "s3://BUCKET/pilot/farm/s03c-moved.blend"
+  resolution: [1920, 1080]
+  samples: 64

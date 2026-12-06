@@ -1,0 +1,14 @@
+# pilot2 's12-handback' (teach, receipt-handback-confirm.png): film frames [2385, 2532). Built by shots.py.
+id: pilot-s12-handback
+engine: blender
+frames: [2385, 2532]
+chunk: 200
+privacy: public
+presenter: false
+output: {prefix: "s3://BUCKET/pilot/plates/s12-handback/", ext: png, pad: 4, fps: 30}
+blender:
+  version: "5.2.2"
+  device: OPTIX
+  file: "s3://BUCKET/pilot/farm/s12-handback.blend"
+  resolution: [1920, 1080]
+  samples: 64
